@@ -40,7 +40,9 @@
 - Cron：`ccc4da3ee01f`，schedule `*/20 * * * *`，永久周期，deliver `origin`。
 - Keeper baseline：已完成，session `proc_1a57314ac4ec`，exit 0。
 - 实时机器状态：`/home/haa/.hermes/profiles/worker/cache/scratch/portcore-supervisor-state.json`。
-- 下一步：TASK-003 实现已派发，session `proc_c55acabb2a84`，PID `2428847`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task003-20261226.log`；禁止重复派发或改动该工作树。
+- 上一轮 TASK-003 实现 `4ccfcc6` 已由 Hermes 独立复跑：64/64、构建、124 条规则、固定门、浏览器导出和 screen 全 exit 0；但 7 条独立探针发现 5 个真实缺口，尚未合入。
+- 当前修复：session `proc_599e9fb2b370`，PID `2464700`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task003-remediation-20261226.log`；禁止重复派发或改动该工作树。
+- 修复重点：共同执行必须显式覆盖全部受影响票、重复票号拒绝、null/过期版本拒绝、未来请求拒绝、回执绑定方案版本后才能认定幂等。
 
 ## 下一步
 1. Keeper baseline 已完成且 Hermes 独立复跑全部 exit 0；TASK-003 实现正在运行。
