@@ -1011,6 +1011,116 @@ test('negative reply evidence must come from the responsible business source for
  }
 })
 
+test('carrier source aliases accept canonical labels but reject shippers negations and compounds',()=>{
+ const positiveSources=['船公司','船司','carrier','CARRIER','shipping company','Shipping Line','ocean carrier']
+ const negativeSources=['shipper','Shipper','consignor','托运人','发货人','非船公司','不是船公司','not carrier','non-carrier','shipping agent','船代','carrier shipper','terminal carrier','船公司托运人','码头船公司']
+ const bindPositive=(source,index)=>{
+  const snapshot=makeExecutionSnapshot()
+  const id=addTestRecord(snapshot,testRecord('H01-CARRIER-SRC-'+index,source,'LOADED'))
+  snapshot.manual.result='05'
+  snapshot.manual.path=[true]
+  snapshot.manual.evidenceIds=[id]
+  return review(snapshot)
+ }
+ const bindNegativeReply=(source,index)=>{
+  const snapshot=makeExecutionSnapshot()
+  snapshot.manual.evidenceIds[0]=addTestRecord(snapshot,testReply('H01-CARRIER-NEG-'+index,source,'H01',false))
+  return review(snapshot)
+ }
+ for(const [index,source] of positiveSources.entries()){
+  const result=bindPositive(source,index)
+  assert.equal(result.missingEvidence.includes('H01 分流结论语义对应证据'),false,'positive carrier alias '+source+' '+JSON.stringify(result))
+ }
+ for(const [index,source] of negativeSources.entries()){
+  const positive=bindPositive(source,index)
+  assert.ok(positive.missingEvidence.includes('H01 分流结论语义对应证据'),'invalid carrier source '+source+' '+JSON.stringify(positive))
+  const executable=bindNegativeReply(source,index)
+  assert.equal(executable.allowed,false,'negative reply from '+source+' must not unlock 04: '+JSON.stringify(executable))
+  assert.ok(executable.missingEvidence.includes('H01 分流结论语义对应证据'),'negative reply source '+source+' '+JSON.stringify(executable))
+ }
+})
+
+test('terminal and trucking source matching rejects the same negation and compound shapes',()=>{
+ const bindPositive=(index,source)=>{
+  const snapshot=makeExecutionSnapshot()
+  const kind=['LOADED','GATED','PICKED'][index]
+  const id=addTestRecord(snapshot,testRecord('H0'+(index+1)+'-SRC-BOUNDARY-'+source,source,kind))
+  if(index===1){
+   snapshot.manual.result='04'
+   snapshot.manual.path=[false,true]
+   snapshot.manual.evidenceIds=[snapshot.manual.evidenceIds[0],id]
+  }else{
+   const h02Negative=addTestRecord(snapshot,testReply('H02-NEG-SRC-BOUNDARY-'+source,'码头','H02',false))
+   snapshot.manual.result='03'
+   snapshot.manual.path=[false,false,true]
+   snapshot.manual.evidenceIds=[snapshot.manual.evidenceIds[0],h02Negative,id]
+  }
+  return review(snapshot)
+ }
+ for(const [index,source] of [
+  [1,'terminal'],
+  [1,'container terminal'],
+  [1,'yard'],
+  [2,'trucking company'],
+  [2,'trucker'],
+  [2,'depot']
+ ]){
+  const result=bindPositive(index,source)
+  assert.equal(result.missingEvidence.includes('H0'+(index+1)+' 分流结论语义对应证据'),false,'valid source '+source+' '+JSON.stringify(result))
+ }
+ for(const [index,source] of [
+  [1,'非码头'],
+  [1,'not terminal'],
+  [1,'carrier terminal'],
+  [2,'非车队'],
+  [2,'not trucking company'],
+  [2,'terminal depot']
+ ]){
+  const result=bindPositive(index,source)
+  assert.ok(result.missingEvidence.includes('H0'+(index+1)+' 分流结论语义对应证据'),source+' '+JSON.stringify(result))
+ }
+})
+
+test('safe quote preparation continues while execute awaits manual re-review',()=>{
+ const snapshot=makeExecutionSnapshot()
+ addTestRecord(snapshot,testRecord('LATE-LOADED-FOR-QUOTE-PREPARE','船公司','LOADED',{occurredAt:'2026-12-23T16:50:00+08:00',receivedAt:'2026-12-23T17:00:00+08:00'}))
+ const submittedAt='2026-12-23T17:30:00+08:00'
+ const execute=review(snapshot,{...makeExecutionRequest(),submittedAt})
+ assert.equal(execute.allowed,false)
+ assert.ok(execute.reasons.some(x=>/重审|新证据/.test(x)),JSON.stringify(execute))
+ const prepare=review(snapshot,{...makePreparationRequest(),submittedAt})
+ assert.equal(prepare.allowed,true,JSON.stringify(prepare))
+ assert.deepEqual(prepare.reasons,[])
+ assert.deepEqual(prepare.missingEvidence,[])
+})
+
+test('safe quote preparation remains available before manual triage is resolved',()=>{
+ const snapshot=makeExecutionSnapshot()
+ snapshot.manual=null
+ const execute=review(snapshot)
+ assert.equal(execute.allowed,false)
+ assert.equal(execute.checks.manual,'fail')
+ const prepare=review(snapshot,makePreparationRequest())
+ assert.equal(prepare.allowed,true,JSON.stringify(prepare))
+ assert.equal(prepare.checks.manual,'not-required')
+ assert.deepEqual(prepare.reasons,[])
+ assert.deepEqual(prepare.missingEvidence,[])
+})
+
+test('prepare whitelist still rejects near spellings empty scope and execution scope',()=>{
+ const snapshot=makeExecutionSnapshot()
+ for(const operation of ['QUOTE_INQUIRY2','QUOTE-INQUIRY','QUOTE_INQUIRIE']){
+  const result=review(snapshot,{...makePreparationRequest(),operation})
+  assert.equal(result.allowed,false,operation)
+  assert.ok(has(result.reasons,'准备动作不在安全白名单'),operation+' '+JSON.stringify(result))
+ }
+ for(const scope of [[],['QUOTE','CUSTOMS_CANCEL'],['CUSTOMS_CANCEL','MOVE_BOX']]){
+  const result=review(snapshot,{...makePreparationRequest(),scope})
+  assert.equal(result.allowed,false,JSON.stringify(scope))
+  assert.ok(has(result.reasons,'准备动作范围超出独立询价边界')||has(result.reasons,'准备动作不能覆盖执行范围'),JSON.stringify(scope)+' '+JSON.stringify(result))
+ }
+})
+
 test('client-side counts or model-generated convenience fields are rejected',()=>{
  const snapshot={...makeExecutionSnapshot(),clientCounts:{authorizedBills:2},modelSays:{authorized:true}}
  assert.throws(()=>review(snapshot),/BAD_INPUT/)

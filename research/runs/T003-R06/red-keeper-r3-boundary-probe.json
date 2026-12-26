@@ -1,0 +1,52 @@
+{
+  "passed": 9,
+  "total": 11,
+  "cases": [
+    {
+      "name": "canonical positive stage aliases bind only the responsible H01-H03 party",
+      "pass": true
+    },
+    {
+      "name": "English shipper/negated carrier-looking labels are not H01 shipping-company evidence",
+      "pass": false,
+      "error": "shipper negative reply must not unlock the 04 execution path: {\"allowed\":true,\"reasons\":[],\"missingEvidence\":[],\"operationId\":null,\"duplicate\":false,\"checks\":{\"manual\":\"pass\",\"version\":\"pass\",\"quote\":\"pass\",\"space\":\"pass\",\"permits\":{\"declaration\":\"pass\",\"inspection\":\"pass\",\"release\":\"pass\",\"yard\":\"pass\"},\"authorization\":\"pass\"}}\n\ntrue !== false\n"
+    },
+    {
+      "name": "wrong question source direction future box and duplicate evidence cannot bind negative conclusions",
+      "pass": true
+    },
+    {
+      "name": "all four legal manual paths remain available",
+      "pass": true
+    },
+    {
+      "name": "post-confirmation stage-changing and contradictory evidence blocks execute",
+      "pass": true
+    },
+    {
+      "name": "exact retransmission known-conflict resend supporting and unrelated evidence do not block execute",
+      "pass": true
+    },
+    {
+      "name": "asOf visibility boundary is inclusive at asOf and exclusive after it",
+      "pass": true
+    },
+    {
+      "name": "new explicit confirmation after re-review restores execute",
+      "pass": true
+    },
+    {
+      "name": "safe QUOTE_INQUIRY prepare remains available while execute is under re-review",
+      "pass": false,
+      "error": "docs/Human-Checks.md says independent inquiry continues while affected operation is paused: {\"allowed\":false,\"reasons\":[\"人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径\"],\"missingEvidence\":[\"确认后重审的 H01–H03 人工分流签认\"],\"operationId\":null,\"duplicate\":false,\"checks\":{\"manual\":\"fail\",\"version\":\"not-required\",\"quote\":\"not-required\",\"space\":\"not-required\",\"permits\":{\"declaration\":\"not-required\",\"inspection\":\"not-required\",\"release\":\"not-required\",\"yard\":\"not-required\"},\"authorization\":\"not-required\"}}\n\nfalse !== true\n"
+    },
+    {
+      "name": "new payloadless receipt is write-rejected while injected legacy receipt remains explicit conflict",
+      "pass": true
+    },
+    {
+      "name": "review record and snapshot idempotency semantics remain consistent",
+      "pass": true
+    }
+  ]
+}

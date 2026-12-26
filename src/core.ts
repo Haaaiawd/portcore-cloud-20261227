@@ -359,10 +359,16 @@ function sameAnswerPath(path:unknown,answers:boolean[]){
 function replayEvidenceKey(record:any){
  return JSON.stringify([record.caseId,record.source,record.eventId])
 }
+const manualSourceAliases=[
+ new Set(['船公司','船司','carrier','shipping company','shipping line','ocean carrier']),
+ new Set(['码头','场站','terminal','container terminal','port terminal','terminal operator','yard','container yard']),
+ new Set(['车队','堆场','trucking company','trucker','haulier','haulage company','depot','container depot'])
+]
+function normalizedSourceLabel(source:string){
+ return source.normalize('NFKC').trim().toLowerCase().replace(/[\p{P}\p{S}]+/gu,' ').replace(/\s+/g,' ')
+}
 function manualSourceMatches(record:any,index:number){
- if(index===0)return /船公司|船司|ship/i.test(record.source)
- if(index===1)return /码头|场站|terminal|yard/i.test(record.source)
- return /车队|堆场|truck|depot/i.test(record.source)
+ return manualSourceAliases[index].has(normalizedSourceLabel(record.source))
 }
 function canonicalValue(value:any):string{
  if(Array.isArray(value))return '['+value.map(canonicalValue).join(',')+']'
@@ -741,7 +747,7 @@ export function reviewExecution(snapshot:unknown,request:unknown){
    checks:blankChecks('not-evaluated')
   }
  }
- const checks=manualCheck(s,out)
+ const checks=r.type==='prepare'?blankChecks():manualCheck(s,out)
  const knownBills=new Set(s.bills.map((bill:any)=>bill.billId))
  const unknownBills=r.billIds.filter((id:string)=>!knownBills.has(id))
  if(r.type==='prepare'){
@@ -749,6 +755,7 @@ export function reviewExecution(snapshot:unknown,request:unknown){
    out.reason('请求票号不在案件范围：'+unknownBills.join('、'))
    out.missing('正确受影响票号')
   }
+  checks.manual='not-required'
   checks.version='not-required'
   checks.quote='not-required'
   checks.space='not-required'

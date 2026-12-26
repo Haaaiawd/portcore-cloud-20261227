@@ -1,0 +1,20 @@
+# red before implementation
+node --experimental-strip-types --test test/execution.test.mjs
+node /home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-keeper-r3-run/independent-r3-boundary-probe.mjs
+# green targeted check
+node --experimental-strip-types --test test/execution.test.mjs
+# full verification and historical probes
+npm test
+npm run build
+python3 test/policy.py
+node --experimental-strip-types eval/gates.mjs
+python3 test/view.py research/runs/T003-R06/artifacts/view-1440.png research/runs/T003-R06/artifacts/view-390.png research/runs/T003-R06/artifacts/browser-export.json
+node test/screen.mjs
+node tools/review.mjs
+node /home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-keeper-r3-run/independent-r3-boundary-probe.mjs
+node --experimental-strip-types research/runs/T003-R05/regression-probe.mjs
+node --experimental-strip-types research/runs/T003-R04/replay-check.mjs
+node --experimental-strip-types research/runs/T003-R04/independent-probe-r2.mjs
+node --experimental-strip-types research/runs/T003-R03/logic-probe.mjs
+node /home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-keeper-r2-run/independent-boundary-probe.mjs
+node --experimental-strip-types research/runs/T003-R03/independent-probe.mjs

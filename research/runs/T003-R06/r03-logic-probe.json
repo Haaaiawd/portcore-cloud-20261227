@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "name": "complete affected-bill coverage is order-independent",
+      "pass": true
+    },
+    {
+      "name": "future customer authorization cannot be used at an earlier snapshot",
+      "pass": true
+    },
+    {
+      "name": "future manual confirmation cannot be used at an earlier snapshot",
+      "pass": true
+    },
+    {
+      "name": "future execution receipt cannot be recorded or treated as completed",
+      "pass": true
+    },
+    {
+      "name": "manual triage path cannot contain extra answers beyond H01-H03",
+      "pass": true
+    },
+    {
+      "name": "request at exactly snapshot time is not future",
+      "pass": true
+    }
+  ],
+  "passed": 6,
+  "total": 6
+}

@@ -1,0 +1,50 @@
+{
+  "passed": 11,
+  "total": 11,
+  "cases": [
+    {
+      "name": "canonical positive stage aliases bind only the responsible H01-H03 party",
+      "pass": true
+    },
+    {
+      "name": "English shipper/negated carrier-looking labels are not H01 shipping-company evidence",
+      "pass": true
+    },
+    {
+      "name": "wrong question source direction future box and duplicate evidence cannot bind negative conclusions",
+      "pass": true
+    },
+    {
+      "name": "all four legal manual paths remain available",
+      "pass": true
+    },
+    {
+      "name": "post-confirmation stage-changing and contradictory evidence blocks execute",
+      "pass": true
+    },
+    {
+      "name": "exact retransmission known-conflict resend supporting and unrelated evidence do not block execute",
+      "pass": true
+    },
+    {
+      "name": "asOf visibility boundary is inclusive at asOf and exclusive after it",
+      "pass": true
+    },
+    {
+      "name": "new explicit confirmation after re-review restores execute",
+      "pass": true
+    },
+    {
+      "name": "safe QUOTE_INQUIRY prepare remains available while execute is under re-review",
+      "pass": true
+    },
+    {
+      "name": "new payloadless receipt is write-rejected while injected legacy receipt remains explicit conflict",
+      "pass": true
+    },
+    {
+      "name": "review record and snapshot idempotency semantics remain consistent",
+      "pass": true
+    }
+  ]
+}

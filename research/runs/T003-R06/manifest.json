@@ -1,0 +1,259 @@
+{
+  "runId": "T003-R06",
+  "task": "TASK-003 04 方案与授权复核｜Keeper R3 残余发现修复",
+  "createdAt": "2026-12-26T15:15:10.247304Z",
+  "branch": "feat/task-003-execution-review",
+  "baseHead": "654a7d23329735b7adaaf94e6cef6888f3c3c277",
+  "scope": "本地脱敏模拟；H01-H03 来源角色精确边界、重审/未决期间安全独立询价恢复；不含真实账号、生产服务、真实模型或人工计时实验。",
+  "commands": {
+    "npm-test": {
+      "exit": 0,
+      "output": "npm-test.txt"
+    },
+    "npm-build": {
+      "exit": 0,
+      "output": "npm-build.txt"
+    },
+    "policy": {
+      "exit": 0,
+      "output": "policy.txt"
+    },
+    "gates": {
+      "exit": 0,
+      "output": "gates.txt"
+    },
+    "view": {
+      "exit": 0,
+      "output": "view.txt"
+    },
+    "screen": {
+      "exit": 0,
+      "output": "screen.txt"
+    },
+    "task-gate": {
+      "exit": 0,
+      "output": "task-gate.txt"
+    },
+    "keeper-r3-boundary-probe": {
+      "exit": 0,
+      "output": "keeper-r3-boundary-probe.json",
+      "summary": "11/11"
+    },
+    "r05-regression-probe": {
+      "exit": 0,
+      "output": "r05-regression-probe.json",
+      "summary": "14/14"
+    },
+    "r04-replay-check": {
+      "exit": 0,
+      "output": "r04-replay-check.json",
+      "summary": "12/12"
+    },
+    "r04-independent-probe-r2": {
+      "exit": 0,
+      "output": "r04-independent-probe-r2.json",
+      "summary": "8/8"
+    },
+    "r03-logic-probe": {
+      "exit": 0,
+      "output": "r03-logic-probe.json",
+      "summary": "6/6"
+    },
+    "r02-independent-boundary-probe": {
+      "exit": 1,
+      "output": "r02-independent-boundary-probe.json",
+      "summary": "39/40；唯一失败为 legacy 构造调用被 FND-011 正确拒绝，见 README"
+    },
+    "r03-independent-probe": {
+      "exit": 1,
+      "output": "r03-independent-probe.json",
+      "summary": "5/7；历史探针构造无 payload receipt，且含已判过时的跨版本预期"
+    }
+  },
+  "browserExport": {
+    "manual": 2,
+    "receipts": 4,
+    "result": "04",
+    "path": [
+      false,
+      true
+    ]
+  },
+  "gatesResultSha256": "aabd6eff43611251e702fdbcab4df69b4e3d3c259142af523ab9ab267690a7ab",
+  "executionCasesCopySha256": "aabd6eff43611251e702fdbcab4df69b4e3d3c259142af523ab9ab267690a7ab",
+  "stateSha256": "344c4ca2f9f65d278e52d5ec026eef314243fe5a8430c563944c39dd17171193",
+  "artifacts": {
+    "README.md": {
+      "sha256": "fde915507319cce184ce9d1e48e79d940fbbdd7e031a53cac060c9bdb16d2b29",
+      "bytes": 6329
+    },
+    "artifacts/browser-export.json": {
+      "sha256": "10aff6e5221a7c14c630632432298c389292d7fbc96dbc71f74a757628c77247",
+      "bytes": 4165
+    },
+    "artifacts/view-1440.png": {
+      "sha256": "96a6fee52768d447728b7390800aa1e0a1d658314c0344816b5baea6567558df",
+      "bytes": 176875
+    },
+    "artifacts/view-390.png": {
+      "sha256": "a6fe927260621e184410befda817f64cea71c5527c5b2c409fbe016cb71813d7",
+      "bytes": 135221
+    },
+    "commands.txt": {
+      "sha256": "b8508b3a18db5a96302d4b925374aaf99c66a11ea58328fa7a506ce5041caa1c",
+      "bytes": 1249
+    },
+    "execution-cases.json": {
+      "sha256": "aabd6eff43611251e702fdbcab4df69b4e3d3c259142af523ab9ab267690a7ab",
+      "bytes": 108546
+    },
+    "expected-actual.csv": {
+      "sha256": "55ea4e784d6495edf4c30621ebd3c253ea49abbb19035add2486d97f6ca1184c",
+      "bytes": 1401
+    },
+    "gates.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "gates.txt": {
+      "sha256": "ead225aaf2cb0f17d77a05d7d631d5f619520ad6422a87a23052a925c789e883",
+      "bytes": 41
+    },
+    "green-execution.txt": {
+      "sha256": "ab5141e9c0c6563f381c35ac0caf092a9584aab988c51565b3f1423e1a3e3045",
+      "bytes": 7860
+    },
+    "keeper-r2-independent-boundary-probe.mjs": {
+      "sha256": "2d28ae0e322fb955e4409c511be41a66a78e9ea69b9afd6df980c5b3b7257a3f",
+      "bytes": 15316
+    },
+    "keeper-r3-boundary-probe.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "keeper-r3-boundary-probe.json": {
+      "sha256": "402f52a84d998ec31190bc860b7e7e786a7c080df4ae2a4817d4d5a42b9dad0b",
+      "bytes": 1436
+    },
+    "keeper-r3-boundary-probe.mjs": {
+      "sha256": "aa6262bd7c549b9408714d20a5c407b4336d053c82e8b982daed9b56f72d6e1f",
+      "bytes": 11661
+    },
+    "npm-build.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "npm-build.txt": {
+      "sha256": "ebb3ea25907036e5c0ffd616597c2d42ba6d9ceb58e803cd142a334cd6cc8d37",
+      "bytes": 227
+    },
+    "npm-test.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "npm-test.txt": {
+      "sha256": "8382d4401c4353cebd46db394a7ed8b9bf2ccd0efcdef68b1273182b825c3d13",
+      "bytes": 9350
+    },
+    "policy.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "policy.txt": {
+      "sha256": "628b3440a0285eb5e2108dd934247cd83bd5ee18efb016c5f2bafa37dc107629",
+      "bytes": 84
+    },
+    "probe-sha256.txt": {
+      "sha256": "217ae855293e9de07f66b48a3a36409acd4df575b8bf636eb6c1905713dfafa1",
+      "bytes": 603
+    },
+    "r02-independent-boundary-probe.exit": {
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    "r02-independent-boundary-probe.json": {
+      "sha256": "1c4acf6be7b162c228b88a2776a8f31a8caf28b940144d2523be94f2e85654a3",
+      "bytes": 4148
+    },
+    "r03-independent-probe.exit": {
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    "r03-independent-probe.json": {
+      "sha256": "75abf36d7b3899873039d93c045d56e702b033422ab44a706410da056c996b7b",
+      "bytes": 985
+    },
+    "r03-logic-probe.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "r03-logic-probe.json": {
+      "sha256": "af54ff638688ce6db94f2188fd1a34eea7653a74287bfb398c170fe3813e40e0",
+      "bytes": 707
+    },
+    "r04-independent-probe-r2.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "r04-independent-probe-r2.json": {
+      "sha256": "6d337df7a41577a1649d77bd6373b80df00a9f4f54b917083fef2289f784607b",
+      "bytes": 922
+    },
+    "r04-replay-check.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "r04-replay-check.json": {
+      "sha256": "0f63e0ce5ab818e7706f5626315045a165ef07d7bb0ab4e98d6f2d994517d504",
+      "bytes": 1463
+    },
+    "r05-regression-probe.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "r05-regression-probe.json": {
+      "sha256": "ee32b86b0c819b80aa47781b6314824aa160df3705ad5a06639a1bda24dd2d2c",
+      "bytes": 1594
+    },
+    "red-execution.txt": {
+      "sha256": "ce76bb918c3e3c76ed757713ba2ede7e2f753ba859d9089cca81a45788682baf",
+      "bytes": 12829
+    },
+    "red-keeper-r3-boundary-probe.json": {
+      "sha256": "4f28d261cb2851b48c4e5295594356b11a44c193946701e287cdb9e42ff571d9",
+      "bytes": 2512
+    },
+    "screen.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "screen.txt": {
+      "sha256": "612e33ebaba056a2c893714fd47646a2306a144f36ba489d62a0984f6262d024",
+      "bytes": 31
+    },
+    "source-test.diff": {
+      "sha256": "38f72890492a0cc96849b765294380613870be491196546e5095ce393e4f4a1e",
+      "bytes": 8050
+    },
+    "task-gate.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "task-gate.txt": {
+      "sha256": "b2c31d236cacc1ace0421097b98a0e768209d054cd0931a55a4549e540600510",
+      "bytes": 25
+    },
+    "verification-environment.txt": {
+      "sha256": "e84a22ef5ca286780bbcfd24b433afe2da647133649481b7d95db8039899b15e",
+      "bytes": 586
+    },
+    "view.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "view.txt": {
+      "sha256": "0b23fa4b03ca9fb0ce481c916f27b451e2bfd65714259a7a1e1c0e7b46f97f91",
+      "bytes": 23
+    }
+  }
+}
