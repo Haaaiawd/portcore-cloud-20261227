@@ -20,6 +20,105 @@ test('complete per-bill authorization and separate verified resources allow firs
  assert.deepEqual(result.checks.permits,{declaration:'pass',inspection:'pass',release:'pass',yard:'pass'})
 })
 
+test('shared execute requires the complete affected-bill declaration in snapshot order',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const request={...makeExecutionRequest(),billIds:['H1','H2']}
+ const result=review(snapshot,request)
+ assert.equal(result.allowed,true)
+ assert.deepEqual(result.reasons,[])
+ assert.deepEqual(result.missingEvidence,[])
+})
+
+for(const [label,billIds,reasonPart] of [
+ ['omits an affected bill',['H1'],'H2'],
+ ['is empty',[],'未显式声明'],
+ ['uses a different declaration order',['H2','H1'],'顺序']
+]){
+ test('shared execute declaration '+label+' and is rejected with the full-scope evidence gap',()=>{
+  const snapshot=makeExecutionSnapshot()
+  const request={...makeExecutionRequest(),billIds}
+  const result=review(snapshot,request)
+  assert.equal(result.allowed,false)
+  assert.ok(has(result.reasons,reasonPart))
+  assert.ok(has(result.missingEvidence,'全部受影响分提单范围'))
+ })
+}
+
+test('shared execute declaration containing a non-affected bill is rejected',()=>{
+ const snapshot=makeExecutionSnapshot()
+ snapshot.bills[1].affected=false
+ const request={...makeExecutionRequest(),billIds:['H1','H2']}
+ const result=review(snapshot,request)
+ assert.equal(result.allowed,false)
+ assert.ok(has(result.reasons,'非受影响分提单'))
+ assert.ok(has(result.reasons,'H2'))
+ assert.ok(has(result.missingEvidence,'全部受影响分提单范围'))
+})
+
+test('shared execute declaration containing an unknown bill still exposes the full-scope evidence gap',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const request={...makeExecutionRequest(),billIds:['H1','H9']}
+ const result=review(snapshot,request)
+ assert.equal(result.allowed,false)
+ assert.ok(has(result.reasons,'不在案件范围'))
+ assert.ok(has(result.missingEvidence,'正确受影响票号'))
+ assert.ok(has(result.missingEvidence,'全部受影响分提单范围'))
+})
+
+test('duplicate bill identifiers in any request are rejected as bad input',()=>{
+ const snapshot=makeExecutionSnapshot()
+ assert.throws(()=>review(snapshot,{...makeExecutionRequest(),billIds:['H1','H1','H2']}),/BAD_INPUT: request\.billIds 重复/)
+ assert.throws(()=>review(snapshot,{...makePreparationRequest(),billIds:['H2','H2']}),/BAD_INPUT: request\.billIds 重复/)
+})
+
+test('unversioned execute is rejected instead of bypassing version binding',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const request={...makeExecutionRequest(),proposalVersion:null}
+ const result=review(snapshot,request)
+ assert.equal(result.allowed,false)
+ assert.ok(has(result.reasons,'缺少当前方案版本'))
+ assert.ok(has(result.missingEvidence,'当前方案版本请求'))
+})
+
+test('execute request later than the snapshot time is rejected',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const request={...makeExecutionRequest(),submittedAt:'2026-12-24T16:05:00+08:00'}
+ const result=review(snapshot,request)
+ assert.equal(result.allowed,false)
+ assert.ok(has(result.reasons,'晚于快照时间'))
+ assert.ok(has(result.missingEvidence,'不晚于快照时间的请求'))
+})
+
+test('a receipt bound to another proposal version does not satisfy idempotency',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const request=makeExecutionRequest()
+ const mismatched={...executionReceipt(request,'OP-OLD-VERSION'),planVersion:999}
+ const history=recordExecution(snapshot,mismatched)
+ assert.equal(history.executions.length,1)
+ assert.deepEqual(history.executions[0],mismatched)
+ const result=review(history,request)
+ assert.equal(result.duplicate,false)
+ assert.equal(result.operationId,null)
+ assert.equal(result.allowed,true)
+ assert.deepEqual(result.reasons,[])
+ const completed=recordExecution(history,executionReceipt(request))
+ assert.equal(completed.executions.length,2)
+ const duplicate=review(completed,request)
+ assert.equal(duplicate.duplicate,true)
+ assert.equal(duplicate.operationId,'OP-0001')
+ assert.equal(duplicate.allowed,false)
+})
+
+test('a receipt bound to the current proposal version still satisfies idempotency',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const request=makeExecutionRequest()
+ const history=recordExecution(snapshot,executionReceipt(request))
+ const result=review(history,request)
+ assert.equal(result.duplicate,true)
+ assert.equal(result.allowed,false)
+ assert.equal(result.operationId,'OP-0001')
+})
+
 test('same-box two bills with only one consent block the shared operation',()=>{
  const snapshot=makeExecutionSnapshot()
  snapshot.bills[1].authorization=null
@@ -249,13 +348,28 @@ test('correction and restoration append history without overwriting the original
  const request=makeExecutionRequest()
  let history=recordExecution(snapshot,executionReceipt(request))
  const original=structuredClone(history.executions[0])
- history=recordExecution(history,{type:'correction',operationId:'OP-0002',corrects:'OP-0001',receiptId:'EX-CORRECT-1',at:'2026-12-23T17:00:00+08:00',evidenceId:'CORRECTION-EVIDENCE-1',note:'场站回执更正'})
- history=recordExecution(history,{type:'restoration',operationId:'OP-0003',restores:'OP-0001',receiptId:'EX-RESTORE-1',at:'2026-12-23T18:00:00+08:00',evidenceId:'RESTORE-EVIDENCE-1',note:'补证后恢复'})
+ history=recordExecution(history,{type:'correction',operationId:'OP-0002',corrects:'OP-0001',receiptId:'EX-CORRECT-1',at:'2026-12-23T17:00:00+08:00',evidenceId:'CORRECTION-EVIDENCE-1',note:'场站回执更正',planVersion:1})
+ history=recordExecution(history,{type:'restoration',operationId:'OP-0003',restores:'OP-0001',receiptId:'EX-RESTORE-1',at:'2026-12-23T18:00:00+08:00',evidenceId:'RESTORE-EVIDENCE-1',note:'补证后恢复',planVersion:1})
  assert.equal(history.executions.length,3)
  assert.deepEqual(history.executions[0],original)
  assert.equal(history.executions[1].corrects,'OP-0001')
+ assert.equal(history.executions[1].planVersion,1)
  assert.equal(history.executions[2].restores,'OP-0001')
+ assert.equal(history.executions[2].planVersion,1)
  assert.equal(review(history,request).operationId,'OP-0001')
+})
+
+test('correction and restoration must bind the target receipt proposal version',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const request=makeExecutionRequest()
+ const history=recordExecution(snapshot,executionReceipt(request))
+ const wrongCorrection={type:'correction',operationId:'OP-0002',corrects:'OP-0001',receiptId:'EX-CORRECT-WRONG',at:'2026-12-23T17:00:00+08:00',evidenceId:'CORRECTION-EVIDENCE-WRONG',note:'跨版本更正',planVersion:2}
+ const wrongRestoration={type:'restoration',operationId:'OP-0003',restores:'OP-0001',receiptId:'EX-RESTORE-WRONG',at:'2026-12-23T18:00:00+08:00',evidenceId:'RESTORE-EVIDENCE-WRONG',note:'跨版本恢复',planVersion:2}
+ assert.throws(()=>recordExecution(history,wrongCorrection),/BAD_INPUT: execution event 更正方案版本/)
+ assert.throws(()=>recordExecution(history,wrongRestoration),/BAD_INPUT: execution event 恢复方案版本/)
+ assert.equal(history.executions.length,1)
+ const corrupted={...history,executions:[...history.executions,wrongCorrection]}
+ assert.throws(()=>reviewExecution(corrupted,request),/BAD_INPUT: snapshot\.executions 更正方案版本/)
 })
 
 test('missing evidence can be supplied in a later snapshot and execution recovers',()=>{

@@ -1,0 +1,96 @@
+{
+  "runId": "T003-R02",
+  "task": "TASK-003 04 方案与授权复核｜独立验收缺口修复",
+  "createdAt": "2026-12-26T11:40:43+01:00",
+  "branch": "feat/task-003-execution-review",
+  "scope": "本地脱敏模拟；共同执行显式范围、请求去重、版本绑定、快照时间、版本化幂等与 correction/restoration 版本绑定；不含真实账号、生产服务、真实模型或人工计时实验。",
+  "commands": {
+    "npm-test": {
+      "exit": 0,
+      "output": "npm-test.txt"
+    },
+    "npm-build": {
+      "exit": 0,
+      "output": "npm-build.txt"
+    },
+    "policy": {
+      "exit": 0,
+      "output": "policy.txt"
+    },
+    "gates": {
+      "exit": 0,
+      "output": "gates.txt"
+    },
+    "view": {
+      "exit": 0,
+      "output": "view.txt"
+    },
+    "screen": {
+      "exit": 0,
+      "output": "screen.txt"
+    },
+    "view-export": {
+      "exit": 0,
+      "output": "view-export.txt"
+    },
+    "independent-probe": {
+      "exit": 0,
+      "output": "independent-probe.txt"
+    }
+  },
+  "probeSource": {
+    "path": "/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-independent-probe.mjs",
+    "sha256": "a9a3702ae908d6ec9cc7e3e0f4e99110360d0ba2000c82fe51ab162c266ae649",
+    "copiedByteForByte": true
+  },
+  "artifacts": {
+    "artifacts/browser-export.json": {
+      "sha256": "05166a5811eb5fd92f2984ccb9b06500220b0dc341a27a8d1600d0288fe55fb5",
+      "bytes": 4165
+    },
+    "artifacts/case-hash-after.txt": {
+      "sha256": "04bf1d4abd6c8f54b32f72548e8aca22398785304e32385825dd0fd154f1031f",
+      "bytes": 81
+    },
+    "artifacts/case-hash-before.txt": {
+      "sha256": "04bf1d4abd6c8f54b32f72548e8aca22398785304e32385825dd0fd154f1031f",
+      "bytes": 81
+    },
+    "artifacts/view-1440.png": {
+      "sha256": "96a6fee52768d447728b7390800aa1e0a1d658314c0344816b5baea6567558df",
+      "bytes": 176875
+    },
+    "artifacts/view-390.png": {
+      "sha256": "a6fe927260621e184410befda817f64cea71c5527c5b2c409fbe016cb71813d7",
+      "bytes": 135221
+    },
+    "execution-cases.json": {
+      "sha256": "3dec1aec4fe1adf56958d6a70e61fb44f5137b9baf0f4b95dff109a3e9f00a32",
+      "bytes": 53906
+    },
+    "expected-actual.csv": {
+      "sha256": "c94d0ffe13d891ba0f1ecc7a01e832e6db1c1220f2e25b2594af98651acf20f9",
+      "bytes": 1432
+    },
+    "red-test.txt": {
+      "sha256": "c84990200660d8174fa8cd16b83c34e23fd5e69bdd854e20ddf693baae3a9396",
+      "bytes": 15100
+    },
+    "red-test-unknown-bill.txt": {
+      "sha256": "966df7fd4c021e89c0af4f26d0787b0ea7426ce8d9cec2fdf0eb329ca989dcfb",
+      "bytes": 6432
+    },
+    "independent-probe.mjs": {
+      "sha256": "a9a3702ae908d6ec9cc7e3e0f4e99110360d0ba2000c82fe51ab162c266ae649",
+      "bytes": 3058
+    },
+    "independent-probe.txt": {
+      "sha256": "4bb9b8be9e68847904998f8a797d03376d7f69bc5d074dbe47798d31ff607f33",
+      "bytes": 799
+    },
+    "gates-diff-check.txt": {
+      "sha256": "0a60584aa132f8a4a6ee04a0107ff093bd9ed07ccee1c7565dbd5104b282cbe8",
+      "bytes": 1731
+    }
+  }
+}

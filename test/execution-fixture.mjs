@@ -103,8 +103,8 @@ export function makeExecutionRequest(){
   shared:true,
   operation:'MOVE_BOX',
   scope:['CUSTOMS_CANCEL','MOVE_BOX'],
-  billIds:[],
-  submittedAt:'2026-12-23T16:05:00+08:00',
+  billIds:['H1','H2'],
+  submittedAt:'2026-12-23T15:59:00+08:00',
   proposalVersion:1
  }
 }

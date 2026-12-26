@@ -1,0 +1,111 @@
+
+> portcore@0.1.0 test
+> node --experimental-strip-types --test test/core.test.mjs test/events.test.mjs test/confirmation.test.mjs test/execution.test.mjs research/recorder.test.mjs
+
+✔ orders events, preserves stops and exports independent records (3.038249ms)
+✔ rejects free text fields and bad latency (4.428014ms)
+✔ confirm 02 (1.444326ms)
+✔ confirm 03 (0.276648ms)
+✔ confirm 04 (0.126571ms)
+✔ confirm 05 (0.123926ms)
+✔ unresolved or overwritten decision needs a note (0.298581ms)
+✔ ignore downstream choices on earlier yes (0.863131ms)
+✔ four routes and missing data (3.01893ms)
+✔ authorized (0.270057ms)
+✔ unknown cost is not zero (0.195876ms)
+✔ block stale (0.110067ms)
+✔ block partial (0.085999ms)
+✔ block changed (0.167143ms)
+✔ block hold (0.251729ms)
+✔ block insufficientBudget (0.124447ms)
+✔ block missing (0.243345ms)
+✔ block space (0.35132ms)
+✔ block repeated (0.319411ms)
+✔ block unknown (0.102444ms)
+✔ block late (0.083315ms)
+✔ block budget (0.065178ms)
+✔ block lost (0.048724ms)
+✔ block wrongPlan (0.057005ms)
+✔ six receipts, no leakage, reverse input (3.926888ms)
+✔ same identifier with changed text preserves both (6.611526ms)
+✔ same instant contradicts (0.231598ms)
+✔ case and box isolation (1.239498ms)
+✔ shared box keeps distinct bill replies (0.333914ms)
+✔ new incident on existing case, future receipt or plan cannot promote (0.515317ms)
+✔ require actual, timezone, box and non-future occurrence (0.309207ms)
+✔ complete per-bill authorization and separate verified resources allow first execution (2.869975ms)
+✔ shared execute requires the complete affected-bill declaration in snapshot order (0.322195ms)
+✔ shared execute declaration omits an affected bill and is rejected with the full-scope evidence gap (0.406884ms)
+✔ shared execute declaration is empty and is rejected with the full-scope evidence gap (0.206772ms)
+✔ shared execute declaration uses a different declaration order and is rejected with the full-scope evidence gap (0.39853ms)
+✔ shared execute declaration containing a non-affected bill is rejected (0.385011ms)
+✖ shared execute declaration containing an unknown bill still exposes the full-scope evidence gap (4.005197ms)
+✔ duplicate bill identifiers in any request are rejected as bad input (0.616679ms)
+✔ unversioned execute is rejected instead of bypassing version binding (0.33847ms)
+✔ execute request later than the snapshot time is rejected (0.463609ms)
+✔ a receipt bound to another proposal version does not satisfy idempotency (1.301392ms)
+✔ a receipt bound to the current proposal version still satisfies idempotency (0.208896ms)
+✔ same-box two bills with only one consent block the shared operation (0.219151ms)
+✔ independent quotation preparation may continue while shared execution is blocked (0.247913ms)
+✔ request cannot target a bill outside the case snapshot (0.140272ms)
+✔ schedule-only consent does not authorize cost or execution (0.215185ms)
+✔ unknown cost is missing evidence rather than zero (0.161513ms)
+✔ confirmed quote without currency is incomplete evidence (0.455877ms)
+✔ price change invalidates old authorization and matching new authorization restores execution (0.49122ms)
+✔ operation and scope changes invalidate matching-version authorization (0.220163ms)
+✔ payer change invalidates matching-version authorization (0.248504ms)
+✔ currency change invalidates matching-version authorization (0.230606ms)
+✔ delivery date change invalidates matching-version authorization (0.226903ms)
+✔ missing 场站许可 evidence blocks execution without hiding other dimensions (0.250458ms)
+✔ missing 查验 evidence blocks execution without hiding other dimensions (0.151659ms)
+✔ missing 放行 evidence blocks execution without hiding other dimensions (0.16576ms)
+✔ missing 申报 evidence blocks execution without hiding other dimensions (0.173883ms)
+✔ negative operational conclusions must carry evidence (0.199972ms)
+✔ unreleased inspection and missing release are distinct blockers (0.211379ms)
+✔ waitlist space is not confirmed space (0.194663ms)
+✔ expired request version is stale even when snapshot is otherwise executable (0.639304ms)
+✔ over-budget and late delivery are independent blockers (0.240763ms)
+✔ refusal or partial reply without original source is not valid evidence (0.180212ms)
+✔ timeout customer reply cannot become complete authorization (0.139571ms)
+✔ ambiguous customer reply cannot become complete authorization (0.116005ms)
+✔ refused customer reply cannot become complete authorization (0.120643ms)
+✔ duplicate execution submission returns the first operation number (0.360323ms)
+✔ correction and restoration append history without overwriting the original receipt (0.413142ms)
+✔ correction and restoration must bind the target receipt proposal version (0.517088ms)
+✔ missing evidence can be supplied in a later snapshot and execution recovers (0.489237ms)
+✔ unconfirmed manual triage blocks execution (0.177227ms)
+✔ candidate route is not a manual confirmation (0.157708ms)
+✔ negative manual triage conclusions require binding evidence (0.168954ms)
+✔ manual triage evidence must exist in the replay snapshot (0.225481ms)
+✔ client-side counts or model-generated convenience fields are rejected (0.194674ms)
+ℹ tests 76
+ℹ suites 0
+ℹ pass 75
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 305.952767
+
+✖ failing tests:
+
+test at test/execution.test.mjs:58:1
+✖ shared execute declaration containing an unknown bill still exposes the full-scope evidence gap (4.005197ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(has(result.missingEvidence,'全部受影响分提单范围'))
+  
+      at TestContext.<anonymous> (file:///home/haa/sites/portcore-task003/test/execution.test.mjs:65:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

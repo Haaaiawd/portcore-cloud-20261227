@@ -1,0 +1,299 @@
+
+> portcore@0.1.0 test
+> node --experimental-strip-types --test test/core.test.mjs test/events.test.mjs test/confirmation.test.mjs test/execution.test.mjs research/recorder.test.mjs
+
+✔ orders events, preserves stops and exports independent records (3.247714ms)
+✔ rejects free text fields and bad latency (3.944704ms)
+✔ confirm 02 (0.987828ms)
+✔ confirm 03 (0.217799ms)
+✔ confirm 04 (0.091096ms)
+✔ confirm 05 (0.083836ms)
+✔ unresolved or overwritten decision needs a note (0.195394ms)
+✔ ignore downstream choices on earlier yes (0.62321ms)
+✔ four routes and missing data (2.391034ms)
+✔ authorized (0.223686ms)
+✔ unknown cost is not zero (0.123135ms)
+✔ block stale (0.087651ms)
+✔ block partial (0.084437ms)
+✔ block changed (0.055003ms)
+✔ block hold (0.098569ms)
+✔ block insufficientBudget (0.057597ms)
+✔ block missing (0.074722ms)
+✔ block space (0.125869ms)
+✔ block repeated (0.204617ms)
+✔ block unknown (0.066391ms)
+✔ block late (0.05406ms)
+✔ block budget (0.081393ms)
+✔ block lost (0.084758ms)
+✔ block wrongPlan (0.235774ms)
+✔ six receipts, no leakage, reverse input (3.341895ms)
+✔ same identifier with changed text preserves both (6.621828ms)
+✔ same instant contradicts (0.25925ms)
+✔ case and box isolation (0.721055ms)
+✔ shared box keeps distinct bill replies (0.368965ms)
+✔ new incident on existing case, future receipt or plan cannot promote (0.579334ms)
+✔ require actual, timezone, box and non-future occurrence (0.317939ms)
+✔ complete per-bill authorization and separate verified resources allow first execution (2.785576ms)
+✔ shared execute requires the complete affected-bill declaration in snapshot order (0.29139ms)
+✖ shared execute declaration omits an affected bill and is rejected with the full-scope evidence gap (0.919525ms)
+✖ shared execute declaration is empty and is rejected with the full-scope evidence gap (0.482077ms)
+✖ shared execute declaration uses a different declaration order and is rejected with the full-scope evidence gap (0.335015ms)
+✖ shared execute declaration containing a non-affected bill is rejected (0.311169ms)
+✖ duplicate bill identifiers in any request are rejected as bad input (0.43823ms)
+✖ unversioned execute is rejected instead of bypassing version binding (0.393072ms)
+✖ execute request later than the snapshot time is rejected (0.515116ms)
+✖ a receipt bound to another proposal version does not satisfy idempotency (0.697963ms)
+✔ a receipt bound to the current proposal version still satisfies idempotency (0.378971ms)
+✔ same-box two bills with only one consent block the shared operation (0.336526ms)
+✔ independent quotation preparation may continue while shared execution is blocked (0.344791ms)
+✔ request cannot target a bill outside the case snapshot (0.269578ms)
+✔ schedule-only consent does not authorize cost or execution (0.222575ms)
+✔ unknown cost is missing evidence rather than zero (0.244969ms)
+✔ confirmed quote without currency is incomplete evidence (0.616098ms)
+✔ price change invalidates old authorization and matching new authorization restores execution (0.272281ms)
+✔ operation and scope changes invalidate matching-version authorization (0.182054ms)
+✔ payer change invalidates matching-version authorization (0.189555ms)
+✔ currency change invalidates matching-version authorization (0.112701ms)
+✔ delivery date change invalidates matching-version authorization (0.123527ms)
+✔ missing 场站许可 evidence blocks execution without hiding other dimensions (0.162505ms)
+✔ missing 查验 evidence blocks execution without hiding other dimensions (0.120412ms)
+✔ missing 放行 evidence blocks execution without hiding other dimensions (0.104418ms)
+✔ missing 申报 evidence blocks execution without hiding other dimensions (0.212901ms)
+✔ negative operational conclusions must carry evidence (0.177769ms)
+✔ unreleased inspection and missing release are distinct blockers (0.172471ms)
+✔ waitlist space is not confirmed space (0.273722ms)
+✔ expired request version is stale even when snapshot is otherwise executable (0.238619ms)
+✔ over-budget and late delivery are independent blockers (0.203666ms)
+✔ refusal or partial reply without original source is not valid evidence (0.195424ms)
+✔ timeout customer reply cannot become complete authorization (0.22615ms)
+✔ ambiguous customer reply cannot become complete authorization (0.181204ms)
+✔ refused customer reply cannot become complete authorization (0.156586ms)
+✔ duplicate execution submission returns the first operation number (0.35912ms)
+✖ correction and restoration append history without overwriting the original receipt (0.399483ms)
+✖ correction and restoration must bind the target receipt proposal version (1.170244ms)
+✔ missing evidence can be supplied in a later snapshot and execution recovers (0.338399ms)
+✔ unconfirmed manual triage blocks execution (0.164868ms)
+✔ candidate route is not a manual confirmation (0.147884ms)
+✔ negative manual triage conclusions require binding evidence (0.135254ms)
+✔ manual triage evidence must exist in the replay snapshot (0.133149ms)
+✔ client-side counts or model-generated convenience fields are rejected (0.13962ms)
+ℹ tests 75
+ℹ suites 0
+ℹ pass 65
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 268.119765
+
+✖ failing tests:
+
+test at test/execution.test.mjs:37:2
+✖ shared execute declaration omits an affected bill and is rejected with the full-scope evidence gap (0.919525ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///home/haa/sites/portcore-task003/test/execution.test.mjs:41:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/execution.test.mjs:37:2
+✖ shared execute declaration is empty and is rejected with the full-scope evidence gap (0.482077ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///home/haa/sites/portcore-task003/test/execution.test.mjs:41:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/execution.test.mjs:37:2
+✖ shared execute declaration uses a different declaration order and is rejected with the full-scope evidence gap (0.335015ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///home/haa/sites/portcore-task003/test/execution.test.mjs:41:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/execution.test.mjs:47:1
+✖ shared execute declaration containing a non-affected bill is rejected (0.311169ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///home/haa/sites/portcore-task003/test/execution.test.mjs:52:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/execution.test.mjs:58:1
+✖ duplicate bill identifiers in any request are rejected as bad input (0.43823ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///home/haa/sites/portcore-task003/test/execution.test.mjs:60:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /BAD_INPUT: request\.billIds 重复/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/execution.test.mjs:64:1
+✖ unversioned execute is rejected instead of bypassing version binding (0.393072ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///home/haa/sites/portcore-task003/test/execution.test.mjs:68:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/execution.test.mjs:73:1
+✖ execute request later than the snapshot time is rejected (0.515116ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///home/haa/sites/portcore-task003/test/execution.test.mjs:77:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/execution.test.mjs:82:1
+✖ a receipt bound to another proposal version does not satisfy idempotency (0.697963ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///home/haa/sites/portcore-task003/test/execution.test.mjs:90:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/execution.test.mjs:330:1
+✖ correction and restoration append history without overwriting the original receipt (0.399483ms)
+  Error: BAD_INPUT: execution event 字段
+      at bad (file:///home/haa/sites/portcore-task003/src/core.ts:66:40)
+      at requireObject (file:///home/haa/sites/portcore-task003/src/core.ts:71:16)
+      at validateExecutionEvent (file:///home/haa/sites/portcore-task003/src/core.ts:160:12)
+      at recordExecution (file:///home/haa/sites/portcore-task003/src/core.ts:494:41)
+      at TestContext.<anonymous> (file:///home/haa/sites/portcore-task003/test/execution.test.mjs:335:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at test/execution.test.mjs:346:1
+✖ correction and restoration must bind the target receipt proposal version (1.170244ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /BAD_INPUT: execution event 更正方案版本/. Input:
+  
+  'Error: BAD_INPUT: execution event 字段'
+  
+      at TestContext.<anonymous> (file:///home/haa/sites/portcore-task003/test/execution.test.mjs:352:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: BAD_INPUT: execution event 字段
+        at bad (file:///home/haa/sites/portcore-task003/src/core.ts:66:40)
+        at requireObject (file:///home/haa/sites/portcore-task003/src/core.ts:71:16)
+        at validateExecutionEvent (file:///home/haa/sites/portcore-task003/src/core.ts:160:12)
+        at recordExecution (file:///home/haa/sites/portcore-task003/src/core.ts:494:41)
+        at file:///home/haa/sites/portcore-task003/test/execution.test.mjs:352:20
+        at getActual (node:assert:580:5)
+        at strict.throws (node:assert:728:24)
+        at TestContext.<anonymous> (file:///home/haa/sites/portcore-task003/test/execution.test.mjs:352:9)
+        at Test.runInAsyncScope (node:async_hooks:226:14)
+        at Test.run (node:internal/test_runner/test:1402:25),
+    expected: /BAD_INPUT: execution event 更正方案版本/,
+    operator: 'throws',
+    diff: 'simple'
+  }

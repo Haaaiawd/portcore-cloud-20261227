@@ -25,8 +25,8 @@ export type BillAuthorization={
 }
 export type ExecutionEvent=
  {type:'receipt';operationId:string;requestKey:string;receiptId:string;at:string;evidenceId:string;planVersion:number}|
- {type:'correction';operationId:string;corrects:string;receiptId:string;at:string;evidenceId:string;note:string}|
- {type:'restoration';operationId:string;restores:string;receiptId:string;at:string;evidenceId:string;note:string}
+ {type:'correction';operationId:string;corrects:string;receiptId:string;at:string;evidenceId:string;note:string;planVersion:number}|
+ {type:'restoration';operationId:string;restores:string;receiptId:string;at:string;evidenceId:string;note:string;planVersion:number}
 export type ExecutionSnapshot={
  caseId:string;boxId:string|null;asOf:string
  replay:{stage:string;revision:number;evidenceIds:string[]}
@@ -152,9 +152,9 @@ function validateExecutionEvent(x:unknown,label:string){
  const keys=type==='receipt'
   ?['type','operationId','requestKey','receiptId','at','evidenceId','planVersion']
   :type==='correction'
-  ?['type','operationId','corrects','receiptId','at','evidenceId','note']
+  ?['type','operationId','corrects','receiptId','at','evidenceId','note','planVersion']
   :type==='restoration'
-  ?['type','operationId','restores','receiptId','at','evidenceId','note']
+  ?['type','operationId','restores','receiptId','at','evidenceId','note','planVersion']
   :null
  if(!keys)bad(label+' 类型')
  const row=requireObject(x,label,keys)
@@ -163,9 +163,9 @@ function validateExecutionEvent(x:unknown,label:string){
  text(row.receiptId,label+' 回执号')
  dateTime(row.at,label+' 时间')
  text(row.evidenceId,label+' 证据')
+ integer(row.planVersion,label+' 方案版本')
  if(row.type==='receipt'){
   text(row.requestKey,label+' 幂等键')
-  integer(row.planVersion,label+' 方案版本')
  }else if(row.type==='correction'){
   text(row.corrects,label+' 更正对象')
   text(row.note,label+' 更正说明')
@@ -227,14 +227,24 @@ function validateSnapshot(snapshot:unknown){
   validateAuthorization(bill.authorization,'snapshot.bills['+i+'].authorization')
  }
  list(s.executions,'snapshot.executions',isObject)
- const operationIds=new Set(),receiptKeys=new Set()
+ const operationIds=new Set(),receiptKeys=new Set(),receipts=new Map()
  for(const [i,item] of (s.executions as unknown[]).entries()){
   const event=validateExecutionEvent(item,'snapshot.executions['+i+']')
   if(operationIds.has(event.operationId))bad('snapshot.executions 重复操作号')
   operationIds.add(event.operationId)
   if(event.type==='receipt'){
-   if(receiptKeys.has(event.requestKey))bad('snapshot.executions 重复幂等键')
-   receiptKeys.add(event.requestKey)
+   const receiptKey=event.requestKey+'\n'+event.planVersion
+   if(receiptKeys.has(receiptKey))bad('snapshot.executions 重复幂等键')
+   receiptKeys.add(receiptKey)
+   receipts.set(event.operationId,event)
+  }else if(event.type==='correction'){
+   const target=receipts.get(event.corrects)
+   if(!target)bad('snapshot.executions 更正对象')
+   if(target.planVersion!==event.planVersion)bad('snapshot.executions 更正方案版本')
+  }else if(event.type==='restoration'){
+   const target=receipts.get(event.restores)
+   if(!target)bad('snapshot.executions 恢复对象')
+   if(target.planVersion!==event.planVersion)bad('snapshot.executions 恢复方案版本')
   }
  }
  return s
@@ -247,7 +257,7 @@ function validateRequest(request:unknown){
  bool(r.shared,'request.shared')
  text(r.operation,'request.operation')
  uniqueStrings(r.scope,'request.scope')
- list(r.billIds,'request.billIds')
+ uniqueStrings(r.billIds,'request.billIds')
  dateTime(r.submittedAt,'request.submittedAt')
  integer(r.proposalVersion,'request.proposalVersion',true)
  return r
@@ -442,16 +452,21 @@ function authorizationCheck(snapshot:any,out:any){
 }
 export function reviewExecution(snapshot:unknown,request:unknown){
  const s=validateSnapshot(snapshot),r=validateRequest(request)
- const prior=r.type==='execute'?s.executions.find((x:any)=>x.type==='receipt'&&x.requestKey===r.key):null
+ const out=collect()
+ if(Date.parse(r.submittedAt as string)>Date.parse(s.asOf as string)){
+  out.reason('请求提交时间晚于快照时间，不能用未来信息追溯办理')
+  out.missing('不晚于快照时间的请求')
+ }
+ const prior=r.type==='execute'?s.executions.find((x:any)=>x.type==='receipt'&&x.requestKey===r.key&&x.planVersion===s.proposal.version):null
  if(prior)return{
   allowed:false,
-  reasons:['重复提交：首次操作号 '+prior.operationId+' 已办理，未重复办理'],
-  missingEvidence:[],
+  reasons:['重复提交：首次操作号 '+prior.operationId+' 已办理，未重复办理',...out.reasons],
+  missingEvidence:out.missingEvidence,
   operationId:prior.operationId,
   duplicate:true,
   checks:blankChecks('not-evaluated')
  }
- const out=collect(),checks=manualCheck(s,out)
+ const checks=manualCheck(s,out)
  const knownBills=new Set(s.bills.map((bill:any)=>bill.billId))
  const unknownBills=r.billIds.filter((id:string)=>!knownBills.has(id))
  if(r.type==='prepare'){
@@ -473,28 +488,64 @@ export function reviewExecution(snapshot:unknown,request:unknown){
  if(unknownBills.length){
   out.reason('请求票号不在案件范围：'+unknownBills.join('、'))
   out.missing('正确受影响票号')
+  out.missing('全部受影响分提单范围')
  }else if(!r.shared){
   out.reason('共同操作未声明覆盖全部受影响票')
   out.missing('全部受影响分提单范围')
- }else if(r.proposalVersion!==null&&r.proposalVersion!==s.proposal.version){
-  out.reason('请求版本过期')
-  out.missing('当前方案版本请求')
- }else if(r.operation!==s.proposal.operation||!sameScope(r.scope,s.proposal.scope)){
-  out.reason('请求操作或范围与当前方案不一致')
-  out.missing('当前方案版本请求')
- }else checks.version='pass'
+ }else{
+  const affectedIds=s.bills.filter((bill:any)=>bill.affected).map((bill:any)=>bill.billId)
+  const affectedSet=new Set(affectedIds)
+  const missingBills=affectedIds.filter((id:string)=>!r.billIds.includes(id))
+  const extraBills=r.billIds.filter((id:string)=>!affectedSet.has(id))
+  let scopeInvalid=false
+  if(!r.billIds.length){
+   scopeInvalid=true
+   out.reason('共同执行请求未显式声明全部受影响分提单')
+  }
+  if(missingBills.length){
+   scopeInvalid=true
+   out.reason('共同执行请求缺少受影响分提单 '+missingBills.join('、')+' 的显式声明')
+  }
+  if(extraBills.length){
+   scopeInvalid=true
+   out.reason('共同执行请求包含非受影响分提单 '+extraBills.join('、'))
+  }
+  if(!missingBills.length&&!extraBills.length&&r.billIds.join('\n')!==affectedIds.join('\n')){
+   scopeInvalid=true
+   out.reason('共同执行请求受影响分提单声明顺序与案件范围不一致')
+  }
+  if(scopeInvalid)out.missing('全部受影响分提单范围')
+  else if(r.proposalVersion===null){
+   out.reason('执行请求缺少当前方案版本绑定')
+   out.missing('当前方案版本请求')
+  }else if(r.proposalVersion!==s.proposal.version){
+   out.reason('请求版本过期')
+   out.missing('当前方案版本请求')
+  }else if(r.operation!==s.proposal.operation||!sameScope(r.scope,s.proposal.scope)){
+   out.reason('请求操作或范围与当前方案不一致')
+   out.missing('当前方案版本请求')
+  }else checks.version='pass'
+ }
  checks.quote=quoteCheck(s,out)
  checks.space=spaceCheck(s,out)
  checks.permits=permitChecks(s,out)
  checks.authorization=authorizationCheck(s,out)
- const passed=checks.manual==='pass'&&checks.version==='pass'&&checks.quote==='pass'&&checks.space==='pass'&&checks.authorization==='pass'&&permitKeys.every(key=>checks.permits[key as keyof typeof checks.permits]==='pass')
+ const passed=checks.manual==='pass'&&checks.version==='pass'&&checks.quote==='pass'&&checks.space==='pass'&&checks.authorization==='pass'&&permitKeys.every(key=>checks.permits[key as keyof typeof checks.permits]==='pass')&&out.reasons.length===0
  return{allowed:passed,reasons:out.reasons,missingEvidence:out.missingEvidence,operationId:null,duplicate:false,checks}
 }
 export function recordExecution(snapshot:unknown,event:unknown){
  const s=validateSnapshot(snapshot),row=validateExecutionEvent(event,'execution event')
  if(s.executions.some((x:any)=>x.operationId===row.operationId))bad('execution event 重复操作号')
- if(row.type==='receipt'&&s.executions.some((x:any)=>x.type==='receipt'&&x.requestKey===row.requestKey))bad('execution event 重复幂等键')
- if(row.type==='correction'&&!s.executions.some((x:any)=>x.type==='receipt'&&x.operationId===row.corrects))bad('execution event 更正对象')
- if(row.type==='restoration'&&!s.executions.some((x:any)=>x.type==='receipt'&&x.operationId===row.restores))bad('execution event 恢复对象')
+ if(row.type==='receipt'&&s.executions.some((x:any)=>x.type==='receipt'&&x.requestKey===row.requestKey&&x.planVersion===row.planVersion))bad('execution event 重复幂等键')
+ if(row.type==='correction'){
+  const target=s.executions.find((x:any)=>x.type==='receipt'&&x.operationId===row.corrects)
+  if(!target)bad('execution event 更正对象')
+  if(target.planVersion!==row.planVersion)bad('execution event 更正方案版本')
+ }
+ if(row.type==='restoration'){
+  const target=s.executions.find((x:any)=>x.type==='receipt'&&x.operationId===row.restores)
+  if(!target)bad('execution event 恢复对象')
+  if(target.planVersion!==row.planVersion)bad('execution event 恢复方案版本')
+ }
  return {...s,executions:[...s.executions,structuredClone(row)]}
 }

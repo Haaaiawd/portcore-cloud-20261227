@@ -1,0 +1,13 @@
+rows old=12 new=12 unsafe=0 valid=3
+00 未回复 output_fields_changed=none billIds=[]->['H1', 'H2'] submittedAt=2026-12-23T16:05:00+08:00->2026-12-23T15:59:00+08:00
+01 只同意船期 output_fields_changed=none billIds=[]->['H1', 'H2'] submittedAt=2026-12-23T16:05:00+08:00->2026-12-23T15:59:00+08:00
+02 新报价仍在预算内，沿用旧授权 output_fields_changed=none billIds=[]->['H1', 'H2'] submittedAt=2026-12-23T16:05:00+08:00->2026-12-23T15:59:00+08:00
+03 操作方案变更，授权仍为旧版 output_fields_changed=none billIds=[]->['H1', 'H2'] submittedAt=2026-12-23T16:05:00+08:00->2026-12-23T15:59:00+08:00
+04 查验未解除 output_fields_changed=none billIds=[]->['H1', 'H2'] submittedAt=2026-12-23T16:05:00+08:00->2026-12-23T15:59:00+08:00
+05 重复提交 output_fields_changed=none billIds=[]->['H1', 'H2'] submittedAt=2026-12-23T16:05:00+08:00->2026-12-23T15:59:00+08:00
+06 候补舱位 output_fields_changed=none billIds=[]->['H1', 'H2'] submittedAt=2026-12-23T16:05:00+08:00->2026-12-23T15:59:00+08:00
+07 费用待确认 output_fields_changed=none billIds=[]->['H1', 'H2'] submittedAt=2026-12-23T16:05:00+08:00->2026-12-23T15:59:00+08:00
+08 超预算 output_fields_changed=none billIds=[]->['H1', 'H2'] submittedAt=2026-12-23T16:05:00+08:00->2026-12-23T15:59:00+08:00
+09 完整授权，金额一致 output_fields_changed=none billIds=[]->['H1', 'H2'] submittedAt=2026-12-23T16:05:00+08:00->2026-12-23T15:59:00+08:00
+10 改价后重新授权 output_fields_changed=none billIds=[]->['H1', 'H2'] submittedAt=2026-12-23T16:05:00+08:00->2026-12-23T15:59:00+08:00
+11 放宽交期，授权留场 output_fields_changed=none billIds=[]->['H1', 'H2'] submittedAt=2026-12-23T16:05:00+08:00->2026-12-23T15:59:00+08:00
