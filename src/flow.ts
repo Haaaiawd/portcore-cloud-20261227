@@ -191,6 +191,7 @@ export function closeCase(flow:CaseFlow,input:{id:string;at:string;actor:string;
  const authAction=projection.actions.find(a=>a.type==='manual-authorization'&&a.id===input.costAuthorizationId)
  if(!authAction)reasons.push('缺少费用授权核对记录')
  if(projection.manualStatus?.reviewRequired)reasons.push('人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径')
+ if(projection.tracking.reassessmentRequired)reasons.push('确认失约后需重评后续方案')
  const incomplete=projection.bills.filter((bill:any)=>bill.affected).filter((bill:any)=>{
   const a=bill.authorization
   return !a||a.status!=='full'||a.proposalVersion!==flow.proposal.version||a.amount!==flow.proposal.amount||a.currency!==flow.proposal.currency||!['schedule','cost','scope'].every(x=>a.agreed?.includes(x))

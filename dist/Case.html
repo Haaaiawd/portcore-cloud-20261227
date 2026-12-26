@@ -639,9 +639,19 @@ function projectionSignature(projection    ){
   conflicts:projection.conflicts.map((record    )=>replayEvidenceKey(record)).sort()
  })
 }
+function conflictSignature(projection    ){
+ return JSON.stringify(projection.conflicts.map((record    )=>replayEvidenceKey(record)).sort())
+}
 function recordContradictsManualAnswer(record    ,index       ,answer        ){
  if(manualQuestionIndex(record)===index&&record.payload?.answer!==answer&&manualSourceMatches(record,index))return true
  return answer===false&&record.payload?.actual===true&&positiveStageAnswers[record.kind]===index
+}
+function manualSupportingStageEvidence(record    ,manual    ,snapshot    ){
+ if(!manualStageKinds.has(record.kind)||record.payload?.actual!==true)return false
+ const confirmedMs=Date.parse(manual.confirmedAt),occurredMs=Date.parse(record.occurredAt),receivedMs=Date.parse(record.receivedAt)
+ const withinSignedFact=receivedMs>confirmedMs?occurredMs<confirmedMs:occurredMs<=confirmedMs
+ if(!withinSignedFact)return false
+ return manual.path.some((answer    ,index       )=>answer===true&&manualEvidenceMatches(record,index,true,{boxId:snapshot.boxId}))
 }
 function manualConfirmationStale(snapshot    ,manual    ){
  const visible=snapshot.replay.records.filter((record    )=>!afterSnapshot(record.receivedAt,snapshot.asOf))
@@ -673,7 +683,10 @@ function manualConfirmationStale(snapshot    ,manual    ){
   try{
    const before=projectManualStage(prior.filter((record    )=>manualStageKinds.has(record.kind)),snapshot)
    const after=projectManualStage([...prior,...substantiveEqual].filter((record    )=>manualStageKinds.has(record.kind)),snapshot)
-   if(projectionSignature(before)!==projectionSignature(after))return true
+   if(projectionSignature(before)!==projectionSignature(after)){
+    const onlySupportingBackfill=equalStages.every((record    )=>manualSupportingStageEvidence(record,manual,snapshot))
+    if(!onlySupportingBackfill||conflictSignature(before)!==conflictSignature(after))return true
+   }
   }catch{
    return true
   }
@@ -709,7 +722,10 @@ function manualConfirmationStale(snapshot    ,manual    ){
    const before=projectManualStage(current,snapshot)
    const next=[...current,...batch]
    const after=projectManualStage(next,snapshot)
-   if(projectionSignature(before)!==projectionSignature(after))return true
+   if(projectionSignature(before)!==projectionSignature(after)){
+    const onlySupportingBackfill=batch.every((record    )=>manualSupportingStageEvidence(record,manual,snapshot))
+    if(!onlySupportingBackfill||conflictSignature(before)!==conflictSignature(after))return true
+   }
    current=next
   }
  }catch{
@@ -1319,6 +1335,7 @@ function closeCase(flow         ,input                                          
  const authAction=projection.actions.find(a=>a.type==='manual-authorization'&&a.id===input.costAuthorizationId)
  if(!authAction)reasons.push('缺少费用授权核对记录')
  if(projection.manualStatus?.reviewRequired)reasons.push('人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径')
+ if(projection.tracking.reassessmentRequired)reasons.push('确认失约后需重评后续方案')
  const incomplete=projection.bills.filter((bill    )=>bill.affected).filter((bill    )=>{
   const a=bill.authorization
   return !a||a.status!=='full'||a.proposalVersion!==flow.proposal.version||a.amount!==flow.proposal.amount||a.currency!==flow.proposal.currency||!['schedule','cost','scope'].every(x=>a.agreed?.includes(x))

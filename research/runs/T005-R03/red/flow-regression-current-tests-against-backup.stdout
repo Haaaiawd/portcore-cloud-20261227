@@ -1,0 +1,89 @@
+✔ 02→03→04→05 shares one timeline, execution gate, closure and old-time replay (16.822857ms)
+✔ direct 04 entry preserves conflicting original receipts and never leaks future confirmation (2.779502ms)
+✔ connection deadline without a receipt enters verification only and never creates a missed incident (0.637321ms)
+✔ late-arriving on-time connection evidence continues tracking and old cursor keeps the earlier uncertainty (0.539173ms)
+✔ confirmed missed connection appends one exception and requires re-evaluation before follow-up work (0.713597ms)
+✔ pause and resume are timeline actions and replaying before them hides the pause (0.633655ms)
+✔ closure refuses missing sign voucher or cost authorization and only closes when both are present (2.1945ms)
+✔ confirmed miss reassessment obligation survives later connection evidence and replacement plans (1.080269ms)
+✔ stale manual signoff blocks execution receipt and closure until explicit re-confirmation while old replay stays current (4.642801ms)
+✔ same-cursor manual actions preserve append order instead of lexical action id order (2.165766ms)
+✔ confirmRoute rejects invalid evidence without saving manual actions (1.01482ms)
+✔ all four legal manual paths and lawful conflicting evidence can still be confirmed (0.945876ms)
+✔ CONNECT_PLAN requires explicit zoned dueAt and may already be overdue when received (0.506854ms)
+✖ late same-stage supporting evidence does not stale, while new stage-changing evidence still does (1.768927ms)
+✖ equal-time supporting evidence may sign without self-staling, while equal-time opposite evidence requires review (0.538181ms)
+✖ confirmed-miss reassessment is a closure precondition and a denied close stays open (0.838374ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 13
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 180.819529
+
+✖ failing tests:
+
+test at test/flow.test.mjs:417:1
+✖ late same-stage supporting evidence does not stale, while new stage-changing evidence still does (1.768927ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///tmp/portcore-r3-oldimpl.N3pfqq/test/flow.test.mjs:429:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/flow.test.mjs:444:1
+✖ equal-time supporting evidence may sign without self-staling, while equal-time opposite evidence requires review (0.538181ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///tmp/portcore-r3-oldimpl.N3pfqq/test/flow.test.mjs:451:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/flow.test.mjs:467:1
+✖ confirmed-miss reassessment is a closure precondition and a denied close stays open (0.838374ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///tmp/portcore-r3-oldimpl.N3pfqq/test/flow.test.mjs:481:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

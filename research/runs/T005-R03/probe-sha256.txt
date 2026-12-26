@@ -1,0 +1,6 @@
+511de3e83a91da978c06a503dc88b3d3c74232f52d8e68dc071198451b17c134  /home/haa/.hermes/profiles/worker/cache/scratch/portcore-t005-r2-parent-probes/keeper-probes.mjs
+9235685b76fc0adddfe137fb4843e524c21ab757fe32a56ece1036480ac82ccd  /home/haa/.hermes/profiles/worker/cache/scratch/portcore-t005-r2-parent-probes/keeper-probes-round2.mjs
+0610b2758ce3c6559ade63a6f724bb38ab71bc6a5fdb3d871edb808f1edc5243  /home/haa/.hermes/profiles/worker/cache/scratch/portcore-t005-r2-parent-probes/keeper-probe-stale-close.mjs
+f79573f94e30cda655dcee8660c52a0a6f7179458faed58184dc3be68a29afa9  /home/haa/.hermes/profiles/worker/cache/scratch/portcore-t005-r2-parent-probes/keeper-probe-inherited-detail.mjs
+2379b58fbf9e23710158c8f7b58fa5273c4000f164707436988a2c35967e4239  /home/haa/.hermes/profiles/worker/cache/scratch/portcore-task005-keeper-r2-run/20261226T170549Z-keeper-r2-negative-probes.mjs
+6a9e0cc5a42c02126779a5f4cf08f5f277bdd28df38d0a9d7f664af7519ebee8  /home/haa/.hermes/profiles/worker/cache/scratch/portcore-t005-r2-novel-close-probe.mjs

@@ -1,0 +1,163 @@
+{
+  "total": 13,
+  "passed": 13,
+  "failed": 0,
+  "rows": [
+    {
+      "name": "迟到首条同阶段支持实际证据（occurredAt 早于签认）",
+      "expectedStale": false,
+      "actual": {
+        "stale": false,
+        "reviewRequired": false,
+        "current": true,
+        "stage": "04",
+        "replayStage": "04"
+      },
+      "pass": true
+    },
+    {
+      "name": "迟到第二份同阶段支持实际证据",
+      "expectedStale": false,
+      "actual": {
+        "stale": false,
+        "reviewRequired": false,
+        "current": true,
+        "stage": "04",
+        "replayStage": "04"
+      },
+      "pass": true
+    },
+    {
+      "name": "同号同文重复重送",
+      "expectedStale": false,
+      "actual": {
+        "stale": false,
+        "reviewRequired": false,
+        "current": true,
+        "stage": "04",
+        "replayStage": "04"
+      },
+      "pass": true
+    },
+    {
+      "name": "等时支持证据参与签认",
+      "expectedStale": false,
+      "actual": {
+        "stale": false,
+        "reviewRequired": false,
+        "current": true,
+        "stage": "05",
+        "replayStage": "05"
+      },
+      "pass": true
+    },
+    {
+      "name": "迟到的同答案权威回复",
+      "expectedStale": false,
+      "actual": {
+        "stale": false,
+        "reviewRequired": false,
+        "current": true,
+        "stage": "04",
+        "replayStage": "04"
+      },
+      "pass": true
+    },
+    {
+      "name": "无关接驳业务证据",
+      "expectedStale": false,
+      "actual": {
+        "stale": false,
+        "reviewRequired": false,
+        "current": true,
+        "stage": "04",
+        "replayStage": "04"
+      },
+      "pass": true
+    },
+    {
+      "name": "签认后改变阶段的 LOADED 实际证据",
+      "expectedStale": true,
+      "actual": {
+        "stale": true,
+        "reviewRequired": true,
+        "current": false,
+        "stage": "05",
+        "replayStage": "05"
+      },
+      "pass": true
+    },
+    {
+      "name": "同阶段但签认后新发生而非历史补证",
+      "expectedStale": true,
+      "actual": {
+        "stale": true,
+        "reviewRequired": true,
+        "current": false,
+        "stage": "04",
+        "replayStage": "04"
+      },
+      "pass": true
+    },
+    {
+      "name": "同号异文更正",
+      "expectedStale": true,
+      "actual": {
+        "stale": true,
+        "reviewRequired": true,
+        "current": false,
+        "stage": "VERIFY",
+        "replayStage": "VERIFY"
+      },
+      "pass": true
+    },
+    {
+      "name": "迟到的权威相反回复",
+      "expectedStale": true,
+      "actual": {
+        "stale": true,
+        "reviewRequired": true,
+        "current": false,
+        "stage": "04",
+        "replayStage": "04"
+      },
+      "pass": true
+    },
+    {
+      "name": "等时权威相反结论",
+      "expectedStale": true,
+      "actual": {
+        "stale": true,
+        "reviewRequired": true,
+        "current": false,
+        "stage": "05",
+        "replayStage": "05"
+      },
+      "pass": true
+    },
+    {
+      "name": "改变投影的非支持 BOOKED 补证",
+      "expectedStale": true,
+      "actual": {
+        "stale": true,
+        "reviewRequired": true,
+        "current": false,
+        "stage": "02",
+        "replayStage": "02"
+      },
+      "pass": true
+    },
+    {
+      "name": "05 签认后改变投影的 DELIVERED 实际证据",
+      "expectedStale": true,
+      "actual": {
+        "stale": true,
+        "reviewRequired": true,
+        "current": false,
+        "stage": "05",
+        "replayStage": "01"
+      },
+      "pass": true
+    }
+  ]
+}

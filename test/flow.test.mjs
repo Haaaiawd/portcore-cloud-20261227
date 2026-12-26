@@ -413,3 +413,79 @@ test('CONNECT_PLAN requires explicit zoned dueAt and may already be overdue when
  flow=appendReceipt(flow,valid)
  assert.equal(projectFlow(flow,'2026-12-23T18:00:00+08:00').tracking.connection.state,'overdue-unverified')
 })
+
+test('late same-stage supporting evidence does not stale, while new stage-changing evidence still does',()=>{
+ let flow=seed()
+ for(const r of [
+  receipt('PICKED','P1','09:00',{text:'已提空箱。'},{source:'车队'}),
+  reply('H01-NEG','船公司','H01',false),
+  reply('H02-POS','码头','H02',true)
+ ])flow=appendReceipt(flow,r)
+ const confirmed=confirmRoute(flow,{id:'MANUAL-04-LATE-SUPPORT',at:'2026-12-23T10:30:00+08:00',actor:'客服甲',answers:[false,true],note:'船司确认未装，码头确认已进场',evidenceIds:manualEvidenceIds(flow.receipts)})
+ assert.equal(confirmed.error,'')
+ flow=confirmed.flow
+ flow=appendReceipt(flow,receipt('GATED','G-LATE-SUPPORT','2026-12-23T09:30',{text:'迟到补入既有历史：码头确认该箱早在签认前已进场。'},{source:'码头',receivedAt:'2026-12-23T10:45:00+08:00'}))
+ const supported=projectFlow(flow,'2026-12-23T11:00:00+08:00')
+ assert.equal(supported.manual?.current,true)
+ assert.equal(supported.manual?.stale,false)
+ assert.equal(supported.manualStatus.reviewRequired,false)
+ const nonBackfill=appendReceipt(confirmed.flow,receipt('GATED','G-NEW-OCCURRENCE','2026-12-23T10:40',{text:'签认后新发生的进场事实，不是既有历史补证。'},{source:'码头',receivedAt:'2026-12-23T10:45:00+08:00'}))
+ const nonBackfillView=projectFlow(nonBackfill,'2026-12-23T11:00:00+08:00')
+ assert.equal(nonBackfillView.manual?.current,false)
+ assert.equal(nonBackfillView.manual?.stale,true)
+ assert.equal(nonBackfillView.manualStatus.reviewRequired,true)
+ flow=appendReceipt(flow,receipt('LOADED','LATE-LOADED-NEGATIVE','2026-12-23T12:30',{text:'确认后补到正式装船回执。'},{receivedAt:'2026-12-23T12:40:00+08:00'}))
+ const stale=projectFlow(flow,'2026-12-23T12:50:00+08:00')
+ assert.equal(stale.manual?.current,false)
+ assert.equal(stale.manual?.stale,true)
+ assert.equal(stale.manualStatus.reviewRequired,true)
+})
+
+test('equal-time supporting evidence may sign without self-staling, while equal-time opposite evidence requires review',()=>{
+ let flow=seed()
+ const row=receipt('LOADED','L-EQUAL-SUPPORT','2026-12-23T10:30',{text:'等时收到的装船回执。'},{receivedAt:'2026-12-23T10:30:00+08:00'})
+ flow=appendReceipt(flow,row)
+ const confirmed=confirmRoute(flow,{id:'MANUAL-05-EQUAL',at:'2026-12-23T10:30:00+08:00',actor:'客服甲',answers:[true],note:'等时支持证据已核对',evidenceIds:[key(row)]})
+ assert.equal(confirmed.error,'')
+ const current=projectFlow(confirmed.flow,'2026-12-23T10:30:00+08:00')
+ assert.equal(current.manual?.current,true)
+ assert.equal(current.manual?.stale,false)
+ assert.equal(current.manualStatus.reviewRequired,false)
+
+ let opposed=seed()
+ const prior=receipt('LOADED','L-PRIOR','10:00',{text:'此前装船回执。'})
+ opposed=appendReceipt(opposed,prior)
+ opposed=appendReceipt(opposed,reply('H01-OPPOSE','船公司','H01',false,'2026-12-23T10:30'))
+ const signoff=confirmRoute(opposed,{id:'MANUAL-05-OPPOSE',at:'2026-12-23T10:30:00+08:00',actor:'客服甲',answers:[true],note:'核对装船回执',evidenceIds:[key(prior)]})
+ assert.equal(signoff.error,'')
+ const stale=projectFlow(signoff.flow,'2026-12-23T10:30:00+08:00')
+ assert.equal(stale.manual?.current,false)
+ assert.equal(stale.manual?.stale,true)
+ assert.equal(stale.manualStatus.reviewRequired,true)
+})
+
+test('confirmed-miss reassessment is a closure precondition and a denied close stays open',()=>{
+ let flow=seed()
+ for(const r of [
+  receipt('LOADED','L1','17:00',{text:'已装船。'}),
+  receipt('CONNECT_PLAN','PLAN1','18:00',{actual:false,dueAt:'2026-12-24T10:00:00+08:00',text:'接驳计划。'}),
+  receipt('MISSED','M1','2026-12-24T10:20',{text:'中转站确认失约。'},{receivedAt:'2026-12-24T10:40:00+08:00'}),
+  receipt('CONNECT','C1','2026-12-24T10:50',{onTime:false,text:'迟到接驳。'},{receivedAt:'2026-12-24T11:00:00+08:00'}),
+  receipt('DELIVERED','D1','2026-12-28T15:00',{text:'已送达。'},{receivedAt:'2026-12-28T15:05:00+08:00'}),
+  receipt('SIGN','S1','2026-12-28T15:20',{text:'签收凭证。'},{source:'收货人',receivedAt:'2026-12-28T15:25:00+08:00'})
+ ])flow=appendReceipt(flow,r)
+ flow=authorizeBoth(flow,'2026-12-28T15:30:00+08:00')
+ const before=projectFlow(flow,'2026-12-28T15:35:00+08:00')
+ assert.equal(before.tracking.reassessmentRequired,true)
+ const refused=closeCase(flow,{id:'CLOSE-DENIED-REASSESS',at:'2026-12-28T16:00:00+08:00',actor:'客服甲',signEvidenceId:key(flow.receipts.find(r=>r.eventId==='S1')),costAuthorizationId:'AUTH-H1',note:'签收与授权已核对，但失约尚未重评'})
+ assert.equal(refused.decision.allowed,false)
+ assert.ok(refused.decision.reasons.some(x=>x.includes('重评')))
+ assert.equal(projectFlow(refused.flow,'2026-12-28T16:05:00+08:00').closed,false)
+ const reassessed=reassessFlow(refused.flow,{id:'REASSESS-BEFORE-CLOSE',at:'2026-12-28T16:10:00+08:00',actor:'客服甲',note:'已重评后续班次、逐票交期和客户影响'})
+ assert.equal(reassessed.duplicate,false)
+ flow=reassessed.flow
+ assert.equal(projectFlow(flow,'2026-12-28T16:15:00+08:00').closed,false)
+ const closed=closeCase(flow,{id:'CLOSE-AFTER-REASSESS',at:'2026-12-28T16:20:00+08:00',actor:'客服甲',signEvidenceId:key(flow.receipts.find(r=>r.eventId==='S1')),costAuthorizationId:'AUTH-H1',note:'失约重评、签收与费用授权均已核对'})
+ assert.equal(closed.decision.allowed,true)
+ assert.equal(projectFlow(closed.flow,'2026-12-28T16:30:00+08:00').closed,true)
+})

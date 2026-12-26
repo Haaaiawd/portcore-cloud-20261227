@@ -402,9 +402,19 @@ function projectionSignature(projection:any){
   conflicts:projection.conflicts.map((record:any)=>replayEvidenceKey(record)).sort()
  })
 }
+function conflictSignature(projection:any){
+ return JSON.stringify(projection.conflicts.map((record:any)=>replayEvidenceKey(record)).sort())
+}
 function recordContradictsManualAnswer(record:any,index:number,answer:boolean){
  if(manualQuestionIndex(record)===index&&record.payload?.answer!==answer&&manualSourceMatches(record,index))return true
  return answer===false&&record.payload?.actual===true&&positiveStageAnswers[record.kind]===index
+}
+function manualSupportingStageEvidence(record:any,manual:any,snapshot:any){
+ if(!manualStageKinds.has(record.kind)||record.payload?.actual!==true)return false
+ const confirmedMs=Date.parse(manual.confirmedAt),occurredMs=Date.parse(record.occurredAt),receivedMs=Date.parse(record.receivedAt)
+ const withinSignedFact=receivedMs>confirmedMs?occurredMs<confirmedMs:occurredMs<=confirmedMs
+ if(!withinSignedFact)return false
+ return manual.path.some((answer:any,index:number)=>answer===true&&manualEvidenceMatches(record,index,true,{boxId:snapshot.boxId}))
 }
 function manualConfirmationStale(snapshot:any,manual:any){
  const visible=snapshot.replay.records.filter((record:any)=>!afterSnapshot(record.receivedAt,snapshot.asOf))
@@ -436,7 +446,10 @@ function manualConfirmationStale(snapshot:any,manual:any){
   try{
    const before=projectManualStage(prior.filter((record:any)=>manualStageKinds.has(record.kind)),snapshot)
    const after=projectManualStage([...prior,...substantiveEqual].filter((record:any)=>manualStageKinds.has(record.kind)),snapshot)
-   if(projectionSignature(before)!==projectionSignature(after))return true
+   if(projectionSignature(before)!==projectionSignature(after)){
+    const onlySupportingBackfill=equalStages.every((record:any)=>manualSupportingStageEvidence(record,manual,snapshot))
+    if(!onlySupportingBackfill||conflictSignature(before)!==conflictSignature(after))return true
+   }
   }catch{
    return true
   }
@@ -472,7 +485,10 @@ function manualConfirmationStale(snapshot:any,manual:any){
    const before=projectManualStage(current,snapshot)
    const next=[...current,...batch]
    const after=projectManualStage(next,snapshot)
-   if(projectionSignature(before)!==projectionSignature(after))return true
+   if(projectionSignature(before)!==projectionSignature(after)){
+    const onlySupportingBackfill=batch.every((record:any)=>manualSupportingStageEvidence(record,manual,snapshot))
+    if(!onlySupportingBackfill||conflictSignature(before)!==conflictSignature(after))return true
+   }
    current=next
   }
  }catch{

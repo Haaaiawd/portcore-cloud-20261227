@@ -1,0 +1,26 @@
+{
+  "before": {
+    "stage": "05",
+    "manualResult": "04",
+    "blockers": [
+      "人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径",
+      "接驳计划缺失"
+    ],
+    "nextOwner": "客服 · 重审 H01–H03 箱况签认"
+  },
+  "closeDecision": {
+    "allowed": false,
+    "reasons": [
+      "人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径"
+    ]
+  },
+  "after": {
+    "stage": "05",
+    "closed": false,
+    "manualResult": "04",
+    "blockers": [
+      "人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径",
+      "接驳计划缺失"
+    ]
+  }
+}

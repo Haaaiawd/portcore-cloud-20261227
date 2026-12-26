@@ -1,0 +1,535 @@
+{
+  "version": "S01-R04",
+  "flowVersion": "T005-R01",
+  "visit": 2,
+  "observations": [
+    {
+      "visit": 2,
+      "caseId": "BK-2418",
+      "step": "open",
+      "ref": "",
+      "receiptCount": 6,
+      "elapsedMs": 3
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2418",
+      "step": "close",
+      "ref": "blocked",
+      "receiptCount": 6,
+      "elapsedMs": 1385
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2418",
+      "step": "authorize",
+      "ref": "HBL-2418",
+      "receiptCount": 6,
+      "elapsedMs": 1672
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2418",
+      "step": "evidence",
+      "ref": "CONNECT_PLAN-BK-2418-1-M",
+      "receiptCount": 6,
+      "elapsedMs": 1924
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2418",
+      "step": "evidence",
+      "ref": "CONNECT-BK-2418-1-M",
+      "receiptCount": 7,
+      "elapsedMs": 2171
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2418",
+      "step": "evidence",
+      "ref": "ARRIVED-BK-2418-1-M",
+      "receiptCount": 8,
+      "elapsedMs": 2404
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2418",
+      "step": "evidence",
+      "ref": "AVAILABLE-BK-2418-1-M",
+      "receiptCount": 9,
+      "elapsedMs": 2635
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2418",
+      "step": "evidence",
+      "ref": "DELIVERED-BK-2418-1-M",
+      "receiptCount": 10,
+      "elapsedMs": 2870
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2418",
+      "step": "evidence",
+      "ref": "SIGN-BK-2418-1-M",
+      "receiptCount": 11,
+      "elapsedMs": 3103
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2418",
+      "step": "close",
+      "ref": "allowed",
+      "receiptCount": 12,
+      "elapsedMs": 3370
+    }
+  ],
+  "receipts": [
+    {
+      "caseId": "BK-2418",
+      "boxId": null,
+      "billId": "HBL-2418",
+      "source": "订舱部",
+      "eventId": "RC-2418-01",
+      "occurredAt": "2026-12-23T08:00:00+08:00",
+      "receivedAt": "2026-12-23T08:00:00+08:00",
+      "kind": "BOOKED",
+      "payload": {
+        "actual": true,
+        "text": "已确认订舱，车队尚未提箱。"
+      }
+    },
+    {
+      "caseId": "BK-2418",
+      "boxId": "PCOU 362418 2",
+      "billId": "HBL-2418",
+      "source": "车队",
+      "eventId": "RC-2418-02",
+      "occurredAt": "2026-12-23T09:00:00+08:00",
+      "receivedAt": "2026-12-23T09:00:00+08:00",
+      "kind": "PICKED",
+      "payload": {
+        "actual": true,
+        "text": "司机已在海沧堆场提取空箱。"
+      }
+    },
+    {
+      "caseId": "BK-2418",
+      "boxId": "PCOU 362418 2",
+      "billId": "HBL-2418",
+      "source": "码头",
+      "eventId": "RC-2418-03",
+      "occurredAt": "2026-12-23T10:00:00+08:00",
+      "receivedAt": "2026-12-23T10:00:00+08:00",
+      "kind": "GATED",
+      "payload": {
+        "actual": true,
+        "text": "重箱已进入海沧港区，进场记录已登记。"
+      }
+    },
+    {
+      "caseId": "BK-2418",
+      "boxId": "PCOU 362418 2",
+      "billId": "HBL-2418",
+      "source": "船公司",
+      "eventId": "RC-2418-04",
+      "occurredAt": "2026-12-23T11:00:00+08:00",
+      "receivedAt": "2026-12-23T11:00:00+08:00",
+      "kind": "LOADED",
+      "payload": {
+        "actual": true,
+        "text": "集装箱已装上 PACIFIC PINE 062E，下一程经釜山中转。"
+      }
+    },
+    {
+      "caseId": "BK-2418",
+      "boxId": "PCOU 362418 2",
+      "billId": "HBL-2418",
+      "source": "堆场",
+      "eventId": "RC-2418-05",
+      "occurredAt": "2026-12-23T09:00:00+08:00",
+      "receivedAt": "2026-12-23T12:00:00+08:00",
+      "kind": "PICKED",
+      "payload": {
+        "actual": true,
+        "text": "补传提箱单，车辆于 09:00 驶离海沧堆场。"
+      }
+    },
+    {
+      "caseId": "BK-2418",
+      "boxId": "PCOU 362418 2",
+      "billId": "HBL-2418",
+      "source": "船公司",
+      "eventId": "RC-2418-04",
+      "occurredAt": "2026-12-23T11:00:00+08:00",
+      "receivedAt": "2026-12-23T13:00:00+08:00",
+      "kind": "LOADED",
+      "payload": {
+        "actual": true,
+        "text": "集装箱已装上 PACIFIC PINE 062E，下一程经釜山中转。"
+      }
+    },
+    {
+      "caseId": "BK-2418",
+      "boxId": "PCOU 362418 2",
+      "billId": "HBL-2418",
+      "source": "船公司",
+      "eventId": "CONNECT_PLAN-BK-2418-1-M",
+      "kind": "CONNECT_PLAN",
+      "occurredAt": "2026-12-23T13:00:01+08:00",
+      "receivedAt": "2026-12-23T13:00:01+08:00",
+      "payload": {
+        "actual": false,
+        "text": "船公司补传接驳计划：计划 12:10 接驳，仅为计划，不代表实际。",
+        "dueAt": "2026-12-23T12:10:00+08:00"
+      }
+    },
+    {
+      "caseId": "BK-2418",
+      "boxId": "PCOU 362418 2",
+      "billId": "HBL-2418",
+      "source": "船公司",
+      "eventId": "CONNECT-BK-2418-1-M",
+      "kind": "CONNECT",
+      "occurredAt": "2026-12-23T12:05:00+08:00",
+      "receivedAt": "2026-12-23T13:00:02+08:00",
+      "payload": {
+        "actual": true,
+        "text": "中转站回执：12:05 已按时装上续程船。",
+        "onTime": true
+      }
+    },
+    {
+      "caseId": "BK-2418",
+      "boxId": "PCOU 362418 2",
+      "billId": "HBL-2418",
+      "source": "船公司",
+      "eventId": "ARRIVED-BK-2418-1-M",
+      "kind": "ARRIVED",
+      "occurredAt": "2026-12-23T12:10:00+08:00",
+      "receivedAt": "2026-12-23T13:00:03+08:00",
+      "payload": {
+        "actual": true,
+        "text": "目的港代理回执：船舶已经到港。"
+      }
+    },
+    {
+      "caseId": "BK-2418",
+      "boxId": "PCOU 362418 2",
+      "billId": "HBL-2418",
+      "source": "目的港代理",
+      "eventId": "AVAILABLE-BK-2418-1-M",
+      "kind": "AVAILABLE",
+      "occurredAt": "2026-12-23T12:20:00+08:00",
+      "receivedAt": "2026-12-23T13:00:04+08:00",
+      "payload": {
+        "actual": true,
+        "text": "目的港代理回执：箱子已经可提货。"
+      }
+    },
+    {
+      "caseId": "BK-2418",
+      "boxId": "PCOU 362418 2",
+      "billId": "HBL-2418",
+      "source": "派送车队",
+      "eventId": "DELIVERED-BK-2418-1-M",
+      "kind": "DELIVERED",
+      "occurredAt": "2026-12-23T12:30:00+08:00",
+      "receivedAt": "2026-12-23T13:00:05+08:00",
+      "payload": {
+        "actual": true,
+        "text": "派送车队回执：箱子已经送达收货人仓库。"
+      }
+    },
+    {
+      "caseId": "BK-2418",
+      "boxId": "PCOU 362418 2",
+      "billId": "HBL-2418",
+      "source": "收货人",
+      "eventId": "SIGN-BK-2418-1-M",
+      "kind": "SIGN",
+      "occurredAt": "2026-12-23T12:40:00+08:00",
+      "receivedAt": "2026-12-23T13:00:06+08:00",
+      "payload": {
+        "actual": true,
+        "text": "收货人签收凭证已回收，费用结算单随凭证一并核对。"
+      }
+    }
+  ],
+  "manual": [],
+  "flow": {
+    "stage": "CLOSED",
+    "closed": true,
+    "paused": false,
+    "nextOwner": "已结案",
+    "blockers": [],
+    "tracking": {
+      "connection": {
+        "state": "on-time",
+        "plannedAt": "2026-12-23T12:10:00+08:00",
+        "actualAt": "2026-12-23T12:05:00+08:00",
+        "evidenceId": "[\"BK-2418\",\"船公司\",\"CONNECT-BK-2418-1-M\"]"
+      },
+      "milestones": [
+        {
+          "key": "connection",
+          "label": "接驳",
+          "state": "on-time",
+          "owner": "船公司中转客服",
+          "plannedAt": "2026-12-23T12:10:00+08:00",
+          "actualAt": "2026-12-23T12:05:00+08:00",
+          "evidenceId": "[\"BK-2418\",\"船公司\",\"CONNECT-BK-2418-1-M\"]"
+        },
+        {
+          "key": "arrival",
+          "label": "到港",
+          "state": "actual",
+          "owner": "船公司 / 目的港代理",
+          "plannedAt": null,
+          "actualAt": "2026-12-23T12:10:00+08:00",
+          "evidenceId": "[\"BK-2418\",\"船公司\",\"ARRIVED-BK-2418-1-M\"]"
+        },
+        {
+          "key": "available",
+          "label": "可提货",
+          "state": "actual",
+          "owner": "目的港代理",
+          "plannedAt": null,
+          "actualAt": "2026-12-23T12:20:00+08:00",
+          "evidenceId": "[\"BK-2418\",\"目的港代理\",\"AVAILABLE-BK-2418-1-M\"]"
+        },
+        {
+          "key": "delivery",
+          "label": "送达",
+          "state": "actual",
+          "owner": "派送车队 / 收货人",
+          "plannedAt": null,
+          "actualAt": "2026-12-23T12:30:00+08:00",
+          "evidenceId": "[\"BK-2418\",\"派送车队\",\"DELIVERED-BK-2418-1-M\"]"
+        }
+      ],
+      "exception": null,
+      "reassessmentRequired": false,
+      "signEvidenceId": "[\"BK-2418\",\"收货人\",\"SIGN-BK-2418-1-M\"]"
+    },
+    "bills": [
+      {
+        "billId": "HBL-2418",
+        "affected": true,
+        "authorization": {
+          "proposalVersion": 1,
+          "operation": "MOVE_BOX",
+          "scope": [
+            "CUSTOMS_CANCEL",
+            "MOVE_BOX"
+          ],
+          "amount": 1200,
+          "currency": "CNY",
+          "payer": "CONSIGNEE",
+          "deliveryDate": "2027-01-19",
+          "status": "full",
+          "agreed": [
+            "schedule",
+            "cost",
+            "scope"
+          ],
+          "replyDeadline": null,
+          "source": {
+            "evidenceId": "REPLY-HBL-2418-V1",
+            "text": "HBL-2418 客户原话确认船期、费用与操作范围，费用授权已核对。",
+            "at": "2026-12-23T13:00:00+08:00"
+          }
+        }
+      }
+    ],
+    "executions": [],
+    "manual": null,
+    "manualStatus": {
+      "state": "missing",
+      "current": false,
+      "stale": false,
+      "reviewRequired": false,
+      "reasons": [
+        "人工分流未确认"
+      ],
+      "missingEvidence": [
+        "H01–H03 人工确认"
+      ]
+    },
+    "timeline": [
+      {
+        "id": "R-[\"BK-2418\",\"订舱部\",\"RC-2418-01\"]-2026-12-23T08:00:00+08:00",
+        "type": "receipt",
+        "kind": "BOOKED",
+        "at": "2026-12-23T08:00:00+08:00",
+        "occurredAt": "2026-12-23T08:00:00+08:00",
+        "source": "订舱部",
+        "eventId": "RC-2418-01",
+        "text": "已确认订舱，车队尚未提箱。",
+        "actual": true,
+        "seq": 0
+      },
+      {
+        "id": "R-[\"BK-2418\",\"车队\",\"RC-2418-02\"]-2026-12-23T09:00:00+08:00",
+        "type": "receipt",
+        "kind": "PICKED",
+        "at": "2026-12-23T09:00:00+08:00",
+        "occurredAt": "2026-12-23T09:00:00+08:00",
+        "source": "车队",
+        "eventId": "RC-2418-02",
+        "text": "司机已在海沧堆场提取空箱。",
+        "actual": true,
+        "seq": 1
+      },
+      {
+        "id": "R-[\"BK-2418\",\"码头\",\"RC-2418-03\"]-2026-12-23T10:00:00+08:00",
+        "type": "receipt",
+        "kind": "GATED",
+        "at": "2026-12-23T10:00:00+08:00",
+        "occurredAt": "2026-12-23T10:00:00+08:00",
+        "source": "码头",
+        "eventId": "RC-2418-03",
+        "text": "重箱已进入海沧港区，进场记录已登记。",
+        "actual": true,
+        "seq": 2
+      },
+      {
+        "id": "R-[\"BK-2418\",\"船公司\",\"RC-2418-04\"]-2026-12-23T11:00:00+08:00",
+        "type": "receipt",
+        "kind": "LOADED",
+        "at": "2026-12-23T11:00:00+08:00",
+        "occurredAt": "2026-12-23T11:00:00+08:00",
+        "source": "船公司",
+        "eventId": "RC-2418-04",
+        "text": "集装箱已装上 PACIFIC PINE 062E，下一程经釜山中转。",
+        "actual": true,
+        "seq": 3
+      },
+      {
+        "id": "R-[\"BK-2418\",\"堆场\",\"RC-2418-05\"]-2026-12-23T12:00:00+08:00",
+        "type": "receipt",
+        "kind": "PICKED",
+        "at": "2026-12-23T12:00:00+08:00",
+        "occurredAt": "2026-12-23T09:00:00+08:00",
+        "source": "堆场",
+        "eventId": "RC-2418-05",
+        "text": "补传提箱单，车辆于 09:00 驶离海沧堆场。",
+        "actual": true,
+        "seq": 4
+      },
+      {
+        "id": "R-[\"BK-2418\",\"船公司\",\"RC-2418-04\"]-2026-12-23T13:00:00+08:00",
+        "type": "receipt",
+        "kind": "LOADED",
+        "at": "2026-12-23T13:00:00+08:00",
+        "occurredAt": "2026-12-23T11:00:00+08:00",
+        "source": "船公司",
+        "eventId": "RC-2418-04",
+        "text": "集装箱已装上 PACIFIC PINE 062E，下一程经釜山中转。",
+        "actual": true,
+        "seq": 5
+      },
+      {
+        "id": "CLOSE-BK-2418-1",
+        "type": "manual-close",
+        "action": "close",
+        "at": "2026-12-23T13:00:00+08:00",
+        "actor": "业务员",
+        "text": "尝试核对结案，但当前没有签收凭证也没有费用授权。",
+        "allowed": false,
+        "seq": 0
+      },
+      {
+        "id": "AUTH-HBL-2418",
+        "type": "manual-authorization",
+        "action": "authorize",
+        "at": "2026-12-23T13:00:00+08:00",
+        "actor": "业务员",
+        "text": "",
+        "seq": 1
+      },
+      {
+        "id": "R-[\"BK-2418\",\"船公司\",\"CONNECT_PLAN-BK-2418-1-M\"]-2026-12-23T13:00:01+08:00",
+        "type": "receipt",
+        "kind": "CONNECT_PLAN",
+        "at": "2026-12-23T13:00:01+08:00",
+        "occurredAt": "2026-12-23T13:00:01+08:00",
+        "source": "船公司",
+        "eventId": "CONNECT_PLAN-BK-2418-1-M",
+        "text": "船公司补传接驳计划：计划 12:10 接驳，仅为计划，不代表实际。",
+        "actual": false,
+        "seq": 6
+      },
+      {
+        "id": "R-[\"BK-2418\",\"船公司\",\"CONNECT-BK-2418-1-M\"]-2026-12-23T13:00:02+08:00",
+        "type": "receipt",
+        "kind": "CONNECT",
+        "at": "2026-12-23T13:00:02+08:00",
+        "occurredAt": "2026-12-23T12:05:00+08:00",
+        "source": "船公司",
+        "eventId": "CONNECT-BK-2418-1-M",
+        "text": "中转站回执：12:05 已按时装上续程船。",
+        "actual": true,
+        "seq": 7
+      },
+      {
+        "id": "R-[\"BK-2418\",\"船公司\",\"ARRIVED-BK-2418-1-M\"]-2026-12-23T13:00:03+08:00",
+        "type": "receipt",
+        "kind": "ARRIVED",
+        "at": "2026-12-23T13:00:03+08:00",
+        "occurredAt": "2026-12-23T12:10:00+08:00",
+        "source": "船公司",
+        "eventId": "ARRIVED-BK-2418-1-M",
+        "text": "目的港代理回执：船舶已经到港。",
+        "actual": true,
+        "seq": 8
+      },
+      {
+        "id": "R-[\"BK-2418\",\"目的港代理\",\"AVAILABLE-BK-2418-1-M\"]-2026-12-23T13:00:04+08:00",
+        "type": "receipt",
+        "kind": "AVAILABLE",
+        "at": "2026-12-23T13:00:04+08:00",
+        "occurredAt": "2026-12-23T12:20:00+08:00",
+        "source": "目的港代理",
+        "eventId": "AVAILABLE-BK-2418-1-M",
+        "text": "目的港代理回执：箱子已经可提货。",
+        "actual": true,
+        "seq": 9
+      },
+      {
+        "id": "R-[\"BK-2418\",\"派送车队\",\"DELIVERED-BK-2418-1-M\"]-2026-12-23T13:00:05+08:00",
+        "type": "receipt",
+        "kind": "DELIVERED",
+        "at": "2026-12-23T13:00:05+08:00",
+        "occurredAt": "2026-12-23T12:30:00+08:00",
+        "source": "派送车队",
+        "eventId": "DELIVERED-BK-2418-1-M",
+        "text": "派送车队回执：箱子已经送达收货人仓库。",
+        "actual": true,
+        "seq": 10
+      },
+      {
+        "id": "R-[\"BK-2418\",\"收货人\",\"SIGN-BK-2418-1-M\"]-2026-12-23T13:00:06+08:00",
+        "type": "receipt",
+        "kind": "SIGN",
+        "at": "2026-12-23T13:00:06+08:00",
+        "occurredAt": "2026-12-23T12:40:00+08:00",
+        "source": "收货人",
+        "eventId": "SIGN-BK-2418-1-M",
+        "text": "收货人签收凭证已回收，费用结算单随凭证一并核对。",
+        "actual": true,
+        "seq": 11
+      },
+      {
+        "id": "CLOSE-BK-2418-2",
+        "type": "manual-close",
+        "action": "close",
+        "at": "2026-12-23T13:00:06+08:00",
+        "actor": "业务员",
+        "text": "已核对签收凭证、费用结算单和 HBL-2418 全额费用授权。",
+        "allowed": true,
+        "seq": 2
+      }
+    ]
+  }
+}

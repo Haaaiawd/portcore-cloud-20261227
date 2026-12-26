@@ -1,0 +1,53 @@
+{
+  "assertionsTotal": 58,
+  "assertionsPassed": 58,
+  "assertionsFailed": [],
+  "snapshots": 27,
+  "overflowBad": [],
+  "export-BK-2436.json": {
+    "stage": "04",
+    "closed": false,
+    "nextOwner": "客服 · 核对授权、许可与办理",
+    "manualState": "current",
+    "nonReceiptActionTypes": [
+      "manual-route",
+      "execution-review",
+      "manual-authorization",
+      "manual-authorization",
+      "execution-review",
+      "execution-receipt"
+    ],
+    "blockers": []
+  },
+  "export-BK-2436-stale.json": {
+    "stage": "05",
+    "closed": false,
+    "nextOwner": "客服 · 重审 H01–H03 箱况签认",
+    "manualState": "stale",
+    "nonReceiptActionTypes": [
+      "manual-route",
+      "execution-review",
+      "manual-authorization",
+      "manual-authorization",
+      "execution-review",
+      "execution-receipt"
+    ],
+    "blockers": [
+      "箱况回执冲突，需人工核实",
+      "人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径",
+      "接驳计划缺失"
+    ]
+  },
+  "export-BK-2418.json": {
+    "stage": "CLOSED",
+    "closed": true,
+    "nextOwner": "已结案",
+    "manualState": "missing",
+    "nonReceiptActionTypes": [
+      "manual-close",
+      "manual-authorization",
+      "manual-close"
+    ],
+    "blockers": []
+  }
+}

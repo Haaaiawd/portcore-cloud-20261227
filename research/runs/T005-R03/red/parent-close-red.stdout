@@ -1,0 +1,29 @@
+{
+  "before": {
+    "stage": "05",
+    "closed": false,
+    "reassessmentRequired": true,
+    "blockers": [
+      "确认失约后需重评后续方案"
+    ],
+    "nextOwner": "客服 · 重评后续方案"
+  },
+  "closeDecision": {
+    "allowed": true,
+    "reasons": []
+  },
+  "after": {
+    "stage": "CLOSED",
+    "closed": true,
+    "reassessmentRequired": true,
+    "blockers": [
+      "确认失约后需重评后续方案"
+    ],
+    "nextOwner": "已结案"
+  },
+  "afterReassess": {
+    "stage": "CLOSED",
+    "closed": true,
+    "reassessmentRequired": false
+  }
+}
