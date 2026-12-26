@@ -41,7 +41,8 @@
 - Keeper baseline：已完成，session `proc_1a57314ac4ec`，exit 0。
 - 实时机器状态：`/home/haa/.hermes/profiles/worker/cache/scratch/portcore-supervisor-state.json`。
 - 第三轮修复 `8ae307b` 曾通过固定回归，但 CHK-006 独立 Keeper 判 `drift_detected`，实测发现人工分流证据语义、跨方案幂等、prepare 绕过执行核验三个 blocking，以及 R03 保存输入不可重放一个 minor；**不得合并**。
-- 已派第四轮修复：brief `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-keeper-remediation-brief.md`；结果目录 `research/runs/T003-R04`；只修 TASK-003，不关任务。
+- 已派第四轮修复：brief `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-remediation-brief.md`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task003-remediation-20261226.log`，Devin CLI PID `2523310` / ACP PID `2523376`，由 12:20 Cron 波次启动；结果目录 `research/runs/T003-R04`；只修 TASK-003，不关任务。
+- 并发保护：曾误启第二个同域修复进程，已在任何源码写入前终止；当前只保留上述 Cron 波次，禁止重复派发或改工作树。
 
 ## 下一步
 1. CHK-006 判 TASK-003 `drift_detected`，三个 blocking + 一个 minor 已由父会话复现；第四轮修复只处理这些缺口。
