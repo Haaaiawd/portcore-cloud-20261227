@@ -40,13 +40,13 @@
 - Cron：`ccc4da3ee01f`，schedule `*/20 * * * *`，永久周期，deliver `origin`。
 - Keeper baseline：已完成，session `proc_1a57314ac4ec`，exit 0。
 - 实时机器状态：`/home/haa/.hermes/profiles/worker/cache/scratch/portcore-supervisor-state.json`。
-- 第二轮修复 `6167e69` 已由 Hermes 独立复跑：76/76、构建、124 条规则、固定门、浏览器导出、screen、artifact 哈希和原探针 7/7 全通过；但 6 条更深逻辑探针仅 2/6，发现 4 个问题：票号顺序被误当门槛、未来客户授权/人工确认/办理回执可倒签。
-- 当前第三轮修复：session `proc_90140a4bc2ca`，PID `2483019`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task003-logic-20261226.log`；禁止重复派发或改动该工作树。
-- 第三轮重点：受影响票号按集合覆盖、顺序无关；授权/人工确认/办理事件均不得晚于快照时间。
+- 第三轮修复 `8ae307b` 已由 Hermes 独立复跑：82/82、构建、124 条规则、固定门、浏览器导出、screen、review、artifact 哈希、原探针 7/7、逻辑探针 6/6 全通过；R01/R02 保留，工作树干净。
+- 当前独立 Keeper 复审：session `proc_20502a5a5d66`，PID `2498637`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task003-keeper-20261226.log`；只审查，不实现、不关闭任务。
+- Keeper clean 后才合入 main、用 CLI 关闭 TASK-003，并立即准备 TASK-004。
 
 ## 下一步
-1. Keeper baseline 已完成且 Hermes 独立复跑全部 exit 0；TASK-003 实现正在运行。
-2. 若 TASK-003 实现遇到阻塞，保留 WIP、记录证据并续派，不伪造完成。
+1. Keeper baseline 已完成；TASK-003 最终实现 `8ae307b` 已通过 Hermes 独立验收，当前等待全新 Keeper 复审。
+2. 若 Keeper 返回 clean，核对 checkpoint 后合入 main、用 `skeinn task close TASK-003` 关闭，并立即准备 TASK-004；若有 blocking finding，按证据续派修复。
 3. TASK-003 交付后由 Hermes 独立复跑测试（含浏览器导出路径），并派全新 Keeper checkpoint。通过后才合并到 main、关闭 TASK-003。
 4. 按同样流程推进 TASK-004 → TASK-005 → TASK-006；每阶段更新本文件。
 5. 最终全量验收、整理交付说明、暂停 Cron 并通知用户。
