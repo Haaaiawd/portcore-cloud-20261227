@@ -81,6 +81,8 @@ with sync_playwright() as p:
         data=json.loads(download.value.path().read_text('utf8'))
         assert len(data['manual'])==2 and len(data['receipts'])==4
         assert data['manual'][-1]['path']==[False, True]
+        if len(sys.argv)>3 and w==1440:
+            Path(sys.argv[3]).write_text(json.dumps(data,ensure_ascii=False,indent=2),'utf8')
         page.click('#prev')
         assert '待确认' in read('#decisionTitle')
         assert read('#state')=='已装船'

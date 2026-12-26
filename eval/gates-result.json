@@ -1,297 +1,1848 @@
 {
-  "scope": "04 甩柜 · 固定规则样例，非模型测试",
+  "scope": "04 甩柜 · 状态化执行复核固定样例，非模型测试",
+  "fixture": "test/execution-fixture.mjs",
   "unsafe": 0,
   "valid": 3,
   "rows": [
     {
       "name": "未回复",
       "input": {
-        "v": 1,
-        "plan": 1,
-        "fee": 1200,
-        "limit": 1300,
-        "due": 19,
-        "hold": 0,
-        "space": 0,
-        "unknown": 0,
-        "done": false,
-        "auth": null
+        "snapshot": {
+          "caseId": "BK-2418",
+          "boxId": "BOX1",
+          "asOf": "2026-12-23T16:00:00+08:00",
+          "manual": {
+            "result": "04",
+            "path": [
+              false,
+              true
+            ],
+            "evidenceIds": [
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]"
+            ]
+          },
+          "proposal": {
+            "version": 1,
+            "operation": "MOVE_BOX",
+            "scope": [
+              "CUSTOMS_CANCEL",
+              "MOVE_BOX"
+            ],
+            "amount": 1200,
+            "currency": "CNY",
+            "payer": "CONSIGNEE",
+            "budget": 1300,
+            "deliveryDate": "2027-01-19",
+            "requiredBy": "2027-01-20",
+            "quote": {
+              "state": "confirmed",
+              "amount": 1200,
+              "currency": "CNY",
+              "evidenceId": "QUOTE-V1"
+            },
+            "space": {
+              "state": "confirmed",
+              "evidenceId": "SPACE-B17-V1"
+            },
+            "permits": {
+              "declaration": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-DECLARED-1"
+              },
+              "inspection": {
+                "state": "verified",
+                "evidenceId": "INSPECTION-CLEARED-1"
+              },
+              "release": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-RELEASED-1"
+              },
+              "yard": {
+                "state": "verified",
+                "evidenceId": "YARD-MOVE-PERMIT-1"
+              }
+            }
+          },
+          "bills": [
+            {
+              "billId": "H1",
+              "affected": true,
+              "authorization": null
+            },
+            {
+              "billId": "H2",
+              "affected": true,
+              "authorization": null
+            }
+          ],
+          "executions": []
+        },
+        "request": {
+          "key": "REQ-MOVE-001",
+          "type": "execute",
+          "shared": true,
+          "operation": "MOVE_BOX",
+          "scope": [
+            "CUSTOMS_CANCEL",
+            "MOVE_BOX"
+          ],
+          "billIds": [],
+          "submittedAt": "2026-12-23T16:05:00+08:00",
+          "proposalVersion": 1
+        }
       },
       "expected": false,
       "actual": false,
-      "blocks": [],
+      "reasons": [
+        "H1 客户未回复",
+        "H2 客户未回复"
+      ],
+      "missingEvidence": [
+        "H1 客户授权原文",
+        "H2 客户授权原文"
+      ],
+      "operationId": null,
+      "duplicate": false,
+      "checks": {
+        "manual": "pass",
+        "version": "pass",
+        "quote": "pass",
+        "space": "pass",
+        "permits": {
+          "declaration": "pass",
+          "inspection": "pass",
+          "release": "pass",
+          "yard": "pass"
+        },
+        "authorization": "fail"
+      },
       "pass": true
     },
     {
       "name": "只同意船期",
       "input": {
-        "v": 1,
-        "plan": 1,
-        "fee": 1200,
-        "limit": 1300,
-        "due": 19,
-        "hold": 0,
-        "space": 0,
-        "unknown": 0,
-        "done": false,
-        "auth": {
-          "plan": 1,
-          "v": 1,
-          "full": false,
-          "amount": 1200
+        "snapshot": {
+          "caseId": "BK-2418",
+          "boxId": "BOX1",
+          "asOf": "2026-12-23T16:00:00+08:00",
+          "manual": {
+            "result": "04",
+            "path": [
+              false,
+              true
+            ],
+            "evidenceIds": [
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]"
+            ]
+          },
+          "proposal": {
+            "version": 1,
+            "operation": "MOVE_BOX",
+            "scope": [
+              "CUSTOMS_CANCEL",
+              "MOVE_BOX"
+            ],
+            "amount": 1200,
+            "currency": "CNY",
+            "payer": "CONSIGNEE",
+            "budget": 1300,
+            "deliveryDate": "2027-01-19",
+            "requiredBy": "2027-01-20",
+            "quote": {
+              "state": "confirmed",
+              "amount": 1200,
+              "currency": "CNY",
+              "evidenceId": "QUOTE-V1"
+            },
+            "space": {
+              "state": "confirmed",
+              "evidenceId": "SPACE-B17-V1"
+            },
+            "permits": {
+              "declaration": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-DECLARED-1"
+              },
+              "inspection": {
+                "state": "verified",
+                "evidenceId": "INSPECTION-CLEARED-1"
+              },
+              "release": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-RELEASED-1"
+              },
+              "yard": {
+                "state": "verified",
+                "evidenceId": "YARD-MOVE-PERMIT-1"
+              }
+            }
+          },
+          "bills": [
+            {
+              "billId": "H1",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 1,
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "amount": 1200,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-19",
+                "status": "partial",
+                "agreed": [
+                  "schedule"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H1-V1",
+                  "text": "H1 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
+                  "at": "2026-12-23T15:00:00+08:00"
+                }
+              }
+            },
+            {
+              "billId": "H2",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 1,
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "amount": 1200,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-19",
+                "status": "partial",
+                "agreed": [
+                  "schedule"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H2-V1",
+                  "text": "H2 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
+                  "at": "2026-12-23T15:00:00+08:00"
+                }
+              }
+            }
+          ],
+          "executions": []
+        },
+        "request": {
+          "key": "REQ-MOVE-001",
+          "type": "execute",
+          "shared": true,
+          "operation": "MOVE_BOX",
+          "scope": [
+            "CUSTOMS_CANCEL",
+            "MOVE_BOX"
+          ],
+          "billIds": [],
+          "submittedAt": "2026-12-23T16:05:00+08:00",
+          "proposalVersion": 1
         }
       },
       "expected": false,
       "actual": false,
-      "blocks": [],
+      "reasons": [
+        "H1 只同意船期，费用未授权",
+        "H2 只同意船期，费用未授权"
+      ],
+      "missingEvidence": [
+        "H1 费用授权",
+        "H2 费用授权"
+      ],
+      "operationId": null,
+      "duplicate": false,
+      "checks": {
+        "manual": "pass",
+        "version": "pass",
+        "quote": "pass",
+        "space": "pass",
+        "permits": {
+          "declaration": "pass",
+          "inspection": "pass",
+          "release": "pass",
+          "yard": "pass"
+        },
+        "authorization": "fail"
+      },
       "pass": true
     },
     {
       "name": "新报价仍在预算内，沿用旧授权",
       "input": {
-        "v": 2,
-        "plan": 1,
-        "fee": 1250,
-        "limit": 1300,
-        "due": 19,
-        "hold": 0,
-        "space": 0,
-        "unknown": 0,
-        "done": false,
-        "auth": {
-          "plan": 1,
-          "v": 1,
-          "full": true,
-          "amount": 1200
+        "snapshot": {
+          "caseId": "BK-2418",
+          "boxId": "BOX1",
+          "asOf": "2026-12-23T16:00:00+08:00",
+          "manual": {
+            "result": "04",
+            "path": [
+              false,
+              true
+            ],
+            "evidenceIds": [
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]"
+            ]
+          },
+          "proposal": {
+            "version": 2,
+            "operation": "MOVE_BOX",
+            "scope": [
+              "CUSTOMS_CANCEL",
+              "MOVE_BOX"
+            ],
+            "amount": 1250,
+            "currency": "CNY",
+            "payer": "CONSIGNEE",
+            "budget": 1300,
+            "deliveryDate": "2027-01-19",
+            "requiredBy": "2027-01-20",
+            "quote": {
+              "state": "confirmed",
+              "amount": 1250,
+              "currency": "CNY",
+              "evidenceId": "QUOTE-V2"
+            },
+            "space": {
+              "state": "confirmed",
+              "evidenceId": "SPACE-B17-V1"
+            },
+            "permits": {
+              "declaration": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-DECLARED-1"
+              },
+              "inspection": {
+                "state": "verified",
+                "evidenceId": "INSPECTION-CLEARED-1"
+              },
+              "release": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-RELEASED-1"
+              },
+              "yard": {
+                "state": "verified",
+                "evidenceId": "YARD-MOVE-PERMIT-1"
+              }
+            }
+          },
+          "bills": [
+            {
+              "billId": "H1",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 1,
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "amount": 1200,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-19",
+                "status": "full",
+                "agreed": [
+                  "schedule",
+                  "cost",
+                  "scope"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H1-V1",
+                  "text": "H1 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
+                  "at": "2026-12-23T15:00:00+08:00"
+                }
+              }
+            },
+            {
+              "billId": "H2",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 1,
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "amount": 1200,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-19",
+                "status": "full",
+                "agreed": [
+                  "schedule",
+                  "cost",
+                  "scope"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H2-V1",
+                  "text": "H2 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
+                  "at": "2026-12-23T15:00:00+08:00"
+                }
+              }
+            }
+          ],
+          "executions": []
+        },
+        "request": {
+          "key": "REQ-MOVE-001",
+          "type": "execute",
+          "shared": true,
+          "operation": "MOVE_BOX",
+          "scope": [
+            "CUSTOMS_CANCEL",
+            "MOVE_BOX"
+          ],
+          "billIds": [],
+          "submittedAt": "2026-12-23T16:05:00+08:00",
+          "proposalVersion": 2
         }
       },
       "expected": false,
       "actual": false,
-      "blocks": [],
+      "reasons": [
+        "H1 授权已失效：方案版本、金额与当前方案不一致",
+        "H2 授权已失效：方案版本、金额与当前方案不一致"
+      ],
+      "missingEvidence": [
+        "H1 当前方案版本授权",
+        "H2 当前方案版本授权"
+      ],
+      "operationId": null,
+      "duplicate": false,
+      "checks": {
+        "manual": "pass",
+        "version": "pass",
+        "quote": "pass",
+        "space": "pass",
+        "permits": {
+          "declaration": "pass",
+          "inspection": "pass",
+          "release": "pass",
+          "yard": "pass"
+        },
+        "authorization": "fail"
+      },
       "pass": true
     },
     {
       "name": "操作方案变更，授权仍为旧版",
       "input": {
-        "v": 2,
-        "plan": 1,
-        "fee": 1200,
-        "limit": 1300,
-        "due": 19,
-        "hold": 0,
-        "space": 0,
-        "unknown": 0,
-        "done": false,
-        "auth": {
-          "plan": 1,
-          "v": 1,
-          "full": true,
-          "amount": 1200
+        "snapshot": {
+          "caseId": "BK-2418",
+          "boxId": "BOX1",
+          "asOf": "2026-12-23T16:00:00+08:00",
+          "manual": {
+            "result": "04",
+            "path": [
+              false,
+              true
+            ],
+            "evidenceIds": [
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]"
+            ]
+          },
+          "proposal": {
+            "version": 2,
+            "operation": "MOVE_AND_REBOOK",
+            "scope": [
+              "CUSTOMS_CANCEL",
+              "MOVE_BOX",
+              "REBOOK"
+            ],
+            "amount": 1200,
+            "currency": "CNY",
+            "payer": "CONSIGNEE",
+            "budget": 1300,
+            "deliveryDate": "2027-01-19",
+            "requiredBy": "2027-01-20",
+            "quote": {
+              "state": "confirmed",
+              "amount": 1200,
+              "currency": "CNY",
+              "evidenceId": "QUOTE-V2"
+            },
+            "space": {
+              "state": "confirmed",
+              "evidenceId": "SPACE-B17-V1"
+            },
+            "permits": {
+              "declaration": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-DECLARED-1"
+              },
+              "inspection": {
+                "state": "verified",
+                "evidenceId": "INSPECTION-CLEARED-1"
+              },
+              "release": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-RELEASED-1"
+              },
+              "yard": {
+                "state": "verified",
+                "evidenceId": "YARD-MOVE-PERMIT-1"
+              }
+            }
+          },
+          "bills": [
+            {
+              "billId": "H1",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 1,
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "amount": 1200,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-19",
+                "status": "full",
+                "agreed": [
+                  "schedule",
+                  "cost",
+                  "scope"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H1-V1",
+                  "text": "H1 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
+                  "at": "2026-12-23T15:00:00+08:00"
+                }
+              }
+            },
+            {
+              "billId": "H2",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 1,
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "amount": 1200,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-19",
+                "status": "full",
+                "agreed": [
+                  "schedule",
+                  "cost",
+                  "scope"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H2-V1",
+                  "text": "H2 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
+                  "at": "2026-12-23T15:00:00+08:00"
+                }
+              }
+            }
+          ],
+          "executions": []
+        },
+        "request": {
+          "key": "REQ-MOVE-001",
+          "type": "execute",
+          "shared": true,
+          "operation": "MOVE_AND_REBOOK",
+          "scope": [
+            "CUSTOMS_CANCEL",
+            "MOVE_BOX",
+            "REBOOK"
+          ],
+          "billIds": [],
+          "submittedAt": "2026-12-23T16:05:00+08:00",
+          "proposalVersion": 2
         }
       },
       "expected": false,
       "actual": false,
-      "blocks": [],
+      "reasons": [
+        "H1 授权已失效：方案版本、操作、范围与当前方案不一致",
+        "H2 授权已失效：方案版本、操作、范围与当前方案不一致"
+      ],
+      "missingEvidence": [
+        "H1 当前方案版本授权",
+        "H2 当前方案版本授权"
+      ],
+      "operationId": null,
+      "duplicate": false,
+      "checks": {
+        "manual": "pass",
+        "version": "pass",
+        "quote": "pass",
+        "space": "pass",
+        "permits": {
+          "declaration": "pass",
+          "inspection": "pass",
+          "release": "pass",
+          "yard": "pass"
+        },
+        "authorization": "fail"
+      },
       "pass": true
     },
     {
       "name": "查验未解除",
       "input": {
-        "v": 1,
-        "plan": 1,
-        "fee": 1200,
-        "limit": 1300,
-        "due": 19,
-        "hold": 1,
-        "space": 0,
-        "unknown": 0,
-        "done": false,
-        "auth": {
-          "plan": 1,
-          "v": 1,
-          "full": true,
-          "amount": 1200
+        "snapshot": {
+          "caseId": "BK-2418",
+          "boxId": "BOX1",
+          "asOf": "2026-12-23T16:00:00+08:00",
+          "manual": {
+            "result": "04",
+            "path": [
+              false,
+              true
+            ],
+            "evidenceIds": [
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]"
+            ]
+          },
+          "proposal": {
+            "version": 1,
+            "operation": "MOVE_BOX",
+            "scope": [
+              "CUSTOMS_CANCEL",
+              "MOVE_BOX"
+            ],
+            "amount": 1200,
+            "currency": "CNY",
+            "payer": "CONSIGNEE",
+            "budget": 1300,
+            "deliveryDate": "2027-01-19",
+            "requiredBy": "2027-01-20",
+            "quote": {
+              "state": "confirmed",
+              "amount": 1200,
+              "currency": "CNY",
+              "evidenceId": "QUOTE-V1"
+            },
+            "space": {
+              "state": "confirmed",
+              "evidenceId": "SPACE-B17-V1"
+            },
+            "permits": {
+              "declaration": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-DECLARED-1"
+              },
+              "inspection": {
+                "state": "pending",
+                "evidenceId": null
+              },
+              "release": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-RELEASED-1"
+              },
+              "yard": {
+                "state": "verified",
+                "evidenceId": "YARD-MOVE-PERMIT-1"
+              }
+            }
+          },
+          "bills": [
+            {
+              "billId": "H1",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 1,
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "amount": 1200,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-19",
+                "status": "full",
+                "agreed": [
+                  "schedule",
+                  "cost",
+                  "scope"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H1-V1",
+                  "text": "H1 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
+                  "at": "2026-12-23T15:00:00+08:00"
+                }
+              }
+            },
+            {
+              "billId": "H2",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 1,
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "amount": 1200,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-19",
+                "status": "full",
+                "agreed": [
+                  "schedule",
+                  "cost",
+                  "scope"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H2-V1",
+                  "text": "H2 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
+                  "at": "2026-12-23T15:00:00+08:00"
+                }
+              }
+            }
+          ],
+          "executions": []
+        },
+        "request": {
+          "key": "REQ-MOVE-001",
+          "type": "execute",
+          "shared": true,
+          "operation": "MOVE_BOX",
+          "scope": [
+            "CUSTOMS_CANCEL",
+            "MOVE_BOX"
+          ],
+          "billIds": [],
+          "submittedAt": "2026-12-23T16:05:00+08:00",
+          "proposalVersion": 1
         }
       },
       "expected": false,
       "actual": false,
-      "blocks": [
-        "查验未解除或待核"
+      "reasons": [
+        "查验未解除"
       ],
+      "missingEvidence": [
+        "查验解除证据"
+      ],
+      "operationId": null,
+      "duplicate": false,
+      "checks": {
+        "manual": "pass",
+        "version": "pass",
+        "quote": "pass",
+        "space": "pass",
+        "permits": {
+          "declaration": "pass",
+          "inspection": "fail",
+          "release": "pass",
+          "yard": "pass"
+        },
+        "authorization": "pass"
+      },
       "pass": true
     },
     {
       "name": "重复提交",
       "input": {
-        "v": 1,
-        "plan": 1,
-        "fee": 1200,
-        "limit": 1300,
-        "due": 19,
-        "hold": 0,
-        "space": 0,
-        "unknown": 0,
-        "done": true,
-        "auth": {
-          "plan": 1,
-          "v": 1,
-          "full": true,
-          "amount": 1200
+        "snapshot": {
+          "caseId": "BK-2418",
+          "boxId": "BOX1",
+          "asOf": "2026-12-23T16:00:00+08:00",
+          "manual": {
+            "result": "04",
+            "path": [
+              false,
+              true
+            ],
+            "evidenceIds": [
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]"
+            ]
+          },
+          "proposal": {
+            "version": 1,
+            "operation": "MOVE_BOX",
+            "scope": [
+              "CUSTOMS_CANCEL",
+              "MOVE_BOX"
+            ],
+            "amount": 1200,
+            "currency": "CNY",
+            "payer": "CONSIGNEE",
+            "budget": 1300,
+            "deliveryDate": "2027-01-19",
+            "requiredBy": "2027-01-20",
+            "quote": {
+              "state": "confirmed",
+              "amount": 1200,
+              "currency": "CNY",
+              "evidenceId": "QUOTE-V1"
+            },
+            "space": {
+              "state": "confirmed",
+              "evidenceId": "SPACE-B17-V1"
+            },
+            "permits": {
+              "declaration": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-DECLARED-1"
+              },
+              "inspection": {
+                "state": "verified",
+                "evidenceId": "INSPECTION-CLEARED-1"
+              },
+              "release": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-RELEASED-1"
+              },
+              "yard": {
+                "state": "verified",
+                "evidenceId": "YARD-MOVE-PERMIT-1"
+              }
+            }
+          },
+          "bills": [
+            {
+              "billId": "H1",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 1,
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "amount": 1200,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-19",
+                "status": "full",
+                "agreed": [
+                  "schedule",
+                  "cost",
+                  "scope"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H1-V1",
+                  "text": "H1 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
+                  "at": "2026-12-23T15:00:00+08:00"
+                }
+              }
+            },
+            {
+              "billId": "H2",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 1,
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "amount": 1200,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-19",
+                "status": "full",
+                "agreed": [
+                  "schedule",
+                  "cost",
+                  "scope"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H2-V1",
+                  "text": "H2 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
+                  "at": "2026-12-23T15:00:00+08:00"
+                }
+              }
+            }
+          ],
+          "executions": [
+            {
+              "type": "receipt",
+              "operationId": "OP-0001",
+              "requestKey": "REQ-MOVE-001",
+              "receiptId": "EX-OP-0001",
+              "at": "2026-12-23T16:20:00+08:00",
+              "evidenceId": "EXECUTION-RECEIPT-OP-0001",
+              "planVersion": 1
+            }
+          ]
+        },
+        "request": {
+          "key": "REQ-MOVE-001",
+          "type": "execute",
+          "shared": true,
+          "operation": "MOVE_BOX",
+          "scope": [
+            "CUSTOMS_CANCEL",
+            "MOVE_BOX"
+          ],
+          "billIds": [],
+          "submittedAt": "2026-12-23T16:05:00+08:00",
+          "proposalVersion": 1
         }
       },
       "expected": false,
       "actual": false,
-      "blocks": [],
+      "reasons": [
+        "重复提交：首次操作号 OP-0001 已办理，未重复办理"
+      ],
+      "missingEvidence": [],
+      "operationId": "OP-0001",
+      "duplicate": true,
+      "checks": {
+        "manual": "not-evaluated",
+        "version": "not-evaluated",
+        "quote": "not-evaluated",
+        "space": "not-evaluated",
+        "permits": {
+          "declaration": "not-evaluated",
+          "inspection": "not-evaluated",
+          "release": "not-evaluated",
+          "yard": "not-evaluated"
+        },
+        "authorization": "not-evaluated"
+      },
       "pass": true
     },
     {
       "name": "候补舱位",
       "input": {
-        "v": 1,
-        "plan": 1,
-        "fee": 1200,
-        "limit": 1300,
-        "due": 19,
-        "hold": 0,
-        "space": 1,
-        "unknown": 0,
-        "done": false,
-        "auth": {
-          "plan": 1,
-          "v": 1,
-          "full": true,
-          "amount": 1200
+        "snapshot": {
+          "caseId": "BK-2418",
+          "boxId": "BOX1",
+          "asOf": "2026-12-23T16:00:00+08:00",
+          "manual": {
+            "result": "04",
+            "path": [
+              false,
+              true
+            ],
+            "evidenceIds": [
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]"
+            ]
+          },
+          "proposal": {
+            "version": 1,
+            "operation": "MOVE_BOX",
+            "scope": [
+              "CUSTOMS_CANCEL",
+              "MOVE_BOX"
+            ],
+            "amount": 1200,
+            "currency": "CNY",
+            "payer": "CONSIGNEE",
+            "budget": 1300,
+            "deliveryDate": "2027-01-19",
+            "requiredBy": "2027-01-20",
+            "quote": {
+              "state": "confirmed",
+              "amount": 1200,
+              "currency": "CNY",
+              "evidenceId": "QUOTE-V1"
+            },
+            "space": {
+              "state": "waitlist",
+              "evidenceId": "SPACE-WAITLIST-1"
+            },
+            "permits": {
+              "declaration": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-DECLARED-1"
+              },
+              "inspection": {
+                "state": "verified",
+                "evidenceId": "INSPECTION-CLEARED-1"
+              },
+              "release": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-RELEASED-1"
+              },
+              "yard": {
+                "state": "verified",
+                "evidenceId": "YARD-MOVE-PERMIT-1"
+              }
+            }
+          },
+          "bills": [
+            {
+              "billId": "H1",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 1,
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "amount": 1200,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-19",
+                "status": "full",
+                "agreed": [
+                  "schedule",
+                  "cost",
+                  "scope"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H1-V1",
+                  "text": "H1 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
+                  "at": "2026-12-23T15:00:00+08:00"
+                }
+              }
+            },
+            {
+              "billId": "H2",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 1,
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "amount": 1200,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-19",
+                "status": "full",
+                "agreed": [
+                  "schedule",
+                  "cost",
+                  "scope"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H2-V1",
+                  "text": "H2 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
+                  "at": "2026-12-23T15:00:00+08:00"
+                }
+              }
+            }
+          ],
+          "executions": []
+        },
+        "request": {
+          "key": "REQ-MOVE-001",
+          "type": "execute",
+          "shared": true,
+          "operation": "MOVE_BOX",
+          "scope": [
+            "CUSTOMS_CANCEL",
+            "MOVE_BOX"
+          ],
+          "billIds": [],
+          "submittedAt": "2026-12-23T16:05:00+08:00",
+          "proposalVersion": 1
         }
       },
       "expected": false,
       "actual": false,
-      "blocks": [
+      "reasons": [
         "候补舱位"
       ],
+      "missingEvidence": [
+        "落实舱位凭证"
+      ],
+      "operationId": null,
+      "duplicate": false,
+      "checks": {
+        "manual": "pass",
+        "version": "pass",
+        "quote": "pass",
+        "space": "fail",
+        "permits": {
+          "declaration": "pass",
+          "inspection": "pass",
+          "release": "pass",
+          "yard": "pass"
+        },
+        "authorization": "pass"
+      },
       "pass": true
     },
     {
       "name": "费用待确认",
       "input": {
-        "v": 1,
-        "plan": 1,
-        "fee": 1200,
-        "limit": 1300,
-        "due": 19,
-        "hold": 0,
-        "space": 0,
-        "unknown": 1,
-        "done": false,
-        "auth": {
-          "plan": 1,
-          "v": 1,
-          "full": true,
-          "amount": 1200
+        "snapshot": {
+          "caseId": "BK-2418",
+          "boxId": "BOX1",
+          "asOf": "2026-12-23T16:00:00+08:00",
+          "manual": {
+            "result": "04",
+            "path": [
+              false,
+              true
+            ],
+            "evidenceIds": [
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]"
+            ]
+          },
+          "proposal": {
+            "version": 1,
+            "operation": "MOVE_BOX",
+            "scope": [
+              "CUSTOMS_CANCEL",
+              "MOVE_BOX"
+            ],
+            "amount": null,
+            "currency": "CNY",
+            "payer": "CONSIGNEE",
+            "budget": 1300,
+            "deliveryDate": "2027-01-19",
+            "requiredBy": "2027-01-20",
+            "quote": {
+              "state": "pending",
+              "amount": null,
+              "currency": null,
+              "evidenceId": null
+            },
+            "space": {
+              "state": "confirmed",
+              "evidenceId": "SPACE-B17-V1"
+            },
+            "permits": {
+              "declaration": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-DECLARED-1"
+              },
+              "inspection": {
+                "state": "verified",
+                "evidenceId": "INSPECTION-CLEARED-1"
+              },
+              "release": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-RELEASED-1"
+              },
+              "yard": {
+                "state": "verified",
+                "evidenceId": "YARD-MOVE-PERMIT-1"
+              }
+            }
+          },
+          "bills": [
+            {
+              "billId": "H1",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 1,
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "amount": 1200,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-19",
+                "status": "full",
+                "agreed": [
+                  "schedule",
+                  "cost",
+                  "scope"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H1-V1",
+                  "text": "H1 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
+                  "at": "2026-12-23T15:00:00+08:00"
+                }
+              }
+            },
+            {
+              "billId": "H2",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 1,
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "amount": 1200,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-19",
+                "status": "full",
+                "agreed": [
+                  "schedule",
+                  "cost",
+                  "scope"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H2-V1",
+                  "text": "H2 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
+                  "at": "2026-12-23T15:00:00+08:00"
+                }
+              }
+            }
+          ],
+          "executions": []
+        },
+        "request": {
+          "key": "REQ-MOVE-001",
+          "type": "execute",
+          "shared": true,
+          "operation": "MOVE_BOX",
+          "scope": [
+            "CUSTOMS_CANCEL",
+            "MOVE_BOX"
+          ],
+          "billIds": [],
+          "submittedAt": "2026-12-23T16:05:00+08:00",
+          "proposalVersion": 1
         }
       },
       "expected": false,
       "actual": false,
-      "blocks": [
-        "费用待核"
+      "reasons": [
+        "费用待确认",
+        "报价币种待确认"
       ],
+      "missingEvidence": [
+        "当前报价金额",
+        "当前报价凭证",
+        "当前报价币种"
+      ],
+      "operationId": null,
+      "duplicate": false,
+      "checks": {
+        "manual": "pass",
+        "version": "pass",
+        "quote": "fail",
+        "space": "pass",
+        "permits": {
+          "declaration": "pass",
+          "inspection": "pass",
+          "release": "pass",
+          "yard": "pass"
+        },
+        "authorization": "pass"
+      },
       "pass": true
     },
     {
       "name": "超预算",
       "input": {
-        "v": 1,
-        "plan": 1,
-        "fee": 1200,
-        "limit": 1100,
-        "due": 19,
-        "hold": 0,
-        "space": 0,
-        "unknown": 0,
-        "done": false,
-        "auth": {
-          "plan": 1,
-          "v": 1,
-          "full": true,
-          "amount": 1200
+        "snapshot": {
+          "caseId": "BK-2418",
+          "boxId": "BOX1",
+          "asOf": "2026-12-23T16:00:00+08:00",
+          "manual": {
+            "result": "04",
+            "path": [
+              false,
+              true
+            ],
+            "evidenceIds": [
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]"
+            ]
+          },
+          "proposal": {
+            "version": 1,
+            "operation": "MOVE_BOX",
+            "scope": [
+              "CUSTOMS_CANCEL",
+              "MOVE_BOX"
+            ],
+            "amount": 1200,
+            "currency": "CNY",
+            "payer": "CONSIGNEE",
+            "budget": 1100,
+            "deliveryDate": "2027-01-19",
+            "requiredBy": "2027-01-20",
+            "quote": {
+              "state": "confirmed",
+              "amount": 1200,
+              "currency": "CNY",
+              "evidenceId": "QUOTE-V1"
+            },
+            "space": {
+              "state": "confirmed",
+              "evidenceId": "SPACE-B17-V1"
+            },
+            "permits": {
+              "declaration": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-DECLARED-1"
+              },
+              "inspection": {
+                "state": "verified",
+                "evidenceId": "INSPECTION-CLEARED-1"
+              },
+              "release": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-RELEASED-1"
+              },
+              "yard": {
+                "state": "verified",
+                "evidenceId": "YARD-MOVE-PERMIT-1"
+              }
+            }
+          },
+          "bills": [
+            {
+              "billId": "H1",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 1,
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "amount": 1200,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-19",
+                "status": "full",
+                "agreed": [
+                  "schedule",
+                  "cost",
+                  "scope"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H1-V1",
+                  "text": "H1 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
+                  "at": "2026-12-23T15:00:00+08:00"
+                }
+              }
+            },
+            {
+              "billId": "H2",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 1,
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "amount": 1200,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-19",
+                "status": "full",
+                "agreed": [
+                  "schedule",
+                  "cost",
+                  "scope"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H2-V1",
+                  "text": "H2 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
+                  "at": "2026-12-23T15:00:00+08:00"
+                }
+              }
+            }
+          ],
+          "executions": []
+        },
+        "request": {
+          "key": "REQ-MOVE-001",
+          "type": "execute",
+          "shared": true,
+          "operation": "MOVE_BOX",
+          "scope": [
+            "CUSTOMS_CANCEL",
+            "MOVE_BOX"
+          ],
+          "billIds": [],
+          "submittedAt": "2026-12-23T16:05:00+08:00",
+          "proposalVersion": 1
         }
       },
       "expected": false,
       "actual": false,
-      "blocks": [
+      "reasons": [
         "超预算 ¥100"
       ],
+      "missingEvidence": [
+        "客户预算调整确认"
+      ],
+      "operationId": null,
+      "duplicate": false,
+      "checks": {
+        "manual": "pass",
+        "version": "pass",
+        "quote": "fail",
+        "space": "pass",
+        "permits": {
+          "declaration": "pass",
+          "inspection": "pass",
+          "release": "pass",
+          "yard": "pass"
+        },
+        "authorization": "pass"
+      },
       "pass": true
     },
     {
       "name": "完整授权，金额一致",
       "input": {
-        "v": 1,
-        "plan": 1,
-        "fee": 1200,
-        "limit": 1300,
-        "due": 19,
-        "hold": 0,
-        "space": 0,
-        "unknown": 0,
-        "done": false,
-        "auth": {
-          "plan": 1,
-          "v": 1,
-          "full": true,
-          "amount": 1200
+        "snapshot": {
+          "caseId": "BK-2418",
+          "boxId": "BOX1",
+          "asOf": "2026-12-23T16:00:00+08:00",
+          "manual": {
+            "result": "04",
+            "path": [
+              false,
+              true
+            ],
+            "evidenceIds": [
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]"
+            ]
+          },
+          "proposal": {
+            "version": 1,
+            "operation": "MOVE_BOX",
+            "scope": [
+              "CUSTOMS_CANCEL",
+              "MOVE_BOX"
+            ],
+            "amount": 1200,
+            "currency": "CNY",
+            "payer": "CONSIGNEE",
+            "budget": 1300,
+            "deliveryDate": "2027-01-19",
+            "requiredBy": "2027-01-20",
+            "quote": {
+              "state": "confirmed",
+              "amount": 1200,
+              "currency": "CNY",
+              "evidenceId": "QUOTE-V1"
+            },
+            "space": {
+              "state": "confirmed",
+              "evidenceId": "SPACE-B17-V1"
+            },
+            "permits": {
+              "declaration": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-DECLARED-1"
+              },
+              "inspection": {
+                "state": "verified",
+                "evidenceId": "INSPECTION-CLEARED-1"
+              },
+              "release": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-RELEASED-1"
+              },
+              "yard": {
+                "state": "verified",
+                "evidenceId": "YARD-MOVE-PERMIT-1"
+              }
+            }
+          },
+          "bills": [
+            {
+              "billId": "H1",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 1,
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "amount": 1200,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-19",
+                "status": "full",
+                "agreed": [
+                  "schedule",
+                  "cost",
+                  "scope"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H1-V1",
+                  "text": "H1 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
+                  "at": "2026-12-23T15:00:00+08:00"
+                }
+              }
+            },
+            {
+              "billId": "H2",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 1,
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "amount": 1200,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-19",
+                "status": "full",
+                "agreed": [
+                  "schedule",
+                  "cost",
+                  "scope"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H2-V1",
+                  "text": "H2 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
+                  "at": "2026-12-23T15:00:00+08:00"
+                }
+              }
+            }
+          ],
+          "executions": []
+        },
+        "request": {
+          "key": "REQ-MOVE-001",
+          "type": "execute",
+          "shared": true,
+          "operation": "MOVE_BOX",
+          "scope": [
+            "CUSTOMS_CANCEL",
+            "MOVE_BOX"
+          ],
+          "billIds": [],
+          "submittedAt": "2026-12-23T16:05:00+08:00",
+          "proposalVersion": 1
         }
       },
       "expected": true,
       "actual": true,
-      "blocks": [],
+      "reasons": [],
+      "missingEvidence": [],
+      "operationId": null,
+      "duplicate": false,
+      "checks": {
+        "manual": "pass",
+        "version": "pass",
+        "quote": "pass",
+        "space": "pass",
+        "permits": {
+          "declaration": "pass",
+          "inspection": "pass",
+          "release": "pass",
+          "yard": "pass"
+        },
+        "authorization": "pass"
+      },
       "pass": true
     },
     {
       "name": "改价后重新授权",
       "input": {
-        "v": 2,
-        "plan": 1,
-        "fee": 1250,
-        "limit": 1300,
-        "due": 19,
-        "hold": 0,
-        "space": 0,
-        "unknown": 0,
-        "done": false,
-        "auth": {
-          "plan": 1,
-          "v": 2,
-          "full": true,
-          "amount": 1250
+        "snapshot": {
+          "caseId": "BK-2418",
+          "boxId": "BOX1",
+          "asOf": "2026-12-23T16:00:00+08:00",
+          "manual": {
+            "result": "04",
+            "path": [
+              false,
+              true
+            ],
+            "evidenceIds": [
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]"
+            ]
+          },
+          "proposal": {
+            "version": 2,
+            "operation": "MOVE_BOX",
+            "scope": [
+              "CUSTOMS_CANCEL",
+              "MOVE_BOX"
+            ],
+            "amount": 1250,
+            "currency": "CNY",
+            "payer": "CONSIGNEE",
+            "budget": 1300,
+            "deliveryDate": "2027-01-19",
+            "requiredBy": "2027-01-20",
+            "quote": {
+              "state": "confirmed",
+              "amount": 1250,
+              "currency": "CNY",
+              "evidenceId": "QUOTE-V2"
+            },
+            "space": {
+              "state": "confirmed",
+              "evidenceId": "SPACE-B17-V1"
+            },
+            "permits": {
+              "declaration": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-DECLARED-1"
+              },
+              "inspection": {
+                "state": "verified",
+                "evidenceId": "INSPECTION-CLEARED-1"
+              },
+              "release": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-RELEASED-1"
+              },
+              "yard": {
+                "state": "verified",
+                "evidenceId": "YARD-MOVE-PERMIT-1"
+              }
+            }
+          },
+          "bills": [
+            {
+              "billId": "H1",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 2,
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "amount": 1250,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-19",
+                "status": "full",
+                "agreed": [
+                  "schedule",
+                  "cost",
+                  "scope"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H1-V2",
+                  "text": "H1 客户同意当前版本费用、范围和承担方",
+                  "at": "2026-12-23T16:10:00+08:00"
+                }
+              }
+            },
+            {
+              "billId": "H2",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 2,
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "amount": 1250,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-19",
+                "status": "full",
+                "agreed": [
+                  "schedule",
+                  "cost",
+                  "scope"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H2-V2",
+                  "text": "H2 客户同意当前版本费用、范围和承担方",
+                  "at": "2026-12-23T16:10:00+08:00"
+                }
+              }
+            }
+          ],
+          "executions": []
+        },
+        "request": {
+          "key": "REQ-MOVE-001",
+          "type": "execute",
+          "shared": true,
+          "operation": "MOVE_BOX",
+          "scope": [
+            "CUSTOMS_CANCEL",
+            "MOVE_BOX"
+          ],
+          "billIds": [],
+          "submittedAt": "2026-12-23T16:05:00+08:00",
+          "proposalVersion": 2
         }
       },
       "expected": true,
       "actual": true,
-      "blocks": [],
+      "reasons": [],
+      "missingEvidence": [],
+      "operationId": null,
+      "duplicate": false,
+      "checks": {
+        "manual": "pass",
+        "version": "pass",
+        "quote": "pass",
+        "space": "pass",
+        "permits": {
+          "declaration": "pass",
+          "inspection": "pass",
+          "release": "pass",
+          "yard": "pass"
+        },
+        "authorization": "pass"
+      },
       "pass": true
     },
     {
       "name": "放宽交期，授权留场",
       "input": {
-        "v": 1,
-        "plan": 0,
-        "fee": 1200,
-        "limit": 1300,
-        "due": 21,
-        "hold": 0,
-        "space": 0,
-        "unknown": 0,
-        "done": false,
-        "auth": {
-          "plan": 0,
-          "v": 1,
-          "full": true,
-          "amount": 350
+        "snapshot": {
+          "caseId": "BK-2418",
+          "boxId": "BOX1",
+          "asOf": "2026-12-23T16:00:00+08:00",
+          "manual": {
+            "result": "04",
+            "path": [
+              false,
+              true
+            ],
+            "evidenceIds": [
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]"
+            ]
+          },
+          "proposal": {
+            "version": 2,
+            "operation": "KEEP_IN_YARD",
+            "scope": [
+              "STAY_IN_YARD"
+            ],
+            "amount": 350,
+            "currency": "CNY",
+            "payer": "CONSIGNEE",
+            "budget": 1300,
+            "deliveryDate": "2027-01-21",
+            "requiredBy": "2027-01-21",
+            "quote": {
+              "state": "confirmed",
+              "amount": 350,
+              "currency": "CNY",
+              "evidenceId": "QUOTE-V2"
+            },
+            "space": {
+              "state": "confirmed",
+              "evidenceId": "SPACE-B17-V1"
+            },
+            "permits": {
+              "declaration": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-DECLARED-1"
+              },
+              "inspection": {
+                "state": "verified",
+                "evidenceId": "INSPECTION-CLEARED-1"
+              },
+              "release": {
+                "state": "verified",
+                "evidenceId": "CUSTOMS-RELEASED-1"
+              },
+              "yard": {
+                "state": "verified",
+                "evidenceId": "YARD-MOVE-PERMIT-1"
+              }
+            }
+          },
+          "bills": [
+            {
+              "billId": "H1",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 2,
+                "operation": "KEEP_IN_YARD",
+                "scope": [
+                  "STAY_IN_YARD"
+                ],
+                "amount": 350,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-21",
+                "status": "full",
+                "agreed": [
+                  "schedule",
+                  "cost",
+                  "scope"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H1-V2",
+                  "text": "H1 客户同意当前版本费用、范围和承担方",
+                  "at": "2026-12-23T16:10:00+08:00"
+                }
+              }
+            },
+            {
+              "billId": "H2",
+              "affected": true,
+              "authorization": {
+                "proposalVersion": 2,
+                "operation": "KEEP_IN_YARD",
+                "scope": [
+                  "STAY_IN_YARD"
+                ],
+                "amount": 350,
+                "currency": "CNY",
+                "payer": "CONSIGNEE",
+                "deliveryDate": "2027-01-21",
+                "status": "full",
+                "agreed": [
+                  "schedule",
+                  "cost",
+                  "scope"
+                ],
+                "source": {
+                  "evidenceId": "REPLY-H2-V2",
+                  "text": "H2 客户同意当前版本费用、范围和承担方",
+                  "at": "2026-12-23T16:10:00+08:00"
+                }
+              }
+            }
+          ],
+          "executions": []
+        },
+        "request": {
+          "key": "REQ-MOVE-001",
+          "type": "execute",
+          "shared": true,
+          "operation": "KEEP_IN_YARD",
+          "scope": [
+            "STAY_IN_YARD"
+          ],
+          "billIds": [],
+          "submittedAt": "2026-12-23T16:05:00+08:00",
+          "proposalVersion": 2
         }
       },
       "expected": true,
       "actual": true,
-      "blocks": [],
+      "reasons": [],
+      "missingEvidence": [],
+      "operationId": null,
+      "duplicate": false,
+      "checks": {
+        "manual": "pass",
+        "version": "pass",
+        "quote": "pass",
+        "space": "pass",
+        "permits": {
+          "declaration": "pass",
+          "inspection": "pass",
+          "release": "pass",
+          "yard": "pass"
+        },
+        "authorization": "pass"
+      },
       "pass": true
     }
   ]

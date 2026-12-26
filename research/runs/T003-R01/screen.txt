@@ -1,0 +1,1 @@
+Screen logic OK, simulated DOM
