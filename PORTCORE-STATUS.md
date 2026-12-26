@@ -37,7 +37,7 @@
 - TASK-001/002 有历史 lock violation warnings；不要抹除历史，只记录并在最终报告说明。
 
 ## 当前运行
-- Cron：`ccc4da3ee01f`，schedule `*/20 * * * *`，永久周期，deliver `origin`；2026-12-26 16:13:56 因父会话协调临时 paused，16:15 恢复。已有三个 Devin 写者（TASK-003 收尾、TASK-004 修复、TASK-005 Keeper）均未中断；Cron 只做巡检，不得重复派发占用工作树。
+- Cron：`ccc4da3ee01f`，schedule `*/20 * * * *`，永久周期，deliver `origin`；2026-12-26 16:13:56 因父会话协调临时 paused，16:16 恢复。当前三个隔离 Devin：TASK-003 Keeper R4、TASK-004 R2 修复、TASK-005 Keeper R1；各工作树同一时刻只有一个写者，Cron 只做巡检，不得重复派发。
 - Keeper baseline：已完成，session `proc_1a57314ac4ec`，exit 0。
 - 实时机器状态：`/home/haa/.hermes/profiles/worker/cache/scratch/portcore-supervisor-state.json`。
 - TASK-003 第三轮修复 `8ae307b` 已通过 Hermes 独立复跑：82/82、构建、124 条规则、固定门、浏览器导出、screen、review、artifact 哈希、原探针 7/7、逻辑探针 6/6 全通过；R01/R02 保留，工作树干净。
@@ -49,6 +49,8 @@
 - Keeper R3（CHK-008）已结束：`drift_detected`。FND-010/011 已关闭；FND-006 残余来源匹配过宽被列为 blocking FND-012（`shipper` 被误认船公司并可解锁执行）；另新增 minor FND-013（重审期间安全 `QUOTE_INQUIRY` prepare 被误拦）。Hermes 已亲自复跑 Keeper 11 例探针：9/11，两项失败与报告一致；不允许 TASK-003 合并或关闭。
 - TASK-003 R4 首轮已于 15:51:52 因 ACP internal error 中断，真实 CLI/ACP 均已退出，日志 exit 143；未提交的 WIP 为 CHK-008 `.skeinn/state.json` checkpoint 与 86 行 `test/execution.test.mjs` 回归测试，`src/core.ts` 未改。物理备份 `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-r4-backup-20261226T155700/` 与原文件 SHA-256 四项逐一一致；原 Keeper 探针复跑仍 9/11。
 - TASK-003 R4 收尾波已重新派发：会话 `proc_41897e5b6a1a`，wrapper 2790259、CLI 2790270、ACP 2790338，brief `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-finish-r4-brief.md`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task003-finish-r4-20261226.log`。已核实真实 cwd、`model_input=swe-2-1-high resolved_model=SWE-2.1`、ACP session `strong-slope` 及 `todo_write`；只修 FND-012/013、保留 WIP 并完成验证提交，不合并、不关闭。
+- 16:25 现场：R4 收尾波已正常退出（exit 0），提交 `29ce7a1`（16:16:52），工作树干净。Hermes 独立复验通过：npm test 119/119、execution 88/88、build/policy/gates/view(1440/1024/390)/screen/review/skeinn check 全 exit 0；原 Keeper R3 探针 11/11、R05 14/14、R04 replay 12/12、R04 independent 8/8、R03 logic 6/6；43/43 manifest 哈希匹配；桌面与手机截图未见明显遮挡或溢出。红绿探针证明 R3 基线 `shipper` 可放行、安全 prepare 被拒，R4 则拒绝 shipper 且恢复安全 prepare，同时 execute 仍阻塞。证据 `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-t003-r4-parent-1620/`。Hermes 探针初版曾因 spread 顺序误红，修正后 exit 0，未改产品代码。
+- TASK-003 全新 Keeper R4 已启动：会话 `proc_99cc748f8669`，wrapper 2825209、CLI 2825220、ACP 2825306，ACP session `shade-ironclad`；brief `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-keeper-r4-brief.md`，prompt `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-keeper-r4-prompt.txt`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task003-keeper-r4-20261226.log`，目标结果 `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-keeper-r4-result.json`。已核实真实 cwd、`model_input=swe-2-1-high resolved_model=SWE-2.1` 和工具调用；只写 scratch 与 Skeinn checkpoint，不改产品、不合并、不关闭。
 - 下一步：R4 收尾交付后 Hermes 独立复跑原 11 例探针及全套门禁；再派全新 Keeper。clean 后才合入 main、关闭 TASK-003。
 - 用户已明确允许不影响后续进度的隔离并行：TASK-004 worktree `/home/haa/sites/portcore-task004`，分支 `feat/task-004-agent-tools`，已以 merge 方式基于 TASK-003 `654a7d2`，基线提交 `7d42735`；与 TASK-003 文件隔离。TASK-004 只实现，不合 main、不关闭依赖。
 - TASK-004 已交付：实现 `9a2847c`、证据 `34988db`，工作树干净。Hermes 独立复跑：agent 15/15、npm test 129/129、build/policy/gates/view/screen/review 全 exit 0，真实 HTTP probe 10/10 场景符合预期，40/40 manifest 哈希匹配；另起真实本地服务验证 GET / 200、无密钥 `/api/assist` 200 安全降级（claims 0、draft null、executionAllowed=false）。真实模型首请求被 `OPENAI_HTTP_402` 拒绝，16 次评测未执行、未伪造，仍为 blocked。
