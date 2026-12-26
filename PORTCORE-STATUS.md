@@ -40,10 +40,10 @@
 - Cron：`ccc4da3ee01f`，schedule `*/20 * * * *`，永久周期，deliver `origin`。
 - Keeper baseline：已完成，session `proc_1a57314ac4ec`，exit 0。
 - 实时机器状态：`/home/haa/.hermes/profiles/worker/cache/scratch/portcore-supervisor-state.json`。
-- 下一步：Hermes 独立复跑通过后，在 TASK-003 worktree 派实现 Devin。
+- 下一步：TASK-003 实现已派发，session `proc_c55acabb2a84`，PID `2428847`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task003-20261226.log`；禁止重复派发或改动该工作树。
 
 ## 下一步
-1. Keeper baseline 已完成且 Hermes 独立复跑全部 exit 0；下一步在 TASK-003 worktree 派实现 Devin。
+1. Keeper baseline 已完成且 Hermes 独立复跑全部 exit 0；TASK-003 实现正在运行。
 2. 若 TASK-003 实现遇到阻塞，保留 WIP、记录证据并续派，不伪造完成。
 3. TASK-003 交付后由 Hermes 独立复跑测试（含浏览器导出路径），并派全新 Keeper checkpoint。通过后才合并到 main、关闭 TASK-003。
 4. 按同样流程推进 TASK-004 → TASK-005 → TASK-006；每阶段更新本文件。
