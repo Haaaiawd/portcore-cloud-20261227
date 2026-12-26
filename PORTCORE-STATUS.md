@@ -50,18 +50,22 @@
 - 下一步：Keeper 裁定 FND-006/010/011 与 legacy 探针构造冲突；clean 后才合入 main、关闭 TASK-003。
 - 用户已明确允许不影响后续进度的隔离并行：TASK-004 worktree `/home/haa/sites/portcore-task004`，分支 `feat/task-004-agent-tools`，已以 merge 方式基于 TASK-003 `654a7d2`，基线提交 `7d42735`；与 TASK-003 文件隔离。TASK-004 只实现，不合 main、不关闭依赖。
 - TASK-004 已派实现：brief `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task004-brief.md`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task004-agent-20261226.log`；会话 `proc_248128400fcc`，wrapper 2668547、CLI 2668562、ACP 2668629；只实现一个服务端智能体、三工具、假适配器与真实模型 runner，不合 main、不关闭任务。
+- TASK-005 worktree：`/home/haa/sites/portcore-task005`，分支 `feat/task-005-case-flow`，基线 `a13059f`（main + TASK-003 `654a7d2` merge），基线 `npm test` 114/114 exit 0，工作树干净。brief `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task005-brief.md`，只做双入口回放、接驳异常与签收结案；不改 TASK-003/004 工作树、不提前关闭依赖、不合 main。
+- TASK-005 已派实现：会话 `proc_22daac7b18d9`，wrapper 2680453，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task005-flow-20261226.log`；只实现双入口回放、接驳异常与签收结案，不合 main、不关闭任务。
 
 ## 并行波次
-- TASK-003 Keeper R3 与 TASK-004 实现位于不同 worktree，可同时运行。
+- TASK-003 Keeper R3、TASK-004 实现、TASK-005 页面串联位于三个不同 worktree，可同时运行。
 - 合并顺序仍是 TASK-003 → TASK-004 → TASK-005 → TASK-006；并行只提前实现，不跳过依赖验收。
-- 共享 `.skeinn/` 写入串行：TASK-004 实施期间不改 `.skeinn/`，待 TASK-003 Keeper 结束后由 Hermes 统一处理账本。
+- 共享 `.skeinn/` 写入串行：TASK-004/005 实施期间不改 `.skeinn/`，待 TASK-003 Keeper 结束后由 Hermes 统一处理账本。
+- Hermes 已于 14:35 补验 TASK-003 R05 浏览器路径：1440/1024/390 exit 0，导出 4 条回执与 2 条人工记录、最终 04；61 个 manifest artifact 哈希全匹配；桌面与手机截图目视无明显遮挡或溢出。
 
 ## 下一步
 1. TASK-003 当前在全新 Keeper R3 复审波次；不得重复派发或修改该工作树。
 2. Keeper 结束后核对 FND-006/010/011 闭合证据与 legacy 探针构造冲突的裁定。
-3. 若 Keeper clean：合入 main、用 `skeinn task close TASK-003` 关闭，并立即在新 worktree 派 TASK-004；非 clean 则按 findings 续派修复。
-4. 按同样流程推进 TASK-004 → TASK-005 → TASK-006；每阶段更新本文件。
-5. 最终全量验收、整理交付说明、暂停 Cron 并通知用户。
+3. 若 Keeper clean：合入 main、用 `skeinn task close TASK-003` 关闭；随后按 TASK-004 → TASK-005 顺序验收、合并和关闭。非 clean 则按 findings 续派修复。
+4. TASK-004/005 只提前实现，未通过 Hermes 独立复验和 Keeper 前不得合并或关闭。
+5. TASK-006 仅在真实模型证据、12 例业务记录和人工计时条件具备后推进；缺测如实留空。
+6. 最终全量验收、整理交付说明、暂停 Cron 并通知用户。
 
 ## 硬边界
 - 只做本地脱敏模拟，不访问真实账号、生产服务或凭证。
