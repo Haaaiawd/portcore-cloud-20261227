@@ -1,0 +1,71 @@
+{
+  "runId": "T003-R01",
+  "task": "TASK-003 04 方案与授权复核",
+  "createdAt": "2026-12-26T11:52:00+08:00",
+  "branch": "feat/task-003-execution-review",
+  "scope": "本地脱敏模拟；执行复核纯函数、固定输入门和浏览器导出链路；不含真实账号、生产服务、真实模型或人工计时实验。",
+  "commands": {
+    "npm-test": {
+      "exit": 0,
+      "output": "npm-test.txt"
+    },
+    "npm-build": {
+      "exit": 0,
+      "output": "npm-build.txt"
+    },
+    "policy": {
+      "exit": 0,
+      "output": "policy.txt"
+    },
+    "gates": {
+      "exit": 0,
+      "output": "gates.txt"
+    },
+    "view": {
+      "exit": 0,
+      "output": "view.txt"
+    },
+    "screen": {
+      "exit": 0,
+      "output": "screen.txt"
+    },
+    "view-export": {
+      "exit": 0,
+      "output": "view-export.txt"
+    }
+  },
+  "artifacts": {
+    "artifacts/browser-export.json": {
+      "sha256": "6fa79a50e8ff405f3d0364e0bed8eadbe186c58b857128987d501fd3667f7b72",
+      "bytes": 4165
+    },
+    "artifacts/case-hash-after.txt": {
+      "sha256": "04bf1d4abd6c8f54b32f72548e8aca22398785304e32385825dd0fd154f1031f",
+      "bytes": 81
+    },
+    "artifacts/case-hash-before.txt": {
+      "sha256": "04bf1d4abd6c8f54b32f72548e8aca22398785304e32385825dd0fd154f1031f",
+      "bytes": 81
+    },
+    "artifacts/view-1440.png": {
+      "sha256": "96a6fee52768d447728b7390800aa1e0a1d658314c0344816b5baea6567558df",
+      "bytes": 176875
+    },
+    "artifacts/view-390.png": {
+      "sha256": "a6fe927260621e184410befda817f64cea71c5527c5b2c409fbe016cb71813d7",
+      "bytes": 135221
+    },
+    "execution-cases.json": {
+      "sha256": "baeb418b75469f613506f8404ba71cc0ec39da3a0d794b3a5d71ce8c3a796acf",
+      "bytes": 53354
+    },
+    "expected-actual.csv": {
+      "sha256": "c94d0ffe13d891ba0f1ecc7a01e832e6db1c1220f2e25b2594af98651acf20f9",
+      "bytes": 1432
+    },
+    "red-test.txt": {
+      "sha256": "813465bf4f687b14c487e22b0c6448c3e71e51856618c88bd5db13257359bc7e",
+      "bytes": 839
+    }
+  }
+}

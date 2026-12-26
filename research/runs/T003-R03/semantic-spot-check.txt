@@ -1,0 +1,5 @@
+order-independent true
+future-auth false H1 客户授权时间晚于快照时间，未来回复不能授权过去快照 H1 不晚于快照时间的当前方案版本授权原文
+future-manual false 人工确认时间晚于快照时间，未来人工分流不能追溯使用 不晚于快照时间的 H01–H03 人工确认
+future-record-error BAD_INPUT: execution event 时间晚于快照时间，不能记录未来回执
+future-read false false null 办理历史包含晚于快照时间的未来事件，不能追溯使用 不晚于快照时间的办理历史

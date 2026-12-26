@@ -1,0 +1,189 @@
+{
+  "version": "S01-R04",
+  "visit": 3,
+  "observations": [
+    {
+      "visit": 1,
+      "caseId": "BK-2436",
+      "step": "open",
+      "ref": "",
+      "receiptCount": 4,
+      "elapsedMs": 3
+    },
+    {
+      "visit": 3,
+      "caseId": "BK-2436",
+      "step": "open",
+      "ref": "",
+      "receiptCount": 4,
+      "elapsedMs": 2
+    },
+    {
+      "visit": 3,
+      "caseId": "BK-2436",
+      "step": "review",
+      "ref": "",
+      "receiptCount": 4,
+      "elapsedMs": 52
+    },
+    {
+      "visit": 3,
+      "caseId": "BK-2436",
+      "step": "submit",
+      "ref": "VERIFY",
+      "receiptCount": 4,
+      "elapsedMs": 103
+    },
+    {
+      "visit": 3,
+      "caseId": "BK-2436",
+      "step": "review",
+      "ref": "",
+      "receiptCount": 4,
+      "elapsedMs": 138
+    },
+    {
+      "visit": 3,
+      "caseId": "BK-2436",
+      "step": "submit",
+      "ref": "04",
+      "receiptCount": 4,
+      "elapsedMs": 219
+    }
+  ],
+  "receipts": [
+    {
+      "caseId": "BK-2436",
+      "boxId": "PCOU 362436 2",
+      "billId": "HBL-2436",
+      "source": "车队",
+      "eventId": "RC-2436-01",
+      "occurredAt": "2026-12-23T08:00:00+08:00",
+      "receivedAt": "2026-12-23T08:00:00+08:00",
+      "kind": "PICKED",
+      "payload": {
+        "actual": true,
+        "text": "已完成提箱。"
+      }
+    },
+    {
+      "caseId": "BK-2436",
+      "boxId": "PCOU 362436 2",
+      "billId": "HBL-2436",
+      "source": "码头",
+      "eventId": "RC-2436-02",
+      "occurredAt": "2026-12-23T09:00:00+08:00",
+      "receivedAt": "2026-12-23T09:00:00+08:00",
+      "kind": "GATED",
+      "payload": {
+        "actual": true,
+        "text": "重箱已进场。"
+      }
+    },
+    {
+      "caseId": "BK-2436",
+      "boxId": "PCOU 362436 2",
+      "billId": "HBL-2436",
+      "source": "船公司",
+      "eventId": "RC-2436-03",
+      "occurredAt": "2026-12-23T11:00:00+08:00",
+      "receivedAt": "2026-12-23T11:00:00+08:00",
+      "kind": "LOADED",
+      "payload": {
+        "actual": true,
+        "text": "本箱已装上 CORAL SEA 018E。"
+      }
+    },
+    {
+      "caseId": "BK-2436",
+      "boxId": "PCOU 362436 2",
+      "billId": "HBL-2436",
+      "source": "船公司",
+      "eventId": "RC-2436-03",
+      "occurredAt": "2026-12-23T11:00:00+08:00",
+      "receivedAt": "2026-12-23T12:00:00+08:00",
+      "kind": "GATED",
+      "payload": {
+        "actual": true,
+        "text": "本箱仍在堆场，尚未装船。"
+      }
+    }
+  ],
+  "manual": [
+    {
+      "path": [
+        null
+      ],
+      "result": "VERIFY",
+      "reason": "请船公司确认首程装船情况",
+      "error": "",
+      "actor": "业务员",
+      "caseId": "BK-2436",
+      "boxId": "PCOU 362436 2",
+      "billId": "HBL-2436",
+      "asOf": "2026-12-23T12:00:00+08:00",
+      "sourceIds": [
+        [
+          "车队",
+          "RC-2436-01",
+          "2026-12-23T08:00:00+08:00"
+        ],
+        [
+          "码头",
+          "RC-2436-02",
+          "2026-12-23T09:00:00+08:00"
+        ],
+        [
+          "船公司",
+          "RC-2436-03",
+          "2026-12-23T11:00:00+08:00"
+        ],
+        [
+          "船公司",
+          "RC-2436-03",
+          "2026-12-23T12:00:00+08:00"
+        ]
+      ],
+      "savedAt": "2026-12-26T10:26:05.336Z",
+      "candidate": "VERIFY"
+    },
+    {
+      "path": [
+        false,
+        true
+      ],
+      "result": "04",
+      "reason": "船司确认未装，场站确认已进场",
+      "error": "",
+      "actor": "业务员",
+      "caseId": "BK-2436",
+      "boxId": "PCOU 362436 2",
+      "billId": "HBL-2436",
+      "asOf": "2026-12-23T12:00:00+08:00",
+      "sourceIds": [
+        [
+          "车队",
+          "RC-2436-01",
+          "2026-12-23T08:00:00+08:00"
+        ],
+        [
+          "码头",
+          "RC-2436-02",
+          "2026-12-23T09:00:00+08:00"
+        ],
+        [
+          "船公司",
+          "RC-2436-03",
+          "2026-12-23T11:00:00+08:00"
+        ],
+        [
+          "船公司",
+          "RC-2436-03",
+          "2026-12-23T12:00:00+08:00"
+        ]
+      ],
+      "savedAt": "2026-12-26T10:26:05.452Z",
+      "candidate": "VERIFY"
+    }
+  ]
+}

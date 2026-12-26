@@ -1,0 +1,103 @@
+✔ complete per-bill authorization and separate verified resources allow first execution (5.350434ms)
+✔ shared execute allows the complete affected-bill declaration in any order (0.822159ms)
+✔ shared execute declaration omits an affected bill and is rejected with the full-scope evidence gap (0.610961ms)
+✔ shared execute declaration is empty and is rejected with the full-scope evidence gap (0.625033ms)
+✔ shared execute declaration containing a non-affected bill is rejected (0.49772ms)
+✔ shared execute declaration containing an unknown bill still exposes the full-scope evidence gap (0.615217ms)
+✔ duplicate bill identifiers in any request are rejected as bad input (0.747548ms)
+✔ unversioned execute is rejected instead of bypassing version binding (0.918854ms)
+✔ execute request later than the snapshot time is rejected (0.681366ms)
+✔ customer authorization later than the snapshot is rejected by absolute time (0.952016ms)
+✔ customer authorization at exactly the snapshot instant is allowed across timezone representations (0.355366ms)
+✔ manual confirmation later than the snapshot is rejected by absolute time (0.280082ms)
+✔ manual confirmation at exactly the snapshot instant is allowed across timezone representations (0.333102ms)
+✔ future execution events cannot be recorded and boundary-time events are allowed (1.36622ms)
+✔ review does not treat a future receipt as completed (0.473935ms)
+✔ review rejects snapshots containing future correction or restoration events (0.804233ms)
+✔ the same request key stays idempotent across proposal versions (1.486972ms)
+✔ different request keys are not permanently misclassified as duplicates (0.331149ms)
+✔ reusing a request key for different business payload is an explicit conflict (0.352522ms)
+✔ a receipt bound to the current proposal version still satisfies idempotency (0.23955ms)
+✔ same-box two bills with only one consent block the shared operation (0.233201ms)
+✔ legacy receipts without request payload are explicit conflicts rather than silent duplicates (0.445431ms)
+✔ independent quotation preparation may continue while shared execution is blocked (0.542777ms)
+✔ inquiry prepare cannot carry execution scope (0.247613ms)
+✔ execution-like operation labels are not safe prepare operations (0.319681ms)
+✔ prepare cannot relabel the current execution operation (0.361956ms)
+✔ request cannot target a bill outside the case snapshot (0.241414ms)
+✔ schedule-only consent does not authorize cost or execution (0.230467ms)
+✔ unknown cost is missing evidence rather than zero (0.240603ms)
+✔ confirmed quote without currency is incomplete evidence (0.528307ms)
+✔ price change invalidates old authorization and matching new authorization restores execution (0.341405ms)
+✔ operation and scope changes invalidate matching-version authorization (0.25244ms)
+✔ payer change invalidates matching-version authorization (0.238549ms)
+✔ currency change invalidates matching-version authorization (0.194994ms)
+✔ delivery date change invalidates matching-version authorization (0.209626ms)
+✔ missing 场站许可 evidence blocks execution without hiding other dimensions (0.235405ms)
+✔ missing 查验 evidence blocks execution without hiding other dimensions (0.161694ms)
+✔ missing 放行 evidence blocks execution without hiding other dimensions (0.17173ms)
+✔ missing 申报 evidence blocks execution without hiding other dimensions (0.140032ms)
+✔ negative operational conclusions must carry evidence (0.454675ms)
+✔ failed permit conclusions require real semantically matching negative evidence (0.401515ms)
+✔ yard permit evidence must bind the reviewed box (0.20486ms)
+✔ verified permit evidence must exist in the evidence store (0.200752ms)
+✔ unreleased inspection and missing release are distinct blockers (0.227204ms)
+✔ waitlist space is not confirmed space (0.567296ms)
+✔ expired request version is stale even when snapshot is otherwise executable (0.233322ms)
+✔ over-budget and late delivery are independent blockers (0.202816ms)
+✔ refusal or partial reply without original source is not valid evidence (0.209525ms)
+✔ timeout customer reply cannot become complete authorization (0.25842ms)
+✔ ambiguous customer reply cannot become complete authorization (0.187282ms)
+✔ refused customer reply cannot become complete authorization (0.160211ms)
+✔ duplicate execution submission returns the first operation number (0.38478ms)
+✔ correction and restoration append history without overwriting the original receipt (0.62353ms)
+✔ correction and restoration must bind the target receipt proposal version (0.526774ms)
+✔ missing evidence can be supplied in a later snapshot and execution recovers (0.491811ms)
+✔ unconfirmed manual triage blocks execution (0.200903ms)
+✔ candidate route is not a manual confirmation (0.22554ms)
+✔ negative manual triage conclusions require binding evidence (0.192972ms)
+✔ manual triage evidence must exist in the replay snapshot (0.198258ms)
+✔ manual triage rejects extra answers even when every id exists in replay (0.248486ms)
+✔ manual triage rejects missing answers rather than treating them as confirmed (0.223167ms)
+✔ manual evidence received after confirmation cannot bind that confirmation (1.529875ms)
+✔ manual triage evidence cannot be reused across confirmation positions (0.214383ms)
+✔ manual reply evidence must bind the reviewed box (0.347194ms)
+✔ manual triage evidence must semantically match the confirmed answer (0.315135ms)
+✔ actual stage receipts can semantically bind positive manual answers (0.279402ms)
+✔ all four legal manual paths remain structurally valid (1.048541ms)
+✔ stage-changing evidence received after manual confirmation requires re-review (0.694457ms)
+✖ backdated contradictory loaded evidence after manual confirmation still requires re-review (1.622155ms)
+✔ positive actual stage receipts must come from the responsible business source (1.416164ms)
+✔ negative reply evidence must come from the responsible business source for every manual question (0.899065ms)
+✔ client-side counts or model-generated convenience fields are rejected (0.1924ms)
+ℹ tests 72
+ℹ suites 0
+ℹ pass 71
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 182.786992
+
+✖ failing tests:
+
+test at test/execution.test.mjs:758:1
+✖ backdated contradictory loaded evidence after manual confirmation still requires re-review (1.622155ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///home/haa/sites/portcore-task003/test/execution.test.mjs:766:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

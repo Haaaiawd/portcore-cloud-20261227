@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "full authorization does not override missing affected-bill scope",
+      "pass": true
+    },
+    {
+      "name": "shared execute cannot omit declared bill coverage silently",
+      "pass": true
+    },
+    {
+      "name": "duplicate request bill identifiers are rejected",
+      "pass": true
+    },
+    {
+      "name": "unversioned execute cannot bypass stale request detection",
+      "pass": true
+    },
+    {
+      "name": "request after snapshot time is rejected",
+      "pass": true
+    },
+    {
+      "name": "receipt for a different plan version cannot satisfy idempotency",
+      "pass": false,
+      "error": "BAD_INPUT: execution event 缺少请求 payload，不能写入新 receipt"
+    },
+    {
+      "name": "prepare cannot mutate execution history by using an existing execute key",
+      "pass": false,
+      "error": "BAD_INPUT: execution event 缺少请求 payload，不能写入新 receipt"
+    }
+  ],
+  "passed": 5,
+  "total": 7
+}

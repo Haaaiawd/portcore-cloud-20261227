@@ -1,0 +1,168 @@
+{
+  "passed": 38,
+  "total": 40,
+  "cases": [
+    {
+      "name": "baseline execute remains allowed",
+      "pass": true
+    },
+    {
+      "name": "all four legal manual paths have no structural/evidence manual failure",
+      "pass": true
+    },
+    {
+      "name": "extra manual answer is rejected",
+      "pass": true
+    },
+    {
+      "name": "missing manual answer is rejected",
+      "pass": true
+    },
+    {
+      "name": "duplicate answer after a terminal yes is rejected",
+      "pass": true
+    },
+    {
+      "name": "candidate route cannot masquerade as confirmation",
+      "pass": true
+    },
+    {
+      "name": "wrong question reply evidence is rejected",
+      "pass": true
+    },
+    {
+      "name": "wrong source reply evidence is rejected",
+      "pass": true
+    },
+    {
+      "name": "wrong answer direction reply evidence is rejected",
+      "pass": true
+    },
+    {
+      "name": "wrong-source actual stage receipt is rejected for a positive answer",
+      "pass": false,
+      "error": "{\"allowed\":true,\"reasons\":[],\"missingEvidence\":[],\"operationId\":null,\"duplicate\":false,\"checks\":{\"manual\":\"pass\",\"version\":\"pass\",\"quote\":\"pass\",\"space\":\"pass\",\"permits\":{\"declaration\":\"pass\",\"inspection\":\"pass\",\"release\":\"pass\",\"yard\":\"pass\"},\"authorization\":\"pass\"}}\n\ntrue !== false\n"
+    },
+    {
+      "name": "unrelated actual receipt kinds are rejected",
+      "pass": true
+    },
+    {
+      "name": "reused evidence id is rejected",
+      "pass": true
+    },
+    {
+      "name": "evidence received after confirmation cannot bind it",
+      "pass": true
+    },
+    {
+      "name": "evidence exactly at confirmation time remains acceptable",
+      "pass": true
+    },
+    {
+      "name": "manual evidence without the reviewed box is rejected",
+      "pass": true
+    },
+    {
+      "name": "cross-box replay evidence is rejected closed-world",
+      "pass": true
+    },
+    {
+      "name": "empty manual evidence id is rejected as BAD_INPUT",
+      "pass": true
+    },
+    {
+      "name": "array manual evidence id is rejected as BAD_INPUT",
+      "pass": true
+    },
+    {
+      "name": "prototype-key-like manual evidence id cannot bind evidence",
+      "pass": true
+    },
+    {
+      "name": "later stage-changing evidence requires re-review before execution",
+      "pass": false,
+      "error": "{\"allowed\":true,\"reasons\":[],\"missingEvidence\":[],\"operationId\":null,\"duplicate\":false,\"checks\":{\"manual\":\"pass\",\"version\":\"pass\",\"quote\":\"pass\",\"space\":\"pass\",\"permits\":{\"declaration\":\"pass\",\"inspection\":\"pass\",\"release\":\"pass\",\"yard\":\"pass\"},\"authorization\":\"pass\"}}\n\ntrue !== false\n"
+    },
+    {
+      "name": "cross-version same request key returns first operation and record rejects a second receipt",
+      "pass": true
+    },
+    {
+      "name": "same key with different operation is an explicit conflict",
+      "pass": true
+    },
+    {
+      "name": "same key with different scope is an explicit conflict",
+      "pass": true
+    },
+    {
+      "name": "same key with different bill set is an explicit conflict",
+      "pass": true
+    },
+    {
+      "name": "legacy receipt missing payload degrades to explicit conflict",
+      "pass": true
+    },
+    {
+      "name": "different request key remains processable",
+      "pass": true
+    },
+    {
+      "name": "snapshot write path rejects duplicate request keys",
+      "pass": true
+    },
+    {
+      "name": "legal QUOTE_INQUIRY prepare remains allowed",
+      "pass": true
+    },
+    {
+      "name": "prepare with execution scope is rejected",
+      "pass": true
+    },
+    {
+      "name": "arbitrary prepare operation label is rejected",
+      "pass": true
+    },
+    {
+      "name": "current execute operation cannot be relabeled as prepare",
+      "pass": true
+    },
+    {
+      "name": "near-miss prepare operation spelling is rejected",
+      "pass": true
+    },
+    {
+      "name": "empty prepare scope is rejected",
+      "pass": true
+    },
+    {
+      "name": "fabricated failed permit evidence is rejected",
+      "pass": true
+    },
+    {
+      "name": "fabricated verified permit evidence is rejected",
+      "pass": true
+    },
+    {
+      "name": "verified evidence cannot prove a failed permit direction",
+      "pass": true
+    },
+    {
+      "name": "failed evidence cannot prove a verified permit direction",
+      "pass": true
+    },
+    {
+      "name": "future permit evidence cannot prove the snapshot conclusion",
+      "pass": true
+    },
+    {
+      "name": "yard permit evidence without the reviewed box is rejected",
+      "pass": true
+    },
+    {
+      "name": "cross-case permit evidence is rejected closed-world",
+      "pass": true
+    }
+  ]
+}

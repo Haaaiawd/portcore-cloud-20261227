@@ -1,0 +1,194 @@
+{
+  "runId": "T003-R04",
+  "task": "TASK-003 04 方案与授权复核｜CHK-006 边界修复",
+  "createdAt": "2026-12-26T12:17:14.518088Z",
+  "branch": "feat/task-003-execution-review",
+  "scope": "本地脱敏模拟；人工确认结构/语义证据、跨版本幂等、prepare 白名单、可重放输入、许可否定结论证据绑定；不含真实账号、生产服务、真实模型或人工计时实验。",
+  "commands": {
+    "npm-test": {
+      "exit": 0,
+      "output": "npm-test.txt"
+    },
+    "npm-build": {
+      "exit": 0,
+      "output": "npm-build.txt"
+    },
+    "policy": {
+      "exit": 0,
+      "output": "policy.txt"
+    },
+    "gates": {
+      "exit": 0,
+      "output": "gates.txt"
+    },
+    "view": {
+      "exit": 0,
+      "output": "view.txt"
+    },
+    "screen": {
+      "exit": 0,
+      "output": "screen.txt"
+    },
+    "replay-check": {
+      "exit": 0,
+      "output": "replay-check.txt"
+    },
+    "logic-probe": {
+      "exit": 0,
+      "output": "logic-probe.txt"
+    },
+    "independent-probe": {
+      "exit": 1,
+      "output": "independent-probe.txt",
+      "note": "6/7；唯一失败为被 FND-007 取代的旧跨版本幂等断言"
+    },
+    "independent-probe-r2": {
+      "exit": 0,
+      "output": "independent-probe-r2.txt"
+    },
+    "task-gate": {
+      "exit": 0,
+      "output": "task-gate.txt"
+    }
+  },
+  "boundaryProbe": {
+    "source": "/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-keeper-run/boundary-probe.mjs",
+    "sha256": "91505c46583c6dc068fe9e20e24abfa8f101451f5ee2614a40c1dd2cbfd9db8d",
+    "before": "boundary-probe.before.json",
+    "after": "boundary-probe.after.json"
+  },
+  "artifacts": {
+    "README.md": {
+      "sha256": "2abc36c0945d26b9d643e45d7e21955e4f944aca89d5b842a22c29bdda2a8214",
+      "bytes": 5273
+    },
+    "artifacts/browser-export.json": {
+      "sha256": "f268357706f73d3413609cb249b64431e0218d21831168fe5bf35871e1fbaa72",
+      "bytes": 4165
+    },
+    "artifacts/view-1440.png": {
+      "sha256": "96a6fee52768d447728b7390800aa1e0a1d658314c0344816b5baea6567558df",
+      "bytes": 176875
+    },
+    "artifacts/view-390.png": {
+      "sha256": "a6fe927260621e184410befda817f64cea71c5527c5b2c409fbe016cb71813d7",
+      "bytes": 135221
+    },
+    "boundary-probe.after.json": {
+      "sha256": "4d028703345c67ceccca5282eaa2380fe5ad577a5352a7a3ea84389c2bcf0e34",
+      "bytes": 3769
+    },
+    "boundary-probe.before.json": {
+      "sha256": "830a7f9cb8586c207fd34208111e0ace840ce227e8f5ff6ef924a232ab497c61",
+      "bytes": 3258
+    },
+    "execution-cases.json": {
+      "sha256": "aabd6eff43611251e702fdbcab4df69b4e3d3c259142af523ab9ab267690a7ab",
+      "bytes": 108546
+    },
+    "expected-actual.csv": {
+      "sha256": "5882198eaa886d93bfc3fad26c91a65b0f1b6897d5328b1088fe72983520871d",
+      "bytes": 492
+    },
+    "gates.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "gates.txt": {
+      "sha256": "ead225aaf2cb0f17d77a05d7d631d5f619520ad6422a87a23052a925c789e883",
+      "bytes": 41
+    },
+    "independent-probe-r2.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "independent-probe-r2.mjs": {
+      "sha256": "e7c0144f87b2ad7a3cec19030a62f157dd57169a4750347a22e7685e24d7657b",
+      "bytes": 3224
+    },
+    "independent-probe-r2.txt": {
+      "sha256": "6d337df7a41577a1649d77bd6373b80df00a9f4f54b917083fef2289f784607b",
+      "bytes": 922
+    },
+    "independent-probe.exit": {
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    "independent-probe.txt": {
+      "sha256": "84fffc7937bae8eb6f9e22939a1de63f1f1cb70df013212a2097cfc63ab1d19e",
+      "bytes": 876
+    },
+    "logic-probe.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "logic-probe.txt": {
+      "sha256": "af54ff638688ce6db94f2188fd1a34eea7653a74287bfb398c170fe3813e40e0",
+      "bytes": 707
+    },
+    "npm-build.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "npm-build.txt": {
+      "sha256": "66f3e9e211118a584a8883152c595cb9155ab716ec8a52e26818d26baf1b09cf",
+      "bytes": 227
+    },
+    "npm-test.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "npm-test.txt": {
+      "sha256": "6f16b1186b0e1e0b74a310ecc9862daee93a21cd500ad77ac91725b14b0bf7b6",
+      "bytes": 7394
+    },
+    "policy.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "policy.txt": {
+      "sha256": "628b3440a0285eb5e2108dd934247cd83bd5ee18efb016c5f2bafa37dc107629",
+      "bytes": 84
+    },
+    "probe-sha256.txt": {
+      "sha256": "010ca8b7627c6a36128cb988041d087c939fa6e2065da93218a86ca3f1293949",
+      "bytes": 161
+    },
+    "replay-check.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "replay-check.mjs": {
+      "sha256": "8b32e85e28f9b0c7f38656d836624adfbb28ee2a0b7b9d5f89d86b8b00359b2c",
+      "bytes": 976
+    },
+    "replay-check.txt": {
+      "sha256": "0f63e0ce5ab818e7706f5626315045a165ef07d7bb0ab4e98d6f2d994517d504",
+      "bytes": 1463
+    },
+    "screen.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "screen.txt": {
+      "sha256": "612e33ebaba056a2c893714fd47646a2306a144f36ba489d62a0984f6262d024",
+      "bytes": 31
+    },
+    "task-gate.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "task-gate.txt": {
+      "sha256": "b2c31d236cacc1ace0421097b98a0e768209d054cd0931a55a4549e540600510",
+      "bytes": 25
+    },
+    "view.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    "view.txt": {
+      "sha256": "0b23fa4b03ca9fb0ce481c916f27b451e2bfd65714259a7a1e1c0e7b46f97f91",
+      "bytes": 23
+    }
+  }
+}
