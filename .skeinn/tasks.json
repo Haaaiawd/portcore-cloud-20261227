@@ -320,17 +320,22 @@
       "covers": [
         "DLV-003"
       ],
-      "status": "blocked",
+      "status": "active",
       "progress": {
         "completed": [],
-        "current": "blocked: 阶段 01 等待用户讨论新版案件详情。",
-        "next": "收到用户明确允许进入阶段 02 的原话，写入 reviews.json。"
+        "current": "block reopened: 用户明确授权 Cron 全权逐步推进至全部完成，并要求阶段间 Keeper 审查；原阶段 01 人工讨论门槛已由该授权解除。",
+        "next": "Address the recorded recovery conditions and re-verify before completing."
       },
       "evidence": [
-        "dist/Case.html 与 docs/stage01.md"
+        "dist/Case.html 与 docs/stage01.md",
+        {
+          "type": "block_reopened",
+          "reason": "用户明确授权 Cron 全权逐步推进至全部完成，并要求阶段间 Keeper 审查；原阶段 01 人工讨论门槛已由该授权解除。",
+          "at": "2026-12-26T09:39:12.886Z"
+        }
       ],
       "created_at": "2026-12-22T02:56:14.877Z",
-      "updated_at": "2026-12-24T02:46:51.522Z",
+      "updated_at": "2026-12-26T09:39:12.960Z",
       "lane": "main",
       "focused_at_commit": "3c8d9dc70ff0931f33414ccd98f6e5a42e7a6a4d",
       "focused_at": "2026-12-24T02:46:51.374Z",
@@ -340,7 +345,8 @@
           "收到用户明确允许进入阶段 02 的原话，写入 reviews.json。"
         ],
         "at": "2026-12-24T02:46:51.522Z"
-      }
+      },
+      "reopened_at": "2026-12-26T09:39:12.886Z"
     },
     {
       "id": "TASK-004",
