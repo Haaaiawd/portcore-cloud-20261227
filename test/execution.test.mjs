@@ -5,6 +5,7 @@ import {makeExecutionSnapshot,makeExecutionRequest,makePreparationRequest,execut
 
 const review=(snapshot,request=makeExecutionRequest())=>reviewExecution(snapshot,request)
 const has=(rows,part)=>rows.some(x=>x.includes(part))
+const instant=(base,deltaMs=0)=>new Date(Date.parse(base)+deltaMs).toISOString()
 
 test('complete per-bill authorization and separate verified resources allow first execution',()=>{
  const result=review(makeExecutionSnapshot())
@@ -20,19 +21,19 @@ test('complete per-bill authorization and separate verified resources allow firs
  assert.deepEqual(result.checks.permits,{declaration:'pass',inspection:'pass',release:'pass',yard:'pass'})
 })
 
-test('shared execute requires the complete affected-bill declaration in snapshot order',()=>{
+test('shared execute allows the complete affected-bill declaration in any order',()=>{
  const snapshot=makeExecutionSnapshot()
- const request={...makeExecutionRequest(),billIds:['H1','H2']}
- const result=review(snapshot,request)
- assert.equal(result.allowed,true)
- assert.deepEqual(result.reasons,[])
- assert.deepEqual(result.missingEvidence,[])
+ for(const billIds of [['H1','H2'],['H2','H1']]){
+  const result=review(snapshot,{...makeExecutionRequest(),billIds})
+  assert.equal(result.allowed,true)
+  assert.deepEqual(result.reasons,[])
+  assert.deepEqual(result.missingEvidence,[])
+ }
 })
 
 for(const [label,billIds,reasonPart] of [
  ['omits an affected bill',['H1'],'H2'],
- ['is empty',[],'未显式声明'],
- ['uses a different declaration order',['H2','H1'],'顺序']
+ ['is empty',[],'未显式声明']
 ]){
  test('shared execute declaration '+label+' and is rejected with the full-scope evidence gap',()=>{
   const snapshot=makeExecutionSnapshot()
@@ -87,6 +88,96 @@ test('execute request later than the snapshot time is rejected',()=>{
  assert.equal(result.allowed,false)
  assert.ok(has(result.reasons,'晚于快照时间'))
  assert.ok(has(result.missingEvidence,'不晚于快照时间的请求'))
+})
+
+test('customer authorization later than the snapshot is rejected by absolute time',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const future=instant(snapshot.asOf,30*60*1000)
+ assert.ok(future<snapshot.asOf,'test uses a future instant whose UTC text sorts before the local snapshot text')
+ for(const bill of snapshot.bills)bill.authorization.source.at=future
+ const result=review(snapshot)
+ assert.equal(result.allowed,false)
+ assert.ok(result.reasons.some(x=>/授权.*晚于快照时间|未来回复/.test(x)))
+ assert.ok(result.missingEvidence.some(x=>x.includes('授权')&&x.includes('快照时间')))
+})
+
+test('customer authorization at exactly the snapshot instant is allowed across timezone representations',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const equal=instant(snapshot.asOf)
+ assert.notEqual(equal,snapshot.asOf)
+ for(const bill of snapshot.bills)bill.authorization.source.at=equal
+ const result=review(snapshot)
+ assert.equal(result.allowed,true)
+ assert.deepEqual(result.reasons,[])
+})
+
+test('manual confirmation later than the snapshot is rejected by absolute time',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const future=instant(snapshot.asOf,30*60*1000)
+ assert.ok(future<snapshot.asOf,'test uses a future instant whose UTC text sorts before the local snapshot text')
+ snapshot.manual.confirmedAt=future
+ const result=review(snapshot)
+ assert.equal(result.allowed,false)
+ assert.ok(result.reasons.some(x=>/人工.*晚于快照时间|未来人工/.test(x)))
+ assert.ok(result.missingEvidence.some(x=>x.includes('人工')&&x.includes('快照时间')))
+})
+
+test('manual confirmation at exactly the snapshot instant is allowed across timezone representations',()=>{
+ const snapshot=makeExecutionSnapshot()
+ snapshot.manual.confirmedAt=instant(snapshot.asOf)
+ const result=review(snapshot)
+ assert.equal(result.allowed,true)
+ assert.deepEqual(result.reasons,[])
+})
+
+test('future execution events cannot be recorded and boundary-time events are allowed',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const request=makeExecutionRequest()
+ const future=instant(snapshot.asOf,60*1000)
+ assert.throws(()=>recordExecution(snapshot,{...executionReceipt(request),at:future}),/BAD_INPUT: execution event.*(晚于快照时间|未来)/)
+ const boundary=instant(snapshot.asOf)
+ assert.notEqual(boundary,snapshot.asOf)
+ const history=recordExecution(snapshot,{...executionReceipt(request),at:boundary})
+ assert.equal(history.executions.length,1)
+ assert.equal(review(history,request).duplicate,true)
+ for(const [type,targetKey] of [['correction','corrects'],['restoration','restores']]){
+  const event={
+   type,operationId:'OP-FUTURE-'+type,[targetKey]:'OP-0001',receiptId:'EX-FUTURE-'+type,
+   at:future,evidenceId:'FUTURE-'+type,note:'未来事件',planVersion:1
+  }
+  assert.throws(()=>recordExecution(history,event),/BAD_INPUT: execution event.*(晚于快照时间|未来)/)
+  assert.equal(history.executions.length,1)
+ }
+})
+
+test('review does not treat a future receipt as completed',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const request=makeExecutionRequest()
+ const futureReceipt={...executionReceipt(request),at:instant(snapshot.asOf,60*1000)}
+ const corrupted={...snapshot,executions:[futureReceipt]}
+ const result=reviewExecution(corrupted,request)
+ assert.equal(result.allowed,false)
+ assert.equal(result.duplicate,false)
+ assert.equal(result.operationId,null)
+ assert.ok(result.reasons.some(x=>/未来|晚于快照时间/.test(x)))
+ assert.ok(result.missingEvidence.some(x=>x.includes('办理历史')&&x.includes('快照时间')))
+})
+
+test('review rejects snapshots containing future correction or restoration events',()=>{
+ const request=makeExecutionRequest()
+ for(const [type,targetKey] of [['correction','corrects'],['restoration','restores']]){
+  const snapshot=makeExecutionSnapshot()
+  const baseRequest={...request,key:'REQ-OTHER'}
+  const baseReceipt={...executionReceipt(baseRequest,'OP-BASE'),at:snapshot.asOf}
+  const futureEvent={
+   type,operationId:'OP-FUTURE-READ-'+type,[targetKey]:'OP-BASE',receiptId:'EX-FUTURE-READ-'+type,
+   at:instant(snapshot.asOf,60*1000),evidenceId:'FUTURE-READ-'+type,note:'未来事件',planVersion:1
+  }
+  const corrupted={...snapshot,executions:[baseReceipt,futureEvent]}
+  const result=reviewExecution(corrupted,request)
+  assert.equal(result.allowed,false)
+  assert.ok(result.reasons.some(x=>/未来|晚于快照时间/.test(x)))
+ }
 })
 
 test('a receipt bound to another proposal version does not satisfy idempotency',()=>{

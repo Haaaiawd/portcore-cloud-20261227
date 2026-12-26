@@ -1,0 +1,13 @@
+未回复: decision fields unchanged
+只同意船期: decision fields unchanged
+新报价仍在预算内，沿用旧授权: decision fields unchanged
+操作方案变更，授权仍为旧版: decision fields unchanged
+查验未解除: decision fields unchanged
+重复提交: decision fields unchanged
+候补舱位: decision fields unchanged
+费用待确认: decision fields unchanged
+超预算: decision fields unchanged
+完整授权，金额一致: decision fields unchanged
+改价后重新授权: decision fields unchanged
+放宽交期，授权留场: decision fields unchanged
+summary: 0 mismatched rows across decision fields; input snapshot asOf advanced to 2026-12-23T18:00:00+08:00 so legacy probe receipts at 16:20 are valid history

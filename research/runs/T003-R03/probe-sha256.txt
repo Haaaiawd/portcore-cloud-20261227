@@ -1,0 +1,4 @@
+5bc0a63e8d78b76274219a6fca831f3e9c664c7b20757df8da9582d443a3766a  /home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-logic-probe.mjs
+5bc0a63e8d78b76274219a6fca831f3e9c664c7b20757df8da9582d443a3766a  research/runs/T003-R03/logic-probe.mjs
+a9a3702ae908d6ec9cc7e3e0f4e99110360d0ba2000c82fe51ab162c266ae649  /home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-independent-probe.mjs
+a9a3702ae908d6ec9cc7e3e0f4e99110360d0ba2000c82fe51ab162c266ae649  research/runs/T003-R03/independent-probe.mjs

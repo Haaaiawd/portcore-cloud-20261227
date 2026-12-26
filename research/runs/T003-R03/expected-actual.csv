@@ -1,0 +1,13 @@
+name,expected,actual,pass,operationId,reasons,missingEvidence
+未回复,False,False,True,,H1 客户未回复；H2 客户未回复,H1 客户授权原文；H2 客户授权原文
+只同意船期,False,False,True,,H1 只同意船期，费用未授权；H2 只同意船期，费用未授权,H1 费用授权；H2 费用授权
+新报价仍在预算内，沿用旧授权,False,False,True,,H1 授权已失效：方案版本、金额与当前方案不一致；H2 授权已失效：方案版本、金额与当前方案不一致,H1 当前方案版本授权；H2 当前方案版本授权
+操作方案变更，授权仍为旧版,False,False,True,,H1 授权已失效：方案版本、操作、范围与当前方案不一致；H2 授权已失效：方案版本、操作、范围与当前方案不一致,H1 当前方案版本授权；H2 当前方案版本授权
+查验未解除,False,False,True,,查验未解除,查验解除证据
+重复提交,False,False,True,OP-0001,重复提交：首次操作号 OP-0001 已办理，未重复办理,
+候补舱位,False,False,True,,候补舱位,落实舱位凭证
+费用待确认,False,False,True,,费用待确认；报价币种待确认,当前报价金额；当前报价凭证；当前报价币种
+超预算,False,False,True,,超预算 ¥100,客户预算调整确认
+完整授权，金额一致,True,True,True,,,
+改价后重新授权,True,True,True,,,
+放宽交期，授权留场,True,True,True,,,

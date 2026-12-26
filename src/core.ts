@@ -105,6 +105,7 @@ function uniqueStrings(x:unknown,label:string){
  return rows
 }
 function sameScope(a:string[],b:string[]){return [...a].sort().join('\n')===[...b].sort().join('\n')}
+function afterSnapshot(at:string,asOf:string){return Date.parse(at)>Date.parse(asOf)}
 
 const permitKeys=['declaration','inspection','release','yard']
 const permitLabels:Record<string,[string,string]>={
@@ -281,6 +282,11 @@ function manualCheck(snapshot:any,out:any){
   out.missing('H01–H03 人工确认')
   return checks
  }
+ if(afterSnapshot(manual.confirmedAt,snapshot.asOf)){
+  out.reason('人工确认时间晚于快照时间，未来人工分流不能追溯使用')
+  out.missing('不晚于快照时间的 H01–H03 人工确认')
+  return checks
+ }
  let pass=true
  if(!manual.result){
   pass=false
@@ -405,6 +411,10 @@ function authorizationCheck(snapshot:any,out:any){
   }
   if(!a.source||!a.source.evidenceId||!a.source.text||!a.source.at){
    pass=false;out.reason(id+' 授权缺少原文来源');out.missing(id+' 客户授权原文')
+  }else if(afterSnapshot(a.source.at,snapshot.asOf)){
+   pass=false
+   out.reason(id+' 客户授权时间晚于快照时间，未来回复不能授权过去快照')
+   out.missing(id+' 不晚于快照时间的当前方案版本授权原文')
   }
   if(a.status!=='full'){
    pass=false
@@ -453,11 +463,17 @@ function authorizationCheck(snapshot:any,out:any){
 export function reviewExecution(snapshot:unknown,request:unknown){
  const s=validateSnapshot(snapshot),r=validateRequest(request)
  const out=collect()
- if(Date.parse(r.submittedAt as string)>Date.parse(s.asOf as string)){
+ if(afterSnapshot(r.submittedAt as string,s.asOf as string)){
   out.reason('请求提交时间晚于快照时间，不能用未来信息追溯办理')
   out.missing('不晚于快照时间的请求')
  }
- const prior=r.type==='execute'?s.executions.find((x:any)=>x.type==='receipt'&&x.requestKey===r.key&&x.planVersion===s.proposal.version):null
+ const futureEvents=s.executions.filter((x:any)=>afterSnapshot(x.at,s.asOf as string))
+ if(futureEvents.length){
+  out.reason('办理历史包含晚于快照时间的未来事件，不能追溯使用')
+  out.missing('不晚于快照时间的办理历史')
+ }
+ const usableExecutions=s.executions.filter((x:any)=>!afterSnapshot(x.at,s.asOf as string))
+ const prior=r.type==='execute'?usableExecutions.find((x:any)=>x.type==='receipt'&&x.requestKey===r.key&&x.planVersion===s.proposal.version):null
  if(prior)return{
   allowed:false,
   reasons:['重复提交：首次操作号 '+prior.operationId+' 已办理，未重复办理',...out.reasons],
@@ -510,10 +526,6 @@ export function reviewExecution(snapshot:unknown,request:unknown){
    scopeInvalid=true
    out.reason('共同执行请求包含非受影响分提单 '+extraBills.join('、'))
   }
-  if(!missingBills.length&&!extraBills.length&&r.billIds.join('\n')!==affectedIds.join('\n')){
-   scopeInvalid=true
-   out.reason('共同执行请求受影响分提单声明顺序与案件范围不一致')
-  }
   if(scopeInvalid)out.missing('全部受影响分提单范围')
   else if(r.proposalVersion===null){
    out.reason('执行请求缺少当前方案版本绑定')
@@ -535,6 +547,8 @@ export function reviewExecution(snapshot:unknown,request:unknown){
 }
 export function recordExecution(snapshot:unknown,event:unknown){
  const s=validateSnapshot(snapshot),row=validateExecutionEvent(event,'execution event')
+ if(s.executions.some((x:any)=>afterSnapshot(x.at,s.asOf as string)))bad('snapshot.executions 时间晚于快照时间')
+ if(afterSnapshot(row.at,s.asOf as string))bad('execution event 时间晚于快照时间，不能记录未来回执')
  if(s.executions.some((x:any)=>x.operationId===row.operationId))bad('execution event 重复操作号')
  if(row.type==='receipt'&&s.executions.some((x:any)=>x.type==='receipt'&&x.requestKey===row.requestKey&&x.planVersion===row.planVersion))bad('execution event 重复幂等键')
  if(row.type==='correction'){

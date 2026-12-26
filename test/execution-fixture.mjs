@@ -58,7 +58,7 @@ export function makeExecutionSnapshot(){
  return {
   caseId:'BK-2418',
   boxId:'BOX1',
-  asOf:'2026-12-23T16:00:00+08:00',
+  asOf:'2026-12-23T18:00:00+08:00',
   replay:{
    stage:view.stage,
    revision:view.revision,

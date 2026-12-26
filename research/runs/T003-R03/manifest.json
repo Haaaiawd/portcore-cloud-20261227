@@ -1,0 +1,151 @@
+{
+  "runId": "T003-R03",
+  "task": "TASK-003 04 方案与授权复核｜第三轮逻辑收口",
+  "createdAt": "2026-12-26T10:55:05.719Z",
+  "branch": "feat/task-003-execution-review",
+  "scope": "本地脱敏模拟；受影响分提单集合语义、授权/人工/办理事件相对快照 asOf 的绝对时间边界；不含真实账号、生产服务、真实模型或人工计时实验。",
+  "commands": {
+    "red-test": {
+      "exit": 1,
+      "output": "red-test.txt"
+    },
+    "npm-test": {
+      "exit": 0,
+      "output": "npm-test.txt"
+    },
+    "npm-build": {
+      "exit": 0,
+      "output": "npm-build.txt"
+    },
+    "policy": {
+      "exit": 0,
+      "output": "policy.txt"
+    },
+    "gates": {
+      "exit": 0,
+      "output": "gates.txt"
+    },
+    "view": {
+      "exit": 0,
+      "output": "view.txt"
+    },
+    "screen": {
+      "exit": 0,
+      "output": "screen.txt"
+    },
+    "view-export": {
+      "exit": 0,
+      "output": "view-export.txt"
+    },
+    "logic-probe": {
+      "exit": 0,
+      "output": "logic-probe.txt"
+    },
+    "independent-probe": {
+      "exit": 0,
+      "output": "independent-probe.txt"
+    }
+  },
+  "probeSources": {
+    "logic": {
+      "path": "/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-logic-probe.mjs",
+      "sha256": "5bc0a63e8d78b76274219a6fca831f3e9c664c7b20757df8da9582d443a3766a",
+      "copiedByteForByte": true
+    },
+    "independent": {
+      "path": "/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-independent-probe.mjs",
+      "sha256": "a9a3702ae908d6ec9cc7e3e0f4e99110360d0ba2000c82fe51ab162c266ae649",
+      "copiedByteForByte": true
+    }
+  },
+  "artifacts": {
+    "artifacts/browser-export.json": {
+      "sha256": "a6dc2219fdf71f4676ed9eae63a83863a925c12b790c0135ef55d160504b630c",
+      "bytes": 4165
+    },
+    "artifacts/case-hash-after.txt": {
+      "sha256": "04bf1d4abd6c8f54b32f72548e8aca22398785304e32385825dd0fd154f1031f",
+      "bytes": 81
+    },
+    "artifacts/case-hash-before.txt": {
+      "sha256": "04bf1d4abd6c8f54b32f72548e8aca22398785304e32385825dd0fd154f1031f",
+      "bytes": 81
+    },
+    "artifacts/view-1440.png": {
+      "sha256": "96a6fee52768d447728b7390800aa1e0a1d658314c0344816b5baea6567558df",
+      "bytes": 176875
+    },
+    "artifacts/view-390.png": {
+      "sha256": "a6fe927260621e184410befda817f64cea71c5527c5b2c409fbe016cb71813d7",
+      "bytes": 135221
+    },
+    "execution-cases.json": {
+      "sha256": "ebd54f14823f77fd2b2207bed685dd13893a03889c4e89432acdf5c0355a8fbb",
+      "bytes": 53906
+    },
+    "expected-actual.csv": {
+      "sha256": "6039cb2a3a750c9f1bad1e750241239574563593343033bf833bbaa0df1d9174",
+      "bytes": 1419
+    },
+    "gates-diff-check.txt": {
+      "sha256": "5d6ae31e4e4ba98b830eead6a19f8f0be252902e39295708cc37375c6d29d65b",
+      "bytes": 740
+    },
+    "semantic-spot-check.txt": {
+      "sha256": "a218bd5d398769634f1df23bde870f6dd2936635bcb26d35d4dd7f529eac26a8",
+      "bytes": 560
+    },
+    "probe-sha256.txt": {
+      "sha256": "c8dc8d966c59f1a3738b0996c997a5a92399a97bc3a76cee7ff2d0bf608241a1",
+      "bytes": 516
+    },
+    "red-test.txt": {
+      "sha256": "4831cece7976e158f9f47aff3e273ac5b5e655e90136095e43900b4a7ad1b297",
+      "bytes": 11262
+    },
+    "npm-test.txt": {
+      "sha256": "d41c1fb808041452e99e40595f6f2091281f93ebdc0303df57a5d6bce0442551",
+      "bytes": 5995
+    },
+    "npm-build.txt": {
+      "sha256": "c1489a3dbcd8b75c0c3e4021981128c61ca570cee79ce67b9b4c04a0d3a401e2",
+      "bytes": 227
+    },
+    "policy.txt": {
+      "sha256": "628b3440a0285eb5e2108dd934247cd83bd5ee18efb016c5f2bafa37dc107629",
+      "bytes": 84
+    },
+    "gates.txt": {
+      "sha256": "ead225aaf2cb0f17d77a05d7d631d5f619520ad6422a87a23052a925c789e883",
+      "bytes": 41
+    },
+    "view.txt": {
+      "sha256": "0b23fa4b03ca9fb0ce481c916f27b451e2bfd65714259a7a1e1c0e7b46f97f91",
+      "bytes": 23
+    },
+    "screen.txt": {
+      "sha256": "612e33ebaba056a2c893714fd47646a2306a144f36ba489d62a0984f6262d024",
+      "bytes": 31
+    },
+    "view-export.txt": {
+      "sha256": "0b23fa4b03ca9fb0ce481c916f27b451e2bfd65714259a7a1e1c0e7b46f97f91",
+      "bytes": 23
+    },
+    "logic-probe.mjs": {
+      "sha256": "5bc0a63e8d78b76274219a6fca831f3e9c664c7b20757df8da9582d443a3766a",
+      "bytes": 2427
+    },
+    "logic-probe.txt": {
+      "sha256": "af54ff638688ce6db94f2188fd1a34eea7653a74287bfb398c170fe3813e40e0",
+      "bytes": 707
+    },
+    "independent-probe.mjs": {
+      "sha256": "a9a3702ae908d6ec9cc7e3e0f4e99110360d0ba2000c82fe51ab162c266ae649",
+      "bytes": 3058
+    },
+    "independent-probe.txt": {
+      "sha256": "4bb9b8be9e68847904998f8a797d03376d7f69bc5d074dbe47798d31ff607f33",
+      "bytes": 799
+    }
+  }
+}
