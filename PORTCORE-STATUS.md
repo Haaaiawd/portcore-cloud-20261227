@@ -46,8 +46,9 @@
 - TASK-003 R2 修复已提交 `80562e5`，Hermes 独立复跑：99/99、构建、124 条规则、12/12 重放、原边界探针全部按预期拒绝且合法 baseline 仍放行、8/8 独立探针、6/6 逻辑探针、浏览器导出与 screen/review 全通过；工作树干净。
 - Keeper R2（CHK-007）已结束：`drift_detected`。FND-005/007/008/009 已关闭；FND-006 仍开放（肯定阶段回执未核来源角色），新增 FND-010（确认后箱况变化未要求重审）与 minor FND-011（新 receipt 可缺 request payload）。Hermes 独立复跑 Keeper 探针 38/40，与报告一致；不允许合并。
 - TASK-003 R3 已提交 `654a7d2`，Hermes 独立复跑：114/114、构建、124 条规则、固定门、12/12 重放、8/8、6/6、浏览器导出、screen/review 全通过。原 Keeper 两项阻塞已转绿；40 例探针现为 39/40，唯一失败是旧探针用 `recordExecution` 构造无 payload legacy receipt，被 FND-011 新写入门拒绝；R3 用历史快照注入单独证明 legacy 显式冲突，14/14。
-- 当前唯一审查波次：全新隔离 Keeper R3，session `proc_4955a6a96b88`，真实 Devin CLI PID `2665527`、ACP PID `2665593`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task003-keeper-r3-20261226.log`；已核实 cwd 与真实工具调用，只审查、不改产品代码。
-- 下一步：Keeper 裁定 FND-006/010/011 与 legacy 探针构造冲突；clean 后才合入 main、关闭 TASK-003。
+- Keeper R3（CHK-008）已结束：`drift_detected`。FND-010/011 已关闭；FND-006 残余来源匹配过宽被列为 blocking FND-012（`shipper` 被误认船公司并可解锁执行）；另新增 minor FND-013（重审期间安全 `QUOTE_INQUIRY` prepare 被误拦）。Hermes 已亲自复跑 Keeper 11 例探针：9/11，两项失败与报告一致；不允许 TASK-003 合并或关闭。
+- 当前唯一 TASK-003 写者：R4 修复波次，brief `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-remediation-r4-brief.md`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task003-remediation-r4-20261226.log`；只修 FND-012/013，保留 CHK-008 state checkpoint，不改 `.skeinn/` 语义，不合并、不关闭。
+- 下一步：R4 交付后 Hermes 独立复跑原 11 例探针及全套门禁；再派全新 Keeper。clean 后才合入 main、关闭 TASK-003。
 - 用户已明确允许不影响后续进度的隔离并行：TASK-004 worktree `/home/haa/sites/portcore-task004`，分支 `feat/task-004-agent-tools`，已以 merge 方式基于 TASK-003 `654a7d2`，基线提交 `7d42735`；与 TASK-003 文件隔离。TASK-004 只实现，不合 main、不关闭依赖。
 - TASK-004 已派实现：brief `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task004-brief.md`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task004-agent-20261226.log`；会话 `proc_248128400fcc`，wrapper 2668547、CLI 2668562、ACP 2668629；只实现一个服务端智能体、三工具、假适配器与真实模型 runner，不合 main、不关闭任务。
 - TASK-005 worktree：`/home/haa/sites/portcore-task005`，分支 `feat/task-005-case-flow`，基线 `a13059f`（main + TASK-003 `654a7d2` merge），基线 `npm test` 114/114 exit 0，工作树干净。brief `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task005-brief.md`，只做双入口回放、接驳异常与签收结案；不改 TASK-003/004 工作树、不提前关闭依赖、不合 main。
@@ -60,8 +61,8 @@
 - Hermes 已于 14:35 补验 TASK-003 R05 浏览器路径：1440/1024/390 exit 0，导出 4 条回执与 2 条人工记录、最终 04；61 个 manifest artifact 哈希全匹配；桌面与手机截图目视无明显遮挡或溢出。
 
 ## 下一步
-1. TASK-003 当前在全新 Keeper R3 复审波次；不得重复派发或修改该工作树。
-2. Keeper 结束后核对 FND-006/010/011 闭合证据与 legacy 探针构造冲突的裁定。
+1. R4 修复波次只允许写 `/home/haa/sites/portcore-task003`，原样复现并修复 FND-012/013；不得重复派发或改其他工作树。
+2. R4 交付后核对原 Keeper 11 例探针是否 11/11，以及 FND-005/007/008/009/010/011 回归证据；再派全新 Keeper。
 3. 若 Keeper clean：合入 main、用 `skeinn task close TASK-003` 关闭；随后按 TASK-004 → TASK-005 顺序验收、合并和关闭。非 clean 则按 findings 续派修复。
 4. TASK-004/005 只提前实现，未通过 Hermes 独立复验和 Keeper 前不得合并或关闭。
 5. TASK-006 仅在真实模型证据、12 例业务记录和人工计时条件具备后推进；缺测如实留空。
