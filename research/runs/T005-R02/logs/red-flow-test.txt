@@ -1,0 +1,122 @@
+✔ 02→03→04→05 shares one timeline, execution gate, closure and old-time replay (16.105781ms)
+✔ direct 04 entry preserves conflicting original receipts and never leaks future confirmation (1.033507ms)
+✔ connection deadline without a receipt enters verification only and never creates a missed incident (0.560144ms)
+✔ late-arriving on-time connection evidence continues tracking and old cursor keeps the earlier uncertainty (0.838134ms)
+✔ confirmed missed connection appends one exception and requires re-evaluation before follow-up work (0.971555ms)
+✔ pause and resume are timeline actions and replaying before them hides the pause (0.660035ms)
+✔ closure refuses missing sign voucher or cost authorization and only closes when both are present (2.047585ms)
+✖ confirmed miss reassessment obligation survives later connection evidence and replacement plans (1.257775ms)
+✖ stale manual signoff blocks execution receipt and closure until explicit re-confirmation while old replay stays current (1.091354ms)
+✖ same-cursor manual actions preserve append order instead of lexical action id order (1.440901ms)
+✖ confirmRoute rejects invalid evidence without saving manual actions (0.537069ms)
+✔ all four legal manual paths and lawful conflicting evidence can still be confirmed (1.412508ms)
+✖ CONNECT_PLAN requires explicit zoned dueAt and may already be overdue when received (0.470229ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 8
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.216843
+
+✖ failing tests:
+
+test at test/flow.test.mjs:231:1
+✖ confirmed miss reassessment obligation survives later connection evidence and replacement plans (1.257775ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 'M1'
+  
+      at TestContext.<anonymous> (file:///home/haa/sites/portcore-task005-r2/test/flow.test.mjs:240:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'M1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/flow.test.mjs:259:1
+✖ stale manual signoff blocks execution receipt and closure until explicit re-confirmation while old replay stays current (1.091354ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///home/haa/sites/portcore-task005-r2/test/flow.test.mjs:266:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/flow.test.mjs:304:1
+✖ same-cursor manual actions preserve append order instead of lexical action id order (1.440901ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///home/haa/sites/portcore-task005-r2/test/flow.test.mjs:312:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/flow.test.mjs:326:1
+✖ confirmRoute rejects invalid evidence without saving manual actions (0.537069ms)
+  AssertionError [ERR_ASSERTION]: empty
+      at TestContext.<anonymous> (file:///home/haa/sites/portcore-task005-r2/test/flow.test.mjs:335:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/flow.test.mjs:395:1
+✖ CONNECT_PLAN requires explicit zoned dueAt and may already be overdue when received (0.470229ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception: missing
+      at TestContext.<anonymous> (file:///home/haa/sites/portcore-task005-r2/test/flow.test.mjs:403:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /BAD_INPUT/,
+    operator: 'throws',
+    diff: 'simple'
+  }

@@ -1,0 +1,2 @@
+Screen logic OK, simulated DOM
+exit=0

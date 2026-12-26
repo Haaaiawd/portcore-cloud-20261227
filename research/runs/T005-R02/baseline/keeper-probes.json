@@ -1,0 +1,145 @@
+{
+  "total": 23,
+  "passed": 21,
+  "failed": 2,
+  "probes": [
+    {
+      "name": "overdue connection without receipt is verification only",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "late-arriving on-time connection evidence continues tracking and old cursor stays uncertain",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "confirmed miss still requires reassessment after later connection evidence",
+      "pass": false,
+      "expected": true,
+      "actual": false
+    },
+    {
+      "name": "confirmed miss is not erased by a replacement connection plan",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "explicit reassessment clears only after human reassess action",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "stage-changing evidence after manual confirmation surfaces re-review requirement",
+      "pass": false,
+      "expected": true,
+      "actual": false
+    },
+    {
+      "name": "closure refuses missing sign voucher",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "closure refuses missing cost authorization even with sign voucher",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "closure allows only when sign voucher and complete cost authorization are present",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "old cursor exposes no future receipt or action",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "receipts from another case are rejected",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "valid execution baseline remains allowed",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "execute request missing part of execution scope is denied",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "safe independent quote inquiry is allowed when manual confirmation is current",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "safe independent quote inquiry remains allowed during manual re-review",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "prepare carrying execution scope is denied",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "prepare cannot relabel execution operation",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "legacy receipt without request payload is explicit conflict not silent duplicate",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "new receipt without request payload is rejected at write time",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "same request key and payload remains idempotent across proposal versions",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "same request key with different payload is explicit conflict",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "stage-changing evidence after manual confirmation blocks execution pending re-review",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "shipper source must not satisfy H01 carrier evidence",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    }
+  ]
+}

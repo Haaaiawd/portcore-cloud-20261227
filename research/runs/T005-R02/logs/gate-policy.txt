@@ -1,0 +1,2 @@
+31 tables, 124 simulated tests, incomplete, invalid ZIP, digest, A5 and baseline OK
+exit=0

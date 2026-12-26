@@ -1,0 +1,22 @@
+✔ 02→03→04→05 shares one timeline, execution gate, closure and old-time replay (14.993779ms)
+✔ direct 04 entry preserves conflicting original receipts and never leaks future confirmation (2.902406ms)
+✔ connection deadline without a receipt enters verification only and never creates a missed incident (0.747557ms)
+✔ late-arriving on-time connection evidence continues tracking and old cursor keeps the earlier uncertainty (0.663851ms)
+✔ confirmed missed connection appends one exception and requires re-evaluation before follow-up work (0.845375ms)
+✔ pause and resume are timeline actions and replaying before them hides the pause (0.637161ms)
+✔ closure refuses missing sign voucher or cost authorization and only closes when both are present (1.990502ms)
+✔ confirmed miss reassessment obligation survives later connection evidence and replacement plans (0.938516ms)
+✔ stale manual signoff blocks execution receipt and closure until explicit re-confirmation while old replay stays current (9.943514ms)
+✔ same-cursor manual actions preserve append order instead of lexical action id order (2.031503ms)
+✔ confirmRoute rejects invalid evidence without saving manual actions (1.070314ms)
+✔ all four legal manual paths and lawful conflicting evidence can still be confirmed (0.954299ms)
+✔ CONNECT_PLAN requires explicit zoned dueAt and may already be overdue when received (0.489678ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 170.475999
+exit=0

@@ -1,0 +1,193 @@
+{
+  "schema": "PortCore.evidence-manifest.v1",
+  "run": "T005-R01",
+  "generatedAt": "2026-12-26T14:52:01Z",
+  "artifacts": [
+    {
+      "path": "README.md",
+      "kind": "run-evidence",
+      "sha256": "dbe6b172f71af586ed48e8c07cf093b57f56c7c2a564e59c99c976924b55b330",
+      "bytes": 3642
+    },
+    {
+      "path": "artifact/Case.html",
+      "kind": "run-evidence",
+      "sha256": "f61efc69ba78bd63d08c2bf8a67f7e5938d9be284a7c6120ef8b6f5371f4891f",
+      "bytes": 504670
+    },
+    {
+      "path": "browser/browser-log.json",
+      "kind": "run-evidence",
+      "sha256": "7b193b787188bf025ce46c2039d880ba3cf73dc7a648a6c338de2fa7bacfc05b",
+      "bytes": 64829
+    },
+    {
+      "path": "browser/closure-complete-desktop.png",
+      "kind": "run-evidence",
+      "sha256": "df56b39d47f3e085ea6a1fe03087ee4da0c3c8e9c22ed217f2ef98c3b34d0168",
+      "bytes": 349672
+    },
+    {
+      "path": "browser/connection-missed-reassessed-desktop.png",
+      "kind": "run-evidence",
+      "sha256": "7b8d8b9416070ba4042b310b7400409b979949bd5bb3103823f693469596630b",
+      "bytes": 331000
+    },
+    {
+      "path": "browser/connection-ontime-late-evidence-desktop.png",
+      "kind": "run-evidence",
+      "sha256": "360e744d070f8a36f834c50b4f77a4692ee53b0fa94d3aa98d5b188e5d11fa25",
+      "bytes": 309084
+    },
+    {
+      "path": "browser/connection-overdue-unverified-desktop.png",
+      "kind": "run-evidence",
+      "sha256": "7e386ef729888ac7784405e9acb5e8ebd816b73274ce4e5cca4c617c7a032b51",
+      "bytes": 294175
+    },
+    {
+      "path": "browser/direct04-confirmed-desktop.png",
+      "kind": "run-evidence",
+      "sha256": "acea6d9472a55dad1fc9e05480e1dd0a7c68f0a32b83b78fd60cad9f9acb5b31",
+      "bytes": 292451
+    },
+    {
+      "path": "browser/direct04-enter05-desktop.png",
+      "kind": "run-evidence",
+      "sha256": "28eeba27cdadcf2995fb8a348cd81690f50acf1b4527b0ae9ff7564cac642cde",
+      "bytes": 337838
+    },
+    {
+      "path": "browser/direct04-execution-receipt-desktop.png",
+      "kind": "run-evidence",
+      "sha256": "2238fd6f822362905641e883cdc3ea10e3195079fbe2c64fe770f7a3910d2cfa",
+      "bytes": 290382
+    },
+    {
+      "path": "browser/export-BK-2418.json",
+      "kind": "run-evidence",
+      "sha256": "532329a0bb944dabf938db554c560a2ca2aefe71a3b56b93c013da6f8fe10fda",
+      "bytes": 15686
+    },
+    {
+      "path": "browser/mobile-390-flow-mobile.png",
+      "kind": "run-evidence",
+      "sha256": "de8ee9c215f18307de1186571f9e9656fd9aa55426f8ca757ae13b16e8267b77",
+      "bytes": 239793
+    },
+    {
+      "path": "browser/progress-02-desktop.png",
+      "kind": "run-evidence",
+      "sha256": "f35b92a8f663d180111961658f6af0c43094a46cdcf0e1ca63c0e3ac1bcdc57c",
+      "bytes": 200153
+    },
+    {
+      "path": "browser/progress-05-desktop.png",
+      "kind": "run-evidence",
+      "sha256": "417066f0fc3cfe0a616599a7160f63e04b3747855312af5f60066199132ed5c3",
+      "bytes": 280505
+    },
+    {
+      "path": "browser/tracking-resumed-desktop.png",
+      "kind": "run-evidence",
+      "sha256": "69b2ad164abc8cb0072816f663240ae3c2c6176ae98da90ae1413986bb231486",
+      "bytes": 334854
+    },
+    {
+      "path": "fixtures/cases.json",
+      "kind": "run-evidence",
+      "sha256": "3e5b5f96c4d9c1ac208450717eaf4b2551f6ab5d80b8d261fb6af92b5b45f1e3",
+      "bytes": 8220
+    },
+    {
+      "path": "fixtures/flow-seeds.json",
+      "kind": "run-evidence",
+      "sha256": "0b67e3df75874a6a0179d05390b2c39b380e5ebb09a904f0c3f1e250737fc85d",
+      "bytes": 8324
+    },
+    {
+      "path": "logs/acceptance.log",
+      "kind": "run-evidence",
+      "sha256": "5a1ccccf0a66bbf326af18e116de4760b9083bbe9c2b2cc3070a2954df2e2704",
+      "bytes": 11220
+    },
+    {
+      "path": "logs/browser-run.log",
+      "kind": "run-evidence",
+      "sha256": "77f82e2883c503ed8d252eba23a041c7a3004b0c5b511e9738123c1883c34144",
+      "bytes": 74
+    },
+    {
+      "path": "dist/Case.html",
+      "kind": "repo-artifact",
+      "sha256": "f61efc69ba78bd63d08c2bf8a67f7e5938d9be284a7c6120ef8b6f5371f4891f",
+      "bytes": 504670
+    },
+    {
+      "path": "src/flow.ts",
+      "kind": "repo-artifact",
+      "sha256": "abdcf46c0890d2010ef5f86506ca57631af934746655f794446f3b74722107e1",
+      "bytes": 14275
+    },
+    {
+      "path": "src/case.html",
+      "kind": "repo-artifact",
+      "sha256": "97053099040c13a60e4853a0b97bb09ec21553593914c78e3703b2e6446d5fe1",
+      "bytes": 54792
+    },
+    {
+      "path": "build.mjs",
+      "kind": "repo-artifact",
+      "sha256": "a9df5d5bd04a5875a40a1bce203cfc3dadb1f95c1d6df294ce3be46600071d45",
+      "bytes": 3400
+    },
+    {
+      "path": "serve.mjs",
+      "kind": "repo-artifact",
+      "sha256": "b6bfbe1ce066447520b17781b8cb25d67a168d065b4e3b580dec32b94aaa41ce",
+      "bytes": 430
+    },
+    {
+      "path": "fixtures/cases.json",
+      "kind": "repo-artifact",
+      "sha256": "3e5b5f96c4d9c1ac208450717eaf4b2551f6ab5d80b8d261fb6af92b5b45f1e3",
+      "bytes": 8220
+    },
+    {
+      "path": "fixtures/flow-seeds.json",
+      "kind": "repo-artifact",
+      "sha256": "0b67e3df75874a6a0179d05390b2c39b380e5ebb09a904f0c3f1e250737fc85d",
+      "bytes": 8324
+    },
+    {
+      "path": "test/flow.test.mjs",
+      "kind": "repo-artifact",
+      "sha256": "27caa5c438fffac237fbc66305224b92cbb0b978d4026d53bb045902e9d1daba",
+      "bytes": 13403
+    },
+    {
+      "path": "test/browser-flow.py",
+      "kind": "repo-artifact",
+      "sha256": "cde72da91b40a0e001d4598294b6a44bb52627f2293181e37f013644075caf4d",
+      "bytes": 14869
+    },
+    {
+      "path": "test/view.py",
+      "kind": "repo-artifact",
+      "sha256": "002942b885a8e87b85976774fc6474a5d3cafe101bd4d0127ec1eda04be378e4",
+      "bytes": 4906
+    },
+    {
+      "path": "test/screen.mjs",
+      "kind": "repo-artifact",
+      "sha256": "ac6b7a06e9a11b757ae990208ee0e225eacc6de22230fb2606878c0c1fa41dc8",
+      "bytes": 1856
+    },
+    {
+      "path": "package.json",
+      "kind": "repo-artifact",
+      "sha256": "8d0a06cff51a3630f674dbdc84e23e1df4a5c12b55ca5072edbfa3767f819303",
+      "bytes": 547
+    }
+  ]
+}

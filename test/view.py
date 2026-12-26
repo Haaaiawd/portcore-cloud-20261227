@@ -43,21 +43,29 @@ with sync_playwright() as p:
         page.focus('#range');page.keyboard.press('Home')
         page.click('#editRoute')
         assert [page.input_value('#check'+str(j)) for j in range(3)]==['false']*3
+        page.fill('#reason','尝试在缺少责任方核实证据时确认分流。')
         page.click('#submitRoute')
-        assert '02' in read('#decisionTitle')
+        assert '人工分流证据无效' in read('#routeResult')
+        assert page.locator('#routeForm').is_visible()
+        page.click('#cancelRoute')
         page.focus('#range')
         assert read('#state')=='待提箱' and '待提箱' in read('#list .active')
         page.keyboard.press('ArrowRight')
         assert read('#state')=='已提箱'
         assert '待确认' in read('#decisionTitle')
         page.click('#editRoute')
+        page.fill('#reason','尝试在缺少责任方核实证据时确认进场分流。')
         page.click('#submitRoute')
-        assert '03' in read('#decisionTitle')
+        assert '人工分流证据无效' in read('#routeResult')
+        assert page.locator('#routeForm').is_visible()
+        page.click('#cancelRoute')
         page.click('#next')
         assert read('#state')=='已进场' and '装船' not in read('#rows')
         page.locator('#list button').nth(1).click()
         if len(sys.argv)>2 and w==390:page.screenshot(path=sys.argv[2],full_page=True)
-        assert read('#state')=='回执待核查' and page.locator('.evidence').count()==2
+        assert read('#state')=='回执待核查' and page.locator('.evidence').count()==1
+        page.locator('#rows tr').filter(has_text='RC-2436-03').first.click()
+        assert page.locator('.evidence').count()==2
         page.click('#editRoute')
         assert page.is_disabled('#submitRoute')
         page.fill('#reason','请船公司确认首程装船情况')
@@ -79,13 +87,13 @@ with sync_playwright() as p:
             page.click('#history button')
         import json
         data=json.loads(download.value.path().read_text('utf8'))
-        assert len(data['manual'])==2 and len(data['receipts'])==4
+        assert len(data['manual'])==2 and len(data['receipts'])==6
         assert data['manual'][-1]['path']==[False, True]
         if len(sys.argv)>3 and w==1440:
             Path(sys.argv[3]).write_text(json.dumps(data,ensure_ascii=False,indent=2),'utf8')
         page.click('#prev')
         assert '待确认' in read('#decisionTitle')
-        assert read('#state')=='已装船'
+        assert read('#state')=='回执待核查'
         page.click('#next')
         assert '04' in read('#decisionTitle')
         page.click('#editRoute')

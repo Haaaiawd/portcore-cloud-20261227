@@ -1,0 +1,15 @@
+✔ 02→03→04→05 shares one timeline, execution gate, closure and old-time replay (17.141235ms)
+✔ direct 04 entry preserves conflicting original receipts and never leaks future confirmation (3.449497ms)
+✔ connection deadline without a receipt enters verification only and never creates a missed incident (4.351667ms)
+✔ late-arriving on-time connection evidence continues tracking and old cursor keeps the earlier uncertainty (0.514827ms)
+✔ confirmed missed connection appends one exception and requires re-evaluation before follow-up work (0.527685ms)
+✔ pause and resume are timeline actions and replaying before them hides the pause (3.200432ms)
+✔ closure refuses missing sign voucher or cost authorization and only closes when both are present (2.795393ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 291.058964

@@ -1,0 +1,22 @@
+{
+  "before": {
+    "stage": "05",
+    "manualResult": "04",
+    "blockers": [
+      "接驳计划缺失"
+    ],
+    "nextOwner": "船公司中转客服"
+  },
+  "closeDecision": {
+    "allowed": true,
+    "reasons": []
+  },
+  "after": {
+    "stage": "CLOSED",
+    "closed": true,
+    "manualResult": "04",
+    "blockers": [
+      "接驳计划缺失"
+    ]
+  }
+}

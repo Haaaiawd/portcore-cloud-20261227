@@ -1,0 +1,52 @@
+[
+  {
+    "name": "manual route with empty evidenceIds",
+    "accepted": false,
+    "result": "05",
+    "manualEvidenceCount": null,
+    "manualResult": null,
+    "blockers": [
+      "接驳计划缺失"
+    ]
+  },
+  {
+    "name": "manual route with fabricated evidenceIds",
+    "accepted": false,
+    "result": "05",
+    "manualEvidenceIds": null,
+    "manualResult": null,
+    "blockers": [
+      "接驳计划缺失"
+    ]
+  },
+  {
+    "name": "conflicting CONNECT versions drive connection actual state",
+    "state": "late",
+    "actualAt": "2026-12-24T11:40:00+08:00",
+    "conflictCount": 2,
+    "blockers": [
+      "箱况回执冲突，需人工核实"
+    ],
+    "incidents": 0
+  },
+  {
+    "name": "CONNECT_PLAN without dueAt becomes overdue at its own receipt time",
+    "error": "BAD_INPUT: CONNECT_PLAN dueAt"
+  },
+  {
+    "name": "missed then later CONNECT old timeline still retains missed receipt",
+    "state": "late",
+    "exception": {
+      "kind": "MISSED",
+      "eventId": "M1",
+      "evidenceId": "[\"BK-2418\",\"船公司\",\"M1\"]",
+      "receivedAt": "2026-12-24T10:40:00+08:00",
+      "text": "明确失约"
+    },
+    "reassessmentRequired": true,
+    "missedRows": 1,
+    "blockers": [
+      "确认失约后需重评后续方案"
+    ]
+  }
+]

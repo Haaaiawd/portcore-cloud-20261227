@@ -1,9 +1,13 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {stripTypeScriptTypes} from 'node:module'
 mkdirSync('dist',{recursive:true})
-const events=stripTypeScriptTypes(readFileSync('src/events.ts','utf8')).replaceAll('export function','function')
-const decision=stripTypeScriptTypes(readFileSync('src/confirmation.ts','utf8')).replaceAll('export function','function')
+const bundle=f=>stripTypeScriptTypes(readFileSync(f,'utf8').replaceAll('\r\n','\n')).replace(/^import[^\n]*\n/gm,'').replace(/^export \{[^\n]*\n/gm,'').replaceAll('export function','function').replace(/[ \t]+$/gm,'')
+const events=bundle('src/events.ts')
+const decision=bundle('src/confirmation.ts')
+const core=bundle('src/core.ts')
+const flow=bundle('src/flow.ts')
 const cases=JSON.stringify(JSON.parse(readFileSync('fixtures/cases.json','utf8'))).replaceAll('<','\\u003c')
+const flowSeeds=JSON.stringify(JSON.parse(readFileSync('fixtures/flow-seeds.json','utf8'))).replaceAll('<','\\u003c')
 import * as icons from '@lucide/icons'
 function icon(_,name) {
  const data=icons[name]
@@ -22,6 +26,16 @@ if(args.length){
  pack=authorize(...args)
  if(!pack.rules.A5)throw Error('Case view requires A5')
 }
-const code=stripTypeScriptTypes(readFileSync('src/policy.ts','utf8')).replaceAll('export function','function')
+const code=stripTypeScriptTypes(readFileSync('src/policy.ts','utf8').replaceAll('\r\n','\n')).replaceAll('export function','function').replace(/[ \t]+$/gm,'')
 const policy=code+'\nconst policyPack='+JSON.stringify(pack).replaceAll('<','\\u003c')+';\n'+readFileSync('src/policy-view.js','utf8')
-writeFileSync(pack?'dist/Case-'+pack.hash+'.html':'dist/Case.html',view.replace('/*POLICY*/',()=>policy).replace('/*EVENTS*/',()=>events+'\n'+decision).replace('/*CASES*/',()=>cases))
+const modules=[
+'const __events=(function(){'+events+';return {replay,stamp}})()',
+'const {replay,stamp}=__events',
+'const __confirmation=(function(){'+decision+';return {route,suggested,reviewRoute}})()',
+'const {route,suggested,reviewRoute}=__confirmation',
+'const __core=(function(manualRoute,replayEvents){'+core+';return {reviewExecution,recordExecution,validateManualEvidence,reviewManualCurrency,manualEvidenceKeyForAnswer}})(route,replay)',
+'const {reviewExecution,recordExecution,validateManualEvidence,reviewManualCurrency,manualEvidenceKeyForAnswer}=__core',
+'const __flow=(function(replay,reviewRoute,reviewExecution,recordExecution,validateManualEvidence,reviewManualCurrency){'+flow+';return {createFlow,appendReceipt,confirmRoute,recordAuthorization,reviewExecutionForFlow,recordExecutionReceipt,pauseFlow,resumeFlow,reassessFlow,closeCase,projectFlow}})(replay,reviewRoute,reviewExecution,recordExecution,validateManualEvidence,reviewManualCurrency)',
+'const {createFlow,appendReceipt,confirmRoute,recordAuthorization,reviewExecutionForFlow,recordExecutionReceipt,pauseFlow,resumeFlow,reassessFlow,closeCase,projectFlow}=__flow'
+].join('\n')
+writeFileSync(pack?'dist/Case-'+pack.hash+'.html':'dist/Case.html',view.replace('/*POLICY*/',()=>policy).replace('/*EVENTS*/',()=>modules).replace('/*CASES*/',()=>cases).replace('/*FLOWSEEDS*/',()=>flowSeeds))

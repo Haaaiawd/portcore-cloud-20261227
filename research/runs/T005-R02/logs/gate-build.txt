@@ -1,0 +1,8 @@
+
+> portcore@0.1.0 build
+> node build.mjs
+
+(node:2917450) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+exit=0
+e91ef766de39672c99d91896f67a4350d20c6423738fe290262a40276c2e4b69  dist/Case.html

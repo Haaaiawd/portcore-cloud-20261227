@@ -488,6 +488,81 @@ function manualEvidenceMatches(record:any,index:number,answer:boolean,snapshot:a
  if(answer!==true||payload.actual!==true)return false
  return (index===0&&record.kind==='LOADED')||(index===1&&record.kind==='GATED')||(index===2&&record.kind==='PICKED')
 }
+export function manualEvidenceKeyForAnswer(records:any[],input:{boxId:string|null;index:number;answer:boolean}){
+ const rows=records.filter(record=>manualEvidenceMatches(record,input.index,input.answer,input))
+ const row=rows.findLast(record=>record.kind==='REPLY')??rows.at(-1)
+ return row?replayEvidenceKey(row):''
+}
+export function validateManualEvidence(records:any[],input:{boxId:string|null;asOf:string;confirmedAt:string;path:any[];evidenceIds:string[]}){
+ const missingEvidence:string[]=[]
+ const missing=(x:string)=>{if(!missingEvidence.includes(x))missingEvidence.push(x)}
+ const evidenceRecords=new Map<string,any[]>()
+ for(const record of records){
+  const id=replayEvidenceKey(record),rows=evidenceRecords.get(id)??[]
+  rows.push(record)
+  evidenceRecords.set(id,rows)
+ }
+ if(input.evidenceIds.length!==input.path.length)missing('与确认路径数量一致的人工分流证据')
+ if(new Set(input.evidenceIds).size!==input.evidenceIds.length)missing('各确认位置相互独立的人工分流证据')
+ for(let i=0;i<Math.min(input.path.length,3);i++){
+  const id=input.evidenceIds[i]
+  if(!id){
+   missing('H0'+(i+1)+' 分流结论证据')
+   continue
+  }
+  const rows=(evidenceRecords.get(id)??[]).filter(record=>!afterSnapshot(record.receivedAt,input.asOf)&&!afterSnapshot(record.receivedAt,input.confirmedAt))
+  if(rows.length!==1)missing('H0'+(i+1)+' 分流结论有效证据')
+  else if(typeof input.path[i]!=='boolean'||!manualEvidenceMatches(rows[0],i,input.path[i],input))missing('H0'+(i+1)+' 分流结论语义对应证据')
+ }
+ return {valid:missingEvidence.length===0,missingEvidence}
+}
+export function reviewManualCurrency(snapshot:any){
+ const reasons:string[]=[],missingEvidence:string[]=[]
+ const reason=(x:string)=>{if(!reasons.includes(x))reasons.push(x)}
+ const missing=(x:string)=>{if(!missingEvidence.includes(x))missingEvidence.push(x)}
+ const manual=snapshot.manual
+ if(!manual){
+  reason('人工分流未确认')
+  missing('H01–H03 人工确认')
+  return {state:'missing',current:false,stale:false,reviewRequired:false,reasons,missingEvidence}
+ }
+ if(afterSnapshot(manual.confirmedAt,snapshot.asOf)){
+  reason('人工确认时间晚于快照时间，未来人工分流不能追溯使用')
+  missing('不晚于快照时间的 H01–H03 人工确认')
+  return {state:'future',current:false,stale:false,reviewRequired:false,reasons,missingEvidence}
+ }
+ if(manual.result==='VERIFY'){
+  reason('尚未形成有效人工签认')
+  missing('H01–H03 人工确认')
+  return {state:'pending',current:false,stale:false,reviewRequired:false,reasons,missingEvidence}
+ }
+ const path=manual.path
+ const legal=legalManualPaths.some(([,answers])=>sameAnswerPath(path,answers))
+ const recomputed=manualRoute(path[2]??null,path[1]??null,path[0]??null)
+ const evidence=validateManualEvidence(snapshot.replay.records,{boxId:snapshot.boxId,asOf:snapshot.asOf,confirmedAt:manual.confirmedAt,path,evidenceIds:manual.evidenceIds})
+ if(!manual.result){
+  reason('候选路径不能代替人工确认')
+  missing('H01–H03 人工确认')
+ }
+ if(!legal){
+  reason('人工分流路径不是 H01–H03 的合法确认路径')
+  missing('合法的 H01–H03 人工分流路径')
+ }else if(recomputed!==manual.result){
+  reason('人工分流记录与结论不一致')
+  missing('一致的人工分流记录')
+ }
+ if(!evidence.valid){
+  reason('人工分流结论缺少证据')
+  for(const item of evidence.missingEvidence)missing(item)
+ }
+ const stale=manualConfirmationStale(snapshot,manual)
+ if(stale){
+  reason('人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径')
+  missing('确认后重审的 H01–H03 人工分流签认')
+ }
+ const valid=!!manual.result&&legal&&recomputed===manual.result&&evidence.valid
+ return {state:stale?'stale':valid?'current':'invalid',current:valid&&!stale,stale,reviewRequired:stale,reasons,missingEvidence}
+}
 function manualCheck(snapshot:any,out:any){
  const checks=blankChecks()
  const manual=snapshot.manual
@@ -526,40 +601,11 @@ function manualCheck(snapshot:any,out:any){
     out.missing('一致的人工分流记录')
    }
   }
-  let evidencePass=true
-  const evidenceRecords=new Map<string,any[]>()
-  for(const record of snapshot.replay.records){
-   const id=replayEvidenceKey(record),rows=evidenceRecords.get(id)??[]
-   rows.push(record)
-   evidenceRecords.set(id,rows)
-  }
-  if(manual.evidenceIds.length!==path.length){
-   evidencePass=false
-   out.missing('与确认路径数量一致的人工分流证据')
-  }
-  if(new Set(manual.evidenceIds).size!==manual.evidenceIds.length){
-   evidencePass=false
-   out.missing('各确认位置相互独立的人工分流证据')
-  }
-  for(let i=0;i<Math.min(path.length,3);i++){
-   const id=manual.evidenceIds[i]
-   if(!id){
-    evidencePass=false
-    out.missing('H0'+(i+1)+' 分流结论证据')
-    continue
-   }
-   const rows=(evidenceRecords.get(id)??[]).filter(record=>!afterSnapshot(record.receivedAt,snapshot.asOf)&&!afterSnapshot(record.receivedAt,manual.confirmedAt))
-   if(rows.length!==1){
-    evidencePass=false
-    out.missing('H0'+(i+1)+' 分流结论有效证据')
-   }else if(typeof path[i]!=='boolean'||!manualEvidenceMatches(rows[0],i,path[i],snapshot)){
-    evidencePass=false
-    out.missing('H0'+(i+1)+' 分流结论语义对应证据')
-   }
-  }
-  if(!evidencePass){
+  const evidenceReview=validateManualEvidence(snapshot.replay.records,{boxId:snapshot.boxId,asOf:snapshot.asOf,confirmedAt:manual.confirmedAt,path,evidenceIds:manual.evidenceIds})
+  if(!evidenceReview.valid){
    pass=false
    out.reason('人工分流结论缺少证据')
+   for(const item of evidenceReview.missingEvidence)out.missing(item)
   }
   if(manualConfirmationStale(snapshot,manual)){
    pass=false

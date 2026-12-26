@@ -1,0 +1,50 @@
+[
+  {
+    "name": "manual route with empty evidenceIds",
+    "accepted": true,
+    "result": "05",
+    "manualEvidenceCount": 0,
+    "manualResult": "05",
+    "blockers": [
+      "接驳计划缺失"
+    ]
+  },
+  {
+    "name": "manual route with fabricated evidenceIds",
+    "accepted": true,
+    "result": "05",
+    "manualEvidenceIds": [
+      "not-a-real-evidence-id"
+    ],
+    "manualResult": "05",
+    "blockers": [
+      "接驳计划缺失"
+    ]
+  },
+  {
+    "name": "conflicting CONNECT versions drive connection actual state",
+    "state": "late",
+    "actualAt": "2026-12-24T11:40:00+08:00",
+    "conflictCount": 2,
+    "blockers": [
+      "箱况回执冲突，需人工核实"
+    ],
+    "incidents": 0
+  },
+  {
+    "name": "CONNECT_PLAN without dueAt becomes overdue at its own receipt time",
+    "state": "overdue-unverified",
+    "plannedAt": "2026-12-23T18:00:00+08:00",
+    "blockers": [
+      "接驳到期尚无回执，进入待查证；不得新增失约"
+    ]
+  },
+  {
+    "name": "missed then later CONNECT old timeline still retains missed receipt",
+    "state": "late",
+    "exception": null,
+    "reassessmentRequired": false,
+    "missedRows": 1,
+    "blockers": []
+  }
+]

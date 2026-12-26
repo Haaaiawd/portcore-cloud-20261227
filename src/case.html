@@ -4,7 +4,7 @@
 @font-face{font-family:Geist;src:url(data:font/woff2;base64,/*FONT*/) format('woff2');font-weight:100 900}
 :root{--ink:#1e1e1c;--pale:#f6f5f3;--line:#e6e5e2;--dim:#71716d;--warn:#985c0f;--ok:#16745a;--radius:8px;--font-sans:Geist,'Microsoft Yahei',sans-serif}
 body{font:13px/1.5 var(--font-sans);color:var(--ink);font-variant-numeric:tabular-nums;background:white}
-button,summary,input[type=range],tbody tr{cursor:pointer}button:disabled{cursor:default}button:hover,tr:hover{background:#f6f5f3}button:focus-visible,summary:focus-visible{outline:2px solid #444}
+[hidden]{display:none!important}button,summary,input[type=range],tbody tr{cursor:pointer}button:disabled{cursor:default}button:hover,tr:hover{background:#f6f5f3}button:focus-visible,summary:focus-visible{outline:2px solid #444}
 svg{width:16px;height:16px;flex-shrink:0;stroke-width:1.65}
 .flex,.between,.top,.brand,.foot,.nav,.bar,.title,.tools,.fields,.point,.statname,.statval,.brand b,.search,.legend{display:flex;align-items:center;gap:9px}
 .between,.top,.bar,.title,.fields,.point,.statname{justify-content:space-between}
@@ -116,6 +116,8 @@ details{margin-top:9px}summary{font-size:12px;color:#64645f}pre{white-space:pre-
 .middle{margin:12px 0}.detail{overflow-wrap:anywhere}
 #decisionHint:empty{display:none}
 @media(max-width:680px){#voyage,.confirmCard{padding:12px}#legs span{font-size:12px}#legs small{font-size:10px}#legs{margin-inline:-8px}#compare{grid-template-columns:1fr;gap:0}#stats{grid-template-columns:1fr 1fr;row-gap:8px}#stats .card:nth-child(2){border:0}.confirmCard>.between{align-items:flex-start;flex-wrap:wrap}#editRoute{flex-shrink:0}#nextWork{gap:7px}#voyage .between{gap:3px}#compare button{padding:7px 10px}}
+
+.flowCard{margin:0 0 12px}.flowBody{padding:13px 16px;display:grid;gap:12px}.phaseLine{display:flex;gap:6px;flex-wrap:wrap}.phase{border:1px solid #dddcd9;border-radius:999px;padding:3px 9px;font-size:12px;background:#fafafa;color:#62625f}.phase b{font-weight:600;color:#242422}.phase.ok{border-color:#bfd8d0;color:#24735f;background:#f7fbfa}.phase.wait{border-color:#e5c993;color:#87570e;background:#fffaf2}.phase.bad{border-color:#e4b7ae;color:#9e3325;background:#fff8f6}.ownerLine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ownerLine>div{border:1px solid #e5e4e1;border-radius:7px;padding:9px 11px;background:#fbfbfa}.ownerLine strong{display:block;font-size:12px;color:#66655f;font-weight:550;margin-bottom:3px}.ownerLine p{margin:0;overflow-wrap:anywhere}.miles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.mile{border:1px solid #e5e4e1;border-radius:7px;padding:9px;min-width:0;background:white}.mile b{display:flex;justify-content:space-between;font-size:13px}.mile small{display:block;margin-top:4px}.mile.actual{border-color:#bcd6cd}.mile.overdue-unverified,.mile.missed{border-color:#e5bd88;background:#fffaf2}.mile.missed{border-color:#e4b7ae;background:#fff8f6}.execGrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px}.execGrid section{border:1px solid #e5e4e1;border-radius:7px;padding:9px 11px}.execGrid h3{font-size:12px;color:#66655f;margin:0 0 6px}.execGrid p{margin:4px 0;font-size:12px}.flowActions{display:flex;gap:7px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}.flowActions .btn{height:29px}#flowForm{border:1px solid #dfdedb;border-radius:8px;background:#fbfbfa;padding:11px;display:grid;gap:8px}#flowForm[hidden]{display:none!important}#flowForm h3{font-size:14px;margin:0}#flowForm label{font-size:12px;color:#55544f}#flowNote{width:100%;min-height:54px;resize:vertical;padding:8px;font:inherit}#flowKind,#flowBill{max-width:100%;font:inherit;border:1px solid #d6d5d3;border-radius:6px;background:white;padding:6px 9px}#flowError{color:#9e3325;font-size:12px;min-height:18px}.flowTimeline{display:grid;gap:4px;max-height:250px;overflow:auto;border-top:1px solid var(--line);padding-top:8px}.flowTimeline button{display:grid;grid-template-columns:92px minmax(82px,.8fr) minmax(0,1.7fr) auto;align-items:center;gap:8px;text-align:left;border:1px solid transparent;border-radius:6px;padding:6px 8px;background:white;font-size:12px;min-width:0}.flowTimeline button:hover{background:#f6f5f3;border-color:#e5e4e1}.flowTimeline .tt{color:#716f6a;font-variant-numeric:tabular-nums}.flowTimeline .tk{font-weight:600;color:#33322f}.flowTimeline .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#5d5c57}.flowTimeline .ta{color:#77766f;font-size:11px}.flowTimeline button.manual-route,.flowTimeline button.manual-authorization,.flowTimeline button.manual-close{background:#f8fbfa}.flowTimeline button.execution-review,.flowTimeline button.execution-receipt{background:#f8f7f3}@media(max-width:900px){.ownerLine,.execGrid{grid-template-columns:1fr}.miles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.flowBody{padding:11px}.miles{grid-template-columns:1fr 1fr;gap:6px}.mile{padding:7px}.flowActions{display:grid;grid-template-columns:1fr 1fr}.flowActions .btn{width:100%;justify-content:center}.flowTimeline{max-height:210px}.flowTimeline button{grid-template-columns:74px minmax(64px,.7fr) minmax(0,1.2fr);gap:5px;padding:6px 4px}.flowTimeline .ta{display:none}.ownerLine{gap:6px}.ownerLine>div{padding:8px}}
 </style>
 <aside><div class="brand"><b>@Layers3</b><div><small>PortCore</small>港序海运</div></div>
 <div class="group">回执筛选</div><div id="filters"></div><div class="rule"></div><div class="group">案件列表</div><div id="list"></div>
@@ -135,6 +137,15 @@ details{margin-top:9px}summary{font-size:12px;color:#64645f}pre{white-space:pre-
 </form>
 <details id="history" hidden><summary>人工处理记录</summary><button type="button" class="btn" data-variant="outline" onclick="$('export').click()">导出本案记录</button><div id="notes"></div></details>
 </section>
+<section class="card flowCard" id="flowCard"><div class="bar"><h2 id="flowTitle">办理与跟踪</h2><span id="flowState">—</span></div><div class="flowBody">
+<div class="phaseLine" id="phaseLine"></div>
+<div class="ownerLine"><div><strong>下一责任人</strong><p id="ownerText">—</p></div><div><strong>可继续与阻断</strong><p id="blockerText">—</p></div></div>
+<div class="miles" id="miles"></div>
+<div class="execGrid" id="execGrid"></div>
+<div class="flowActions"><button type="button" class="btn" data-variant="outline" id="authBtn">录入客户授权</button><button type="button" class="btn" data-variant="outline" id="executeBtn">复核办理条件</button><button type="button" class="btn" data-variant="outline" id="receiptBtn">登记办理回执</button><button type="button" class="btn" data-variant="outline" id="evidenceBtn">补证 / 登记回执</button><button type="button" class="btn" data-variant="outline" id="pauseBtn">暂停</button><button type="button" class="btn" data-variant="outline" id="resumeBtn">恢复</button><button type="button" class="btn" data-variant="outline" id="reassessBtn">失约后重评</button><button type="button" class="btn" id="closeBtn">签收结案核对</button></div>
+<form id="flowForm" hidden><h3 id="flowFormTitle"></h3><label id="kindRow">回执类型 <select id="flowKind"></select></label><label id="occurRow">业务发生 / 计划截止时间 <input class="input" type="datetime-local" id="flowOccur"></label><label id="billRow">分提单 <select id="flowBill"></select></label><label>人工处理说明<textarea class="input" id="flowNote" maxlength="500" placeholder="写明核对对象、原文依据和仍缺事项。"></textarea></label><label class="flex"><input type="checkbox" id="flowCheck"> <span id="flowCheckText">我已核对本案证据，这不是自动确认。</span></label><div class="between"><span id="flowError" aria-live="polite"></span><span class="flex"><button type="button" class="btn" data-variant="outline" id="flowCancel">取消</button><button type="submit" class="btn" id="flowSubmit">提交</button></span></div></form>
+<div><h2>案件处理时间线</h2><div class="flowTimeline" id="flowTimeline"></div></div>
+</div></section>
 
 <div class="middle"><section class="card"><div class="bar"><h2>回执延迟</h2><span id="total"></span></div>
 <div class="graph"><div class="legend"><span><i></i>非重复</span><span><i></i>重复</span><b id="unit"></b></div><div id="plot"></div></div>
@@ -144,10 +155,11 @@ details{margin-top:9px}summary{font-size:12px;color:#64645f}pre{white-space:pre-
 <script>
 /*EVENTS*/
 const cases=/*CASES*/
+const flowSeeds=/*FLOWSEEDS*/
 const $=id=>document.getElementById(id),safe=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const time=s=>s.slice(11,16),day=s=>s.slice(5,10).replace('-','/'),delay=r=>Math.round((stamp(r.receivedAt)-stamp(r.occurredAt))/60000)
-const names={BOOKED:'订舱确认',PICKED:'提箱',GATED:'进场',LOADED:'装船',MISSED:'接驳失约',DELIVERED:'交付'}
-const icons={BOOKED:'@FileText',PICKED:'@Truck',GATED:'@Container',LOADED:'@Ship',MISSED:'@CircleAlert',DELIVERED:'@Check'}
+const names={BOOKED:'订舱确认',PICKED:'提箱',GATED:'进场',LOADED:'装船',MISSED:'接驳失约',DELIVERED:'送达',REPLY:'核实回复',CONNECT_PLAN:'接驳计划',CONNECT:'实际接驳',ARRIVED:'到港',AVAILABLE:'可提货',SIGN:'签收凭证'}
+const icons={BOOKED:'@FileText',PICKED:'@Truck',GATED:'@Container',LOADED:'@Ship',MISSED:'@CircleAlert',DELIVERED:'@Check',REPLY:'@MessageSquareText',CONNECT_PLAN:'@GitBranch',CONNECT:'@GitBranch',ARRIVED:'@Anchor',AVAILABLE:'@PackageCheck',SIGN:'@ReceiptText'}
 const labels={'02':'待提箱','03':'已提箱','04':'已进场','05':'已装船','01':'已交付',VERIFY:'回执待核查'}
 const actions={'02':'向车队确认提箱时间。','03':'向车队跟进重箱进场。','04':'向船公司确认装船安排。','05':'向船公司跟进下一程动态。','01':'核对签收资料。',VERIFY:'请船公司核对同号回执，确认本箱是否装船。'}
 let c,pos,x,timer,selected,mode=0,byActual=false
@@ -168,6 +180,203 @@ const words=v=>v===true?'是':v===false?'否':'待核实'
 const recordKey=()=>JSON.stringify([c.id,c.box,x.stage,x.records])
 const visibleNotes=()=>journal.filter(v=>v.caseId===c.id&&v.asOf<=c.events[pos].receivedAt).sort((a,b)=>a.asOf.localeCompare(b.asOf))
 let answers=[],initialAnswer=''
+
+const flows={}
+const flowKey=r=>JSON.stringify([r.caseId,r.source,r.eventId])
+function flowFor(){
+ if(!flows[c.id]){
+  let flow=createFlow(structuredClone(flowSeeds[c.id]))
+  for(const r of c.events)flow=appendReceipt(flow,r)
+  flows[c.id]=flow
+ }
+ return flows[c.id]
+}
+function setFlow(flow){flows[c.id]=flow}
+const cursorTime=()=>c.events[pos].receivedAt
+const flowNow=()=>projectFlow(flowFor(),cursorTime())
+const isoLocal=s=>s.slice(0,16)
+const fromLocal=s=>s+':00+08:00'
+const plusSeconds=(s,n=1)=>new Date(Date.parse(s)+n*1000+8*3600*1000).toISOString().slice(0,19)+'+08:00'
+function evidenceForAnswers(path){
+ return path.map((answer,i)=>{
+  if(typeof answer!=='boolean')return ''
+  return manualEvidenceKeyForAnswer(x.records,{boxId:c.box,index:i,answer})
+ })
+}
+function saveRouteToFlow(v){
+ const input={id:'ROUTE-'+c.id+'-'+pos+'-'+journal.length,at:cursorTime(),actor:'业务员',answers:v.path,note:v.reason,evidenceIds:evidenceForAnswers(v.path)}
+ const result=confirmRoute(flowFor(),input)
+ setFlow(result.flow)
+ return result
+}
+function latestFlowAction(type,fn=()=>true){return flowNow().actions.filter(a=>a.type===type&&fn(a)).at(-1)??null}
+function actionCount(prefix){return flowFor().actions.filter(a=>a.id.startsWith(prefix)).length+1}
+function addSimulatedReceipt(kind,text,occurredAt){
+ const at=cursorTime()
+ const source={LOADED:'船公司',CONNECT:'船公司',MISSED:'船公司',ARRIVED:'船公司',AVAILABLE:'目的港代理',DELIVERED:'派送车队',SIGN:'收货人',CONNECT_PLAN:'船公司'}[kind]??'船公司'
+ const count=c.events.filter(r=>r.kind===kind).length+1
+ const receivedAt=plusSeconds(at)
+ const receipt={caseId:c.id,boxId:c.box,billId:c.events[pos].billId??c.events[0].billId,source,eventId:kind+'-'+c.id+'-'+count+'-M',kind,occurredAt:kind==='CONNECT_PLAN'?receivedAt:occurredAt,receivedAt,payload:{actual:kind!=='CONNECT_PLAN',text}}
+ if(kind==='CONNECT'&&occurredAt<=at)receipt.payload.onTime=true
+ if(kind==='CONNECT_PLAN')receipt.payload.dueAt=occurredAt
+ c.events.push(receipt)
+ c.events.sort((a,b)=>stamp(a.receivedAt)-stamp(b.receivedAt))
+ setFlow(appendReceipt(flowFor(),receipt))
+ $('range').max=c.events.length-1
+ logStep('evidence',receipt.eventId)
+ seek(c.events.indexOf(receipt))
+}
+function inspectionText(row){
+ if(row.type==='receipt')return row.text
+ const label={'manual-route':'客服箱况确认','manual-authorization':'客户授权录入','execution-review':'办理条件复核','execution-receipt':'实际办理回执','manual-control':'人工处理','manual-close':'签收结案核对'}[row.type]??row.type
+ return label+'　'+(row.actor||'')+'　'+(row.text||'')+(row.allowed===false?'　未通过':'')
+}
+function inspectFlowItem(id){
+ const row=flowNow().timeline.find(v=>v.id===id)
+ if(!row)return
+ if(row.type==='receipt'){
+  const index=c.events.findIndex(r=>r.eventId===row.eventId&&r.receivedAt===row.at)
+  if(index>=0&&index<=pos){mode=0;$('find').value='';choose(index);$('detail').scrollIntoView({block:'center'})}
+  return
+ }
+ $('ref').textContent=row.id
+ $('detail').innerHTML='<div class="between"><h2>'+safe({'manual-route':'客服箱况确认','manual-authorization':'客户授权录入','execution-review':'办理条件复核','execution-receipt':'实际办理回执','manual-control':'人工处理','manual-close':'签收结案核对'}[row.type]??row.type)+'</h2><span class="dim">'+safe(row.at.slice(11,16))+'</span></div><p class="evidence">'+safe(inspectionText(row))+'</p><div class="fields"><span>处理时间</span>'+safe(row.at)+'</div>'
+ $('detail').scrollIntoView({block:'center'})
+}
+const permitNames={declaration:'申报',inspection:'查验',release:'放行',yard:'场站许可'}
+function renderFlow(){
+ const p=flowNow(),seed=flowFor(),proposal=seed.proposal
+ const latestReview=latestFlowAction('execution-review'),receiptAction=latestFlowAction('execution-receipt')
+ const fullBills=p.bills.filter(b=>b.affected&&b.authorization?.status==='full').length,affected=p.bills.filter(b=>b.affected).length
+ const manualState=p.manualStatus?.state
+ const manualText=p.manual?(routeLabels[p.manual.result]??p.manual.result)+(p.manual.reviewRequired?' · 需重审':p.manual.current?'':manualState==='pending'?' · 待核实':' · 无效'):'未确认'
+ const manualPhase=!p.manual?'wait':p.manual.current?'ok':manualState==='pending'?'wait':'bad'
+ const closeText=p.closed?'已结案':'未结案'
+ $('flowState').textContent=(p.stage==='CLOSED'?'已结案':(routeLabels[p.stage]??p.stage))+(p.paused?' · 已暂停':'')+(p.manualStatus?.reviewRequired?' · 签认需重审':'')
+ const phase=(name,value,cls)=>'<span class="phase '+cls+'">'+name+' <b>'+safe(value)+'</b></span>'
+ $('phaseLine').innerHTML=[
+  phase('候选',routeLabels[x.stage]??x.stage,x.stage==='VERIFY'?'wait':''),
+  phase('客服确认',manualText,manualPhase),
+  phase('客户授权',fullBills+'/'+affected,fullBills===affected&&affected?'ok':'wait'),
+  phase('执行复核',latestReview?(latestReview.decision.allowed?'允许':'阻断'):'未复核',latestReview?(latestReview.decision.allowed?'ok':'bad'):'wait'),
+  phase('办理回执',receiptAction?'已登记':'未登记',receiptAction?'ok':'wait'),
+  phase('结案',closeText,p.closed?'ok':'wait')
+ ].join('')
+ $('ownerText').textContent=p.nextOwner
+ const reviewIndex=latestReview?p.actions.indexOf(latestReview):-1
+ const authAfterReview=reviewIndex>=0&&p.actions.some((a,i)=>i>reviewIndex&&a.type==='manual-authorization')
+ const reviewMissing=latestReview&&!latestReview.decision.allowed&&!authAfterReview?[...latestReview.decision.reasons,...latestReview.decision.missingEvidence]:[]
+ const blocks=[...p.blockers,...reviewMissing].filter((v,i,a)=>a.indexOf(v)===i)
+ const can=p.closed?'已结案，仅可回放历史。':p.stage==='04'?'可继续询价、补证和客户沟通；共同移箱或正式办理须通过授权、许可、报价、舱位复核。':p.stage==='05'?'可继续跟踪、补证和暂停/恢复；签收结案须同时具备签收凭证与费用授权核对。':'可先补查箱况和询价，不能把候选当成事实。'
+ $('blockerText').textContent=can+(blocks.length?' 阻断：'+blocks.slice(0,3).join('；'):' 当前无新增阻断。')
+ $('miles').style.display=p.stage==='05'||p.closed?'grid':'none'
+ const stateText={actual:'有凭证',pending:'待跟踪',planned:'计划中','overdue-unverified':'到期无回执','on-time':'按时接驳','late':'晚接驳','missed':'确认失约','missing-plan':'缺计划'}
+ $('miles').innerHTML=p.tracking.milestones.map(m=>'<div class="mile '+safe(m.state)+'"><b>'+safe(m.label)+'<span>'+safe(stateText[m.state]??m.state)+'</span></b><small>计划 '+(m.plannedAt?day(m.plannedAt)+' '+time(m.plannedAt):'—')+' · 实际 '+(m.actualAt?day(m.actualAt)+' '+time(m.actualAt):'—')+'</small><small>责任：'+safe(m.owner)+'</small></div>').join('')
+ const permits=Object.entries(proposal.permits).map(([k,v])=>permitNames[k]+'：'+(v.state==='verified'?'已核实':v.state==='failed'?'未通过':'待核实')).join('；')
+ const bills=p.bills.filter(b=>b.affected).map(b=>{
+  const a=b.authorization
+  return b.billId+'：'+(a?({full:'完整授权',partial:'部分同意',refused:'拒绝',ambiguous:'含糊',pending:'未回复',expired:'过期'})[a.status]??a.status:'未回复')+(a?.status==='partial'?'（仅 '+(a.agreed||[]).join('/')+'）':'')
+ }).join('；')
+ const reviewText=latestReview?(latestReview.decision.allowed?'允许办理':'阻断：'+latestReview.decision.reasons.slice(0,2).join('；')):'尚未复核'
+ const inFive=p.stage==='05'||p.closed
+ if(inFive){
+  const conn=p.tracking.connection,connText=(stateText[conn.state]??conn.state)+'：计划 '+(conn.plannedAt?day(conn.plannedAt)+' '+time(conn.plannedAt):'—')+' / 实际 '+(conn.actualAt?day(conn.actualAt)+' '+time(conn.actualAt):'—')
+  const eta=['到港 '+(p.tracking.milestones[1].actualAt?day(p.tracking.milestones[1].actualAt)+' '+time(p.tracking.milestones[1].actualAt):'无凭证'),'送达 '+(p.tracking.milestones[3].actualAt?day(p.tracking.milestones[3].actualAt)+' '+time(p.tracking.milestones[3].actualAt):'无凭证')].join('；')
+  const exception=p.tracking.exception?'确认失约已留档'+(p.tracking.reassessmentRequired?'，重评未完成':'，重评已登记'):'未确认失约'
+  $('execGrid').innerHTML='<section><h3>H17–H18 转运、ETA 与客户核对</h3><p>'+safe(connText)+'</p><p>'+safe(eta)+'；未收到改运或增费授权时只继续跟踪，不替客户承诺。</p></section><section><h3>H19–H20 接驳复核、单证与办理</h3><p>'+safe(exception)+'；授权：'+safe(bills)+'</p><p>复核：'+safe(reviewText)+'；回执：'+(receiptAction?safe(receiptAction.event.operationId):'未登记')+'；缺件或变更先暂停相关操作。</p></section>'
+ }else{
+  $('execGrid').innerHTML='<section><h3>H13–H14 手续、许可、报价与舱位</h3><p>'+safe(permits)+'</p><p>报价 '+(proposal.amount??'待定')+' '+safe(proposal.currency)+' / 预算 '+(proposal.budget??'待定')+'；舱位 '+safe(proposal.space.state)+'</p></section><section><h3>H15–H16 授权与办理</h3><p>'+safe(bills)+'</p><p>复核：'+safe(reviewText)+'；回执：'+(receiptAction?safe(receiptAction.event.operationId):'未登记')+'</p></section>'
+ }
+ $('authBtn').hidden=p.closed||!['04','05'].includes(p.stage)
+ $('executeBtn').hidden=p.closed||p.stage!=='04'
+ $('receiptBtn').hidden=p.closed||!(latestReview?.decision.allowed)||!!receiptAction
+ $('evidenceBtn').hidden=p.closed
+ $('pauseBtn').hidden=p.closed||!inFive||p.paused
+ $('resumeBtn').hidden=p.closed||!p.paused
+ $('reassessBtn').hidden=p.closed||!p.tracking.reassessmentRequired
+ $('closeBtn').hidden=p.closed||!inFive
+ const typeName={receipt:'回执','manual-route':'客服确认','manual-authorization':'客户授权','execution-review':'执行复核','execution-receipt':'办理回执','manual-control':'人工处理','manual-close':'结案核对'}
+ $('flowTimeline').innerHTML=p.timeline.map(row=>{
+  const kind=row.type==='receipt'?(names[row.kind]??row.kind):typeName[row.type]??row.type
+  return '<button type="button" class="'+safe(row.type)+'" data-id="'+safe(row.id)+'"><span class="tt">'+day(row.at)+' '+time(row.at)+'</span><span class="tk">'+safe(kind)+'</span><span class="tx">'+safe(inspectionText(row))+'</span><span class="ta">'+safe(row.actor??row.source??'')+'</span></button>'
+ }).join('')||'<p class="dim">当前时点暂无可见事件</p>'
+ for(const b of $('flowTimeline').querySelectorAll('button'))b.onclick=()=>inspectFlowItem(b.dataset.id)
+}
+let flowMode=''
+function openFlow(mode){
+ flowMode=mode
+ const p=flowNow()
+ $('flowForm').hidden=false
+ $('flowError').textContent=''
+ $('flowCheck').checked=false
+ $('flowNote').value=''
+ $('kindRow').hidden=mode!=='evidence'
+ $('occurRow').hidden=mode!=='evidence'
+ $('billRow').hidden=mode!=='auth'
+ const titles={auth:'录入客户授权（人工核实原话）',execute:'复核办理条件（H16）',receipt:'登记实际办理回执',evidence:'补证 / 登记业务回执',pause:'暂停案件跟踪',resume:'恢复案件跟踪',reassess:'确认失约后的重评',close:'签收结案核对（H06）'}
+ $('flowFormTitle').textContent=titles[mode]
+ $('flowCheckText').textContent=mode==='execute'?'我已逐票核对授权、报价、舱位和许可。':mode==='close'?'我已核对签收凭证和全部受影响票费用授权。':'我已核对本案证据，此提交是人工处理记录。'
+ $('flowSubmit').textContent={auth:'保存授权',execute:'提交复核',receipt:'保存回执',evidence:'保存补证',pause:'确认暂停',resume:'确认恢复',reassess:'保存重评',close:'提交结案核对'}[mode]
+ if(mode==='evidence'){
+  const options=p.stage==='04'?[['LOADED','实际装船']]:[['CONNECT_PLAN','接驳计划（非实际）'],['CONNECT','实际接驳'],['MISSED','确认失约'],['ARRIVED','到港'],['AVAILABLE','可提货'],['DELIVERED','送达'],['SIGN','签收凭证']]
+  $('flowKind').innerHTML=options.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')
+  $('flowOccur').value=isoLocal(cursorTime())
+ }
+ if(mode==='auth'){
+  $('flowBill').innerHTML=p.bills.filter(b=>b.affected).map(b=>'<option value="'+safe(b.billId)+'">'+safe(b.billId)+'</option>').join('')
+ }
+ $('flowNote').focus()
+}
+for(const [id,mode] of [['authBtn','auth'],['executeBtn','execute'],['receiptBtn','receipt'],['evidenceBtn','evidence'],['pauseBtn','pause'],['resumeBtn','resume'],['reassessBtn','reassess'],['closeBtn','close']])$(id).onclick=()=>{stop();openFlow(mode)}
+$('flowCancel').onclick=()=>{$('flowForm').hidden=true}
+$('flowForm').onsubmit=e=>{
+ e.preventDefault()
+ const note=$('flowNote').value.trim()
+ if(!$('flowCheck').checked){$('flowError').textContent='请先勾选人工核对声明。';return}
+ if(note.length<6){$('flowError').textContent='请写明核对对象、依据或缺失事项。';return}
+ const at=cursorTime(),p=flowNow()
+ try{
+  let blocked=false
+  if(flowMode==='auth'){
+   const billId=$('flowBill').value,proposal=flowFor().proposal
+   const authorization={proposalVersion:proposal.version,operation:proposal.operation,scope:[...proposal.scope],amount:proposal.amount,currency:proposal.currency,payer:proposal.payer,deliveryDate:proposal.deliveryDate,status:'full',agreed:['schedule','cost','scope'],replyDeadline:null,source:{evidenceId:'REPLY-'+billId+'-V'+proposal.version,text:note,at}}
+   const result=recordAuthorization(flowFor(),{id:'AUTH-'+billId,billId,at,actor:'业务员',authorization})
+   setFlow(result.flow);logStep('authorize',billId)
+  }else if(flowMode==='execute'){
+   const proposal=flowFor().proposal,billIds=p.bills.filter(b=>b.affected).map(b=>b.billId)
+   const request={key:'REQ-'+c.id+'-V'+proposal.version,type:'execute',shared:true,operation:proposal.operation,scope:[...proposal.scope],billIds,submittedAt:at,proposalVersion:proposal.version}
+   const result=reviewExecutionForFlow(flowFor(),request)
+   setFlow(result.flow);logStep('execute-review',result.decision.allowed?'allowed':'blocked')
+   if(!result.decision.allowed){blocked=true;$('flowError').textContent='复核阻断：'+[...result.decision.reasons,...result.decision.missingEvidence].slice(0,2).join('；')}
+  }else if(flowMode==='receipt'){
+   const review=latestFlowAction('execution-review',a=>a.decision?.allowed)
+   if(!review)throw Error('没有已通过的实施复核')
+   const key=review.request.key,op='OP-'+c.id.replace(/\D/g,'')+'-01'
+   const receipt={type:'receipt',operationId:op,requestKey:key,receiptId:'EX-'+op,at,evidenceId:'EXECUTION-RECEIPT-'+op,planVersion:review.request.proposalVersion,request:{operation:review.request.operation,scope:[...review.request.scope],billIds:[...review.request.billIds]}}
+   const result=recordExecutionReceipt(flowFor(),{id:'EXEC-RECEIPT-'+key,request:review.request,receipt,note})
+   setFlow(result.flow);logStep('execute-receipt',op)
+  }else if(flowMode==='evidence'){
+   const kind=$('flowKind').value,occurred=fromLocal($('flowOccur').value)
+   if($('flowKind').value!=='CONNECT_PLAN'&&Date.parse(occurred)>Date.parse(at))throw Error('业务发生时间不能晚于当前接收时点')
+   addSimulatedReceipt(kind,note,occurred)
+  }else if(flowMode==='pause'){
+   const result=pauseFlow(flowFor(),{id:'PAUSE-'+c.id+'-'+actionCount('PAUSE-'),at,actor:'业务员',reason:note});setFlow(result.flow);logStep('pause')
+  }else if(flowMode==='resume'){
+   const result=resumeFlow(flowFor(),{id:'RESUME-'+c.id+'-'+actionCount('RESUME-'),at,actor:'业务员',note});setFlow(result.flow);logStep('resume')
+  }else if(flowMode==='reassess'){
+   const result=reassessFlow(flowFor(),{id:'REASSESS-'+c.id+'-'+actionCount('REASSESS-'),at,actor:'业务员',note});setFlow(result.flow);logStep('reassess')
+  }else if(flowMode==='close'){
+   const auth=[...p.actions].reverse().find(a=>a.type==='manual-authorization')
+   const result=closeCase(flowFor(),{id:'CLOSE-'+c.id+'-'+actionCount('CLOSE-'),at,actor:'业务员',signEvidenceId:p.tracking.signEvidenceId??'',costAuthorizationId:auth?.id??'',note})
+   setFlow(result.flow);logStep('close',result.decision.allowed?'allowed':'blocked')
+   if(!result.decision.allowed){blocked=true;$('flowError').textContent='结案阻断：'+result.decision.reasons.join('；')}
+  }
+  $('flowForm').hidden=!blocked
+  render()
+ }catch(err){
+  $('flowError').textContent=err.message
+ }
+}
 
 function drawWork(current){
  const verified=!!current&&current!=='VERIFY'
@@ -290,8 +499,11 @@ $('routeForm').onsubmit=e=>{
  if(v.error)return
  const prev=visibleNotes().at(-1)
  if(prev?.key===recordKey()&&prev.result===v.result&&prev.reason===v.reason&&JSON.stringify(prev.policy)===JSON.stringify(v.policy)){showDecision();return}
+ const savedRoute=saveRouteToFlow(v)
+ if(savedRoute.error){$('routeResult').textContent=savedRoute.error;return}
  logStep('submit',v.result);journal.push({...v,key:recordKey(),actor:'业务员',caseId:c.id,boxId:x.records.find(r=>r.boxId)?.boxId??null,billId:c.events[pos].billId,
   asOf:c.events[pos].receivedAt,sourceIds:x.records.map(r=>[r.source,r.eventId,r.receivedAt]),savedAt:new Date().toISOString(),candidate:x.stage})
+ renderFlow()
  showDecision()
 }
 
@@ -333,6 +545,7 @@ function render(){
  $('detail').innerHTML='<div class="between"><h2>'+safe(a.source)+' · '+(e.length>1?'箱况核查':names[a.kind])+'</h2><span class="dim">'+note(a)+'</span></div>'+e.map(r=>'<p class="evidence">'+(e.length>1?time(r.receivedAt)+' '+names[r.kind]+'　':'')+safe(r.payload.text)+'</p>').join('')+
  (note(a)==='已接收'?'':'<p class="warn">'+({'同号冲突':'两份内容矛盾，等待核实。','重复回执':'已合并到首次回执。','迟到回执':x.current&&stamp(a.occurredAt)<stamp(x.current.occurredAt)?'补入历史，当前箱况仍为'+labels[x.stage]+'。':'已补入历史。'})[note(a)]+'</p>')+
  '<div class="fields"><span>发生 → 接收</span>'+fmt(a.occurredAt)+' → '+fmt(a.receivedAt)+'</div><details><summary>原始数据</summary><pre>'+safe(JSON.stringify(e,null,2))+'</pre></details>'
+ renderFlow()
 }
 function choose(i,plot=false){
  stop();selected=i;logStep('inspect',c.events[i].eventId);render()
@@ -341,7 +554,7 @@ function choose(i,plot=false){
 }
 function filterRows(i){stop();mode=i;$('find').value='';render();const k=rows().findLastIndex(r=>note(r)===['','迟到回执','重复回执','同号冲突'][i]);if(k>=0){selected=k;render()};$('filters').children[i].focus()}
 $('order').onclick=$('sort').onclick=()=>{byActual=!byActual;$('sort').lastChild.textContent=byActual?'按接收时间排序':'按发生时间排序';$('order').querySelector('span').textContent=byActual?'发生时间':'接收时间';render()}
-$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:'S01-R04',visit,observations:observations.filter(o=>o.caseId===c.id&&o.receiptCount<=pos+1),receipts:rows(),manual:visibleNotes().map(({key,...v})=>v)},null,2)],{type:'application/json'}));a.download=c.id+'-receipts.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('export').onclick=()=>{const fp=flowNow(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:'S01-R04',flowVersion:'T005-R01',visit,observations:observations.filter(o=>o.caseId===c.id&&o.receiptCount<=pos+1),receipts:rows(),manual:visibleNotes().map(({key,...v})=>v),flow:{stage:fp.stage,closed:fp.closed,paused:fp.paused,nextOwner:fp.nextOwner,blockers:fp.blockers,tracking:fp.tracking,bills:fp.bills,executions:fp.executions,manual:fp.manual,manualStatus:fp.manualStatus,timeline:fp.timeline}},null,2)],{type:'application/json'}));a.download=c.id+'-receipts.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('find').oninput=()=>{stop();mode=0;render()}
 $('prev').onclick=()=>{stop();seek(pos-1)}
 $('next').onclick=()=>{stop();seek(pos+1)}

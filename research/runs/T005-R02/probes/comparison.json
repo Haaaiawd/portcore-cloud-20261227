@@ -1,0 +1,129 @@
+{
+  "mainKeeper": {
+    "before": {
+      "total": 23,
+      "passed": 21,
+      "failed": 2,
+      "failing": [
+        "confirmed miss still requires reassessment after later connection evidence",
+        "stage-changing evidence after manual confirmation surfaces re-review requirement"
+      ]
+    },
+    "after": {
+      "total": 23,
+      "passed": 23,
+      "failed": 0,
+      "failing": []
+    }
+  },
+  "round2": {
+    "emptyEvidence": {
+      "beforeAccepted": true,
+      "afterAccepted": false,
+      "afterManualResult": null
+    },
+    "fabricatedEvidence": {
+      "beforeAccepted": true,
+      "afterAccepted": false,
+      "afterManualResult": null
+    },
+    "connectPlanMissingDueAt": {
+      "beforePlannedAt": "2026-12-23T18:00:00+08:00",
+      "afterError": "BAD_INPUT: CONNECT_PLAN dueAt"
+    },
+    "missThenConnect": {
+      "beforeException": null,
+      "beforeReassessmentRequired": false,
+      "afterExceptionEventId": "M1",
+      "afterReassessmentRequired": true,
+      "afterMissedRows": 1
+    }
+  },
+  "staleClose": {
+    "before": {
+      "closeAllowed": true,
+      "closed": true,
+      "stage": "CLOSED",
+      "blockers": [
+        "接驳计划缺失"
+      ]
+    },
+    "after": {
+      "closeAllowed": false,
+      "closed": false,
+      "stage": "05",
+      "blockers": [
+        "人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径",
+        "接驳计划缺失"
+      ],
+      "reasons": [
+        "人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径"
+      ]
+    }
+  },
+  "inheritedR4": {
+    "shipperDecision": {
+      "allowed": false,
+      "reasons": [
+        "人工分流结论缺少证据"
+      ],
+      "missingEvidence": [
+        "H01 分流结论语义对应证据"
+      ],
+      "operationId": null,
+      "duplicate": false,
+      "checks": {
+        "manual": "fail",
+        "version": "pass",
+        "quote": "pass",
+        "space": "pass",
+        "permits": {
+          "declaration": "pass",
+          "inspection": "pass",
+          "release": "pass",
+          "yard": "pass"
+        },
+        "authorization": "pass"
+      }
+    },
+    "prepareUnderReReview": {
+      "allowed": true,
+      "reasons": [],
+      "missingEvidence": [],
+      "operationId": null,
+      "duplicate": false,
+      "checks": {
+        "manual": "not-required",
+        "version": "not-required",
+        "quote": "not-required",
+        "space": "not-required",
+        "permits": {
+          "declaration": "not-required",
+          "inspection": "not-required",
+          "release": "not-required",
+          "yard": "not-required"
+        },
+        "authorization": "not-required"
+      }
+    },
+    "executeUnderReReview": {
+      "allowed": false,
+      "reasons": [
+        "人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径"
+      ],
+      "checks": {
+        "manual": "fail",
+        "version": "pass",
+        "quote": "pass",
+        "space": "pass",
+        "permits": {
+          "declaration": "pass",
+          "inspection": "pass",
+          "release": "pass",
+          "yard": "pass"
+        },
+        "authorization": "pass"
+      }
+    }
+  }
+}

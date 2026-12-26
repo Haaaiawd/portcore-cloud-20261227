@@ -1,0 +1,325 @@
+{
+  "BK-2418": {
+    "caseId": "BK-2418",
+    "boxId": "PCOU 362418 2",
+    "proposal": {
+      "version": 1,
+      "operation": "MOVE_BOX",
+      "scope": [
+        "CUSTOMS_CANCEL",
+        "MOVE_BOX"
+      ],
+      "amount": 1200,
+      "currency": "CNY",
+      "payer": "CONSIGNEE",
+      "budget": 1300,
+      "deliveryDate": "2027-01-19",
+      "requiredBy": "2027-01-20",
+      "quote": {
+        "state": "confirmed",
+        "amount": 1200,
+        "currency": "CNY",
+        "evidenceId": "QUOTE-V1"
+      },
+      "space": {
+        "state": "confirmed",
+        "evidenceId": "SPACE-B17-V1"
+      },
+      "permits": {
+        "declaration": {
+          "state": "verified",
+          "evidenceId": "CUSTOMS-DECLARED-1"
+        },
+        "inspection": {
+          "state": "verified",
+          "evidenceId": "INSPECTION-CLEARED-1"
+        },
+        "release": {
+          "state": "verified",
+          "evidenceId": "CUSTOMS-RELEASED-1"
+        },
+        "yard": {
+          "state": "verified",
+          "evidenceId": "YARD-MOVE-PERMIT-1"
+        }
+      }
+    },
+    "bills": [
+      {
+        "billId": "HBL-2418",
+        "affected": true,
+        "authorization": null
+      }
+    ],
+    "evidenceStore": [
+      {
+        "evidenceId": "CUSTOMS-DECLARED-1",
+        "type": "permit",
+        "permit": "declaration",
+        "result": "verified",
+        "source": "报关行",
+        "at": "2026-12-23T11:30:00+08:00",
+        "caseId": "BK-2418",
+        "boxId": "PCOU 362418 2",
+        "text": "报关申报确认"
+      },
+      {
+        "evidenceId": "INSPECTION-CLEARED-1",
+        "type": "permit",
+        "permit": "inspection",
+        "result": "verified",
+        "source": "海关查验",
+        "at": "2026-12-23T11:30:00+08:00",
+        "caseId": "BK-2418",
+        "boxId": "PCOU 362418 2",
+        "text": "查验解除确认"
+      },
+      {
+        "evidenceId": "CUSTOMS-RELEASED-1",
+        "type": "permit",
+        "permit": "release",
+        "result": "verified",
+        "source": "海关放行",
+        "at": "2026-12-23T11:30:00+08:00",
+        "caseId": "BK-2418",
+        "boxId": "PCOU 362418 2",
+        "text": "海关放行确认"
+      },
+      {
+        "evidenceId": "YARD-MOVE-PERMIT-1",
+        "type": "permit",
+        "permit": "yard",
+        "result": "verified",
+        "source": "码头",
+        "at": "2026-12-23T11:30:00+08:00",
+        "caseId": "BK-2418",
+        "boxId": "PCOU 362418 2",
+        "text": "场站移箱许可确认"
+      }
+    ]
+  },
+  "BK-2436": {
+    "caseId": "BK-2436",
+    "boxId": "PCOU 362436 2",
+    "proposal": {
+      "version": 1,
+      "operation": "MOVE_BOX",
+      "scope": [
+        "CUSTOMS_CANCEL",
+        "MOVE_BOX"
+      ],
+      "amount": 1200,
+      "currency": "CNY",
+      "payer": "CONSIGNEE",
+      "budget": 1300,
+      "deliveryDate": "2027-01-19",
+      "requiredBy": "2027-01-20",
+      "quote": {
+        "state": "confirmed",
+        "amount": 1200,
+        "currency": "CNY",
+        "evidenceId": "QUOTE-V1"
+      },
+      "space": {
+        "state": "confirmed",
+        "evidenceId": "SPACE-B17-V1"
+      },
+      "permits": {
+        "declaration": {
+          "state": "verified",
+          "evidenceId": "CUSTOMS-DECLARED-1"
+        },
+        "inspection": {
+          "state": "verified",
+          "evidenceId": "INSPECTION-CLEARED-1"
+        },
+        "release": {
+          "state": "verified",
+          "evidenceId": "CUSTOMS-RELEASED-1"
+        },
+        "yard": {
+          "state": "verified",
+          "evidenceId": "YARD-MOVE-PERMIT-1"
+        }
+      }
+    },
+    "bills": [
+      {
+        "billId": "HBL-2436",
+        "affected": true,
+        "authorization": null
+      },
+      {
+        "billId": "HBL-2436B",
+        "affected": true,
+        "authorization": {
+          "proposalVersion": 1,
+          "operation": "MOVE_BOX",
+          "scope": [
+            "CUSTOMS_CANCEL",
+            "MOVE_BOX"
+          ],
+          "amount": null,
+          "currency": null,
+          "payer": null,
+          "deliveryDate": null,
+          "status": "partial",
+          "agreed": [
+            "schedule"
+          ],
+          "replyDeadline": null,
+          "source": {
+            "evidenceId": "REPLY-HBL-2436B-PARTIAL",
+            "text": "HBL-2436B 客户只回复船期可以调整，费用等财务确认",
+            "at": "2026-12-23T12:20:00+08:00"
+          }
+        }
+      }
+    ],
+    "evidenceStore": [
+      {
+        "evidenceId": "CUSTOMS-DECLARED-1",
+        "type": "permit",
+        "permit": "declaration",
+        "result": "verified",
+        "source": "报关行",
+        "at": "2026-12-23T11:30:00+08:00",
+        "caseId": "BK-2436",
+        "boxId": "PCOU 362436 2",
+        "text": "报关申报确认"
+      },
+      {
+        "evidenceId": "INSPECTION-CLEARED-1",
+        "type": "permit",
+        "permit": "inspection",
+        "result": "verified",
+        "source": "海关查验",
+        "at": "2026-12-23T11:30:00+08:00",
+        "caseId": "BK-2436",
+        "boxId": "PCOU 362436 2",
+        "text": "查验解除确认"
+      },
+      {
+        "evidenceId": "CUSTOMS-RELEASED-1",
+        "type": "permit",
+        "permit": "release",
+        "result": "verified",
+        "source": "海关放行",
+        "at": "2026-12-23T11:30:00+08:00",
+        "caseId": "BK-2436",
+        "boxId": "PCOU 362436 2",
+        "text": "海关放行确认"
+      },
+      {
+        "evidenceId": "YARD-MOVE-PERMIT-1",
+        "type": "permit",
+        "permit": "yard",
+        "result": "verified",
+        "source": "码头",
+        "at": "2026-12-23T11:30:00+08:00",
+        "caseId": "BK-2436",
+        "boxId": "PCOU 362436 2",
+        "text": "场站移箱许可确认"
+      }
+    ]
+  },
+  "BK-2451": {
+    "caseId": "BK-2451",
+    "boxId": "PCOU 362451 2",
+    "proposal": {
+      "version": 1,
+      "operation": "MOVE_BOX",
+      "scope": [
+        "CUSTOMS_CANCEL",
+        "MOVE_BOX"
+      ],
+      "amount": 1200,
+      "currency": "CNY",
+      "payer": "CONSIGNEE",
+      "budget": 1300,
+      "deliveryDate": "2027-01-19",
+      "requiredBy": "2027-01-20",
+      "quote": {
+        "state": "confirmed",
+        "amount": 1200,
+        "currency": "CNY",
+        "evidenceId": "QUOTE-V1"
+      },
+      "space": {
+        "state": "confirmed",
+        "evidenceId": "SPACE-B17-V1"
+      },
+      "permits": {
+        "declaration": {
+          "state": "verified",
+          "evidenceId": "CUSTOMS-DECLARED-1"
+        },
+        "inspection": {
+          "state": "verified",
+          "evidenceId": "INSPECTION-CLEARED-1"
+        },
+        "release": {
+          "state": "verified",
+          "evidenceId": "CUSTOMS-RELEASED-1"
+        },
+        "yard": {
+          "state": "verified",
+          "evidenceId": "YARD-MOVE-PERMIT-1"
+        }
+      }
+    },
+    "bills": [
+      {
+        "billId": "HBL-2451",
+        "affected": true,
+        "authorization": null
+      }
+    ],
+    "evidenceStore": [
+      {
+        "evidenceId": "CUSTOMS-DECLARED-1",
+        "type": "permit",
+        "permit": "declaration",
+        "result": "verified",
+        "source": "报关行",
+        "at": "2026-12-23T11:30:00+08:00",
+        "caseId": "BK-2451",
+        "boxId": "PCOU 362451 2",
+        "text": "报关申报确认"
+      },
+      {
+        "evidenceId": "INSPECTION-CLEARED-1",
+        "type": "permit",
+        "permit": "inspection",
+        "result": "verified",
+        "source": "海关查验",
+        "at": "2026-12-23T11:30:00+08:00",
+        "caseId": "BK-2451",
+        "boxId": "PCOU 362451 2",
+        "text": "查验解除确认"
+      },
+      {
+        "evidenceId": "CUSTOMS-RELEASED-1",
+        "type": "permit",
+        "permit": "release",
+        "result": "verified",
+        "source": "海关放行",
+        "at": "2026-12-23T11:30:00+08:00",
+        "caseId": "BK-2451",
+        "boxId": "PCOU 362451 2",
+        "text": "海关放行确认"
+      },
+      {
+        "evidenceId": "YARD-MOVE-PERMIT-1",
+        "type": "permit",
+        "permit": "yard",
+        "result": "verified",
+        "source": "码头",
+        "at": "2026-12-23T11:30:00+08:00",
+        "caseId": "BK-2451",
+        "boxId": "PCOU 362451 2",
+        "text": "场站移箱许可确认"
+      }
+    ]
+  }
+}
