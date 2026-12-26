@@ -40,14 +40,13 @@
 - Cron：`ccc4da3ee01f`，schedule `*/20 * * * *`，永久周期，deliver `origin`。
 - Keeper baseline：已完成，session `proc_1a57314ac4ec`，exit 0。
 - 实时机器状态：`/home/haa/.hermes/profiles/worker/cache/scratch/portcore-supervisor-state.json`。
-- 第三轮修复 `8ae307b` 已由 Hermes 独立复跑：82/82、构建、124 条规则、固定门、浏览器导出、screen、review、artifact 哈希、原探针 7/7、逻辑探针 6/6 全通过；R01/R02 保留，工作树干净。
-- 当前独立 Keeper 复审：session `proc_20502a5a5d66`，PID `2498637`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task003-keeper-20261226.log`；只审查，不实现、不关闭任务。
-- Keeper clean 后才合入 main、用 CLI 关闭 TASK-003，并立即准备 TASK-004。
+- 第三轮修复 `8ae307b` 曾通过固定回归，但 CHK-006 独立 Keeper 判 `drift_detected`，实测发现人工分流证据语义、跨方案幂等、prepare 绕过执行核验三个 blocking，以及 R03 保存输入不可重放一个 minor；**不得合并**。
+- 已派第四轮修复：brief `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-keeper-remediation-brief.md`；结果目录 `research/runs/T003-R04`；只修 TASK-003，不关任务。
 
 ## 下一步
-1. Keeper baseline 已完成；TASK-003 最终实现 `8ae307b` 已通过 Hermes 独立验收，当前等待全新 Keeper 复审。
-2. 若 Keeper 返回 clean，核对 checkpoint 后合入 main、用 `skeinn task close TASK-003` 关闭，并立即准备 TASK-004；若有 blocking finding，按证据续派修复。
-3. TASK-003 交付后由 Hermes 独立复跑测试（含浏览器导出路径），并派全新 Keeper checkpoint。通过后才合并到 main、关闭 TASK-003。
+1. CHK-006 判 TASK-003 `drift_detected`，三个 blocking + 一个 minor 已由父会话复现；第四轮修复只处理这些缺口。
+2. 第四轮交付后由 Hermes 独立复跑测试、探针与 R04 证据，再派全新 Keeper checkpoint。只有 Keeper clean 后才合入 main、用 CLI 关闭 TASK-003，并立即准备 TASK-004。
+3. 若 Keeper 仍报 drift，保留 WIP 和完整证据，按新发现继续修复，不伪造完成。
 4. 按同样流程推进 TASK-004 → TASK-005 → TASK-006；每阶段更新本文件。
 5. 最终全量验收、整理交付说明、暂停 Cron 并通知用户。
 
