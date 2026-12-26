@@ -1,0 +1,500 @@
+{
+  "version": "S01-R04",
+  "flowVersion": "T005-R01",
+  "visit": 2,
+  "observations": [
+    {
+      "visit": 2,
+      "caseId": "BK-2451",
+      "step": "open",
+      "ref": "",
+      "receiptCount": 5,
+      "elapsedMs": 4
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2451",
+      "step": "authorize",
+      "ref": "HBL-2451",
+      "receiptCount": 5,
+      "elapsedMs": 3701
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2451",
+      "step": "evidence",
+      "ref": "CONNECT-BK-2451-1-M",
+      "receiptCount": 5,
+      "elapsedMs": 6418
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2451",
+      "step": "evidence",
+      "ref": "ARRIVED-BK-2451-1-M",
+      "receiptCount": 6,
+      "elapsedMs": 7484
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2451",
+      "step": "evidence",
+      "ref": "AVAILABLE-BK-2451-1-M",
+      "receiptCount": 7,
+      "elapsedMs": 7718
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2451",
+      "step": "evidence",
+      "ref": "DELIVERED-BK-2451-1-M",
+      "receiptCount": 8,
+      "elapsedMs": 7952
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2451",
+      "step": "evidence",
+      "ref": "SIGN-BK-2451-1-M",
+      "receiptCount": 9,
+      "elapsedMs": 8200
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2451",
+      "step": "close",
+      "ref": "blocked",
+      "receiptCount": 10,
+      "elapsedMs": 8685
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2451",
+      "step": "reassess",
+      "ref": "",
+      "receiptCount": 10,
+      "elapsedMs": 9252
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2451",
+      "step": "close",
+      "ref": "allowed",
+      "receiptCount": 10,
+      "elapsedMs": 9736
+    }
+  ],
+  "receipts": [
+    {
+      "caseId": "BK-2451",
+      "boxId": "PCOU 362451 2",
+      "billId": "HBL-2451",
+      "source": "码头",
+      "eventId": "RC-2451-01",
+      "occurredAt": "2026-12-20T08:00:00+08:00",
+      "receivedAt": "2026-12-20T08:00:00+08:00",
+      "kind": "GATED",
+      "payload": {
+        "actual": true,
+        "text": "厦门港已接收重箱。"
+      }
+    },
+    {
+      "caseId": "BK-2451",
+      "boxId": "PCOU 362451 2",
+      "billId": "HBL-2451",
+      "source": "船公司",
+      "eventId": "RC-2451-02",
+      "occurredAt": "2026-12-20T09:00:00+08:00",
+      "receivedAt": "2026-12-20T09:00:00+08:00",
+      "kind": "LOADED",
+      "payload": {
+        "actual": true,
+        "text": "首程已装船，经釜山中转。"
+      }
+    },
+    {
+      "caseId": "BK-2451",
+      "boxId": "PCOU 362451 2",
+      "billId": "HBL-2451",
+      "source": "船公司",
+      "eventId": "PLAN-C-2451",
+      "occurredAt": "2026-12-23T10:00:00+08:00",
+      "receivedAt": "2026-12-23T10:00:00+08:00",
+      "kind": "CONNECT_PLAN",
+      "payload": {
+        "actual": false,
+        "dueAt": "2026-12-23T13:00:00+08:00",
+        "text": "计划 13:00 在釜山接驳，仅为计划，不代表实际装船。"
+      }
+    },
+    {
+      "caseId": "BK-2451",
+      "boxId": "PCOU 362451 2",
+      "billId": "HBL-2451",
+      "source": "船公司",
+      "eventId": "H19-PENDING-2451",
+      "occurredAt": "2026-12-23T13:30:00+08:00",
+      "receivedAt": "2026-12-23T13:30:00+08:00",
+      "kind": "REPLY",
+      "payload": {
+        "actual": true,
+        "question": "H19",
+        "answer": null,
+        "text": "已到计划接驳时间，中转站暂未反馈实际接驳结果。"
+      }
+    },
+    {
+      "caseId": "BK-2451",
+      "boxId": "PCOU 362451 2",
+      "billId": "HBL-2451",
+      "source": "船公司",
+      "eventId": "RC-2451-03",
+      "occurredAt": "2026-12-23T14:00:00+08:00",
+      "receivedAt": "2026-12-23T14:00:00+08:00",
+      "kind": "MISSED",
+      "payload": {
+        "actual": true,
+        "text": "釜山中转站确认未赶上原定接驳船，请重新查询后续班次。"
+      }
+    },
+    {
+      "caseId": "BK-2451",
+      "boxId": "PCOU 362451 2",
+      "billId": "HBL-2451",
+      "source": "船公司",
+      "eventId": "CONNECT-BK-2451-1-M",
+      "kind": "CONNECT",
+      "occurredAt": "2026-12-23T13:20:00+08:00",
+      "receivedAt": "2026-12-23T14:00:01+08:00",
+      "payload": {
+        "actual": true,
+        "text": "独立复核：中转站补传迟到接驳回执。",
+        "onTime": true
+      }
+    },
+    {
+      "caseId": "BK-2451",
+      "boxId": "PCOU 362451 2",
+      "billId": "HBL-2451",
+      "source": "船公司",
+      "eventId": "ARRIVED-BK-2451-1-M",
+      "kind": "ARRIVED",
+      "occurredAt": "2026-12-23T13:40:00+08:00",
+      "receivedAt": "2026-12-23T14:00:02+08:00",
+      "payload": {
+        "actual": true,
+        "text": "独立复核：目的港代理确认到港。"
+      }
+    },
+    {
+      "caseId": "BK-2451",
+      "boxId": "PCOU 362451 2",
+      "billId": "HBL-2451",
+      "source": "目的港代理",
+      "eventId": "AVAILABLE-BK-2451-1-M",
+      "kind": "AVAILABLE",
+      "occurredAt": "2026-12-23T13:45:00+08:00",
+      "receivedAt": "2026-12-23T14:00:03+08:00",
+      "payload": {
+        "actual": true,
+        "text": "独立复核：目的港代理确认可提货。"
+      }
+    },
+    {
+      "caseId": "BK-2451",
+      "boxId": "PCOU 362451 2",
+      "billId": "HBL-2451",
+      "source": "派送车队",
+      "eventId": "DELIVERED-BK-2451-1-M",
+      "kind": "DELIVERED",
+      "occurredAt": "2026-12-23T13:50:00+08:00",
+      "receivedAt": "2026-12-23T14:00:04+08:00",
+      "payload": {
+        "actual": true,
+        "text": "独立复核：派送车队确认送达。"
+      }
+    },
+    {
+      "caseId": "BK-2451",
+      "boxId": "PCOU 362451 2",
+      "billId": "HBL-2451",
+      "source": "收货人",
+      "eventId": "SIGN-BK-2451-1-M",
+      "kind": "SIGN",
+      "occurredAt": "2026-12-23T13:55:00+08:00",
+      "receivedAt": "2026-12-23T14:00:05+08:00",
+      "payload": {
+        "actual": true,
+        "text": "独立复核：收货人签收凭证与费用结算单已回收。"
+      }
+    }
+  ],
+  "manual": [],
+  "flow": {
+    "stage": "CLOSED",
+    "closed": true,
+    "paused": false,
+    "nextOwner": "已结案",
+    "blockers": [],
+    "tracking": {
+      "connection": {
+        "state": "late",
+        "plannedAt": "2026-12-23T13:00:00+08:00",
+        "actualAt": "2026-12-23T13:20:00+08:00",
+        "evidenceId": "[\"BK-2451\",\"船公司\",\"CONNECT-BK-2451-1-M\"]"
+      },
+      "milestones": [
+        {
+          "key": "connection",
+          "label": "接驳",
+          "state": "late",
+          "owner": "船公司中转客服",
+          "plannedAt": "2026-12-23T13:00:00+08:00",
+          "actualAt": "2026-12-23T13:20:00+08:00",
+          "evidenceId": "[\"BK-2451\",\"船公司\",\"CONNECT-BK-2451-1-M\"]"
+        },
+        {
+          "key": "arrival",
+          "label": "到港",
+          "state": "actual",
+          "owner": "船公司 / 目的港代理",
+          "plannedAt": null,
+          "actualAt": "2026-12-23T13:40:00+08:00",
+          "evidenceId": "[\"BK-2451\",\"船公司\",\"ARRIVED-BK-2451-1-M\"]"
+        },
+        {
+          "key": "available",
+          "label": "可提货",
+          "state": "actual",
+          "owner": "目的港代理",
+          "plannedAt": null,
+          "actualAt": "2026-12-23T13:45:00+08:00",
+          "evidenceId": "[\"BK-2451\",\"目的港代理\",\"AVAILABLE-BK-2451-1-M\"]"
+        },
+        {
+          "key": "delivery",
+          "label": "送达",
+          "state": "actual",
+          "owner": "派送车队 / 收货人",
+          "plannedAt": null,
+          "actualAt": "2026-12-23T13:50:00+08:00",
+          "evidenceId": "[\"BK-2451\",\"派送车队\",\"DELIVERED-BK-2451-1-M\"]"
+        }
+      ],
+      "exception": {
+        "kind": "MISSED",
+        "eventId": "RC-2451-03",
+        "evidenceId": "[\"BK-2451\",\"船公司\",\"RC-2451-03\"]",
+        "receivedAt": "2026-12-23T14:00:00+08:00",
+        "text": "釜山中转站确认未赶上原定接驳船，请重新查询后续班次。"
+      },
+      "reassessmentRequired": false,
+      "signEvidenceId": "[\"BK-2451\",\"收货人\",\"SIGN-BK-2451-1-M\"]"
+    },
+    "bills": [
+      {
+        "billId": "HBL-2451",
+        "affected": true,
+        "authorization": {
+          "proposalVersion": 1,
+          "operation": "MOVE_BOX",
+          "scope": [
+            "CUSTOMS_CANCEL",
+            "MOVE_BOX"
+          ],
+          "amount": 1200,
+          "currency": "CNY",
+          "payer": "CONSIGNEE",
+          "deliveryDate": "2027-01-19",
+          "status": "full",
+          "agreed": [
+            "schedule",
+            "cost",
+            "scope"
+          ],
+          "replyDeadline": null,
+          "source": {
+            "evidenceId": "REPLY-HBL-2451-V1",
+            "text": "HBL-2451 独立复核：客户已同意船期、费用和操作范围。",
+            "at": "2026-12-23T14:00:00+08:00"
+          }
+        }
+      }
+    ],
+    "executions": [],
+    "manual": null,
+    "manualStatus": {
+      "state": "missing",
+      "current": false,
+      "stale": false,
+      "reviewRequired": false,
+      "reasons": [
+        "人工分流未确认"
+      ],
+      "missingEvidence": [
+        "H01–H03 人工确认"
+      ]
+    },
+    "timeline": [
+      {
+        "id": "R-[\"BK-2451\",\"码头\",\"RC-2451-01\"]-2026-12-20T08:00:00+08:00",
+        "type": "receipt",
+        "kind": "GATED",
+        "at": "2026-12-20T08:00:00+08:00",
+        "occurredAt": "2026-12-20T08:00:00+08:00",
+        "source": "码头",
+        "eventId": "RC-2451-01",
+        "text": "厦门港已接收重箱。",
+        "actual": true,
+        "seq": 0
+      },
+      {
+        "id": "R-[\"BK-2451\",\"船公司\",\"RC-2451-02\"]-2026-12-20T09:00:00+08:00",
+        "type": "receipt",
+        "kind": "LOADED",
+        "at": "2026-12-20T09:00:00+08:00",
+        "occurredAt": "2026-12-20T09:00:00+08:00",
+        "source": "船公司",
+        "eventId": "RC-2451-02",
+        "text": "首程已装船，经釜山中转。",
+        "actual": true,
+        "seq": 1
+      },
+      {
+        "id": "R-[\"BK-2451\",\"船公司\",\"PLAN-C-2451\"]-2026-12-23T10:00:00+08:00",
+        "type": "receipt",
+        "kind": "CONNECT_PLAN",
+        "at": "2026-12-23T10:00:00+08:00",
+        "occurredAt": "2026-12-23T10:00:00+08:00",
+        "source": "船公司",
+        "eventId": "PLAN-C-2451",
+        "text": "计划 13:00 在釜山接驳，仅为计划，不代表实际装船。",
+        "actual": false,
+        "seq": 2
+      },
+      {
+        "id": "R-[\"BK-2451\",\"船公司\",\"H19-PENDING-2451\"]-2026-12-23T13:30:00+08:00",
+        "type": "receipt",
+        "kind": "REPLY",
+        "at": "2026-12-23T13:30:00+08:00",
+        "occurredAt": "2026-12-23T13:30:00+08:00",
+        "source": "船公司",
+        "eventId": "H19-PENDING-2451",
+        "text": "已到计划接驳时间，中转站暂未反馈实际接驳结果。",
+        "actual": true,
+        "seq": 3
+      },
+      {
+        "id": "R-[\"BK-2451\",\"船公司\",\"RC-2451-03\"]-2026-12-23T14:00:00+08:00",
+        "type": "receipt",
+        "kind": "MISSED",
+        "at": "2026-12-23T14:00:00+08:00",
+        "occurredAt": "2026-12-23T14:00:00+08:00",
+        "source": "船公司",
+        "eventId": "RC-2451-03",
+        "text": "釜山中转站确认未赶上原定接驳船，请重新查询后续班次。",
+        "actual": true,
+        "seq": 4
+      },
+      {
+        "id": "AUTH-HBL-2451",
+        "type": "manual-authorization",
+        "action": "authorize",
+        "at": "2026-12-23T14:00:00+08:00",
+        "actor": "业务员",
+        "text": "",
+        "seq": 0
+      },
+      {
+        "id": "R-[\"BK-2451\",\"船公司\",\"CONNECT-BK-2451-1-M\"]-2026-12-23T14:00:01+08:00",
+        "type": "receipt",
+        "kind": "CONNECT",
+        "at": "2026-12-23T14:00:01+08:00",
+        "occurredAt": "2026-12-23T13:20:00+08:00",
+        "source": "船公司",
+        "eventId": "CONNECT-BK-2451-1-M",
+        "text": "独立复核：中转站补传迟到接驳回执。",
+        "actual": true,
+        "seq": 5
+      },
+      {
+        "id": "R-[\"BK-2451\",\"船公司\",\"ARRIVED-BK-2451-1-M\"]-2026-12-23T14:00:02+08:00",
+        "type": "receipt",
+        "kind": "ARRIVED",
+        "at": "2026-12-23T14:00:02+08:00",
+        "occurredAt": "2026-12-23T13:40:00+08:00",
+        "source": "船公司",
+        "eventId": "ARRIVED-BK-2451-1-M",
+        "text": "独立复核：目的港代理确认到港。",
+        "actual": true,
+        "seq": 6
+      },
+      {
+        "id": "R-[\"BK-2451\",\"目的港代理\",\"AVAILABLE-BK-2451-1-M\"]-2026-12-23T14:00:03+08:00",
+        "type": "receipt",
+        "kind": "AVAILABLE",
+        "at": "2026-12-23T14:00:03+08:00",
+        "occurredAt": "2026-12-23T13:45:00+08:00",
+        "source": "目的港代理",
+        "eventId": "AVAILABLE-BK-2451-1-M",
+        "text": "独立复核：目的港代理确认可提货。",
+        "actual": true,
+        "seq": 7
+      },
+      {
+        "id": "R-[\"BK-2451\",\"派送车队\",\"DELIVERED-BK-2451-1-M\"]-2026-12-23T14:00:04+08:00",
+        "type": "receipt",
+        "kind": "DELIVERED",
+        "at": "2026-12-23T14:00:04+08:00",
+        "occurredAt": "2026-12-23T13:50:00+08:00",
+        "source": "派送车队",
+        "eventId": "DELIVERED-BK-2451-1-M",
+        "text": "独立复核：派送车队确认送达。",
+        "actual": true,
+        "seq": 8
+      },
+      {
+        "id": "R-[\"BK-2451\",\"收货人\",\"SIGN-BK-2451-1-M\"]-2026-12-23T14:00:05+08:00",
+        "type": "receipt",
+        "kind": "SIGN",
+        "at": "2026-12-23T14:00:05+08:00",
+        "occurredAt": "2026-12-23T13:55:00+08:00",
+        "source": "收货人",
+        "eventId": "SIGN-BK-2451-1-M",
+        "text": "独立复核：收货人签收凭证与费用结算单已回收。",
+        "actual": true,
+        "seq": 9
+      },
+      {
+        "id": "CLOSE-BK-2451-1",
+        "type": "manual-close",
+        "action": "close",
+        "at": "2026-12-23T14:00:05+08:00",
+        "actor": "业务员",
+        "text": "独立复核：签收与费用授权已核对，但失约尚未重评。",
+        "allowed": false,
+        "seq": 1
+      },
+      {
+        "id": "REASSESS-BK-2451-1",
+        "type": "manual-control",
+        "action": "reassess",
+        "at": "2026-12-23T14:00:05+08:00",
+        "actor": "业务员",
+        "text": "独立复核：已重评后续班次、逐票交期和客户影响。",
+        "seq": 2
+      },
+      {
+        "id": "CLOSE-BK-2451-2",
+        "type": "manual-close",
+        "action": "close",
+        "at": "2026-12-23T14:00:05+08:00",
+        "actor": "业务员",
+        "text": "独立复核：失约重评、签收凭证和费用授权均已核对。",
+        "allowed": true,
+        "seq": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+c026ece89b06b751a23c1a799e32758c0009c06fcd4ec68d858e23d4fe437b4d  /home/haa/.hermes/profiles/worker/cache/scratch/portcore-task005-keeper-r3-run/probes/keeper-r3-n5-exploit-matrix.mjs
+e81377b7f3cf2c73ccea262ac221dad5260242a924a7192047bca8d031d5f48f  /home/haa/.hermes/profiles/worker/cache/scratch/portcore-task005-keeper-r3-run/keeper-r3-novel-boundary-probe.mjs
+511de3e83a91da978c06a503dc88b3d3c74232f52d8e68dc071198451b17c134  /home/haa/.hermes/profiles/worker/cache/scratch/portcore-t005-r2-parent-probes/keeper-probes.mjs
+9235685b76fc0adddfe137fb4843e524c21ab757fe32a56ece1036480ac82ccd  /home/haa/.hermes/profiles/worker/cache/scratch/portcore-t005-r2-parent-probes/keeper-probes-round2.mjs
+0610b2758ce3c6559ade63a6f724bb38ab71bc6a5fdb3d871edb808f1edc5243  /home/haa/.hermes/profiles/worker/cache/scratch/portcore-t005-r2-parent-probes/keeper-probe-stale-close.mjs
+f79573f94e30cda655dcee8660c52a0a6f7179458faed58184dc3be68a29afa9  /home/haa/.hermes/profiles/worker/cache/scratch/portcore-t005-r2-parent-probes/keeper-probe-inherited-detail.mjs
+2379b58fbf9e23710158c8f7b58fa5273c4000f164707436988a2c35967e4239  /home/haa/.hermes/profiles/worker/cache/scratch/portcore-task005-keeper-r2-run/20261226T170549Z-keeper-r2-negative-probes.mjs
+8148b8a6917b7dcaf5a4d6fbec70baa9b015deaaee14c83bed4bd8e1bd8a20db  research/runs/T005-R03/probes/stale-matrix.mjs
+21ea485f11347b7781397f81023f43dd16b83c85d96e9a0b52fd411a517804eb  research/runs/T005-R03/probes/close-matrix.mjs
+5957c46acc952b7f41e3138d3ca9c914e37b8b6c32b17cb2a1082c68e6e58043  research/runs/T005-R04/browser/sameid-divergent-browser.py
+b4f20618ca780f2ba54580b9921d21973a061687fec3e56d612680d61aa9bf1e  research/runs/T005-R04/browser/serve4199.mjs
+6915c8449b7cdeea5d6e15dbabbd04582c229534b3ff80122bb0026a5e15bf5c  /home/haa/.hermes/profiles/worker/cache/scratch/portcore-task005-keeper-r3-run/keeper-r3-independent-browser.py

@@ -1,0 +1,151 @@
+[
+  {
+    "name": "sameid-before-injection",
+    "flowState": "04 已进场未装船",
+    "owner": "客服 · 核对授权、许可与办理",
+    "blocker": "可继续询价、补证和客户沟通；共同移箱或正式办理须通过授权、许可、报价、舱位复核。 当前无新增阻断。",
+    "phases": "候选 待核实 客服确认 04 已进场未装船 客户授权 0/2 执行复核 未复核 办理回执 未登记 结案 未结案",
+    "timeline": "12/23 08:00 提箱 已完成提箱。 车队 12/23 09:00 进场 重箱已进场。 码头 12/23 11:00 装船 本箱已装上 CORAL SEA 018E。 船公司 12/23 12:00 进场 本箱仍在堆场，尚未装船。 船公司 12/23 12:05 核实回复 船公司明确回复：该箱首程未装船。 船公司 12/23 12:10 核实回复 码头明确回复：该重箱已在场内。 码头 12/23 12:10 客服确认 客服箱况确认 业务员 船公司明确回复首程未装，码头明确回复重箱已在场内，按 04 分流。 业务员",
+    "overflowOk": true,
+    "screenshot": "research/runs/T005-R04/browser/sameid/sameid-before-injection.png"
+  },
+  {
+    "assertion": "04 manual confirmation established",
+    "pass": true,
+    "detail": "04 已进场未装船"
+  },
+  {
+    "assertion": "execution action available before same-id correction",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "injected": {
+      "at": "2026-12-23T12:11:00+08:00",
+      "manualStatus": {
+        "state": "stale",
+        "current": false,
+        "stale": true,
+        "reviewRequired": true,
+        "reasons": [
+          "人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径"
+        ],
+        "missingEvidence": [
+          "确认后重审的 H01–H03 人工分流签认"
+        ]
+      },
+      "stage": "VERIFY",
+      "blockers": [
+        "箱况回执冲突，需人工核实",
+        "人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径"
+      ],
+      "conflicts": [
+        {
+          "eventId": "RC-2436-03",
+          "text": "本箱已装上 CORAL SEA 018E。",
+          "receivedAt": "2026-12-23T11:00:00+08:00"
+        },
+        {
+          "eventId": "RC-2436-03",
+          "text": "本箱仍在堆场，尚未装船。",
+          "receivedAt": "2026-12-23T12:00:00+08:00"
+        },
+        {
+          "eventId": "H01-POST-DIVERGENT-UI",
+          "text": "第一版：船公司称首程仍未装船。",
+          "receivedAt": "2026-12-23T12:11:00+08:00"
+        },
+        {
+          "eventId": "H01-POST-DIVERGENT-UI",
+          "text": "第二版异文：船公司仍称首程未装船，但箱态细节已更正。",
+          "receivedAt": "2026-12-23T12:11:00+08:00"
+        }
+      ]
+    }
+  },
+  {
+    "assertion": "injected versions both arrive after confirmation",
+    "pass": true,
+    "detail": "2026-12-23T12:11:00+08:00"
+  },
+  {
+    "assertion": "core projection marks stale in browser",
+    "pass": true,
+    "detail": "{\"state\": \"stale\", \"current\": false, \"stale\": true, \"reviewRequired\": true, \"reasons\": [\"人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径\"], \"missingEvidence\": [\"确认后重审的 H01–H03 人工分流签认\"]}"
+  },
+  {
+    "assertion": "two same-id versions are conflicts",
+    "pass": true,
+    "detail": "[{\"eventId\": \"RC-2436-03\", \"text\": \"本箱已装上 CORAL SEA 018E。\", \"receivedAt\": \"2026-12-23T11:00:00+08:00\"}, {\"eventId\": \"RC-2436-03\", \"text\": \"本箱仍在堆场，尚未装船。\", \"receivedAt\": \"2026-12-23T12:00:00+08:00\"}, {\"eventId\": \"H01-POST-DIVERGENT-UI\", \"text\": \"第一版：船公司称首程仍未装船。\", \"receivedAt\": \"2026-12-23T12:11:00+08:00\"}, {\"eventId\": \"H01-POST-DIVERGENT-UI\", \"text\": \"第二版异文：船公司仍称首程未装船，但箱态细节已更正。\", \"receivedAt\": \"2026-12-23T12:11:00+08:00\"}]"
+  },
+  {
+    "name": "sameid-divergent-visible-blocked",
+    "flowState": "待核实 · 签认需重审",
+    "owner": "客服 · 重审 H01–H03 箱况签认",
+    "blocker": "可先补查箱况和询价，不能把候选当成事实。 阻断：箱况回执冲突，需人工核实；人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径",
+    "phases": "候选 待核实 客服确认 04 已进场未装船 · 需重审 客户授权 2/2 执行复核 未复核 办理回执 未登记 结案 未结案",
+    "timeline": "12/23 08:00 提箱 已完成提箱。 车队 12/23 09:00 进场 重箱已进场。 码头 12/23 11:00 装船 本箱已装上 CORAL SEA 018E。 船公司 12/23 12:00 进场 本箱仍在堆场，尚未装船。 船公司 12/23 12:05 核实回复 船公司明确回复：该箱首程未装船。 船公司 12/23 12:10 核实回复 码头明确回复：该重箱已在场内。 码头 12/23 12:10 客服确认 客服箱况确认 业务员 船公司明确回复首程未装，码头明确回复重箱已在场内，按 04 分流。 业务员 12/23 12:10 客户授权 客户授权录入 业务员 业务员 12/23 12:10 客户授权 客户授权录入 业务员 业务员 12/23 12:11 核实回复 第一版：船公司称首程仍未装船。 船公司 12/23 12:11 核实回复 第二版异文：船公司仍称首程未装船，但箱态细节已更正。 船公司",
+    "overflowOk": true,
+    "screenshot": "research/runs/T005-R04/browser/sameid/sameid-divergent-visible-blocked.png"
+  },
+  {
+    "assertion": "same-id correction visible as stale signoff",
+    "pass": true,
+    "detail": "待核实 · 签认需重审"
+  },
+  {
+    "assertion": "same-id correction visible as blocker",
+    "pass": true,
+    "detail": "可先补查箱况和询价，不能把候选当成事实。 阻断：箱况回执冲突，需人工核实；人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径"
+  },
+  {
+    "assertion": "execution action hidden while manual review is required",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "assertion": "next owner requires manual re-review",
+    "pass": true,
+    "detail": "客服 · 重审 H01–H03 箱况签认"
+  },
+  {
+    "assertion": "both same-id rows visible in receipt table",
+    "pass": true,
+    "detail": "2"
+  },
+  {
+    "assertion": "both same-id rows marked conflict",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "assertion": "both divergent texts visible in flow timeline",
+    "pass": true,
+    "detail": "12/23 08:00 提箱 已完成提箱。 车队 12/23 09:00 进场 重箱已进场。 码头 12/23 11:00 装船 本箱已装上 CORAL SEA 018E。 船公司 12/23 12:00 进场 本箱仍在堆场，尚未装船。 船公司 12/23 12:05 核实回复 船公司明确回复：该箱首程未装船。 船公司 12/23 12:10 核实回复 码头明确回复：该重箱已在场内。 码头 12/23 12:10 客服确认 客服箱况确认 业务员 船公司明确回复首程未装，码头明确回复重箱已在场内，按 04 分流。 业务员 12/23 12:10 客户授权 客户授权录入 业务员 业务员 12/23 12:10 客户授权 客户授权录入 业务员 业务员 12/23 12:11 核实回复 第一版：船公司称首程仍未装船。 船公司 12/23 12:11 核实回复 第二版异文：船公司仍称首程未装船，但箱态细节已更正。 船公司"
+  },
+  {
+    "assertion": "export exposes stale manual status",
+    "pass": true,
+    "detail": "{\"manual\": {\"id\": \"ROUTE-BK-2436-5-0\", \"type\": \"manual-route\", \"action\": \"route\", \"at\": \"2026-12-23T12:10:00+08:00\", \"actor\": \"业务员\", \"candidate\": \"VERIFY\", \"result\": \"04\", \"path\": [false, true], \"reason\": \"船公司明确回复首程未装，码头明确回复重箱已在场内，按 04 分流。\", \"evidenceIds\": [\"[\\\"BK-2436\\\",\\\"船公司\\\",\\\"H01-NEG-2436\\\"]\", \"[\\\"BK-2436\\\",\\\"码头\\\",\\\"H02-POS-2436\\\"]\"], \"current\": false, \"stale\": true, \"reviewRequired\": true}, \"manualStatus\": {\"state\": \"stale\", \"current\": false, \"stale\": true, \"reviewRequired\": true, \"reasons\": [\"人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径\"], \"missingEvidence\": [\"确认后重审的 H01–H03 人工分流签认\"]}}"
+  },
+  {
+    "assertion": "export exposes re-review blocker",
+    "pass": true,
+    "detail": "[\"箱况回执冲突，需人工核实\", \"人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径\"]"
+  },
+  {
+    "assertion": "export timeline retains both divergent versions",
+    "pass": true,
+    "detail": "[{\"id\": \"R-[\\\"BK-2436\\\",\\\"船公司\\\",\\\"H01-POST-DIVERGENT-UI\\\"]-2026-12-23T12:11:00+08:00\", \"type\": \"receipt\", \"kind\": \"REPLY\", \"at\": \"2026-12-23T12:11:00+08:00\", \"occurredAt\": \"2026-12-23T12:11:00+08:00\", \"source\": \"船公司\", \"eventId\": \"H01-POST-DIVERGENT-UI\", \"text\": \"第一版：船公司称首程仍未装船。\", \"actual\": true, \"seq\": 6}, {\"id\": \"R-[\\\"BK-2436\\\",\\\"船公司\\\",\\\"H01-POST-DIVERGENT-UI\\\"]-2026-12-23T12:11:00+08:00\", \"type\": \"receipt\", \"kind\": \"REPLY\", \"at\": \"2026-12-23T12:11:00+08:00\", \"occurredAt\": \"2026-12-23T12:11:00+08:00\", \"source\": \"船公司\", \"eventId\": \"H01-POST-DIVERGENT-UI\", \"text\": \"第二版异文：船公司仍称首程未装船，但箱态细节已更正。\", \"actual\": true, \"seq\": 7}]"
+  },
+  {
+    "assertion": "no horizontal overflow",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "assertion": "no browser page errors",
+    "pass": true,
+    "detail": "[]"
+  }
+]

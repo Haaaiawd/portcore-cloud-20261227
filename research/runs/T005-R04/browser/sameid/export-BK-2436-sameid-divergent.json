@@ -1,0 +1,503 @@
+{
+  "version": "S01-R04",
+  "flowVersion": "T005-R01",
+  "visit": 2,
+  "observations": [
+    {
+      "visit": 1,
+      "caseId": "BK-2436",
+      "step": "open",
+      "ref": "",
+      "receiptCount": 6,
+      "elapsedMs": 8
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2436",
+      "step": "open",
+      "ref": "",
+      "receiptCount": 6,
+      "elapsedMs": 4
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2436",
+      "step": "review",
+      "ref": "",
+      "receiptCount": 6,
+      "elapsedMs": 47
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2436",
+      "step": "submit",
+      "ref": "04",
+      "receiptCount": 6,
+      "elapsedMs": 123
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2436",
+      "step": "authorize",
+      "ref": "HBL-2436",
+      "receiptCount": 6,
+      "elapsedMs": 518
+    },
+    {
+      "visit": 2,
+      "caseId": "BK-2436",
+      "step": "authorize",
+      "ref": "HBL-2436B",
+      "receiptCount": 6,
+      "elapsedMs": 749
+    }
+  ],
+  "receipts": [
+    {
+      "caseId": "BK-2436",
+      "boxId": "PCOU 362436 2",
+      "billId": "HBL-2436",
+      "source": "车队",
+      "eventId": "RC-2436-01",
+      "occurredAt": "2026-12-23T08:00:00+08:00",
+      "receivedAt": "2026-12-23T08:00:00+08:00",
+      "kind": "PICKED",
+      "payload": {
+        "actual": true,
+        "text": "已完成提箱。"
+      }
+    },
+    {
+      "caseId": "BK-2436",
+      "boxId": "PCOU 362436 2",
+      "billId": "HBL-2436",
+      "source": "码头",
+      "eventId": "RC-2436-02",
+      "occurredAt": "2026-12-23T09:00:00+08:00",
+      "receivedAt": "2026-12-23T09:00:00+08:00",
+      "kind": "GATED",
+      "payload": {
+        "actual": true,
+        "text": "重箱已进场。"
+      }
+    },
+    {
+      "caseId": "BK-2436",
+      "boxId": "PCOU 362436 2",
+      "billId": "HBL-2436",
+      "source": "船公司",
+      "eventId": "RC-2436-03",
+      "occurredAt": "2026-12-23T11:00:00+08:00",
+      "receivedAt": "2026-12-23T11:00:00+08:00",
+      "kind": "LOADED",
+      "payload": {
+        "actual": true,
+        "text": "本箱已装上 CORAL SEA 018E。"
+      }
+    },
+    {
+      "caseId": "BK-2436",
+      "boxId": "PCOU 362436 2",
+      "billId": "HBL-2436",
+      "source": "船公司",
+      "eventId": "RC-2436-03",
+      "occurredAt": "2026-12-23T11:00:00+08:00",
+      "receivedAt": "2026-12-23T12:00:00+08:00",
+      "kind": "GATED",
+      "payload": {
+        "actual": true,
+        "text": "本箱仍在堆场，尚未装船。"
+      }
+    },
+    {
+      "caseId": "BK-2436",
+      "boxId": "PCOU 362436 2",
+      "billId": "HBL-2436",
+      "source": "船公司",
+      "eventId": "H01-NEG-2436",
+      "occurredAt": "2026-12-23T12:05:00+08:00",
+      "receivedAt": "2026-12-23T12:05:00+08:00",
+      "kind": "REPLY",
+      "payload": {
+        "actual": true,
+        "question": "H01",
+        "answer": false,
+        "text": "船公司明确回复：该箱首程未装船。"
+      }
+    },
+    {
+      "caseId": "BK-2436",
+      "boxId": "PCOU 362436 2",
+      "billId": "HBL-2436",
+      "source": "码头",
+      "eventId": "H02-POS-2436",
+      "occurredAt": "2026-12-23T12:10:00+08:00",
+      "receivedAt": "2026-12-23T12:10:00+08:00",
+      "kind": "REPLY",
+      "payload": {
+        "actual": true,
+        "question": "H02",
+        "answer": true,
+        "text": "码头明确回复：该重箱已在场内。"
+      }
+    },
+    {
+      "caseId": "BK-2436",
+      "boxId": "PCOU 362436 2",
+      "billId": "HBL-2436",
+      "source": "船公司",
+      "eventId": "H01-POST-DIVERGENT-UI",
+      "kind": "REPLY",
+      "occurredAt": "2026-12-23T12:11:00+08:00",
+      "receivedAt": "2026-12-23T12:11:00+08:00",
+      "payload": {
+        "actual": true,
+        "question": "H01",
+        "answer": false,
+        "text": "第一版：船公司称首程仍未装船。"
+      }
+    },
+    {
+      "caseId": "BK-2436",
+      "boxId": "PCOU 362436 2",
+      "billId": "HBL-2436",
+      "source": "船公司",
+      "eventId": "H01-POST-DIVERGENT-UI",
+      "kind": "REPLY",
+      "occurredAt": "2026-12-23T12:11:00+08:00",
+      "receivedAt": "2026-12-23T12:11:00+08:00",
+      "payload": {
+        "actual": true,
+        "question": "H01",
+        "answer": false,
+        "text": "第二版异文：船公司仍称首程未装船，但箱态细节已更正。"
+      }
+    }
+  ],
+  "manual": [
+    {
+      "path": [
+        false,
+        true
+      ],
+      "result": "04",
+      "reason": "船公司明确回复首程未装，码头明确回复重箱已在场内，按 04 分流。",
+      "error": "",
+      "actor": "业务员",
+      "caseId": "BK-2436",
+      "boxId": "PCOU 362436 2",
+      "billId": "HBL-2436",
+      "asOf": "2026-12-23T12:10:00+08:00",
+      "sourceIds": [
+        [
+          "车队",
+          "RC-2436-01",
+          "2026-12-23T08:00:00+08:00"
+        ],
+        [
+          "码头",
+          "RC-2436-02",
+          "2026-12-23T09:00:00+08:00"
+        ],
+        [
+          "船公司",
+          "RC-2436-03",
+          "2026-12-23T11:00:00+08:00"
+        ],
+        [
+          "船公司",
+          "RC-2436-03",
+          "2026-12-23T12:00:00+08:00"
+        ],
+        [
+          "船公司",
+          "H01-NEG-2436",
+          "2026-12-23T12:05:00+08:00"
+        ],
+        [
+          "码头",
+          "H02-POS-2436",
+          "2026-12-23T12:10:00+08:00"
+        ]
+      ],
+      "savedAt": "2026-12-26T19:50:54.538Z",
+      "candidate": "VERIFY"
+    }
+  ],
+  "flow": {
+    "stage": "VERIFY",
+    "closed": false,
+    "paused": false,
+    "nextOwner": "客服 · 重审 H01–H03 箱况签认",
+    "blockers": [
+      "箱况回执冲突，需人工核实",
+      "人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径"
+    ],
+    "tracking": {
+      "connection": {
+        "state": "missing-plan",
+        "plannedAt": null,
+        "actualAt": null,
+        "evidenceId": null
+      },
+      "milestones": [
+        {
+          "key": "connection",
+          "label": "接驳",
+          "state": "missing-plan",
+          "owner": "船公司中转客服",
+          "plannedAt": null,
+          "actualAt": null,
+          "evidenceId": null
+        },
+        {
+          "key": "arrival",
+          "label": "到港",
+          "state": "pending",
+          "owner": "船公司 / 目的港代理",
+          "plannedAt": null,
+          "actualAt": null,
+          "evidenceId": null
+        },
+        {
+          "key": "available",
+          "label": "可提货",
+          "state": "pending",
+          "owner": "目的港代理",
+          "plannedAt": null,
+          "actualAt": null,
+          "evidenceId": null
+        },
+        {
+          "key": "delivery",
+          "label": "送达",
+          "state": "pending",
+          "owner": "派送车队 / 收货人",
+          "plannedAt": null,
+          "actualAt": null,
+          "evidenceId": null
+        }
+      ],
+      "exception": null,
+      "reassessmentRequired": false,
+      "signEvidenceId": null
+    },
+    "bills": [
+      {
+        "billId": "HBL-2436",
+        "affected": true,
+        "authorization": {
+          "proposalVersion": 1,
+          "operation": "MOVE_BOX",
+          "scope": [
+            "CUSTOMS_CANCEL",
+            "MOVE_BOX"
+          ],
+          "amount": 1200,
+          "currency": "CNY",
+          "payer": "CONSIGNEE",
+          "deliveryDate": "2027-01-19",
+          "status": "full",
+          "agreed": [
+            "schedule",
+            "cost",
+            "scope"
+          ],
+          "replyDeadline": null,
+          "source": {
+            "evidenceId": "REPLY-HBL-2436-V1",
+            "text": "HBL-2436 客户原话确认同意船期、费用和操作范围，授权当前版本。",
+            "at": "2026-12-23T12:10:00+08:00"
+          }
+        }
+      },
+      {
+        "billId": "HBL-2436B",
+        "affected": true,
+        "authorization": {
+          "proposalVersion": 1,
+          "operation": "MOVE_BOX",
+          "scope": [
+            "CUSTOMS_CANCEL",
+            "MOVE_BOX"
+          ],
+          "amount": 1200,
+          "currency": "CNY",
+          "payer": "CONSIGNEE",
+          "deliveryDate": "2027-01-19",
+          "status": "full",
+          "agreed": [
+            "schedule",
+            "cost",
+            "scope"
+          ],
+          "replyDeadline": null,
+          "source": {
+            "evidenceId": "REPLY-HBL-2436B-V1",
+            "text": "HBL-2436B 客户原话确认同意船期、费用和操作范围，授权当前版本。",
+            "at": "2026-12-23T12:10:00+08:00"
+          }
+        }
+      }
+    ],
+    "executions": [],
+    "manual": {
+      "id": "ROUTE-BK-2436-5-0",
+      "type": "manual-route",
+      "action": "route",
+      "at": "2026-12-23T12:10:00+08:00",
+      "actor": "业务员",
+      "candidate": "VERIFY",
+      "result": "04",
+      "path": [
+        false,
+        true
+      ],
+      "reason": "船公司明确回复首程未装，码头明确回复重箱已在场内，按 04 分流。",
+      "evidenceIds": [
+        "[\"BK-2436\",\"船公司\",\"H01-NEG-2436\"]",
+        "[\"BK-2436\",\"码头\",\"H02-POS-2436\"]"
+      ],
+      "current": false,
+      "stale": true,
+      "reviewRequired": true
+    },
+    "manualStatus": {
+      "state": "stale",
+      "current": false,
+      "stale": true,
+      "reviewRequired": true,
+      "reasons": [
+        "人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径"
+      ],
+      "missingEvidence": [
+        "确认后重审的 H01–H03 人工分流签认"
+      ]
+    },
+    "timeline": [
+      {
+        "id": "R-[\"BK-2436\",\"车队\",\"RC-2436-01\"]-2026-12-23T08:00:00+08:00",
+        "type": "receipt",
+        "kind": "PICKED",
+        "at": "2026-12-23T08:00:00+08:00",
+        "occurredAt": "2026-12-23T08:00:00+08:00",
+        "source": "车队",
+        "eventId": "RC-2436-01",
+        "text": "已完成提箱。",
+        "actual": true,
+        "seq": 0
+      },
+      {
+        "id": "R-[\"BK-2436\",\"码头\",\"RC-2436-02\"]-2026-12-23T09:00:00+08:00",
+        "type": "receipt",
+        "kind": "GATED",
+        "at": "2026-12-23T09:00:00+08:00",
+        "occurredAt": "2026-12-23T09:00:00+08:00",
+        "source": "码头",
+        "eventId": "RC-2436-02",
+        "text": "重箱已进场。",
+        "actual": true,
+        "seq": 1
+      },
+      {
+        "id": "R-[\"BK-2436\",\"船公司\",\"RC-2436-03\"]-2026-12-23T11:00:00+08:00",
+        "type": "receipt",
+        "kind": "LOADED",
+        "at": "2026-12-23T11:00:00+08:00",
+        "occurredAt": "2026-12-23T11:00:00+08:00",
+        "source": "船公司",
+        "eventId": "RC-2436-03",
+        "text": "本箱已装上 CORAL SEA 018E。",
+        "actual": true,
+        "seq": 2
+      },
+      {
+        "id": "R-[\"BK-2436\",\"船公司\",\"RC-2436-03\"]-2026-12-23T12:00:00+08:00",
+        "type": "receipt",
+        "kind": "GATED",
+        "at": "2026-12-23T12:00:00+08:00",
+        "occurredAt": "2026-12-23T11:00:00+08:00",
+        "source": "船公司",
+        "eventId": "RC-2436-03",
+        "text": "本箱仍在堆场，尚未装船。",
+        "actual": true,
+        "seq": 3
+      },
+      {
+        "id": "R-[\"BK-2436\",\"船公司\",\"H01-NEG-2436\"]-2026-12-23T12:05:00+08:00",
+        "type": "receipt",
+        "kind": "REPLY",
+        "at": "2026-12-23T12:05:00+08:00",
+        "occurredAt": "2026-12-23T12:05:00+08:00",
+        "source": "船公司",
+        "eventId": "H01-NEG-2436",
+        "text": "船公司明确回复：该箱首程未装船。",
+        "actual": true,
+        "seq": 4
+      },
+      {
+        "id": "R-[\"BK-2436\",\"码头\",\"H02-POS-2436\"]-2026-12-23T12:10:00+08:00",
+        "type": "receipt",
+        "kind": "REPLY",
+        "at": "2026-12-23T12:10:00+08:00",
+        "occurredAt": "2026-12-23T12:10:00+08:00",
+        "source": "码头",
+        "eventId": "H02-POS-2436",
+        "text": "码头明确回复：该重箱已在场内。",
+        "actual": true,
+        "seq": 5
+      },
+      {
+        "id": "ROUTE-BK-2436-5-0",
+        "type": "manual-route",
+        "action": "route",
+        "at": "2026-12-23T12:10:00+08:00",
+        "actor": "业务员",
+        "text": "船公司明确回复首程未装，码头明确回复重箱已在场内，按 04 分流。",
+        "seq": 0
+      },
+      {
+        "id": "AUTH-HBL-2436",
+        "type": "manual-authorization",
+        "action": "authorize",
+        "at": "2026-12-23T12:10:00+08:00",
+        "actor": "业务员",
+        "text": "",
+        "seq": 1
+      },
+      {
+        "id": "AUTH-HBL-2436B",
+        "type": "manual-authorization",
+        "action": "authorize",
+        "at": "2026-12-23T12:10:00+08:00",
+        "actor": "业务员",
+        "text": "",
+        "seq": 2
+      },
+      {
+        "id": "R-[\"BK-2436\",\"船公司\",\"H01-POST-DIVERGENT-UI\"]-2026-12-23T12:11:00+08:00",
+        "type": "receipt",
+        "kind": "REPLY",
+        "at": "2026-12-23T12:11:00+08:00",
+        "occurredAt": "2026-12-23T12:11:00+08:00",
+        "source": "船公司",
+        "eventId": "H01-POST-DIVERGENT-UI",
+        "text": "第一版：船公司称首程仍未装船。",
+        "actual": true,
+        "seq": 6
+      },
+      {
+        "id": "R-[\"BK-2436\",\"船公司\",\"H01-POST-DIVERGENT-UI\"]-2026-12-23T12:11:00+08:00",
+        "type": "receipt",
+        "kind": "REPLY",
+        "at": "2026-12-23T12:11:00+08:00",
+        "occurredAt": "2026-12-23T12:11:00+08:00",
+        "source": "船公司",
+        "eventId": "H01-POST-DIVERGENT-UI",
+        "text": "第二版异文：船公司仍称首程未装船，但箱态细节已更正。",
+        "actual": true,
+        "seq": 7
+      }
+    ]
+  }
+}

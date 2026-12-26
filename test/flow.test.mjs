@@ -489,3 +489,82 @@ test('confirmed-miss reassessment is a closure precondition and a denied close s
  assert.equal(closed.decision.allowed,true)
  assert.equal(projectFlow(closed.flow,'2026-12-28T16:30:00+08:00').closed,true)
 })
+
+test('post-confirmation same-id divergent versions invalidate signoff while exact retransmission stays current',()=>{
+ const confirmed04=()=>{
+  let flow=seed()
+  for(const r of [
+   receipt('PICKED','P1','09:00',{text:'已提空箱。'},{source:'车队'}),
+   reply('H01-NEG','船公司','H01',false),
+   reply('H02-POS','码头','H02',true)
+  ])flow=appendReceipt(flow,r)
+  const confirmed=confirmRoute(flow,{id:'MANUAL-04-POST-DIVERGENT-BASE',at:'2026-12-23T10:30:00+08:00',actor:'客服甲',answers:[false,true],note:'船司明确未装，码头明确已进场',evidenceIds:manualEvidenceIds(flow.receipts)})
+  assert.equal(confirmed.error,'')
+  return confirmed.flow
+ }
+ const authoritativeReply=(eventId,time,text)=>{
+  const row=reply(eventId,'船公司','H01',false,time)
+  row.payload.text=text
+  return row
+ }
+ const inspect=(flow)=>{
+  flow=authorizeBoth(flow,'2026-12-23T10:50:00+08:00')
+  const projection=projectFlow(flow,'2026-12-23T15:59:00+08:00')
+  const review=reviewExecutionForFlow(flow,makeExecutionRequest())
+  return {flow,projection,decision:review.decision}
+ }
+ const requireStale=result=>{
+  assert.equal(result.projection.manualStatus.stale,true)
+  assert.equal(result.projection.manualStatus.reviewRequired,true)
+  assert.equal(result.projection.manualStatus.current,false)
+  assert.ok(result.projection.replay.conflicts.length>=2)
+  assert.ok(result.projection.blockers.some(x=>x.includes('重审')))
+  assert.equal(result.decision.allowed,false)
+  assert.ok(result.decision.reasons.some(x=>x.includes('重审')))
+  assert.equal(result.decision.checks.manual,'fail')
+  const withSign=appendReceipt(result.flow,receipt('SIGN','S1','2026-12-23T15:30',{text:'收货人签收凭证。'},{receivedAt:'2026-12-23T15:31:00+08:00'}))
+  const close=closeCase(withSign,{id:'CLOSE-SAMEID-DENIED',at:'2026-12-23T15:40:00+08:00',actor:'客服甲',signEvidenceId:key(withSign.receipts.find(r=>r.eventId==='S1')),costAuthorizationId:'AUTH-H1',note:'尝试在同号异文未重审时结案'})
+  assert.equal(close.decision.allowed,false)
+  assert.ok(close.decision.reasons.some(x=>x.includes('重审')))
+ }
+
+ const first=authoritativeReply('H01-POST-DIVERGENT','2026-12-23T10:45','第一版：仍未装船')
+ const sameTimeSecond={...structuredClone(first),payload:{...first.payload,text:'第二版异文：仍未装船但箱态细节已更正'}}
+ const sameTime=inspect(appendReceipt(appendReceipt(confirmed04(),first),sameTimeSecond))
+ requireStale(sameTime)
+
+ const laterFirst=authoritativeReply('H01-POST-DIVERGENT-LATER','2026-12-23T10:45','第一版：仍未装船')
+ const laterSecond={...structuredClone(laterFirst),occurredAt:'2026-12-23T10:46:00+08:00',receivedAt:'2026-12-23T10:46:00+08:00',payload:{...laterFirst.payload,text:'第二版异文：仍未装船但箱态细节已更正'}}
+ requireStale(inspect(appendReceipt(appendReceipt(confirmed04(),laterFirst),laterSecond)))
+
+ let preVersionFlow=seed()
+ const preVersion=authoritativeReply('H01-PRE-DIVERGENT','10:00','签认前第一版：仍未装船')
+ for(const r of [
+  receipt('PICKED','P1','09:00',{text:'已提空箱。'},{source:'车队'}),
+  reply('H01-NEG','船公司','H01',false),
+  reply('H02-POS','码头','H02',true),
+  preVersion
+ ])preVersionFlow=appendReceipt(preVersionFlow,r)
+ const preConfirmed=confirmRoute(preVersionFlow,{id:'MANUAL-04-PRE-DIVERGENT-BASE',at:'2026-12-23T10:30:00+08:00',actor:'客服甲',answers:[false,true],note:'船司明确未装，码头明确已进场',evidenceIds:manualEvidenceIds(preVersionFlow.receipts)})
+ assert.equal(preConfirmed.error,'')
+ const postCorrection={...structuredClone(preVersion),occurredAt:'2026-12-23T10:45:00+08:00',receivedAt:'2026-12-23T10:45:00+08:00',payload:{...preVersion.payload,text:'签认后异文更正：仍未装船但细节更正'}}
+ requireStale(inspect(appendReceipt(preConfirmed.flow,postCorrection)))
+
+ const identicalFirst=authoritativeReply('H01-POST-SAME','2026-12-23T10:45','重送：仍未装船')
+ const identicalRetry={...structuredClone(identicalFirst),receivedAt:'2026-12-23T10:46:00+08:00'}
+ const identical=inspect(appendReceipt(appendReceipt(confirmed04(),identicalFirst),identicalRetry))
+ assert.equal(identical.projection.manualStatus.stale,false)
+ assert.equal(identical.projection.manualStatus.reviewRequired,false)
+ assert.equal(identical.projection.manualStatus.current,true)
+ assert.equal(identical.projection.replay.conflicts.length,0)
+ assert.equal(identical.decision.allowed,true)
+
+ const freshReply=reply('H01-NEG-REVIEW','船公司','H01',false,'2026-12-23T15:35')
+ let recovered=appendReceipt(sameTime.flow,freshReply)
+ const reconfirmed=confirmRoute(recovered,{id:'MANUAL-04-AFTER-DIVERGENT',at:'2026-12-23T15:50:00+08:00',actor:'客服甲',answers:[false,true],note:'重审同号异文后，船司最新独立回复仍确认未装，码头进场不变',evidenceIds:[key(freshReply),manualEvidenceIds(recovered.receipts)[1]]})
+ assert.equal(reconfirmed.error,'')
+ const current=projectFlow(reconfirmed.flow,'2026-12-23T15:59:00+08:00')
+ assert.equal(current.manual?.id,'MANUAL-04-AFTER-DIVERGENT')
+ assert.equal(current.manualStatus.state,'current')
+ assert.equal(reviewExecutionForFlow(reconfirmed.flow,makeExecutionRequest()).decision.allowed,true)
+})

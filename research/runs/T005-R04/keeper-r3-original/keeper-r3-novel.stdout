@@ -1,0 +1,58 @@
+{
+  "root": "/home/haa/sites/portcore-task005-r2",
+  "total": 7,
+  "passed": 6,
+  "failed": 1,
+  "probes": [
+    {
+      "name": "R3-N1 late same-stage supporting backfill keeps manual current and execution review usable",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "R3-N2 mixed same-time batch of supporting backfill and new occurrence still requires review",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "R3-N3 equal-time supporting stage evidence plus equal-time unrelated business evidence does not self-stale",
+      "pass": true,
+      "expected": {
+        "stale": false,
+        "reviewRequired": false,
+        "current": true
+      },
+      "actual": {
+        "stale": false,
+        "reviewRequired": false,
+        "current": true
+      }
+    },
+    {
+      "name": "R3-N4 equal-time conflicting actual stage evidence still requires review",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "R3-N5 same-id divergent authoritative reply versions first arriving after confirmation require review",
+      "pass": false,
+      "expected": true,
+      "actual": false
+    },
+    {
+      "name": "R3-N6 evidenced 04-to-05 path enforces missed reassessment before close and never auto-closes",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "R3-N7 same-id source correction refreshes projection into conflict and requires review",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    }
+  ]
+}

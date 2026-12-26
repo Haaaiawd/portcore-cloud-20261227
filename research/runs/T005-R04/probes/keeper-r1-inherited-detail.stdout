@@ -1,0 +1,65 @@
+{
+  "shipperDecision": {
+    "allowed": false,
+    "reasons": [
+      "人工分流结论缺少证据"
+    ],
+    "missingEvidence": [
+      "H01 分流结论语义对应证据"
+    ],
+    "operationId": null,
+    "duplicate": false,
+    "checks": {
+      "manual": "fail",
+      "version": "pass",
+      "quote": "pass",
+      "space": "pass",
+      "permits": {
+        "declaration": "pass",
+        "inspection": "pass",
+        "release": "pass",
+        "yard": "pass"
+      },
+      "authorization": "pass"
+    }
+  },
+  "prepareUnderReReview": {
+    "allowed": true,
+    "reasons": [],
+    "missingEvidence": [],
+    "operationId": null,
+    "duplicate": false,
+    "checks": {
+      "manual": "not-required",
+      "version": "not-required",
+      "quote": "not-required",
+      "space": "not-required",
+      "permits": {
+        "declaration": "not-required",
+        "inspection": "not-required",
+        "release": "not-required",
+        "yard": "not-required"
+      },
+      "authorization": "not-required"
+    }
+  },
+  "executeUnderReReview": {
+    "allowed": false,
+    "reasons": [
+      "人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径"
+    ],
+    "checks": {
+      "manual": "fail",
+      "version": "pass",
+      "quote": "pass",
+      "space": "pass",
+      "permits": {
+        "declaration": "pass",
+        "inspection": "pass",
+        "release": "pass",
+        "yard": "pass"
+      },
+      "authorization": "pass"
+    }
+  }
+}

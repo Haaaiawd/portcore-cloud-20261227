@@ -1,0 +1,88 @@
+{
+  "total": 5,
+  "passed": 5,
+  "failed": 0,
+  "rows": [
+    {
+      "name": "失约未重评时 close 拒绝且说明原因",
+      "pass": true,
+      "details": {
+        "closeDecision": {
+          "allowed": false,
+          "reasons": [
+            "确认失约后需重评后续方案"
+          ]
+        },
+        "after": {
+          "stage": "05",
+          "closed": false,
+          "reassessmentRequired": true,
+          "blockers": [
+            "确认失约后需重评后续方案"
+          ],
+          "nextOwner": "客服 · 重评后续方案"
+        }
+      }
+    },
+    {
+      "name": "被拒绝的 close 不因后续 reassess 隐式生效",
+      "pass": true,
+      "details": {
+        "stage": "05",
+        "closed": false,
+        "reassessmentRequired": false,
+        "blockers": [],
+        "nextOwner": "船公司 / 目的港代理"
+      }
+    },
+    {
+      "name": "结案前显式完成重评后 close 可允许",
+      "pass": true,
+      "details": {
+        "closeDecision": {
+          "allowed": true,
+          "reasons": []
+        },
+        "after": {
+          "stage": "CLOSED",
+          "closed": true,
+          "reassessmentRequired": false,
+          "blockers": [],
+          "nextOwner": "已结案"
+        }
+      }
+    },
+    {
+      "name": "结案后的 reassess 不隐式撤销 CLOSED",
+      "pass": true,
+      "details": {
+        "stage": "CLOSED",
+        "closed": true,
+        "reassessmentRequired": false,
+        "blockers": [],
+        "nextOwner": "已结案"
+      }
+    },
+    {
+      "name": "早于失约接收时间的 reassess 不清除结案前置条件",
+      "pass": true,
+      "details": {
+        "closeDecision": {
+          "allowed": false,
+          "reasons": [
+            "确认失约后需重评后续方案"
+          ]
+        },
+        "after": {
+          "stage": "05",
+          "closed": false,
+          "reassessmentRequired": true,
+          "blockers": [
+            "确认失约后需重评后续方案"
+          ],
+          "nextOwner": "客服 · 重评后续方案"
+        }
+      }
+    }
+  ]
+}

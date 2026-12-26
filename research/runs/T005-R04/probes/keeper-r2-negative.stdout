@@ -1,0 +1,239 @@
+{
+  "total": 26,
+  "passed": 26,
+  "failed": 0,
+  "probes": [
+    {
+      "name": "B01 later CONNECT does not erase reassessment obligation",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "B01 replacement CONNECT_PLAN does not erase reassessment obligation",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "B01 only explicit reassess at or after the miss clears the obligation",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "B02 stage-changing LOADED after 04 confirmation requires re-review",
+      "pass": true,
+      "expected": {
+        "stale": true,
+        "reviewRequired": true,
+        "current": false
+      },
+      "actual": {
+        "stale": true,
+        "reviewRequired": true,
+        "current": false
+      }
+    },
+    {
+      "name": "B02 old cursor still shows then-current manual signoff",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "B02 stale signoff blocks closure until explicit re-confirmation",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "B02 late first same-stage supporting actual evidence must not stale original path",
+      "pass": true,
+      "expected": {
+        "stale": false,
+        "reviewRequired": false,
+        "current": true
+      },
+      "actual": {
+        "stale": false,
+        "reviewRequired": false,
+        "current": true
+      }
+    },
+    {
+      "name": "B02 late second same-stage supporting evidence does not stale",
+      "pass": true,
+      "expected": {
+        "stale": false,
+        "reviewRequired": false,
+        "current": true
+      },
+      "actual": {
+        "stale": false,
+        "reviewRequired": false,
+        "current": true
+      }
+    },
+    {
+      "name": "B02 same-id same-body resend does not stale",
+      "pass": true,
+      "expected": {
+        "stale": false,
+        "reviewRequired": false,
+        "current": true,
+        "dedupedRecords": 1,
+        "rawReceipts": 2
+      },
+      "actual": {
+        "stale": false,
+        "reviewRequired": false,
+        "current": true,
+        "dedupedRecords": 1,
+        "rawReceipts": 2
+      }
+    },
+    {
+      "name": "B02 equal-time supporting evidence may participate without self-staling",
+      "pass": true,
+      "expected": {
+        "stale": false,
+        "reviewRequired": false,
+        "current": true
+      },
+      "actual": {
+        "stale": false,
+        "reviewRequired": false,
+        "current": true
+      }
+    },
+    {
+      "name": "B02 equal-time opposite authoritative reply requires review",
+      "pass": true,
+      "expected": {
+        "stale": true,
+        "reviewRequired": true,
+        "current": false
+      },
+      "actual": {
+        "stale": true,
+        "reviewRequired": true,
+        "current": false
+      }
+    },
+    {
+      "name": "B02 later same-answer supporting reply does not stale",
+      "pass": true,
+      "expected": {
+        "stale": false,
+        "reviewRequired": false,
+        "current": true
+      },
+      "actual": {
+        "stale": false,
+        "reviewRequired": false,
+        "current": true
+      }
+    },
+    {
+      "name": "B02 later opposite authoritative reply stales",
+      "pass": true,
+      "expected": {
+        "stale": true,
+        "reviewRequired": true,
+        "current": false
+      },
+      "actual": {
+        "stale": true,
+        "reviewRequired": true,
+        "current": false
+      }
+    },
+    {
+      "name": "B02 unrelated business evidence does not stale",
+      "pass": true,
+      "expected": {
+        "stale": false,
+        "reviewRequired": false,
+        "current": true
+      },
+      "actual": {
+        "stale": false,
+        "reviewRequired": false,
+        "current": true
+      }
+    },
+    {
+      "name": "B03 same-cursor actions preserve real append order and JSON roundtrip",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "B03 receipts at same timestamp remain before same-time actions",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "A01 wrong-answer evidence is rejected without a manual action",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "A01 extra evidence id count mismatch is rejected without a manual action",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "A01 empty fabricated wrong-role wrong-box wrong-question and future evidence all fail closed",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "A01 four legal manual paths remain accepted",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "A01 lawful conflicting receipts remain and independent confirmation still works",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "A02 missing malformed unzoned and impossible dueAt values return BAD_INPUT",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "A02 valid zoned dueAt forms and leap day are accepted",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "A02 already-expired valid plan projects overdue-unverified without creating a miss",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "A02 dueAt comparison uses explicit timezone instant",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "Inherited R4 shipper cannot impersonate carrier and safe prepare remains allowed while execute blocked",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    }
+  ]
+}

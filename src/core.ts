@@ -454,6 +454,19 @@ function manualConfirmationStale(snapshot:any,manual:any){
    return true
   }
  }
+ const postConfirmationBodies=new Map<string,Set<string>>()
+ for(const record of [...equalTime,...later]){
+  if(!manualCurrentnessRelevant(record,manual.path))continue
+  const key=replayEvidenceKey(record),versions=postConfirmationBodies.get(key)??new Set<string>()
+  versions.add(replayBodyKey(record))
+  postConfirmationBodies.set(key,versions)
+ }
+ for(const [key,versions] of postConfirmationBodies){
+  const before=priorBodies.get(key)
+  if(before){
+   if([...versions].some(body=>!before.has(body)))return true
+  }else if(versions.size>1)return true
+ }
  if(!later.length)return false
  const basisBodies=new Map<string,Set<string>>()
  for(const record of basis){
@@ -461,11 +474,6 @@ function manualConfirmationStale(snapshot:any,manual:any){
   const key=replayEvidenceKey(record),versions=basisBodies.get(key)??new Set<string>()
   versions.add(replayBodyKey(record))
   basisBodies.set(key,versions)
- }
- for(const record of later){
-  if(!manualCurrentnessRelevant(record,manual.path))continue
-  const before=basisBodies.get(replayEvidenceKey(record))
-  if(before&&!before.has(replayBodyKey(record)))return true
  }
  const substantiveLater=later.filter((record:any)=>!basisBodies.get(replayEvidenceKey(record))?.has(replayBodyKey(record)))
  const contradicted=manual.path.some((answer:any,index:number)=>{
