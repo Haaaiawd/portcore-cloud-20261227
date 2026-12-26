@@ -1,0 +1,22 @@
+{
+  "id": "S01-R02",
+  "recordedAt": "2026-12-24T03:41:19.101Z",
+  "node": "v22.23.5",
+  "source": "simulated receipts; cached rule results, run eval/gates.mjs before capture",
+  "sha256": {
+    "src/core.ts": "12b31a801a9c0a56ae4d2c0ec70fb357c190e7973f96791267c529420fdb7245",
+    "src/confirmation.ts": "bfdea37b14a5b0bfe1cce543affd48ca70927a57fd0673b96436f50d727ac97d",
+    "src/events.ts": "4a0e771bc9a94668c756725fe8841852a941aaeb613756ab298c1a99390eb61b",
+    "src/case.html": "8a4bb1c3fac11df7f1e459c98c1ea48a22690141a8f1d8ae064a6616a1ada826",
+    "dist/Case.html": "1bf3686195f71a746c41415a74b126196a3bf87436d8a4761fe4e09ef2b55d05",
+    "build.mjs": "41863542e926f17763398e60053a3a1d25b75b0f55dfd9dd0acb434879aa2301",
+    "fixtures/cases.json": "357edb19983af9d271f6b9f78111cd0be5a2b967ad03bd3c97a3e25c90ffab5a",
+    "package-lock.json": "a488c0b6f9c9b2d202be5c9e2f92d3277a650ecdfe0437411089bde1af284e35",
+    "eval/gates-result.json": "c8e77048a296a0fe3bf21b16e96918bbf3b3094aefaa00ddc9ad1d540ff3cccd",
+    "docs/Human-Checks.md": "4f9aef6fc47599a83201985a02c9022c205186d01ac85118696b2b7a04c53424",
+    "docs/PortCore-Flow.drawio": "770aff5dbc2d59964b61faec27d235d7c52820b670ff4d4efae995a5adaadf85",
+    "rules/PortCore-Rules.html": "83d62a678ae025b3e7ac3a9717108af10e03ce263cce6fad86ef3ca170038a92",
+    "rules/contract.mjs": "09b6c51eb64796f80b6e492521f4ac3d79f7eb3e973865e8e1f701b1e923ccf8",
+    "rules/merge.mjs": "b2fbddc1070e2f2977b72f25fe9221344361345616f98642e08ca10675010dc7"
+  }
+}

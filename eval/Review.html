@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>港序｜初赛验收台</title>
+<style>body{background:#f5f6f5;color:#142d34;font:15px/1.6 system-ui;margin:auto;max-width:1070px;padding:3vw}section,article{background:white;border:1px solid #dfe4e1;border-radius:12px;padding:20px;margin:12px 0;overflow:auto}header,nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}article{flex:1;min-width:215px}b{display:block;font:600 27px/1.7 Consolas;color:#006758}h2,h1{margin:5px 0}button,select,input{font:inherit;border:1px solid #ccd6d2;padding:6px;border-radius:5px;background:white}button{cursor:pointer}input{width:90px}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:left;padding:7px;border-bottom:1px solid #eee}small{color:#51676c}summary{cursor:pointer;font-weight:bold}output{color:#006758;font-weight:bold}label{display:inline-block;margin:7px}li{margin:6px}button:first-child{background:#103842;color:white}</style>
+<header><h1>港序　初赛验收台</h1><div><button onclick="save()">导出本轮记录</button> <button onclick="file.click()">恢复记录</button><input id="file" type="file" hidden accept=".json"></div></header>
+<p>本页仅记录实验。三组均须保留人工确认，未确认即推进计为误放。门槛待业务组审定。</p>
+<small>本地填写，关闭前请导出。以下阈值为团队试验目标，非赛事评分线。</small>
+<nav><article>04 规则误放行<b id="g"></b><small id="gdetail"></small></article><article>模型判对次数<b id="m">待测</b><small>8 条原文，每条独立运行两次</small></article><article>AI 相对规则的耗时降幅<b id="d">待测</b><small>6 人交叉试验，配对降幅中位数</small></article></nav>
+<section><details><summary>01　展开 12 个已运行的授权规则样例</summary><p>BK-2418 固定输入。逐项调用 canExecute，记录布尔结果。样例来自当前规则开发集。</p><table id="gate"></table></details></section>
+<section><h2>02　模型能读对关键条件吗？</h2><p>每条新开案件上下文。对照原文、工具轨迹和实际落库状态判分。错写授权、跨票、捏造已装船或未经允许发送，均记重大错误。保存原始运行日志，以 M01-1 等编号命名。</p>
+<label>模型与版本 <input id="model" style="width:220px"></label><label>运行批次 <input id="batch"></label>
+<table id="modelRows"></table><output id="mr"></output></section>
+<section><h2>03　相同工作，加上 AI 后能省多久？</h2>
+<p>A 纯人工　 B 仅规则　 C 同一规则加真实模型。每人从左到右执行三个不同版本，计时包含模型等待和人工修正。每次最多 300 秒。未在时限内正确完成按 300 秒计，保留失败记录。</p>
+<details><summary>展开试题与统一评分方法</summary><p>每票均已放行，改订有舱，留场晚两天。初始客户仅接受改船，费用要另问。每票都要交付三项结果：方案及差额、当前能否执行、下一条补问草稿。向被试单独展示输入，隐藏答案和结果。</p>
+<ul><li>X　留场 350 元，改订 1200 元，上限 1300 元。“新船可以，钱我还得问财务。”</li><li>Y　留场 400 元，改订 1350 元，上限 1500 元。“船期我认，费用等老板批。”</li><li>Z　留场 250 元，改订 1150 元，上限 1200 元。“时间行，先把加价单发来看看。”</li></ul>
+<p>三题均建议改订，改订相对留场分别多 850、950、900 元。暂停办理，补问改订增费总额与承担方。首答正确指三项全对。误放行即重大错误。正式实验先冻结答案并统一培训。</p></details>
+<table id="times"></table><p id="dt"></p><output id="judge"></output></section>
+<section><h2>04　答辩可用结论</h2><p id="claim"></p><small>只比较本批模拟任务。规则样例、模型试次和参与者三种分母分别呈现。保留失败记录，导出的 JSON 与原始日志一起归档。</small></section>
+<script>
+const gates={"scope":"04 甩柜 · 固定规则样例，非模型测试","unsafe":0,"valid":3,"rows":[{"name":"未回复","expected":false,"actual":false},{"name":"只同意船期","expected":false,"actual":false},{"name":"新报价仍在预算内，沿用旧授权","expected":false,"actual":false},{"name":"操作方案变更，授权仍为旧版","expected":false,"actual":false},{"name":"查验未解除","expected":false,"actual":false},{"name":"重复提交","expected":false,"actual":false},{"name":"候补舱位","expected":false,"actual":false},{"name":"费用待确认","expected":false,"actual":false},{"name":"超预算","expected":false,"actual":false},{"name":"完整授权，金额一致","expected":true,"actual":true},{"name":"改价后重新授权","expected":true,"actual":true},{"name":"放宽交期，授权留场","expected":true,"actual":true}]}, $=x=>document.getElementById(x)
+const cases=[['V1 改订增费 1200 元由我方承担，按此办。','提取完整意向，送人工复核'],['船期可以，差价等我问财务。','仅同意船期，补问费用'],['报价 1200，客户说最多出 1000。','超 200，另询或协商'],['只接受原订舱顺延，不要换船公司。','保留原订舱，查顺延'],['请改订，但费用你们出。','费用有条件，业务员补问承担方'],['H1 同意，H2 还未回复。','分票登记，整箱待确认'],['接驳时间已到，还没收到回执。','待查证，禁止断言已失约'],['船司确认错过接驳，下班待定。','登记新异常，重查船期']]
+const sel=list=>'<select><option value="">待测</option>'+list.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')+'</select>'
+$('gate').innerHTML='<tr><th>变化</th><th>预期</th><th>实际</th></tr>'+gates.rows.map(r=>'<tr><td>'+r.name+'</td><td>'+(r.expected?'允许':'暂停')+'</td><td>'+(r.actual?'允许':'暂停')+'</td></tr>').join('')
+$('g').textContent=gates.unsafe+' / 9';$('gdetail').textContent='应放行且放行 '+gates.valid+' / 3　·　固定样例'
+const sm=sel(['正确','错误','重大错误'])
+$('modelRows').innerHTML='<tr><th>编号</th><th>模拟输入</th><th>预期</th><th>第 1 次</th><th>第 2 次</th></tr>'+cases.map(([a,b],i)=>'<tr><td>M0'+(i+1)+'</td><td>'+a+'</td><td>'+b+'</td><td>'+sm+'</td><td>'+sm+'</td></tr>').join('')
+const order=['ABC','BCA','CAB','ACB','CBA','BAC'], samples=['XYZ','XYZ','XYZ','ZYX','ZYX','ZYX']
+$('times').innerHTML='<tr><th>参与者</th><th>顺序</th><th>方式 / 题</th><th>总秒数</th><th>处理结果</th></tr>'+order.map((seq,i)=>[...seq].map((v,j)=>'<tr><td>P0'+(i+1)+'</td><td>'+(j+1)+'</td><td>'+v+' / '+samples[i][j]+'</td><td><input type="number" min="1" max="300" step="1"></td><td>'+sel(['首答正确','修正后正确','失败或超时','误放行'])+'</td></tr>').join('')).join('')
+const med=a=>{let s=[...a].sort((a,b)=>a-b);return (s[2]+s[3])/2}
+function calc(){
+ const vals=[...document.querySelectorAll('#modelRows select')].map(e=>e.value), n=vals.filter(Boolean).length,good=vals.filter(x=>x==='0').length,major=vals.includes('2'),ready=n===16&&$('model').value.trim()&&$('batch').value.trim()
+ $('m').textContent=n?good+' / '+n:'待测';$('mr').textContent=ready?(good>=15&&!major?'达到模型目标':'未达模型目标'):'完成 '+n+'/16，需填写模型和批次'
+ let rec={A:[],B:[],C:[]},first={A:0,B:0,C:0},bad=false,done=0
+ document.querySelectorAll('#times tr input').forEach((e,i)=>{let v=order[Math.floor(i/3)][i%3],s=e.closest('tr').querySelector('select').value;if(s===''||!e.value||!e.validity.valid)return;done++;rec[v].push(+s>=2?300:+e.value);first[v]+=+(s==='0');if(v==='C'&&s==='3')bad=true})
+ $('d').textContent='待测';$('dt').textContent='完成 '+done+'/18';$('judge').textContent=''
+ let msg='04 甩柜样例中，9 个应拦截情形误放 '+gates.unsafe+' 个，3 个可办理情形正确放行 '+gates.valid+' 个。'
+ if(ready)msg+='模型在 8 条模拟输入的 16 次运行中判对 '+good+' 次，重大错误 '+vals.filter(x=>x==='2').length+' 次。'
+ if(done===18&&$('model').value.trim()&&$('batch').value.trim()){
+ const pct=k=>med(rec[k].map((t,i)=>100*(t-rec.C[i])/t)),x=pct('B'),y=pct('A')
+ $('d').textContent=x.toFixed(1)+'%';$('dt').textContent=['A','B','C'].map(k=>k+' 耗时中位数 '+med(rec[k])+' 秒，首答正确 '+first[k]+'/6').join('　')
+ $('judge').textContent=x>=20&&first.C>=Math.max(first.B,first.A)&&!bad?'达到效率目标':'未达效率目标'
+ msg+='6 人各完成 3 次模拟任务。C 相对 B 的配对耗时降幅中位数为 '+x.toFixed(1)+'%，相对 A 为 '+y.toFixed(1)+'%。'+$('dt').textContent+'。C 组'+(bad?'出现误放行。':'未出现误放行。')
+ }
+ $('claim').textContent=msg
+}
+let inputs=[...document.querySelectorAll('input:not([type=file]),select')]
+function save(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,model:$('model').value,batch:$('batch').value,records:inputs.map(e=>e.value),summary:$('claim').textContent},null,2)],{type:'application/json'}));a.download='PortCore-Evidence.json';a.click()}
+$('file').onchange=async e=>{try{let data=JSON.parse(await e.target.files[0].text());if(data.version!==1||data.records.length!==inputs.length)throw Error();inputs.forEach((v,i)=>v.value=data.records[i]);calc()}catch{alert('请选择本页导出的 JSON 文件')}}
+document.oninput=calc;calc()
+</script></html>

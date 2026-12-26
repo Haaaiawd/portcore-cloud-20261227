@@ -1,0 +1,27 @@
+{
+  "id": "S01-R03",
+  "recordedAt": "2026-12-24T07:49:10.864Z",
+  "node": "v22.23.5",
+  "source": "simulated receipts; cached rule results, run eval/gates.mjs before capture",
+  "sha256": {
+    "src/core.ts": "12b31a801a9c0a56ae4d2c0ec70fb357c190e7973f96791267c529420fdb7245",
+    "src/confirmation.ts": "bfdea37b14a5b0bfe1cce543affd48ca70927a57fd0673b96436f50d727ac97d",
+    "src/events.ts": "4a0e771bc9a94668c756725fe8841852a941aaeb613756ab298c1a99390eb61b",
+    "src/case.html": "1cf0b9b9de5952d1f0e2f774d72351edf48f7e873e590887215f3ddcb759efc4",
+    "dist/Case.html": "a4160c168e578aff4c5b7a4d6ba7b284e45c24eb1f25de461a41697f2f2cc526",
+    "build.mjs": "80c5b8d895018c1dfab433786e73dd53fc5737bab8ac023ef860d9712aa7c06b",
+    "fixtures/cases.json": "357edb19983af9d271f6b9f78111cd0be5a2b967ad03bd3c97a3e25c90ffab5a",
+    "package-lock.json": "a488c0b6f9c9b2d202be5c9e2f92d3277a650ecdfe0437411089bde1af284e35",
+    "eval/gates-result.json": "c8e77048a296a0fe3bf21b16e96918bbf3b3094aefaa00ddc9ad1d540ff3cccd",
+    "docs/Human-Checks.md": "4f9aef6fc47599a83201985a02c9022c205186d01ac85118696b2b7a04c53424",
+    "docs/PortCore-Flow.drawio": "770aff5dbc2d59964b61faec27d235d7c52820b670ff4d4efae995a5adaadf85",
+    "rules/PortCore-Tasks.html": "5f5d1995f74c0e59a610faf660213f982088d86fbbaa38609ffc119d427d68c7",
+    "rules/PortCore-Rulebook.md": "2dfde7cb7b5705b716f7c946a7bc87604baa0f5544e6fa0287c8639de79a9df4",
+    "rules/tasks.json": "6681db10ce026506f61d52567ae17684bd95b04f1a1c698b12835e3147214e6b",
+    "src/policy.ts": "0fca522b5802ee272e29969e6873f1432d4147819b6a76c83a26fd4541e3fadb",
+    "src/policy-view.js": "8c726681ddab9a3c29f4a9531cfacd9f517e5efdae5bbbcb6d2a553d587cd0ae",
+    "rules/check.mjs": "2ea18c085eecb97f750896ccfd5abc47c1135ea81eacaf84577b78eb22a67fc8",
+    "rules/receive.py": "28a0d5413cdca87a74d941e1660cf2b2438130e2ff9f0cd1b82f298bb42406c7",
+    "rules/activate.mjs": "57dfd842e50b7bdfde5e28b9a7a529f6d8dae5388a39b4416b7a4ba62f6756e6"
+  }
+}

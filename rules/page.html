@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>港序 · 业务组任务</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f2;color:#222521;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1070px;margin:auto;padding:24px}header,.row,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding-bottom:18px;border-bottom:1px solid #dcded8}header b{font-size:18px}small,span,p{color:#626860}h1{font-size:clamp(24px,4vw,36px);margin:32px 0 6px;letter-spacing:-1px}p{margin:3px 0 12px}.steps{display:grid;grid-template-columns:repeat(3,1fr);margin:25px 0 36px;gap:20px}.steps div{border-top:2px solid #264d41;padding-top:10px}.steps b{margin-right:12px;color:#226552}button{font:inherit;cursor:pointer;background:white;border:1px solid #dddeda;padding:9px 14px;border-radius:8px}button:hover{background:#e8ebe6}section{border:1px solid #dddeda;background:white;padding:22px;border-radius:12px}h2{font-size:20px;margin:0}.row{flex-wrap:wrap}.primary{background:#202822;color:white}.primary:hover{background:#315447}details{border-top:1px solid #ecece8;padding:13px 0}summary{cursor:pointer}summary:after{content:'＋';color:#777}details[open] summary:after{content:'−'}details p{margin:8px 0 0 30px;font-size:14px}#msg{color:#21634d;margin:12px 0}#fallback{width:100%;height:160px}footer{margin-top:24px;color:#676d65;font-size:14px} @media(max-width:740px){main{padding:15px}.steps{grid-template-columns:1fr;gap:8px}.steps{margin:18px 0}.steps div{border:0;padding:0}section{padding:15px}.row button{font-size:14px}header small{font-size:11px}}
+details div{margin:14px 0;padding-left:8px}details p{margin:4px 0 0 0}section{max-width:900px;margin:auto}summary{font-weight:550}h1{letter-spacing:0}</style><main><header><b>港序　/　业务组</b><small>海运异常处置　·　31 项判断</small></header>
+<h1>设计海运异常处理规则</h1><p>你来判断这个做法在实际工作中能不能用。AI 负责查资料、写规则、测试和打包。</p>
+<div class="steps"><div><b>01</b>发完整任务书给 AI</div><div><b>02</b>核对判断，保留修改依据</div><div><b>03</b>回传一个完整 ZIP</div></div>
+<section><div class="row"><h2>完整任务书</h2><div><button id="copy">复制提示词</button> <button class="primary" id="file">下载任务书</button></div></div>
+<p id="msg" role="status">已更新未提箱与已提箱未进场两条流程。下载后一次完成全部 31 项。</p><textarea id="fallback" hidden readonly></textarea><div id="list"></div></section><footer>发文件时附一句「请按任务书执行，先和我确认业务判断，再生成 ZIP。」回传包内有 rules.json 和 review.md。</footer></main>
+<script>
+/*DATA*/
+const groups={A:'识别与分流',B:'未提空箱',C:'已提未进场',D:'已进场未装船',E:'在途与中转',G:'通用办理'}
+const $=id=>document.getElementById(id)
+function rows(){return Object.entries(tasks)}
+function promptText(){return fullTask}
+function render(){
+ for(const [g,name] of Object.entries(groups)){
+  const group=document.createElement('details'),head=document.createElement('summary')
+  const items=rows().filter(([id])=>id[0]===g)
+  head.textContent=name+'　'+items.length+' 项'
+  group.append(head)
+  for(const [id,t] of items){
+   const line=document.createElement('div')
+   const title=document.createElement('b');title.textContent=id+'　'+t.action
+   line.append(title)
+   for(const text of [t.question,t.scene]){const p=document.createElement('p');p.textContent=text;line.append(p)}
+   group.append(line)
+  }
+  $('list').append(group)
+ }
+}
+$('file').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([promptText()],{type:'text/plain;charset=utf-8'}));a.download='PortCore-Rulebook.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(promptText());$('msg').textContent='已复制，直接发给 AI。'}catch{$('fallback').hidden=false;$('fallback').value=promptText();$('fallback').select();$('msg').textContent='请复制下方选中的内容。'}}
+
+
+render()
+</script></html>

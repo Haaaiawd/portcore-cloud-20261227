@@ -1,0 +1,632 @@
+{
+  "schema_version": 2,
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "title": "五页人机交接图与验收矩阵",
+      "outcome": "核验五页原节点、引线、各角色与八问对应；逐页看图确认未遮字。",
+      "acceptance": [
+        {
+          "criterion": "核验五页原节点、引线、各角色与八问对应；逐页看图确认未遮字。",
+          "verify_by": "检查 docs/NVO-Handoff.drawio 并按 Handoff-Plan.md 对应条目逐条对照。",
+          "evidence": "docs/NVO-Handoff.drawio 逐页对照原图 XML 70/59/54/65/51 个元素属性一致；实线 7/8/7/8/8 共 38 条，逐项验证起止和两行文字。五页预览逐页目视确认引线绕开正文，04 原尺寸预览 NVO-Handoff-04.png。Handoff-Plan.md 含老师八问、验收证据和 12 个计划样例。规则基线 npm test 16/16。"
+        }
+      ],
+      "done_when": [],
+      "kind": "delivery",
+      "boundaries": [
+        "仅脱敏模拟业务，限初赛范围。"
+      ],
+      "guardrails": [
+        "原始回流线、节点、连线、页序均不改。"
+      ],
+      "depends_on": [],
+      "reads": [
+        ".skeinn/PROJECT.md",
+        ".skeinn/design/handoff.md",
+        "Handoff-Plan.md"
+      ],
+      "touches": [],
+      "locks": [
+        "docs/NVO-Handoff.drawio"
+      ],
+      "implements": ".skeinn/design/handoff.md#Verification strategy",
+      "design_exemption": "",
+      "capability_hooks": [],
+      "capability_exemption": "",
+      "integrity_version": 1,
+      "covers": [
+        "DLV-001"
+      ],
+      "status": "done",
+      "progress": {
+        "completed": [],
+        "current": "complete",
+        "next": ""
+      },
+      "evidence": [
+        "docs/NVO-Handoff.drawio 逐页对照原图 XML 70/59/54/65/51 个元素属性一致；实线 7/8/7/8/8 共 38 条，逐项验证起止和两行文字。五页预览逐页目视确认引线绕开正文，04 原尺寸预览 NVO-Handoff-04.png。Handoff-Plan.md 含老师八问、验收证据和 12 个计划样例。规则基线 npm test 16/16。",
+        {
+          "type": "acceptance_results",
+          "results": [
+            {
+              "criterion": "核验五页原节点、引线、各角色与八问对应；逐页看图确认未遮字。",
+              "evidence": "docs/NVO-Handoff.drawio 逐页对照原图 XML 70/59/54/65/51 个元素属性一致；实线 7/8/7/8/8 共 38 条，逐项验证起止和两行文字。五页预览逐页目视确认引线绕开正文，04 原尺寸预览 NVO-Handoff-04.png。Handoff-Plan.md 含老师八问、验收证据和 12 个计划样例。规则基线 npm test 16/16。"
+            }
+          ],
+          "at": "2026-12-22T03:08:02.622Z"
+        }
+      ],
+      "created_at": "2026-12-22T02:56:14.876Z",
+      "updated_at": "2026-12-22T03:08:02.957Z",
+      "lane": "main",
+      "focused_at_commit": "0e7f1de3e037e412ec71f11ea084b51b1a4629b7",
+      "focused_at": "2026-12-22T03:08:01.747Z",
+      "actual_touches": [
+        "Handoff-Plan.md",
+        "docs/NVO-Handoff.drawio"
+      ],
+      "lock_violations": [
+        "Handoff-Plan.md"
+      ],
+      "completed_at": "2026-12-22T03:08:02.957Z"
+    },
+    {
+      "id": "TASK-002",
+      "title": "统一案件和四路分流",
+      "outcome": "回放 02→03→04→05 再遇异常，查重、冲突、同箱两票及乱序均按用例断言。",
+      "acceptance": [
+        {
+          "criterion": "回放 02→03→04→05 再遇异常，查重、冲突、同箱两票及乱序均按用例断言。",
+          "verify_by": "node --experimental-strip-types --test test/events.test.mjs；六步阶段与 fixtures/replay-seed.json 一致，去重剩 5 条，另测异文和跨票。",
+          "evidence": "node --experimental-strip-types --test test/core.test.mjs test/events.test.mjs 23/23。包含六步回放、同号冲突、跨案、逐票和接驳失约。"
+        },
+        {
+          "criterion": "可视回放展示两种时间和冲突核实，切换案件重置选中事件。",
+          "verify_by": "npm run build 后 python test/view.py，打开 dist/Case.html 核对原始回执。",
+          "evidence": "node build.mjs 和 python test/view.py 在 1440、1024、390 通过，dist/Case.html 可离线回放。"
+        }
+      ],
+      "done_when": [],
+      "kind": "delivery",
+      "boundaries": [
+        "仅脱敏模拟业务，限初赛范围。"
+      ],
+      "guardrails": [
+        "不跨票改授权，缺失进入补查。",
+        "新增事件去重、乱序与同箱分票回归，纳入 npm test",
+        "先核对上一关用户原话。本关结束先展示对照图和失败例，讨论后再进入下一关。"
+      ],
+      "depends_on": [],
+      "reads": [
+        "START.md",
+        ".skeinn/reviews.json",
+        ".skeinn/PROJECT.md",
+        ".skeinn/design/handoff.md",
+        "Handoff-Plan.md",
+        ".skeinn/design/replay.md",
+        ".skeinn/capabilities/ocean.md",
+        ".skeinn/design/case-view.md",
+        ".skeinn/capabilities/case-ui.md",
+        "skills/basecoat/SKILL.md",
+        "skills/portcore-mira/SKILL.md"
+      ],
+      "touches": [
+        "src/events.ts",
+        "test/events.test.mjs",
+        "fixtures/",
+        "package.json",
+        "src/case.html",
+        "build.mjs",
+        "dist/Case.html",
+        "test/view.py",
+        "docs/stage01.md",
+        "README.md",
+        "START.md",
+        "skills/",
+        "package-lock.json"
+      ],
+      "locks": [
+        "src/events.ts",
+        "test/events.test.mjs",
+        "fixtures/",
+        "package.json",
+        "src/case.html",
+        "build.mjs",
+        "dist/Case.html",
+        "test/view.py",
+        "docs/stage01.md",
+        "README.md",
+        "START.md",
+        "skills/",
+        "package-lock.json"
+      ],
+      "implements": ".skeinn/design/replay.md#Contract tests",
+      "design_exemption": "",
+      "capability_hooks": [
+        {
+          "node": "ocean#C1",
+          "at": "按 START.md 进入本关",
+          "must_produce": "node --experimental-strip-types --test test/events.test.mjs；六步阶段与 fixtures/replay-seed.json 一致，去重剩 5 条，另测异文和跨票。"
+        },
+        {
+          "node": "case-ui#C1",
+          "at": "渲染案件详情前",
+          "must_produce": "在桌面和窄屏验证晚到、重复和矛盾回执。"
+        }
+      ],
+      "capability_exemption": "",
+      "integrity_version": 1,
+      "covers": [
+        "DLV-002"
+      ],
+      "status": "done",
+      "progress": {
+        "completed": [],
+        "current": "complete",
+        "next": ""
+      },
+      "evidence": [
+        "START.md、.skeinn/reviews.json、用户关于逐阶段讨论的要求。",
+        {
+          "type": "block_reopened",
+          "reason": "00 已讨论，先开发可视化的案件与事件",
+          "at": "2026-12-23T08:53:57.402Z"
+        },
+        "docs/stage01.md 记录实测与复现入口。",
+        {
+          "type": "acceptance_results",
+          "results": [
+            {
+              "criterion": "回放 02→03→04→05 再遇异常，查重、冲突、同箱两票及乱序均按用例断言。",
+              "evidence": "node --experimental-strip-types --test test/core.test.mjs test/events.test.mjs 23/23。包含六步回放、同号冲突、跨案、逐票和接驳失约。"
+            },
+            {
+              "criterion": "可视回放展示两种时间和冲突核实，切换案件重置选中事件。",
+              "evidence": "node build.mjs 和 python test/view.py 在 1440、1024、390 通过，dist/Case.html 可离线回放。"
+            }
+          ],
+          "at": "2026-12-24T02:46:42.053Z"
+        }
+      ],
+      "created_at": "2026-12-22T02:56:14.877Z",
+      "updated_at": "2026-12-24T02:46:42.790Z",
+      "lane": "main",
+      "focused_at_commit": "241a2eb2159dff16fb7f9f9ee50dfb7e7dc307eb",
+      "focused_at": "2026-12-23T07:19:10.402Z",
+      "reopened_at": "2026-12-23T08:53:57.402Z",
+      "actual_touches": [
+        "AGENTS.md",
+        "PortCore-Review.html",
+        "README.md",
+        "START.md",
+        "build.mjs",
+        "docs/NVO-Roles-Program-AI.drawio",
+        "docs/stage01.md",
+        "eval/gates-result.json",
+        "eval/gates.mjs",
+        "eval/render.mjs",
+        "eval/score.template",
+        "eval/stages.html",
+        "fixtures/cases.json",
+        "fixtures/replay-seed.json",
+        "package.json",
+        "skills/basecoat/LICENSE.md",
+        "skills/basecoat/ORIGIN.md",
+        "skills/basecoat/SKILL.md",
+        "skills/portcore-mira/SKILL.md",
+        "src/case.html",
+        "src/events.ts",
+        "test/events.test.mjs",
+        "test/view.py",
+        "tools/review.mjs"
+      ],
+      "lock_violations": [
+        "AGENTS.md",
+        "PortCore-Review.html",
+        "docs/NVO-Roles-Program-AI.drawio",
+        "eval/gates-result.json",
+        "eval/gates.mjs",
+        "eval/render.mjs",
+        "eval/score.template",
+        "eval/stages.html",
+        "tools/review.mjs"
+      ],
+      "completed_at": "2026-12-24T02:46:42.790Z"
+    },
+    {
+      "id": "TASK-003",
+      "title": "04 方案与授权复核",
+      "outcome": "执行改价、许可、查验、候补、部分同意及恢复用例；记录拒绝原因。",
+      "acceptance": [
+        {
+          "criterion": "执行改价、许可、查验、候补、部分同意及恢复用例；记录拒绝原因。",
+          "verify_by": "npm test 及 node --experimental-strip-types eval/gates.mjs；0/9 误放、3/3 正例通过，另验逐票与新授权恢复。",
+          "evidence": ""
+        },
+        {
+          "criterion": "客服按 H01–H03 确认后才允许分流，按 H13–H16 逐票核验办理。",
+          "verify_by": "npm test 覆盖四条路径、缺任一确认、否定无证据、冲突补证及导出。",
+          "evidence": ""
+        }
+      ],
+      "done_when": [],
+      "kind": "delivery",
+      "boundaries": [
+        "仅脱敏模拟业务，限初赛范围。"
+      ],
+      "guardrails": [
+        "报价、舱位和操作许可单独核实。",
+        "补充未知费用、重复办理及恢复办理的自动断言",
+        "先核对上一关用户原话。本关结束先展示对照图和失败例，讨论后再进入下一关。",
+        "按阶段保留匿名证据，范围以 docs/Team.md 为准，未经讨论不得放宽。",
+        "单一业务员操作，外部联系手工记录；保持现有人工分流，按最新方案与实际金额核验。"
+      ],
+      "depends_on": [
+        "TASK-002"
+      ],
+      "reads": [
+        "START.md",
+        ".skeinn/reviews.json",
+        ".skeinn/PROJECT.md",
+        ".skeinn/design/handoff.md",
+        "Handoff-Plan.md",
+        ".skeinn/design/replay.md",
+        ".skeinn/capabilities/ocean.md",
+        "docs/Human-Checks.md",
+        "docs/Workflow-Audit.md",
+        "docs/Paper-Plan.md",
+        "docs/Team.md",
+        "docs/Flow-1224.md",
+        "docs/Fit.md",
+        "research/fit.csv",
+        "rules/PortCore-Tasks.html",
+        "src/policy.ts",
+        "rules/check.mjs",
+        "test/policy.py",
+        "rules/README.md",
+        "docs/Business-Cases.csv",
+        "docs/stage01.md"
+      ],
+      "touches": [
+        "src/core.ts",
+        "test/core.test.mjs",
+        "src/events.ts",
+        "test/events.test.mjs",
+        "research/",
+        "src/confirmation.ts",
+        "test/confirmation.test.mjs"
+      ],
+      "locks": [
+        "src/core.ts",
+        "test/core.test.mjs",
+        "src/events.ts",
+        "test/events.test.mjs",
+        "research/",
+        "src/confirmation.ts",
+        "test/confirmation.test.mjs"
+      ],
+      "implements": ".skeinn/design/replay.md#Invariants and permissions",
+      "design_exemption": "",
+      "capability_hooks": [
+        {
+          "node": "ocean#C2",
+          "at": "按 START.md 进入本关",
+          "must_produce": "npm test 及 node --experimental-strip-types eval/gates.mjs；0/9 误放、3/3 正例通过，另验逐票与新授权恢复。"
+        }
+      ],
+      "capability_exemption": "",
+      "integrity_version": 1,
+      "covers": [
+        "DLV-003"
+      ],
+      "status": "blocked",
+      "progress": {
+        "completed": [],
+        "current": "blocked: 阶段 01 等待用户讨论新版案件详情。",
+        "next": "收到用户明确允许进入阶段 02 的原话，写入 reviews.json。"
+      },
+      "evidence": [
+        "dist/Case.html 与 docs/stage01.md"
+      ],
+      "created_at": "2026-12-22T02:56:14.877Z",
+      "updated_at": "2026-12-24T02:46:51.522Z",
+      "lane": "main",
+      "focused_at_commit": "3c8d9dc70ff0931f33414ccd98f6e5a42e7a6a4d",
+      "focused_at": "2026-12-24T02:46:51.374Z",
+      "block": {
+        "reason": "阶段 01 等待用户讨论新版案件详情。",
+        "recovery_conditions": [
+          "收到用户明确允许进入阶段 02 的原话，写入 reviews.json。"
+        ],
+        "at": "2026-12-24T02:46:51.522Z"
+      }
+    },
+    {
+      "id": "TASK-004",
+      "title": "一个智能体和三项工具",
+      "outcome": "用真实模型读一封模拟通知及客户回复；留存证据片段、调用轨迹与越权拒绝，断网降级单测。",
+      "acceptance": [
+        {
+          "criterion": "用真实模型读一封模拟通知及客户回复；留存证据片段、调用轨迹与越权拒绝，断网降级单测。",
+          "verify_by": "node --experimental-strip-types --test test/agent.test.mjs；M01–08 两轮真实调用，留存证据并报告错例。",
+          "evidence": ""
+        },
+        {
+          "criterion": "模型无权写入签认、执行和客户同意。",
+          "verify_by": "假适配器越权请求被拒且事件数不变。",
+          "evidence": ""
+        }
+      ],
+      "done_when": [],
+      "kind": "delivery",
+      "boundaries": [
+        "仅脱敏模拟业务，限初赛范围。"
+      ],
+      "guardrails": [
+        "不把模板当模型结果，不给模型确认权限。",
+        "接通服务端模型适配、工具权限和离线降级，运行 npm run build 与 npm test，留存模型调用证据",
+        "先核对上一关用户原话。本关结束先展示对照图和失败例，讨论后再进入下一关。",
+        "按阶段保留匿名证据，范围以 docs/Team.md 为准，未经讨论不得放宽。",
+        "单一业务员操作，外部联系手工记录；保持现有人工分流，按最新方案与实际金额核验。"
+      ],
+      "depends_on": [
+        "TASK-002",
+        "TASK-003"
+      ],
+      "reads": [
+        "START.md",
+        ".skeinn/reviews.json",
+        ".skeinn/PROJECT.md",
+        ".skeinn/design/handoff.md",
+        "Handoff-Plan.md",
+        ".skeinn/design/evaluation.md",
+        ".skeinn/capabilities/agent-eval.md",
+        ".skeinn/design/model.md",
+        "docs/Human-Checks.md",
+        "docs/Workflow-Audit.md",
+        "docs/Paper-Plan.md",
+        "docs/Team.md",
+        "docs/Flow-1224.md",
+        "docs/Fit.md",
+        "research/fit.csv",
+        "rules/PortCore-Tasks.html",
+        "src/policy.ts",
+        "rules/check.mjs",
+        "test/policy.py",
+        "rules/README.md",
+        "docs/Business-Cases.csv",
+        "docs/stage01.md"
+      ],
+      "touches": [
+        "src/agent/",
+        "serve.mjs",
+        "build.mjs",
+        "package.json",
+        "test/agent.test.mjs",
+        "research/"
+      ],
+      "locks": [
+        "src/agent/",
+        "serve.mjs",
+        "build.mjs",
+        "package.json",
+        "test/agent.test.mjs",
+        "research/"
+      ],
+      "implements": ".skeinn/design/evaluation.md#Negative and failure tests",
+      "design_exemption": "",
+      "capability_hooks": [
+        {
+          "node": "agent-eval#C1",
+          "at": "按 START.md 进入本关",
+          "must_produce": "node --experimental-strip-types --test test/agent.test.mjs；M01–08 两轮真实调用，留存证据并报告错例。"
+        }
+      ],
+      "capability_exemption": "",
+      "integrity_version": 1,
+      "covers": [
+        "DLV-004"
+      ],
+      "status": "open",
+      "progress": {
+        "completed": [],
+        "current": "",
+        "next": ""
+      },
+      "evidence": [],
+      "created_at": "2026-12-22T02:56:14.877Z",
+      "updated_at": "2026-12-23T07:19:09.455Z"
+    },
+    {
+      "id": "TASK-005",
+      "title": "案件详情和两种回放",
+      "outcome": "从 04 直接进入或按箱况推进至 05；验证缺回执补查、确认失约重评及签收结案。",
+      "acceptance": [
+        {
+          "criterion": "从 04 直接进入或按箱况推进至 05；验证缺回执补查、确认失约重评及签收结案。",
+          "verify_by": "npm run build 与 npm start；对照 START.md 第 04 关两入口和三个异常，提交浏览器操作记录。",
+          "evidence": ""
+        },
+        {
+          "criterion": "案件页能区分候选、客服确认与执行，支持补证。",
+          "verify_by": "回放 BK-2436，记录确认人和证据，重放不能重复确认。",
+          "evidence": ""
+        }
+      ],
+      "done_when": [],
+      "kind": "delivery",
+      "boundaries": [
+        "仅脱敏模拟业务，限初赛范围。"
+      ],
+      "guardrails": [
+        "保留事件历史，未签收不得声称签收。",
+        "建立双入口的可重放测试，比较最终事件序列",
+        "先核对上一关用户原话。本关结束先展示对照图和失败例，讨论后再进入下一关。",
+        "按阶段保留匿名证据，范围以 docs/Team.md 为准，未经讨论不得放宽。",
+        "单一业务员操作，外部联系手工记录；保持现有人工分流，按最新方案与实际金额核验。"
+      ],
+      "depends_on": [
+        "TASK-003",
+        "TASK-004"
+      ],
+      "reads": [
+        "START.md",
+        ".skeinn/reviews.json",
+        ".skeinn/PROJECT.md",
+        ".skeinn/design/handoff.md",
+        "Handoff-Plan.md",
+        ".skeinn/capabilities/ocean.md",
+        ".skeinn/design/case-view.md",
+        ".skeinn/capabilities/case-ui.md",
+        ".skeinn/design/model.md",
+        "skills/basecoat/SKILL.md",
+        "skills/portcore-mira/SKILL.md",
+        "docs/Human-Checks.md",
+        "docs/Workflow-Audit.md",
+        "docs/Paper-Plan.md",
+        "docs/Team.md",
+        "docs/Flow-1224.md",
+        "docs/Fit.md",
+        "research/fit.csv",
+        "rules/PortCore-Tasks.html",
+        "src/policy.ts",
+        "rules/check.mjs",
+        "test/policy.py",
+        "rules/README.md",
+        "docs/Business-Cases.csv",
+        "docs/stage01.md"
+      ],
+      "touches": [
+        "src/case.html",
+        "build.mjs",
+        "fixtures/",
+        "test/flow.test.mjs",
+        "test/view.py",
+        "dist/Case.html",
+        "research/"
+      ],
+      "locks": [
+        "src/case.html",
+        "build.mjs",
+        "fixtures/",
+        "test/flow.test.mjs",
+        "test/view.py",
+        "dist/Case.html",
+        "research/"
+      ],
+      "implements": ".skeinn/design/handoff.md#Verification strategy",
+      "design_exemption": "",
+      "capability_hooks": [
+        {
+          "node": "ocean#C1",
+          "at": "按 START.md 进入本关",
+          "must_produce": "npm run build 与 npm start；对照 START.md 第 04 关两入口和三个异常，提交浏览器操作记录。"
+        },
+        {
+          "node": "case-ui#C1",
+          "at": "渲染案件详情前",
+          "must_produce": "在桌面和窄屏验证晚到、重复和矛盾回执。"
+        }
+      ],
+      "capability_exemption": "",
+      "integrity_version": 1,
+      "covers": [
+        "DLV-005"
+      ],
+      "status": "open",
+      "progress": {
+        "completed": [],
+        "current": "",
+        "next": ""
+      },
+      "evidence": [],
+      "created_at": "2026-12-22T02:56:14.877Z",
+      "updated_at": "2026-12-23T07:19:09.620Z"
+    },
+    {
+      "id": "TASK-006",
+      "title": "对照验证及初赛交付",
+      "outcome": "保存 12 例输入、预期与实际，报告错误数与分母；核对论文、幻灯片和演示引用同一版数据。",
+      "acceptance": [
+        {
+          "criterion": "保存 12 例输入、预期与实际，报告错误数与分母；核对论文、幻灯片和演示引用同一版数据。",
+          "verify_by": "检查 12 条业务用例记录、8×2 模型轨迹、6×3 计时表和 PPT 分母。按评审已确认的目标逐项判定。",
+          "evidence": ""
+        },
+        {
+          "criterion": "单列人工签认漏项和工时。",
+          "verify_by": "对照三组在相同确认要求下的实际记录，注明分母。",
+          "evidence": ""
+        }
+      ],
+      "done_when": [],
+      "kind": "delivery",
+      "boundaries": [
+        "仅脱敏模拟业务，限初赛范围。"
+      ],
+      "guardrails": [
+        "无实测不写降本比例，报告未完成项。",
+        "先核对上一关用户原话。本关结束先展示对照图和失败例，讨论后再进入下一关。",
+        "按阶段保留匿名证据，范围以 docs/Team.md 为准，未经讨论不得放宽。",
+        "单一业务员操作，外部联系手工记录；保持现有人工分流，按最新方案与实际金额核验。"
+      ],
+      "depends_on": [
+        "TASK-005"
+      ],
+      "reads": [
+        "START.md",
+        ".skeinn/reviews.json",
+        ".skeinn/PROJECT.md",
+        ".skeinn/design/handoff.md",
+        "Handoff-Plan.md",
+        ".skeinn/design/evaluation.md",
+        ".skeinn/capabilities/agent-eval.md",
+        "docs/Human-Checks.md",
+        "docs/Workflow-Audit.md",
+        "docs/Paper-Plan.md",
+        "docs/Team.md",
+        "docs/Flow-1224.md",
+        "docs/Fit.md",
+        "research/fit.csv",
+        "rules/PortCore-Tasks.html",
+        "src/policy.ts",
+        "rules/check.mjs",
+        "test/policy.py",
+        "rules/README.md",
+        "docs/Business-Cases.csv",
+        "docs/stage01.md"
+      ],
+      "touches": [
+        "research/"
+      ],
+      "locks": [
+        "eval/",
+        "research/"
+      ],
+      "implements": ".skeinn/design/evaluation.md#Acceptance matrix",
+      "design_exemption": "",
+      "capability_hooks": [
+        {
+          "node": "agent-eval#C2",
+          "at": "按 START.md 进入本关",
+          "must_produce": "检查 12 条业务用例记录、8×2 模型轨迹、6×3 计时表和 PPT 分母。按评审已确认的目标逐项判定。"
+        }
+      ],
+      "capability_exemption": "",
+      "integrity_version": 1,
+      "covers": [
+        "DLV-006"
+      ],
+      "status": "open",
+      "progress": {
+        "completed": [],
+        "current": "",
+        "next": ""
+      },
+      "evidence": [],
+      "created_at": "2026-12-22T02:56:14.877Z",
+      "updated_at": "2026-12-23T07:19:09.777Z"
+    }
+  ]
+}

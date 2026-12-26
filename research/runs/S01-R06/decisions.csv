@@ -1,0 +1,2 @@
+﻿date,run_id,issue_id,source_ref,role,expected_workflow,observed_workflow,gap,decision,reason,owner,status,before_ref,after_ref,retest_result,reviewed_by
+2026-12-24,S01-R06,UI02,团队评审,设计,读者可以区分处理主体与能力,,并列图例容易被读为四个智能体,四类能力归入同一框,保留程序和人工独立的责任,项目组,待走查,R05,R06,结构检查通过,

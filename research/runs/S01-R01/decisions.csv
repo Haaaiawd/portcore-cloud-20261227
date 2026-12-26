@@ -1,0 +1,6 @@
+﻿date,run_id,issue_id,source_ref,role,expected_workflow,observed_workflow,gap,decision,reason,owner,status,before_ref,after_ref,retest_result,reviewed_by
+2026-12-24,S01-R01,Q1,docs/Workflow-Audit.md Q1,,,,签认复用,,,业务组,待讨论,,,,
+2026-12-24,S01-R01,Q2,docs/Workflow-Audit.md Q2,,,,预警时点,,,业务组,待讨论,,,,
+2026-12-24,S01-R01,Q3,docs/Workflow-Audit.md Q3,,,,消除冲突,,,业务组,待讨论,,,,
+2026-12-24,S01-R01,Q4,docs/Workflow-Audit.md Q4,,,,同价续期,,,业务组,待讨论,,,,
+2026-12-24,S01-R01,Q5,docs/Workflow-Audit.md Q5,,,,升级边界,,,业务组,待讨论,,,,

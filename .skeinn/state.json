@@ -1,0 +1,388 @@
+{
+  "schema_version": 2,
+  "project": {
+    "name": "PortCore",
+    "status": "building",
+    "created_at": "2026-12-22T01:09:11.880Z",
+    "updated_at": "2026-12-24T09:38:40.871Z"
+  },
+  "understanding": {
+    "confirmed": [
+      {
+        "id": "F-001",
+        "text": "TypeScript 内核，01 总流程串联 02 至 05，四类能力共用同一案件，标注操作主体和接手条件。",
+        "source": "clarification",
+        "at": "2026-12-22T02:53:35.931Z"
+      },
+      {
+        "id": "F-002",
+        "text": "优先采用 NVO-Roles-Program-AI.drawio，程序承担确定性逻辑。按一份可照做的实施手册与数据记录验收。",
+        "source": "clarification",
+        "at": "2026-12-23T07:14:26.080Z"
+      },
+      {
+        "id": "F-003",
+        "text": "先开发系统中最确定的部分，按阶段评审，特别完善美术、模型和数据契约。",
+        "source": "clarification",
+        "at": "2026-12-23T08:53:25.471Z"
+      },
+      {
+        "id": "F-004",
+        "text": "用户要求按已给浅色 Dashboard 截图重新选库并返工阶段 01。",
+        "source": "clarification",
+        "at": "2026-12-24T02:39:42.833Z"
+      },
+      {
+        "id": "F-005",
+        "text": "业务员按实际路径一次核对并提交，支持手填。主管线下联系，预警人工处理，不设电话模块，报价到期仅作论文讨论。",
+        "source": "clarification",
+        "at": "2026-12-24T03:27:29.911Z"
+      },
+      {
+        "id": "F-006",
+        "text": "业务同学给个人 AI 任务文件，让 AI 直接设计内核规则、打包 ZIP，确认后接入。",
+        "source": "clarification",
+        "at": "2026-12-24T03:48:04.955Z"
+      },
+      {
+        "id": "F-007",
+        "text": "任务页只给出一份完整任务，整套规则统一交付。",
+        "source": "clarification",
+        "at": "2026-12-24T07:48:11.861Z"
+      },
+      {
+        "id": "F-008",
+        "text": "调整首屏警觉、图形表达和量化适配取证，不增加队友的分工。",
+        "source": "clarification",
+        "at": "2026-12-24T09:27:15.816Z"
+      },
+      {
+        "id": "F-009",
+        "text": "老师明确修订第02、03页，其余待更新。",
+        "source": "clarification",
+        "at": "2026-12-24T09:38:40.739Z"
+      }
+    ],
+    "assumptions": [],
+    "unresolved": []
+  },
+  "keeper": {
+    "status": "passed_with_advisories",
+    "attempts": [
+      {
+        "run_id": "keeper-portcore-1797908860715",
+        "prepared_digest": "4bcd3e0975f8e0e0c02df5260871ebe26e71cfa387d6bd8dec37922477643c45",
+        "artifact_digests": {
+          ".skeinn/PROJECT.md": "180f4ac75fa092b852f1214e796e8b04f95679eec7d9bd0d24b937e76b097ef3",
+          ".skeinn/STRUCTURE.md": "05c53d8327761ab91449e07cfc5f3b488c78c895852385bf3ccfb99d63aa54f2",
+          ".skeinn/DECISIONS.md": "ce8276824af0181b4f8b50875e1bd283b4830b3dac5c8c056107762d279a0218",
+          ".skeinn/design/handoff.md": "c51780fcce23ffd7254a2b2d92f10c2e9f7f03959871cf2a529eba621cbae773",
+          ".skeinn/capabilities/ocean.md": "315ae5088cd198f0a6329e603f910297babefb7370ec411d976bac9f6192f0e5",
+          "task:TASK-001": "8258d93e5e457bdac1018beb97253e8267a1c75a7e2283606491b59096a88ef8",
+          "task:TASK-002": "d181b0988ba9c848169f4ab668ad81b545bcdc7946c3d0f90ffc47088826ba52",
+          "task:TASK-003": "b2ac778593b9ac0b7d2e6fdd9dbc065fa9dc498fc93dcdef0c4bc0fe222a903f",
+          "task:TASK-004": "cec53a789fc9286a90e1e0f2fd7527d42e89ec365db56d5bd5a2d2accac095e0",
+          "task:TASK-005": "26eb8212338f24930fe30d04a2e1b740c1ecd2a420e51553fb02f68517eefda9",
+          "task:TASK-006": "160a78ec2bbbb12f052b8ad62867462a8a3004355ad20d7216e7e18926cd1bbc"
+        },
+        "verdict": "passed_with_advisories",
+        "blocking_count": 0,
+        "summary": "可启动。客服可由模拟通知定位到票、责任人及下一动作，逐票授权和无回执先补查有对应验收。首项可立即核图。规则回放可用临时 Node 断言，后续需给回归测试和前端接线分配明确落点。",
+        "evidence": [
+          "Read .skeinn/PROJECT.md, .skeinn/design/handoff.md, Handoff-Plan.md, .skeinn/capabilities/ocean.md and .skeinn/tasks.json. A shared reducer avoids duplicated authorization histories across separately deployable stage services. Plan 05/07/08/11 pin permissions, per-bill consent, repricing and missing receipts.",
+          "TASK-001 has no dependencies. First command in PowerShell: [xml]$d=Get-Content docs/NVO-Handoff.drawio -Raw. Counted pc-N-link cells per page 7/8/7/8/8 = 38. Completion needs five visual reviews, preserved original nodes/returns and eight-question crosswalk, not just counts.",
+          "04 ops and 05 late1/late2 corroborate practitioner probes. src/core.ts uses hold and single auth, test/core.test.mjs covers partial/stale/wrongPlan. TASK-002 precedes TASK-003 and TASK-004. Real model evidence remains conditional on credentials and cannot be substituted by templates.",
+          "Inspected package.json, build.mjs and serve.mjs to establish existing test and runtime boundaries."
+        ],
+        "gaps": [
+          {
+            "scope": "TASK-002",
+            "severity": "minor",
+            "gap": "TASK-002 与 TASK-003 仅锁定各自源码，npm test 只执行旧 core.test.mjs，D1 样例和新增回归断言没有明确的持久化位置。",
+            "why_it_blocks_start": "可用 node --experimental-strip-types --input-type=module 从标准输入执行断言并在证据中保存命令，但默认测试可能遗漏新增规则。",
+            "evidence_to_close": "为事件与授权任务分配测试、样例路径并纳入测试命令，或记录可完整重跑的断言脚本及结果，覆盖乱序、同箱多票、涨价、许可和过期边界。"
+          },
+          {
+            "scope": "TASK-005",
+            "severity": "minor",
+            "gap": "build.mjs 只内嵌 core.ts，serve.mjs 只返回静态首页，TASK-005 只锁定 shell.html。",
+            "why_it_blocks_start": "不妨碍前四项独立核图、规则回放及模型适配器验证。联调时页面可能无法复用 events.ts 或调用服务端适配器。",
+            "evidence_to_close": "联调前补齐构建与服务端接入的读写范围，并用同一案件验证离线回放及服务端调用或明确降级。"
+          }
+        ],
+        "advisories": [],
+        "review": {
+          "mode": "independent",
+          "reviewer_id": "/root/keeper",
+          "evidence": "Fresh isolated subagent received only the review assignment and workspace paths, no project shaping conversation. Read CLI keeper prompt and context --keeper, then checked project files independently."
+        },
+        "can_auto_pass": false,
+        "closure_results": [],
+        "epoch": 1,
+        "at": "2026-12-22T03:07:42.235Z"
+      }
+    ],
+    "findings": [
+      {
+        "id": "FND-001",
+        "scope": "TASK-002",
+        "text": "TASK-002 与 TASK-003 仅锁定各自源码，npm test 只执行旧 core.test.mjs，D1 样例和新增回归断言没有明确的持久化位置。",
+        "severity": "minor",
+        "status": "closed",
+        "source_run_id": "keeper-portcore-1797908860715",
+        "closure_evidence": "TASK-002 与 003 已列入 test/events.test.mjs、test/core.test.mjs、fixtures/ 和 package.json，guardrails 指定 npm test 纳入回归，交付时另测。",
+        "at": "2026-12-22T03:07:42.236Z",
+        "closed_at": "2026-12-22T03:10:22.398Z"
+      },
+      {
+        "id": "FND-002",
+        "scope": "TASK-005",
+        "text": "build.mjs 只内嵌 core.ts，serve.mjs 只返回静态首页，TASK-005 只锁定 shell.html。",
+        "severity": "minor",
+        "status": "closed",
+        "source_run_id": "keeper-portcore-1797908860715",
+        "closure_evidence": "TASK-004 在 serve.mjs、build.mjs 接入，TASK-005 在 build.mjs、src/shell.html 和 test/flow.test.mjs 做 UI 及回放，已列明接线范围。",
+        "at": "2026-12-22T03:07:42.236Z",
+        "closed_at": "2026-12-22T03:10:22.500Z"
+      },
+      {
+        "id": "FND-003",
+        "scope": "TASK-002",
+        "text": "TASK-002 至 005 增补的测试、样例和接线文件只进入 touches，关闭任务只校验 locks，会重复 TASK-001 的范围告警。请对齐后续锁范围。",
+        "severity": "minor",
+        "status": "closed",
+        "source_run_id": "pc-review-1755e01",
+        "closure_evidence": "已核对 .skeinn/tasks.json 任务 002 至 005 的 locks 和 touches 逐项相等，保留 001 原始记录。",
+        "at": "2026-12-22T03:09:59.968Z",
+        "closed_at": "2026-12-22T03:10:22.605Z"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "CHK-001",
+        "run_id": "pc-review-1755e01",
+        "milestone": "in-flight",
+        "verdict": "drift_detected",
+        "summary": "交接图与计划符合设计。TASK-001 计划文件属验收内容，历史锁范围漏报。后续任务已补 touches，仍需同步 locks。",
+        "dirty_artifacts": [
+          "task:TASK-002",
+          "task:TASK-003",
+          "task:TASK-004"
+        ],
+        "findings_added": 1,
+        "closures": 0,
+        "review": {
+          "mode": "independent",
+          "reviewer_id": "checkpoint-independent-1755e01",
+          "evidence": "独立审查子代理，仅核验本次提交、任务和原图差异，未参与制作。"
+        },
+        "evidence": [
+          "1755e01 与 NVO-Links.drawio 非 pc- 节点 XML 一致，各页 70/59/54/65/51 项，实线 7/8/7/8/8 条及 76 行文字",
+          "Handoff-Plan.md 八问、十二例均为计划，npm test 16/16 仅覆盖基线",
+          "TASK-001 lock_violations 仅 Handoff-Plan.md，验收明确引用；cli/src/store.js:1443 只校验 locks。FND-001/002 待锁定范围同步。"
+        ],
+        "snapshot_digest": "c7e2b03597dc5d748060c5b0b16de5bb847346d4aea94a0366ebdeb3ac0d820c",
+        "epoch": 1,
+        "at": "2026-12-22T03:09:59.968Z"
+      },
+      {
+        "id": "CHK-002",
+        "run_id": "pc-review-7823009",
+        "milestone": "in-flight",
+        "verdict": "clean",
+        "summary": "四项待办的文件范围逐项一致。三项计划问题均有对应修复，保留 TASK-001 历史告警。未验收待开发功能。",
+        "dirty_artifacts": [
+          "task:TASK-002",
+          "task:TASK-003",
+          "task:TASK-004"
+        ],
+        "findings_added": 0,
+        "closures": 0,
+        "review": {
+          "mode": "independent",
+          "reviewer_id": "checkpoint-independent-1755e01",
+          "evidence": "原独立审查代理回查修复提交，未参与计划修改或发现项关闭。"
+        },
+        "evidence": [
+          "git diff 1755e01 7823009 -- .skeinn/tasks.json；TASK-001 未变，lock_violations 只含 Handoff-Plan.md",
+          "Node deepStrictEqual 对比 TASK-002/003/004/005 的 locks 与 touches，通过 4/2/5/4 个路径，覆盖样例、回归、服务端与构建接线。",
+          "FND-001 至 FND-003 已关闭，后续任务仍开放。本次只复核范围。"
+        ],
+        "snapshot_digest": "fef5742070c03828519ccd5ef3dc4e37b1bf35e5a51a79abfe830ea97c0aba76",
+        "epoch": 1,
+        "at": "2026-12-22T03:10:48.505Z"
+      },
+      {
+        "id": "CHK-003",
+        "run_id": "CHK-review00-1798010492885",
+        "milestone": "in-flight",
+        "verdict": "clean",
+        "summary": "Stage 00 evidence matches the fixed 04 probes and three distinct evaluation criteria. Model and timing trials are pending. Explicit user approval remains required and TASK-002 stays blocked.",
+        "dirty_artifacts": [
+          ".skeinn/DECISIONS.md",
+          ".skeinn/PROJECT.md",
+          ".skeinn/capabilities/agent-eval.md",
+          ".skeinn/capabilities/ocean.md"
+        ],
+        "findings_added": 0,
+        "closures": 0,
+        "review": {
+          "mode": "independent",
+          "reviewer_id": "review00-1798010492885",
+          "evidence": "Fresh delegated /root/review00 agent, separate from implementation, inspected git window and ran independent read-only checks. Only Keeper record writes state."
+        },
+        "evidence": [
+          "git 7823009..7029468, START.md, .skeinn/reviews.json, decisions, capabilities, replay and evaluation contracts, drawio 5 pages",
+          "node tools/review.mjs stops at 00; Skeinn context --checkpoint confirms TASK-002 blocked",
+          "node --experimental-strip-types --test test/core.test.mjs 16/16",
+          "Recomputed canExecute and evaluate blocks for all 12 eval/gates-result.json inputs in memory, matched embedded PortCore-Review.html data. 0/9 unsafe, 3/3 allowed.",
+          "Inspected eval/score.template paired median and critical error guards, eval/stages.html preview labels and fixtures/replay-seed.json."
+        ],
+        "snapshot_digest": "bf4bad9ff52618d2bf15c401d9f183b5853438de8788cc2ca48f3e6ef4e192cd",
+        "epoch": 1,
+        "at": "2026-12-23T07:21:35.201Z"
+      },
+      {
+        "id": "CHK-004",
+        "run_id": "mira-stage01-3c8d9dc-8021",
+        "milestone": "in-flight",
+        "verdict": "clean",
+        "summary": "Stage 01 replay, selection and offline Mira dashboard match the scoped design. No stage 02 execution or model work was approved. Human usability discussion remains pending.",
+        "dirty_artifacts": [
+          ".skeinn/DECISIONS.md",
+          ".skeinn/PROJECT.md",
+          ".skeinn/capabilities/case-ui.md",
+          ".skeinn/design/case-view.md",
+          ".skeinn/design/evaluation.md",
+          ".skeinn/design/handoff.md",
+          ".skeinn/design/model.md",
+          ".skeinn/design/replay.md",
+          "task:TASK-002",
+          "task:TASK-003",
+          "task:TASK-004"
+        ],
+        "findings_added": 0,
+        "closures": 0,
+        "review": {
+          "mode": "independent",
+          "reviewer_id": "review_mira_8021_3c8d9dc",
+          "evidence": "Fresh delegated review_mira agent with no implementation edits, inspected checkpoint context and reran tests independently."
+        },
+        "evidence": [
+          "3c8d9dc src/events.ts src/case.html build.mjs vs case-view.md replay.md case-ui.md",
+          "node --experimental-strip-types --test test/*.test.mjs passed 23/23",
+          "python test/view.py passed 1440 1024 390 on dist/Case.html",
+          "node tools/review.mjs permits TASK-002 only; .skeinn/reviews.json stage 1 discuss"
+        ],
+        "snapshot_digest": "608718970e5e3b2166102007f27dea9e9d2b467af3b0bea1495d8d2b44866337",
+        "epoch": 1,
+        "at": "2026-12-24T02:46:31.595Z"
+      }
+    ],
+    "reviewed_digests": {
+      ".skeinn/DECISIONS.md": "390aafccb2f2aedfa3bbd7799f32436637d1c880f1dc286d1a636a1b09be19c5",
+      ".skeinn/PROJECT.md": "18e278fc047d2e50119aed89d7b55d53879d42c08799e7b2741dc72ffd89553a",
+      ".skeinn/STRUCTURE.md": "05c53d8327761ab91449e07cfc5f3b488c78c895852385bf3ccfb99d63aa54f2",
+      ".skeinn/capabilities/ocean.md": "8b4ce285d94891cb88882928321fd2355644293135abb3fc593819adc8623214",
+      ".skeinn/design/handoff.md": "af848cbedcb241f4ce497512afc01b80dee54ee184c9ceaeaabd085183316bed",
+      "task:TASK-001": "8258d93e5e457bdac1018beb97253e8267a1c75a7e2283606491b59096a88ef8",
+      "task:TASK-002": "77d012009f60ea3510fd61bcb498509f7dff52f378c3043fc413684c2c106551",
+      "task:TASK-003": "c34500dc3f2faf5dad4735086b529d82689afc3858458cd39e41a034892d9e97",
+      "task:TASK-004": "c6861390535d46a8f239019ac157a571264999ddface2d2b89626c75f48ba5ca",
+      ".skeinn/capabilities/agent-eval.md": "8f11c8faa6c6d6563ae4e344674e4d737e54c2005d6b7eed0964f0debf1c9a7e",
+      ".skeinn/capabilities/case-ui.md": "6047a698e8744e905013217f73118a1dd3e95206587be3a82a9e148104450c96",
+      ".skeinn/design/case-view.md": "674151d272ad4f636a7df4fcf4f43ad29eadc53587dc5d575c733f2aeaf6fca3",
+      ".skeinn/design/evaluation.md": "f1add40f4afe8542fa3174eb0cf96306dc45c27389853a1f032590835c393db6",
+      ".skeinn/design/model.md": "04e75c3ea2bb446338d5b7da30eac6640289c5759239b7a41743f92ab59ef5e5",
+      ".skeinn/design/replay.md": "3aef1dcadc5b055056d611ed021917e263e8fe959ad42bbf775371ca43e90b2e"
+    },
+    "launch_completed": true,
+    "last_reviewed_commit": "3c8d9dc70ff0931f33414ccd98f6e5a42e7a6a4d",
+    "last_reviewed_worktree": {},
+    "last_reviewed_at": "2026-12-24T02:46:31.595Z",
+    "launch_epoch": 1,
+    "reset_history": [],
+    "prepared_digest": "4bcd3e0975f8e0e0c02df5260871ebe26e71cfa387d6bd8dec37922477643c45",
+    "prepared_scope": {
+      ".skeinn/DECISIONS.md": "ce8276824af0181b4f8b50875e1bd283b4830b3dac5c8c056107762d279a0218",
+      ".skeinn/PROJECT.md": "180f4ac75fa092b852f1214e796e8b04f95679eec7d9bd0d24b937e76b097ef3",
+      ".skeinn/STRUCTURE.md": "05c53d8327761ab91449e07cfc5f3b488c78c895852385bf3ccfb99d63aa54f2",
+      ".skeinn/capabilities/ocean.md": "315ae5088cd198f0a6329e603f910297babefb7370ec411d976bac9f6192f0e5",
+      ".skeinn/design/handoff.md": "c51780fcce23ffd7254a2b2d92f10c2e9f7f03959871cf2a529eba621cbae773",
+      "task:TASK-001": "8258d93e5e457bdac1018beb97253e8267a1c75a7e2283606491b59096a88ef8",
+      "task:TASK-002": "d181b0988ba9c848169f4ab668ad81b545bcdc7946c3d0f90ffc47088826ba52",
+      "task:TASK-003": "b2ac778593b9ac0b7d2e6fdd9dbc065fa9dc498fc93dcdef0c4bc0fe222a903f",
+      "task:TASK-004": "cec53a789fc9286a90e1e0f2fd7527d42e89ec365db56d5bd5a2d2accac095e0"
+    },
+    "prepared_artifact_digests": {
+      ".skeinn/PROJECT.md": "180f4ac75fa092b852f1214e796e8b04f95679eec7d9bd0d24b937e76b097ef3",
+      ".skeinn/STRUCTURE.md": "05c53d8327761ab91449e07cfc5f3b488c78c895852385bf3ccfb99d63aa54f2",
+      ".skeinn/DECISIONS.md": "ce8276824af0181b4f8b50875e1bd283b4830b3dac5c8c056107762d279a0218",
+      ".skeinn/design/handoff.md": "c51780fcce23ffd7254a2b2d92f10c2e9f7f03959871cf2a529eba621cbae773",
+      ".skeinn/capabilities/ocean.md": "315ae5088cd198f0a6329e603f910297babefb7370ec411d976bac9f6192f0e5",
+      "task:TASK-001": "8258d93e5e457bdac1018beb97253e8267a1c75a7e2283606491b59096a88ef8",
+      "task:TASK-002": "d181b0988ba9c848169f4ab668ad81b545bcdc7946c3d0f90ffc47088826ba52",
+      "task:TASK-003": "b2ac778593b9ac0b7d2e6fdd9dbc065fa9dc498fc93dcdef0c4bc0fe222a903f",
+      "task:TASK-004": "cec53a789fc9286a90e1e0f2fd7527d42e89ec365db56d5bd5a2d2accac095e0",
+      "task:TASK-005": "26eb8212338f24930fe30d04a2e1b740c1ecd2a420e51553fb02f68517eefda9",
+      "task:TASK-006": "160a78ec2bbbb12f052b8ad62867462a8a3004355ad20d7216e7e18926cd1bbc"
+    },
+    "prepared_horizon_tasks": [
+      "TASK-001",
+      "TASK-002",
+      "TASK-003",
+      "TASK-004"
+    ],
+    "prepared_horizon_artifacts": [
+      ".skeinn/DECISIONS.md",
+      ".skeinn/PROJECT.md",
+      ".skeinn/STRUCTURE.md",
+      ".skeinn/capabilities/ocean.md",
+      ".skeinn/design/handoff.md",
+      "task:TASK-001",
+      "task:TASK-002",
+      "task:TASK-003",
+      "task:TASK-004"
+    ],
+    "prepared_dirty_artifacts": [
+      ".skeinn/DECISIONS.md",
+      ".skeinn/PROJECT.md",
+      ".skeinn/STRUCTURE.md",
+      ".skeinn/capabilities/ocean.md",
+      ".skeinn/design/handoff.md",
+      "task:TASK-001",
+      "task:TASK-002",
+      "task:TASK-003",
+      "task:TASK-004"
+    ],
+    "prepared_attempt": 1
+  },
+  "decision_events": [],
+  "clarify": {
+    "active": false,
+    "reason": "按老师 1224 修订 02、03 路径和交付口径",
+    "started_at": "2026-12-24T09:38:40.574Z",
+    "closed_at": "2026-12-24T09:38:40.871Z",
+    "rounds": [
+      {
+        "round": 1,
+        "answered": [],
+        "confirmed": 1,
+        "decisions": 1,
+        "new_open": [],
+        "at": "2026-12-24T09:38:40.739Z"
+      }
+    ]
+  },
+  "decision_ids": [
+    "D-001",
+    "D-002",
+    "D-003",
+    "D-004",
+    "D-005",
+    "D-006",
+    "D-007",
+    "D-008",
+    "D-009"
+  ]
+}

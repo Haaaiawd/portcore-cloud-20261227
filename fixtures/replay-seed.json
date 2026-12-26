@@ -1,0 +1,91 @@
+{
+  "events": [
+    {
+      "caseId": "BK-2418",
+      "source": "fixture",
+      "eventId": "E1",
+      "kind": "BOOKED",
+      "occurredAt": "2026-12-23T08:00:00+08:00",
+      "receivedAt": "2026-12-23T08:00:00+08:00",
+      "payload": {
+        "actual": true
+      },
+      "billId": "H1",
+      "boxId": null
+    },
+    {
+      "caseId": "BK-2418",
+      "source": "fixture",
+      "eventId": "E2",
+      "kind": "PICKED",
+      "occurredAt": "2026-12-23T09:00:00+08:00",
+      "receivedAt": "2026-12-23T09:00:00+08:00",
+      "payload": {
+        "actual": true
+      },
+      "billId": "H1",
+      "boxId": "BOX1"
+    },
+    {
+      "caseId": "BK-2418",
+      "source": "fixture",
+      "eventId": "E3",
+      "kind": "GATED",
+      "occurredAt": "2026-12-23T10:00:00+08:00",
+      "receivedAt": "2026-12-23T10:00:00+08:00",
+      "payload": {
+        "actual": true
+      },
+      "billId": "H1",
+      "boxId": "BOX1"
+    },
+    {
+      "caseId": "BK-2418",
+      "source": "fixture",
+      "eventId": "E4",
+      "kind": "LOADED",
+      "occurredAt": "2026-12-23T11:00:00+08:00",
+      "receivedAt": "2026-12-23T11:00:00+08:00",
+      "payload": {
+        "actual": true
+      },
+      "billId": "H1",
+      "boxId": "BOX1"
+    },
+    {
+      "caseId": "BK-2418",
+      "source": "fixture",
+      "eventId": "E5",
+      "kind": "PICKED",
+      "occurredAt": "2026-12-23T09:00:00+08:00",
+      "receivedAt": "2026-12-23T12:00:00+08:00",
+      "payload": {
+        "actual": true
+      },
+      "billId": "H1",
+      "boxId": "BOX1"
+    },
+    {
+      "caseId": "BK-2418",
+      "source": "fixture",
+      "eventId": "E4",
+      "kind": "LOADED",
+      "occurredAt": "2026-12-23T11:00:00+08:00",
+      "receivedAt": "2026-12-23T13:00:00+08:00",
+      "payload": {
+        "actual": true
+      },
+      "billId": "H1",
+      "boxId": "BOX1"
+    }
+  ],
+  "expectedStages": [
+    "02",
+    "03",
+    "04",
+    "05",
+    "05",
+    "05"
+  ],
+  "expectedUniqueCount": 5
+}

@@ -1,0 +1,3 @@
+﻿date,run_id,issue_id,source_ref,role,expected_workflow,observed_workflow,gap,decision,reason,owner,status,before_ref,after_ref,retest_result,reviewed_by
+2026-12-24,S01-R05,F02,老师1224第2页,业务设计,客户选择适用方案,,旧图重复判断,确认后直接进入办理,内部核实保留在动作中,项目组,待业务走查,R04,docs/PortCore-Flow.drawio,结构检查通过,
+2026-12-24,S01-R05,F03,老师1224第3页,业务设计,顺延与改订统一核算,,已提箱页带入未提箱费用说明,区分续用退换和换装,与实际箱况匹配,项目组,待业务走查,R04,docs/PortCore-Flow.drawio,结构检查通过,

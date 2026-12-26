@@ -1,0 +1,3 @@
+﻿date,run_id,issue_id,source_ref,role,expected_workflow,observed_workflow,gap,decision,reason,owner,status,before_ref,after_ref,retest_result,reviewed_by
+2026-12-24,S01-R04,UI01,团队设计讨论,产品,先识别当前冲突和待办,,旧版延迟统计优先,运输节点与双凭证前置,优先看是否能确认装船,产品,待走查,before.html,dist/Case.html,,
+2026-12-24,S01-R04,AI01,研究方案讨论,研究,明确任务适配度与增量价值,,仅看语义正确率无法说明人工投入,按子任务与四维评分设计对照,区分模型和界面贡献,研究,待实测,docs/Paper-Plan.md,docs/Fit.md,,

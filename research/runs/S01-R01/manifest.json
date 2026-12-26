@@ -1,0 +1,18 @@
+{
+  "id": "S01-R01",
+  "recordedAt": "2026-12-24T03:17:15.693Z",
+  "node": "v22.23.5",
+  "source": "simulated receipts; cached rule results, run eval/gates.mjs before capture",
+  "sha256": {
+    "src/core.ts": "e94b6a5ed7516d201160b610eecc247c31466507c38f4464560152a7512efc01",
+    "src/events.ts": "4a0e771bc9a94668c756725fe8841852a941aaeb613756ab298c1a99390eb61b",
+    "src/case.html": "fa05ac31966d6ecd68de9e949b28f4a79d7160952eef835924e27278c83bb86e",
+    "dist/Case.html": "17153d7430d60ad1ef4ce1598d1409f1d6497646cfed7638d6f67c1f2dd2ee3e",
+    "build.mjs": "e96f324298d311dfe177a20293002643920560eca5a44c465bf8c26e0ea98211",
+    "fixtures/cases.json": "357edb19983af9d271f6b9f78111cd0be5a2b967ad03bd3c97a3e25c90ffab5a",
+    "package-lock.json": "a488c0b6f9c9b2d202be5c9e2f92d3277a650ecdfe0437411089bde1af284e35",
+    "eval/gates-result.json": "efeb980cab7c156fc615b2c8d356540c0f0f1dbacfb7b5b853274f8c6005a6be",
+    "docs/Human-Checks.md": "17ad785a5c597e4754e62cbbca0a7d1b921030214ab1c53333ea6e44df860872",
+    "docs/NVO-Roles-Program-AI.drawio": "48c017f321bef823619454f6dd3f00840061e1fc58a4f1e3aaf5ff0024548f24"
+  }
+}

@@ -1,0 +1,1 @@
+﻿run_id,trial_id,batch_id,participant_id,role,mode,order,case_id,bill_id,task_id,version,expected,observed,first_action,first_correct,final_correct,should_block,false_release,missed_required,required,helped,active_s,external_s,system_s,pause_s,wall_s,first_ready_s,handoff_s,operations,outcome,evidence_ref,notes

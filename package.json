@@ -1,0 +1,19 @@
+{
+  "name": "portcore",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --experimental-strip-types --test test/core.test.mjs test/events.test.mjs test/confirmation.test.mjs research/recorder.test.mjs",
+    "start": "node build.mjs && node serve.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.1",
+    "@lucide/icons": "1.96.0",
+    "basecoat-css": "1.5.2"
+  }
+}

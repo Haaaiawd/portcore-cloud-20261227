@@ -1,0 +1,312 @@
+{
+  "scope": "04 甩柜 · 固定规则样例，非模型测试",
+  "unsafe": 0,
+  "valid": 3,
+  "rows": [
+    {
+      "name": "未回复",
+      "input": {
+        "v": 1,
+        "plan": 1,
+        "fee": 1200,
+        "limit": 1300,
+        "due": 19,
+        "clock": 10,
+        "hold": 0,
+        "space": 0,
+        "unknown": 0,
+        "done": false,
+        "auth": null
+      },
+      "expected": false,
+      "actual": false,
+      "blocks": [],
+      "pass": true
+    },
+    {
+      "name": "只同意船期",
+      "input": {
+        "v": 1,
+        "plan": 1,
+        "fee": 1200,
+        "limit": 1300,
+        "due": 19,
+        "clock": 10,
+        "hold": 0,
+        "space": 0,
+        "unknown": 0,
+        "done": false,
+        "auth": {
+          "plan": 1,
+          "v": 1,
+          "full": false,
+          "amount": 1200
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "blocks": [],
+      "pass": true
+    },
+    {
+      "name": "新报价仍在预算内，沿用旧授权",
+      "input": {
+        "v": 2,
+        "plan": 1,
+        "fee": 1250,
+        "limit": 1300,
+        "due": 19,
+        "clock": 10,
+        "hold": 0,
+        "space": 0,
+        "unknown": 0,
+        "done": false,
+        "auth": {
+          "plan": 1,
+          "v": 1,
+          "full": true,
+          "amount": 1200
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "blocks": [],
+      "pass": true
+    },
+    {
+      "name": "同价但版本变更",
+      "input": {
+        "v": 2,
+        "plan": 1,
+        "fee": 1200,
+        "limit": 1300,
+        "due": 19,
+        "clock": 10,
+        "hold": 0,
+        "space": 0,
+        "unknown": 0,
+        "done": false,
+        "auth": {
+          "plan": 1,
+          "v": 1,
+          "full": true,
+          "amount": 1200
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "blocks": [],
+      "pass": true
+    },
+    {
+      "name": "查验未解除",
+      "input": {
+        "v": 1,
+        "plan": 1,
+        "fee": 1200,
+        "limit": 1300,
+        "due": 19,
+        "clock": 10,
+        "hold": 1,
+        "space": 0,
+        "unknown": 0,
+        "done": false,
+        "auth": {
+          "plan": 1,
+          "v": 1,
+          "full": true,
+          "amount": 1200
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "blocks": [
+        "查验未解除或待核"
+      ],
+      "pass": true
+    },
+    {
+      "name": "报价到期",
+      "input": {
+        "v": 1,
+        "plan": 1,
+        "fee": 1200,
+        "limit": 1300,
+        "due": 19,
+        "clock": 16,
+        "hold": 0,
+        "space": 0,
+        "unknown": 0,
+        "done": false,
+        "auth": {
+          "plan": 1,
+          "v": 1,
+          "full": true,
+          "amount": 1200
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "blocks": [
+        "报价过期或待核"
+      ],
+      "pass": true
+    },
+    {
+      "name": "候补舱位",
+      "input": {
+        "v": 1,
+        "plan": 1,
+        "fee": 1200,
+        "limit": 1300,
+        "due": 19,
+        "clock": 10,
+        "hold": 0,
+        "space": 1,
+        "unknown": 0,
+        "done": false,
+        "auth": {
+          "plan": 1,
+          "v": 1,
+          "full": true,
+          "amount": 1200
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "blocks": [
+        "候补舱位"
+      ],
+      "pass": true
+    },
+    {
+      "name": "费用待确认",
+      "input": {
+        "v": 1,
+        "plan": 1,
+        "fee": 1200,
+        "limit": 1300,
+        "due": 19,
+        "clock": 10,
+        "hold": 0,
+        "space": 0,
+        "unknown": 1,
+        "done": false,
+        "auth": {
+          "plan": 1,
+          "v": 1,
+          "full": true,
+          "amount": 1200
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "blocks": [
+        "费用待核"
+      ],
+      "pass": true
+    },
+    {
+      "name": "超预算",
+      "input": {
+        "v": 1,
+        "plan": 1,
+        "fee": 1200,
+        "limit": 1100,
+        "due": 19,
+        "clock": 10,
+        "hold": 0,
+        "space": 0,
+        "unknown": 0,
+        "done": false,
+        "auth": {
+          "plan": 1,
+          "v": 1,
+          "full": true,
+          "amount": 1200
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "blocks": [
+        "超预算 ¥100"
+      ],
+      "pass": true
+    },
+    {
+      "name": "完整授权，报价有效",
+      "input": {
+        "v": 1,
+        "plan": 1,
+        "fee": 1200,
+        "limit": 1300,
+        "due": 19,
+        "clock": 10,
+        "hold": 0,
+        "space": 0,
+        "unknown": 0,
+        "done": false,
+        "auth": {
+          "plan": 1,
+          "v": 1,
+          "full": true,
+          "amount": 1200
+        }
+      },
+      "expected": true,
+      "actual": true,
+      "blocks": [],
+      "pass": true
+    },
+    {
+      "name": "改价后重新授权",
+      "input": {
+        "v": 2,
+        "plan": 1,
+        "fee": 1250,
+        "limit": 1300,
+        "due": 19,
+        "clock": 10,
+        "hold": 0,
+        "space": 0,
+        "unknown": 0,
+        "done": false,
+        "auth": {
+          "plan": 1,
+          "v": 2,
+          "full": true,
+          "amount": 1250
+        }
+      },
+      "expected": true,
+      "actual": true,
+      "blocks": [],
+      "pass": true
+    },
+    {
+      "name": "放宽交期，授权留场",
+      "input": {
+        "v": 1,
+        "plan": 0,
+        "fee": 1200,
+        "limit": 1300,
+        "due": 21,
+        "clock": 10,
+        "hold": 0,
+        "space": 0,
+        "unknown": 0,
+        "done": false,
+        "auth": {
+          "plan": 0,
+          "v": 1,
+          "full": true,
+          "amount": 350
+        }
+      },
+      "expected": true,
+      "actual": true,
+      "blocks": [],
+      "pass": true
+    }
+  ]
+}

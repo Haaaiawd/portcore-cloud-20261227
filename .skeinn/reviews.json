@@ -1,0 +1,62 @@
+[
+  {
+    "stage": 0,
+    "task": "TASK-002",
+    "status": "approved",
+    "artifact": "PortCore-Review.html",
+    "evidence": "eval/gates-result.json",
+    "discussion": "同意逐关开发。先做确定性系统，企业指标等待实测设计，技术指标用于内部验证。",
+    "userQuote": "批准",
+    "time": "2026-12-23T16:53:57.212044+08:00"
+  },
+  {
+    "stage": 1,
+    "task": "TASK-003",
+    "status": "discuss",
+    "artifact": "dist/Case.html",
+    "evidence": "docs/stage01.md",
+    "discussion": "R04 同案前后对照。能否指出冲突、先核实谁、确认后是否读懂下一步？",
+    "userQuote": "",
+    "time": ""
+  },
+  {
+    "stage": 2,
+    "task": "TASK-004",
+    "status": "future",
+    "artifact": "",
+    "evidence": "",
+    "discussion": "",
+    "userQuote": "",
+    "time": ""
+  },
+  {
+    "stage": 3,
+    "task": "TASK-005",
+    "status": "future",
+    "artifact": "",
+    "evidence": "",
+    "discussion": "",
+    "userQuote": "",
+    "time": ""
+  },
+  {
+    "stage": 4,
+    "task": "TASK-006",
+    "status": "future",
+    "artifact": "",
+    "evidence": "",
+    "discussion": "",
+    "userQuote": "",
+    "time": ""
+  },
+  {
+    "stage": 5,
+    "task": null,
+    "status": "future",
+    "artifact": "",
+    "evidence": "",
+    "discussion": "",
+    "userQuote": "",
+    "time": ""
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "id": "S01-R06",
+  "recordedAt": "2026-12-24T09:48:31.376Z",
+  "node": "v24.24.0",
+  "source": "simulated receipts; cached rule results, run eval/gates.mjs before capture",
+  "sha256": {
+    "src/core.ts": "12b31a801a9c0a56ae4d2c0ec70fb357c190e7973f96791267c529420fdb7245",
+    "src/confirmation.ts": "bfdea37b14a5b0bfe1cce543affd48ca70927a57fd0673b96436f50d727ac97d",
+    "src/events.ts": "4a0e771bc9a94668c756725fe8841852a941aaeb613756ab298c1a99390eb61b",
+    "src/case.html": "a884ea5378c135f2b93ce5a8cfe63f6f94533d44688f2db33aee3c8515d495f2",
+    "dist/Case.html": "d8781f69954c9d5214cf26f9f91f56bbbf3525429f6c7e8a79a620fbe4f85aa6",
+    "build.mjs": "80c5b8d895018c1dfab433786e73dd53fc5737bab8ac023ef860d9712aa7c06b",
+    "fixtures/cases.json": "357edb19983af9d271f6b9f78111cd0be5a2b967ad03bd3c97a3e25c90ffab5a",
+    "package-lock.json": "a488c0b6f9c9b2d202be5c9e2f92d3277a650ecdfe0437411089bde1af284e35",
+    "eval/gates-result.json": "c8e77048a296a0fe3bf21b16e96918bbf3b3094aefaa00ddc9ad1d540ff3cccd",
+    "docs/Human-Checks.md": "3ed391572cef24eb5c2559f0a73ef75cc521e74ae2aa1311962403d198406df7",
+    "docs/PortCore-Flow.drawio": "787ed3d1ffc213f0d9faf3728792bda7d8bc89c3996cd4e7c4d17bd179064ae7",
+    "rules/PortCore-Tasks.html": "970ccc8ca83c63b2d91996d2cc772b10890e1cd1051bab34e0b5236b2b799ff3",
+    "rules/PortCore-Rulebook.md": "a605992f2df2c8fc2c800bd8f89253f844be459744b27bd46b4c456f07543dc1",
+    "rules/tasks.json": "93d2765556f3e2ce6c4c346bc17892d687f5cc5f588141c3a8f861f59b7373e4",
+    "src/policy.ts": "0fca522b5802ee272e29969e6873f1432d4147819b6a76c83a26fd4541e3fadb",
+    "src/policy-view.js": "8c726681ddab9a3c29f4a9531cfacd9f517e5efdae5bbbcb6d2a553d587cd0ae",
+    "rules/check.mjs": "2ea18c085eecb97f750896ccfd5abc47c1135ea81eacaf84577b78eb22a67fc8",
+    "rules/receive.py": "28a0d5413cdca87a74d941e1660cf2b2438130e2ff9f0cd1b82f298bb42406c7",
+    "rules/activate.mjs": "57dfd842e50b7bdfde5e28b9a7a529f6d8dae5388a39b4416b7a4ba62f6756e6",
+    "docs/Fit.md": "ce60ac4ca13192d02fc312fc32c8c89c147cc83e9c037886faade640a41cb124",
+    "research/fit.csv": "87d8e7757befe813574e773a03d05992b1560fd4e2e17961fff837e21ad0d0a2",
+    "research/Design.svg": "576372501abe9aeb406c6298661c5b2b9bdebbe43304e830f257dc8858cb56be",
+    "test/screen.mjs": "2ea6053d5ed4a178163f644e8a21624c515aa54b4bbf6c91cbf24e8b1430701e",
+    "docs/Flow-1224.md": "084b8501036bc7b560b0b726a31c11f5eee7782212ece829fcfdae815ea47068",
+    "docs/Workflow-Audit.md": "f50dd31f5dd75e775e853582fa1c8d6b15727eded54ca7b1ee14a7728cd42b1a"
+  }
+}
