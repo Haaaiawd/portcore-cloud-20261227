@@ -36,8 +36,17 @@
 - 交接包旧 Git anchor `3c8d9dc...` 曾不可达；已由 CHK-005 重建，不再作为当前阻塞。
 - TASK-001/002 有历史 lock violation warnings；不要抹除历史，只记录并在最终报告说明。
 
+## 当前结论（2026-12-26 16:52）
+- **TASK-003 已合入 main**：merge commit `87a1ed4ac083a7bb7d0b81ada26b0c89905844fb`，包含 `29ce7a1` 全部产品代码与 R01–R06 证据。主仓复跑 `npm test` 119/119、build、policy 31 表/124 例、gates `0/9 + 3/3`、screen、review 全 exit 0；证据 `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-t003-main-1650/`。
+- **TASK-003 Keeper R4 `clean`**：FND-006/012/013 已关闭，FND-005/007/008/009/010/011 无回归；真实 Keeper 进程已退出 0，结果 `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-keeper-r4-result.json`。
+- **TASK-003 尚未完成 CLI close**：Skeinn Review Window 仍指向合并前，关闭要求合并后的新 checkpoint。已通过 CLI resolve FND-006/FND-012；下一步派 main 合并后 Keeper R5，clean 后重试 close。
+- **TASK-004 R2 修复仍在运行**：CLI 2807980/ACP 2808046；日志报告新增行为测试 32/32、Keeper F01–F04 不再复现、revision race 保住新草稿、超大 body 413。尚未提交，父级未复验，不能合并。
+- **TASK-005 Keeper R1 `drift_detected`**：23 项探针 19 过 4 失败；自身阻塞为 B01 失约重评被后续 CONNECT 抹掉、B02 旧 04 签认失效后统一流程仍进 05 且可结案、B03 同游标连续人工动作顺序被 ID 重排。另两条继承问题（shipper、安全 prepare）已由 TASK-003 R4 修复，待新基线合并后消失。父级已独立复现 B01/B02 与全部 4 项失败，证据 `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-t005-kr1-parent-1640/`。
+- **TASK-005 尚未修复或合并**：Keeper state WIP 已物理备份到 `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-t005-kr1-wip-backup-1650/`；修复单须基于含 R4 的新 main 基线。真人走查与 18 次人工计时仍未验。
+
 ## 当前运行
-- Cron：`ccc4da3ee01f`，schedule `*/20 * * * *`，永久周期，deliver `origin`；2026-12-26 16:13:56 因父会话协调临时 paused，16:16 恢复。当前三个隔离 Devin：TASK-003 Keeper R4、TASK-004 R2 修复、TASK-005 Keeper R1；各工作树同一时刻只有一个写者，Cron 只做巡检，不得重复派发。
+- Cron：`ccc4da3ee01f`，schedule `*/20 * * * *`，永久周期，deliver `origin`；2026-12-26 16:13:56 因父会话协调临时 paused，16:16 恢复。当前仅 TASK-004 R2 修复仍在运行；main Keeper R5 即将派发，TASK-005 Keeper R1 已结束、等待新基线修复。各工作树同一时刻只有一个写者，Cron 只做巡检，不得重复派发。
+- main 合并后 Keeper R5 已登记锁 `portcore-main-keeper-r5 <- worker-parent-20261226`；brief `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-main-postmerge-keeper-r5-brief.md`，prompt `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-main-postmerge-keeper-r5-prompt.txt`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-main-keeper-r5-20261226.log`，结果 `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-main-postmerge-keeper-r5-result.json`。只审 main `87a1ed4`、推进 Review Window，不改产品、不提交、不合并、不关闭。
 - Keeper baseline：已完成，session `proc_1a57314ac4ec`，exit 0。
 - 实时机器状态：`/home/haa/.hermes/profiles/worker/cache/scratch/portcore-supervisor-state.json`。
 - TASK-003 第三轮修复 `8ae307b` 已通过 Hermes 独立复跑：82/82、构建、124 条规则、固定门、浏览器导出、screen、review、artifact 哈希、原探针 7/7、逻辑探针 6/6 全通过；R01/R02 保留，工作树干净。
