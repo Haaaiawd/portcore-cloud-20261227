@@ -49,7 +49,7 @@
 - 当前唯一审查波次：全新隔离 Keeper R3，session `proc_4955a6a96b88`，真实 Devin CLI PID `2665527`、ACP PID `2665593`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task003-keeper-r3-20261226.log`；已核实 cwd 与真实工具调用，只审查、不改产品代码。
 - 下一步：Keeper 裁定 FND-006/010/011 与 legacy 探针构造冲突；clean 后才合入 main、关闭 TASK-003。
 - 用户已明确允许不影响后续进度的隔离并行：TASK-004 worktree `/home/haa/sites/portcore-task004`，分支 `feat/task-004-agent-tools`，已以 merge 方式基于 TASK-003 `654a7d2`，基线提交 `7d42735`；与 TASK-003 文件隔离。TASK-004 只实现，不合 main、不关闭依赖。
-- TASK-004 已派实现：brief `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task004-brief.md`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task004-agent-20261226.log`；只实现一个服务端智能体、三工具、假适配器与真实模型 runner，不合 main、不关闭任务。
+- TASK-004 已派实现：brief `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task004-brief.md`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task004-agent-20261226.log`；会话 `proc_248128400fcc`，wrapper 2668547、CLI 2668562、ACP 2668629；只实现一个服务端智能体、三工具、假适配器与真实模型 runner，不合 main、不关闭任务。
 
 ## 并行波次
 - TASK-003 Keeper R3 与 TASK-004 实现位于不同 worktree，可同时运行。
