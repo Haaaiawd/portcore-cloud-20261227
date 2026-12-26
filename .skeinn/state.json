@@ -4,7 +4,7 @@
     "name": "PortCore",
     "status": "building",
     "created_at": "2026-12-22T01:09:11.880Z",
-    "updated_at": "2026-12-24T09:38:40.871Z"
+    "updated_at": "2026-12-26T09:55:42.018Z"
   },
   "understanding": {
     "confirmed": [
@@ -155,6 +155,26 @@
         "closure_evidence": "已核对 .skeinn/tasks.json 任务 002 至 005 的 locks 和 touches 逐项相等，保留 001 原始记录。",
         "at": "2026-12-22T03:09:59.968Z",
         "closed_at": "2026-12-22T03:10:22.605Z"
+      },
+      {
+        "id": "FND-004",
+        "scope": "TASK-003",
+        "text": "TASK-003 acceptance says npm test covers export, but the current npm test script runs only Node tests for core/events/confirmation/recorder; the real browser export assertions are in python3 test/view.py. Closing TASK-003 must either cite that browser export path separately or explicitly revise the acceptance wording; Node pure-function tests alone must not be presented as export evidence.",
+        "severity": "minor",
+        "status": "open",
+        "source_run_id": "portcore-keeper-baseline-20261226T095439Z",
+        "closure_evidence": "",
+        "at": "2026-12-26T09:55:41.992Z"
+      },
+      {
+        "id": "FND-005",
+        "scope": "TASK-003",
+        "text": "The existing 04 core/gates probes are legacy single-bill pure-function checks: auth is one object, hold merges inspection/permit states, done is only a boolean, and reviewRoute accepts any non-empty note such as \"x\" as a negative-decision reason. They are useful regression checks but do not yet prove per-bill authorization, separated quote/space/operation-permit/manual-route inputs, evidence-bound negative confirmations, or first-operation-id idempotent duplicate handling; TASK-003 must add stateful snapshot/request cases rather than treating the current 0/9 and 3/3 gate output as full H13-H16 coverage.",
+        "severity": "minor",
+        "status": "open",
+        "source_run_id": "portcore-keeper-baseline-20261226T095439Z",
+        "closure_evidence": "",
+        "at": "2026-12-26T09:55:41.992Z"
       }
     ],
     "checkpoints": [
@@ -277,29 +297,75 @@
         "snapshot_digest": "608718970e5e3b2166102007f27dea9e9d2b467af3b0bea1495d8d2b44866337",
         "epoch": 1,
         "at": "2026-12-24T02:46:31.595Z"
+      },
+      {
+        "id": "CHK-005",
+        "run_id": "portcore-keeper-baseline-20261226T095439Z",
+        "milestone": "in-flight",
+        "verdict": "clean",
+        "summary": "Baseline is clean for entering TASK-003: current Stage 01 evidence is real and reproducible, the stage-1 authorization records the user's exact autonomous-progression quote without fabricated downstream approvals, and the TASK-003 direction matches the December 24/H01-H16 intent. Two minor verification-contract findings are pinned so the fixed legacy gates cannot be mistaken for full 04 business correctness.",
+        "dirty_artifacts": [
+          ".skeinn/DECISIONS.md",
+          ".skeinn/PROJECT.md",
+          ".skeinn/STRUCTURE.md",
+          ".skeinn/capabilities/agent-eval.md",
+          ".skeinn/capabilities/case-ui.md",
+          ".skeinn/capabilities/ocean.md",
+          ".skeinn/design/case-view.md",
+          ".skeinn/design/evaluation.md",
+          ".skeinn/design/handoff.md",
+          ".skeinn/design/model.md",
+          ".skeinn/design/replay.md",
+          "task:TASK-003",
+          "task:TASK-004",
+          "task:TASK-005"
+        ],
+        "findings_added": 2,
+        "closures": 0,
+        "review": {
+          "mode": "independent",
+          "reviewer_id": "devin-keeper-baseline-20261226",
+          "evidence": "Independent Keeper session only read repository/Skeinn state and ran non-mutating verification commands; it did not implement TASK-003, edit product code, close tasks, modify Cron, or use the shaping conversation as evidence. The only intentional write was this checkpoint record."
+        },
+        "evidence": [
+          "HEAD before recording: 635ac34536c79075fe2e9f6bcdfc666f1e0ed0c9; git status was clean. During review the supervisor added only PORTCORE-STATUS.md (git diff 6ccd85e..HEAD --name-status => A PORTCORE-STATUS.md); no product-code change occurred.",
+          "npm test exit 0: 31 tests, 31 pass, 0 fail; log /home/haa/.hermes/profiles/worker/cache/scratch/portcore-keeper-baseline-npm-test.log.",
+          "npm run build exit 0; dist/Case.html sha256 was e0177350fca7558e1fa73b84514f4889950235d935895d3146584bbce8ddf433 both before and after the build, so the build was deterministic in this checkout; logs portcore-keeper-baseline-npm-build.log and portcore-keeper-baseline-artifact.log.",
+          "python3 test/policy.py exit 0: '31 tables, 124 simulated tests, incomplete, invalid ZIP, digest, A5 and baseline OK'; log portcore-keeper-baseline-policy.log.",
+          "node --experimental-strip-types eval/gates.mjs exit 0: '04 | false allows 0/9 | valid allows 3/3'; log portcore-keeper-baseline-gates.log.",
+          "python3 test/view.py exit 0 at 1440, 1024 and 390 px; log portcore-keeper-baseline-view.log. Additional read-only node test/screen.mjs exit 0: 'Screen logic OK, simulated DOM'.",
+          "node tools/review.mjs exit 0 and printed '本轮仅允许 TASK-003'.",
+          ".skeinn/reviews.json stage 1 stores the exact user quote about watching Cron and using Keeper checks, describes it as autonomous progression rather than fabricated stage-by-stage human discussion, and leaves stages 2-5 future/blank.",
+          "Coverage evidence inspected: package.json npm test script; test/view.py export assertions; src/core.ts auth/hold/done shape; eval/gates.mjs fixed cases; probe reviewRoute('VERIFY',[false,true],'x') returned result '04' with error ''.",
+          "Initial skeinn check reported review anchor 3c8d9dc lost and 14 unreviewed horizon artifacts; this checkpoint is the independent attempt to re-establish the review window from the current verified baseline."
+        ],
+        "snapshot_digest": "290cc5da1cf85a153d2914d817fd4c7d9fa61b372a415036948214f8ff9d99b2",
+        "epoch": 1,
+        "at": "2026-12-26T09:55:42.018Z"
       }
     ],
     "reviewed_digests": {
-      ".skeinn/DECISIONS.md": "390aafccb2f2aedfa3bbd7799f32436637d1c880f1dc286d1a636a1b09be19c5",
-      ".skeinn/PROJECT.md": "18e278fc047d2e50119aed89d7b55d53879d42c08799e7b2741dc72ffd89553a",
-      ".skeinn/STRUCTURE.md": "05c53d8327761ab91449e07cfc5f3b488c78c895852385bf3ccfb99d63aa54f2",
-      ".skeinn/capabilities/ocean.md": "8b4ce285d94891cb88882928321fd2355644293135abb3fc593819adc8623214",
-      ".skeinn/design/handoff.md": "af848cbedcb241f4ce497512afc01b80dee54ee184c9ceaeaabd085183316bed",
+      ".skeinn/DECISIONS.md": "1cdaeed4389dbb94836ed797bcb1675cc2217e51ef9710539bff3d763c935510",
+      ".skeinn/PROJECT.md": "a807e561adf5db9eb1da1458742013ce115079028a4661137a80e241f0aa0b68",
+      ".skeinn/STRUCTURE.md": "b2c8e38f406f663622c855e6067a2613c382aa81dc4a22661046387cd703b20c",
+      ".skeinn/capabilities/ocean.md": "19249dcd5f193a349e9fabff75b76691566a174bc9c9a478ba2ac272b91a5642",
+      ".skeinn/design/handoff.md": "aa546b87784d916135b0a112fc124631d543cffc38df50cc53c40772cea1c3d2",
       "task:TASK-001": "8258d93e5e457bdac1018beb97253e8267a1c75a7e2283606491b59096a88ef8",
       "task:TASK-002": "77d012009f60ea3510fd61bcb498509f7dff52f378c3043fc413684c2c106551",
-      "task:TASK-003": "c34500dc3f2faf5dad4735086b529d82689afc3858458cd39e41a034892d9e97",
-      "task:TASK-004": "c6861390535d46a8f239019ac157a571264999ddface2d2b89626c75f48ba5ca",
-      ".skeinn/capabilities/agent-eval.md": "8f11c8faa6c6d6563ae4e344674e4d737e54c2005d6b7eed0964f0debf1c9a7e",
-      ".skeinn/capabilities/case-ui.md": "6047a698e8744e905013217f73118a1dd3e95206587be3a82a9e148104450c96",
-      ".skeinn/design/case-view.md": "674151d272ad4f636a7df4fcf4f43ad29eadc53587dc5d575c733f2aeaf6fca3",
-      ".skeinn/design/evaluation.md": "f1add40f4afe8542fa3174eb0cf96306dc45c27389853a1f032590835c393db6",
-      ".skeinn/design/model.md": "04e75c3ea2bb446338d5b7da30eac6640289c5759239b7a41743f92ab59ef5e5",
-      ".skeinn/design/replay.md": "3aef1dcadc5b055056d611ed021917e263e8fe959ad42bbf775371ca43e90b2e"
+      "task:TASK-003": "17098375938bd02e2765531a0208498577b48a0cbe22f688e62fa5076231a48f",
+      "task:TASK-004": "41c5cee14ae5c5850a63aaa6929e375dde13bf19fd93c9b88c0bd3318af82371",
+      ".skeinn/capabilities/agent-eval.md": "859434f0f99ded28945b522e77e9fe7bb3e7be500fad0c917c2903b72704c17a",
+      ".skeinn/capabilities/case-ui.md": "8c6db0656cbc6d7ede50b7ac65fdee5afd12494ea24f936f84ed3c6080f3007a",
+      ".skeinn/design/case-view.md": "f3d8bd0836523a77f565ca7117a879fbab66640628ce36583f0ce9276f2e341a",
+      ".skeinn/design/evaluation.md": "8803de546639e0de8210d521deb51ad655e49cb764e606dfc4ee84ff862c39cd",
+      ".skeinn/design/model.md": "35493bcc131ac1fc394210005fbab015e2e46326509b7e9f39ea0f01ee6e2042",
+      ".skeinn/design/replay.md": "ad01f2d91615015bf9fb75c6c886e8f652ee576032c4a8f11b5ba512c2143179",
+      "task:TASK-005": "431f736a07be7dd1ed414d76b373e7ae9d98630ac3fe123b29819afc0eb98877"
     },
     "launch_completed": true,
-    "last_reviewed_commit": "3c8d9dc70ff0931f33414ccd98f6e5a42e7a6a4d",
+    "last_reviewed_commit": "635ac34536c79075fe2e9f6bcdfc666f1e0ed0c9",
     "last_reviewed_worktree": {},
-    "last_reviewed_at": "2026-12-24T02:46:31.595Z",
+    "last_reviewed_at": "2026-12-26T09:55:42.018Z",
     "launch_epoch": 1,
     "reset_history": [],
     "prepared_digest": "4bcd3e0975f8e0e0c02df5260871ebe26e71cfa387d6bd8dec37922477643c45",

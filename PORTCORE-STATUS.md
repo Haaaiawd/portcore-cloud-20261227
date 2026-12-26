@@ -24,23 +24,28 @@
 - `.skeinn/reviews.json` stage 1 已按用户授权记录 approved；不是伪造人工逐关讨论。
 - TASK-003 已 `reopen` + `focus`，状态 active。
 
-## 已知连续性风险
-- 交接包旧 Git anchor `3c8d9dc...` 在新 Git 历史中不可达，`skeinn check` 报 review anchor lost。
-- `.skeinn/state.json` 保留了旧的 prepared/reviewed digests；必须由现场 Keeper checkpoint 重新建立审查窗口，禁止手改 state.json 伪造通过。
+## Keeper 基线审查（2026-12-26）
+- CHK-005：`clean`，允许进入 TASK-003。
+- Keeper 结果：`/home/haa/.hermes/profiles/worker/cache/scratch/portcore-keeper-baseline-result.json`。
+- 审查窗口已由现场 checkpoint 重建：review anchor = 当前 HEAD，`anchor_status: ok`，level `light`。
+- 两条 minor finding 必须在 TASK-003 关闭前处理：
+  - FND-004：导出证据必须来自 `python3 test/view.py` 的浏览器导出路径，不能用 `npm test` 冒充。
+  - FND-005：04 必须补逐票授权、分列报价/舱位/许可/分流、否定结论证据绑定、首次操作号幂等和状态化 snapshot/request 恢复办理。
+
+## 历史连续性记录
+- 交接包旧 Git anchor `3c8d9dc...` 曾不可达；已由 CHK-005 重建，不再作为当前阻塞。
 - TASK-001/002 有历史 lock violation warnings；不要抹除历史，只记录并在最终报告说明。
 
 ## 当前运行
 - Cron：`ccc4da3ee01f`，schedule `*/20 * * * *`，永久周期，deliver `origin`。
-- Keeper baseline Devin：`proc_1a57314ac4ec`，PID `2407104`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-keeper-baseline-20261226.log`。
-- Keeper brief：`/home/haa/.hermes/profiles/worker/cache/scratch/portcore-keeper-baseline-brief.md`。
-- Keeper 结果目标：`/home/haa/.hermes/profiles/worker/cache/scratch/portcore-keeper-baseline-result.json`。
+- Keeper baseline：已完成，session `proc_1a57314ac4ec`，exit 0。
 - 实时机器状态：`/home/haa/.hermes/profiles/worker/cache/scratch/portcore-supervisor-state.json`。
-- 该 Keeper 只审基线/方向并写 Skeinn checkpoint，不实现产品代码。
+- 下一步：Hermes 独立复跑通过后，在 TASK-003 worktree 派实现 Devin。
 
 ## 下一步
-1. 等 Keeper baseline 真实结束，检查退出码、日志、结果 JSON 和 `skeinn check`。
-2. Keeper clean 后，派 Devin 在 `/home/haa/sites/portcore-task003` 实现 TASK-003；若 Keeper 报阻塞，先派 Devin 修连续性/规格，再重跑 Keeper。
-3. TASK-003 交付后由 Hermes 独立复跑测试，并派全新 Keeper checkpoint。通过后才合并到 main、关闭 TASK-003。
+1. Keeper baseline 已完成且 Hermes 独立复跑全部 exit 0；下一步在 TASK-003 worktree 派实现 Devin。
+2. 若 TASK-003 实现遇到阻塞，保留 WIP、记录证据并续派，不伪造完成。
+3. TASK-003 交付后由 Hermes 独立复跑测试（含浏览器导出路径），并派全新 Keeper checkpoint。通过后才合并到 main、关闭 TASK-003。
 4. 按同样流程推进 TASK-004 → TASK-005 → TASK-006；每阶段更新本文件。
 5. 最终全量验收、整理交付说明、暂停 Cron 并通知用户。
 
