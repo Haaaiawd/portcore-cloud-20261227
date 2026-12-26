@@ -1,0 +1,111 @@
+✔ complete per-bill authorization and separate verified resources allow first execution (4.257397ms)
+✔ shared execute allows the complete affected-bill declaration in any order (0.763861ms)
+✔ shared execute declaration omits an affected bill and is rejected with the full-scope evidence gap (0.576429ms)
+✔ shared execute declaration is empty and is rejected with the full-scope evidence gap (0.432333ms)
+✔ shared execute declaration containing a non-affected bill is rejected (0.388185ms)
+✔ shared execute declaration containing an unknown bill still exposes the full-scope evidence gap (0.418812ms)
+✔ duplicate bill identifiers in any request are rejected as bad input (1.329585ms)
+✔ unversioned execute is rejected instead of bypassing version binding (0.340873ms)
+✔ execute request later than the snapshot time is rejected (0.322766ms)
+✔ customer authorization later than the snapshot is rejected by absolute time (1.02147ms)
+✔ customer authorization at exactly the snapshot instant is allowed across timezone representations (0.322426ms)
+✔ manual confirmation later than the snapshot is rejected by absolute time (0.442316ms)
+✔ manual confirmation at exactly the snapshot instant is allowed across timezone representations (0.303557ms)
+✔ future execution events cannot be recorded and boundary-time events are allowed (1.378519ms)
+✔ review does not treat a future receipt as completed (0.403429ms)
+✔ review rejects snapshots containing future correction or restoration events (0.737682ms)
+✔ the same request key stays idempotent across proposal versions (1.218136ms)
+✔ different request keys are not permanently misclassified as duplicates (0.339222ms)
+✔ reusing a request key for different business payload is an explicit conflict (0.327524ms)
+✔ a receipt bound to the current proposal version still satisfies idempotency (0.277519ms)
+✔ same-box two bills with only one consent block the shared operation (0.213391ms)
+✔ legacy receipts without request payload are explicit conflicts rather than silent duplicates (0.336848ms)
+✔ new receipts without request payload are rejected at write time (0.255245ms)
+✔ independent quotation preparation may continue while shared execution is blocked (0.391611ms)
+✔ inquiry prepare cannot carry execution scope (0.213211ms)
+✔ execution-like operation labels are not safe prepare operations (0.287273ms)
+✔ prepare cannot relabel the current execution operation (0.222315ms)
+✔ request cannot target a bill outside the case snapshot (0.246821ms)
+✔ schedule-only consent does not authorize cost or execution (0.540865ms)
+✔ unknown cost is missing evidence rather than zero (0.231879ms)
+✔ confirmed quote without currency is incomplete evidence (0.221195ms)
+✔ price change invalidates old authorization and matching new authorization restores execution (0.407875ms)
+✔ operation and scope changes invalidate matching-version authorization (0.250649ms)
+✔ payer change invalidates matching-version authorization (0.272171ms)
+✔ currency change invalidates matching-version authorization (0.228725ms)
+✔ delivery date change invalidates matching-version authorization (0.177988ms)
+✔ missing 场站许可 evidence blocks execution without hiding other dimensions (0.220033ms)
+✔ missing 查验 evidence blocks execution without hiding other dimensions (0.183286ms)
+✔ missing 放行 evidence blocks execution without hiding other dimensions (0.176626ms)
+✔ missing 申报 evidence blocks execution without hiding other dimensions (0.181382ms)
+✔ negative operational conclusions must carry evidence (0.187913ms)
+✔ failed permit conclusions require real semantically matching negative evidence (0.389256ms)
+✔ yard permit evidence must bind the reviewed box (0.202185ms)
+✔ verified permit evidence must exist in the evidence store (0.224539ms)
+✔ unreleased inspection and missing release are distinct blockers (0.191579ms)
+✔ waitlist space is not confirmed space (0.202595ms)
+✔ expired request version is stale even when snapshot is otherwise executable (0.196717ms)
+✔ over-budget and late delivery are independent blockers (0.17888ms)
+✔ refusal or partial reply without original source is not valid evidence (0.176817ms)
+✔ timeout customer reply cannot become complete authorization (0.21919ms)
+✔ ambiguous customer reply cannot become complete authorization (0.163668ms)
+✔ refused customer reply cannot become complete authorization (0.160753ms)
+✔ duplicate execution submission returns the first operation number (0.321905ms)
+✔ correction and restoration append history without overwriting the original receipt (0.522287ms)
+✔ correction and restoration must bind the target receipt proposal version (0.86163ms)
+✔ missing evidence can be supplied in a later snapshot and execution recovers (0.439603ms)
+✔ unconfirmed manual triage blocks execution (0.193581ms)
+✔ candidate route is not a manual confirmation (0.194965ms)
+✔ negative manual triage conclusions require binding evidence (0.202315ms)
+✔ manual triage evidence must exist in the replay snapshot (0.186592ms)
+✔ manual triage rejects extra answers even when every id exists in replay (0.215646ms)
+✔ manual triage rejects missing answers rather than treating them as confirmed (0.234863ms)
+✔ manual evidence received after confirmation cannot bind that confirmation (0.69683ms)
+✔ manual triage evidence cannot be reused across confirmation positions (0.339992ms)
+✔ manual reply evidence must bind the reviewed box (0.45039ms)
+✔ manual triage evidence must semantically match the confirmed answer (0.285641ms)
+✔ actual stage receipts can semantically bind positive manual answers (0.289616ms)
+✔ all four legal manual paths remain structurally valid (1.14038ms)
+✔ stage-changing evidence received after manual confirmation requires re-review (0.483439ms)
+✔ backdated contradictory loaded evidence after manual confirmation still requires re-review (0.353202ms)
+✔ later picked or corrected gated evidence that changes the box path requires re-review (0.927889ms)
+✔ supporting or irrelevant evidence after manual confirmation does not block execution (1.200981ms)
+✔ exact duplicate stage receipt received again after confirmation does not require re-review (0.504089ms)
+✖ retransmission of any pre-confirmation conflicting version does not require a new signoff (1.090443ms)
+✔ contradictory authoritative reply after manual confirmation requires re-review (0.643029ms)
+✔ evidence exactly at manual confirmation time can bind that confirmation (0.270417ms)
+✔ new explicit confirmation after re-review restores execution (0.545262ms)
+✔ positive actual stage receipts must come from the responsible business source (1.279999ms)
+✔ negative reply evidence must come from the responsible business source for every manual question (0.796552ms)
+✔ client-side counts or model-generated convenience fields are rejected (0.188544ms)
+ℹ tests 80
+ℹ suites 0
+ℹ pass 79
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 188.20068
+
+✖ failing tests:
+
+test at test/execution.test.mjs:839:1
+✖ retransmission of any pre-confirmation conflicting version does not require a new signoff (1.090443ms)
+  AssertionError [ERR_ASSERTION]: {"allowed":false,"reasons":["人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径"],"missingEvidence":["确认后重审的 H01–H03 人工分流签认"],"operationId":null,"duplicate":false,"checks":{"manual":"fail","version":"pass","quote":"pass","space":"pass","permits":{"declaration":"pass","inspection":"pass","release":"pass","yard":"pass"},"authorization":"pass"}}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///home/haa/sites/portcore-task003/test/execution.test.mjs:847:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

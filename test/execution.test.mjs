@@ -6,6 +6,22 @@ import {makeExecutionSnapshot,makeExecutionRequest,makePreparationRequest,execut
 const review=(snapshot,request=makeExecutionRequest())=>reviewExecution(snapshot,request)
 const has=(rows,part)=>rows.some(x=>x.includes(part))
 const instant=(base,deltaMs=0)=>new Date(Date.parse(base)+deltaMs).toISOString()
+const testEvidenceKey=record=>JSON.stringify([record.caseId,record.source,record.eventId])
+const addTestRecord=(snapshot,record)=>{
+ snapshot.replay.records.push(record)
+ const id=testEvidenceKey(record)
+ snapshot.replay.evidenceIds.push(id)
+ snapshot.replay.revision=snapshot.replay.records.length
+ return id
+}
+const testRecord=(eventId,source,kind,overrides={})=>({
+ caseId:'BK-2418',source,eventId,kind,
+ occurredAt:'2026-12-23T09:58:00+08:00',receivedAt:'2026-12-23T10:00:00+08:00',
+ billId:'H1',boxId:'BOX1',payload:{actual:true},...overrides
+})
+const testReply=(eventId,source,question,answer,overrides={})=>testRecord(eventId,source,'REPLY',{
+ payload:{actual:true,question,answer},...overrides
+})
 
 test('complete per-bill authorization and separate verified resources allow first execution',()=>{
  const result=review(makeExecutionSnapshot())
@@ -257,13 +273,23 @@ test('legacy receipts without request payload are explicit conflicts rather than
  const request=makeExecutionRequest()
  const legacy=executionReceipt(request,'OP-LEGACY')
  delete legacy.request
- const history=recordExecution(snapshot,legacy)
+ const history={...snapshot,executions:[legacy]}
  const result=review(history,request)
  assert.equal(result.allowed,false)
  assert.equal(result.duplicate,false)
  assert.equal(result.operationId,'OP-LEGACY')
  assert.ok(has(result.reasons,'幂等键冲突'))
  assert.throws(()=>recordExecution(history,executionReceipt(request,'OP-RETRY')),/BAD_INPUT: execution event 重复幂等键/)
+})
+
+
+test('new receipts without request payload are rejected at write time',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const request=makeExecutionRequest()
+ const receipt=executionReceipt(request,'OP-NEW-MISSING-PAYLOAD')
+ delete receipt.request
+ assert.throws(()=>recordExecution(snapshot,receipt),/BAD_INPUT: execution event .*payload/)
+ assert.equal(snapshot.executions.length,0)
 })
 
 test('independent quotation preparation may continue while shared execution is blocked',()=>{
@@ -694,8 +720,12 @@ test('manual triage evidence must semantically match the confirmed answer',()=>{
 
 test('actual stage receipts can semantically bind positive manual answers',()=>{
  const snapshot=makeExecutionSnapshot()
- const gated=snapshot.replay.records.find(row=>row.eventId==='E3')
- snapshot.manual.evidenceIds=[snapshot.manual.evidenceIds[0],JSON.stringify([gated.caseId,gated.source,gated.eventId])]
+ const gated={caseId:'BK-2418',source:'码头',eventId:'H02-GATED-ACTUAL',kind:'GATED',occurredAt:'2026-12-23T10:00:00+08:00',receivedAt:'2026-12-23T10:00:00+08:00',billId:'H1',boxId:'BOX1',payload:{actual:true}}
+ snapshot.replay.records.push(gated)
+ const id=JSON.stringify([gated.caseId,gated.source,gated.eventId])
+ snapshot.replay.evidenceIds.push(id)
+ snapshot.replay.revision=snapshot.replay.records.length
+ snapshot.manual.evidenceIds=[snapshot.manual.evidenceIds[0],id]
  const result=review(snapshot)
  assert.equal(result.allowed,true)
  assert.equal(result.checks.manual,'pass')
@@ -730,6 +760,254 @@ test('all four legal manual paths remain structurally valid',()=>{
   const decision=review(snapshot)
   assert.equal(decision.reasons.some(x=>x.includes('合法确认路径')||x.includes('结论缺少证据')||x.includes('记录与结论不一致')),false)
   assert.equal(decision.allowed,result==='04')
+ }
+})
+
+
+
+test('stage-changing evidence received after manual confirmation requires re-review',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const loaded={caseId:'BK-2418',source:'船公司',eventId:'LATE-LOADED-AFTER-MANUAL',kind:'LOADED',occurredAt:'2026-12-23T16:50:00+08:00',receivedAt:'2026-12-23T17:00:00+08:00',billId:'H1',boxId:'BOX1',payload:{actual:true}}
+ snapshot.replay.records.push(loaded)
+ const id=JSON.stringify([loaded.caseId,loaded.source,loaded.eventId])
+ snapshot.replay.evidenceIds.push(id)
+ snapshot.replay.revision=snapshot.replay.records.length
+ snapshot.replay.stage='05'
+ const result=review(snapshot,{...makeExecutionRequest(),submittedAt:'2026-12-23T17:30:00+08:00'})
+ assert.equal(result.allowed,false)
+ assert.equal(result.checks.manual,'fail')
+ assert.ok(result.reasons.some(x=>/重审|新证据/.test(x)),JSON.stringify(result))
+ assert.ok(result.missingEvidence.some(x=>/重审|人工/.test(x)),JSON.stringify(result))
+})
+
+
+test('backdated contradictory loaded evidence after manual confirmation still requires re-review',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const loaded={caseId:'BK-2418',source:'船公司',eventId:'BACKDATED-LOADED-AFTER-MANUAL',kind:'LOADED',occurredAt:'2026-12-23T09:30:00+08:00',receivedAt:'2026-12-23T17:00:00+08:00',billId:'H1',boxId:'BOX1',payload:{actual:true}}
+ snapshot.replay.records.push(loaded)
+ const id=JSON.stringify([loaded.caseId,loaded.source,loaded.eventId])
+ snapshot.replay.evidenceIds.push(id)
+ snapshot.replay.revision=snapshot.replay.records.length
+ const result=review(snapshot,{...makeExecutionRequest(),submittedAt:'2026-12-23T17:30:00+08:00'})
+ assert.equal(result.allowed,false)
+ assert.equal(result.checks.manual,'fail')
+ assert.ok(result.reasons.some(x=>/重审|新证据/.test(x)),JSON.stringify(result))
+})
+
+
+test('later picked or corrected gated evidence that changes the box path requires re-review',()=>{
+ const scenarios=[
+  ['picked regression',testRecord('LATE-PICKED-REGRESSION','车队','PICKED',{occurredAt:'2026-12-23T16:50:00+08:00',receivedAt:'2026-12-23T17:00:00+08:00'})],
+  ['gated correction',testRecord('E3','fixture','GATED',{occurredAt:'2026-12-23T10:00:00+08:00',receivedAt:'2026-12-23T17:00:00+08:00',payload:{actual:false}})]
+ ]
+ for(const [label,record] of scenarios){
+  const snapshot=makeExecutionSnapshot()
+  addTestRecord(snapshot,record)
+  const result=review(snapshot,{...makeExecutionRequest(),submittedAt:'2026-12-23T17:30:00+08:00'})
+  assert.equal(result.allowed,false,label+' '+JSON.stringify(result))
+  assert.equal(result.checks.manual,'fail',label)
+  assert.ok(result.reasons.some(x=>/重审|新证据/.test(x)),label+' '+JSON.stringify(result))
+ }
+})
+
+test('supporting or irrelevant evidence after manual confirmation does not block execution',()=>{
+ const scenarios=[
+  ['late historical picked',testRecord('LATE-HISTORICAL-PICKED','车队','PICKED',{occurredAt:'2026-12-23T08:55:00+08:00',receivedAt:'2026-12-23T17:00:00+08:00'})],
+  ['later reaffirmed gated',testRecord('LATE-CONFIRMING-GATED','码头','GATED',{occurredAt:'2026-12-23T16:50:00+08:00',receivedAt:'2026-12-23T17:00:00+08:00'})],
+  ['unrelated customer reply',testReply('H04-UNRELATED','客户','H04',false,{receivedAt:'2026-12-23T17:00:00+08:00'})],
+  ['unrelated operational note',testRecord('OPS-NOTE','码头','NOTE',{receivedAt:'2026-12-23T17:00:00+08:00'})]
+ ]
+ for(const [label,record] of scenarios){
+  const snapshot=makeExecutionSnapshot()
+  addTestRecord(snapshot,record)
+  const result=review(snapshot,{...makeExecutionRequest(),submittedAt:'2026-12-23T17:30:00+08:00'})
+  assert.equal(result.allowed,true,label+' '+JSON.stringify(result))
+  assert.deepEqual(result.reasons,[],label)
+ }
+})
+
+test('exact duplicate stage receipt received again after confirmation does not require re-review',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const original=snapshot.replay.records.find(row=>row.eventId==='E3')
+ addTestRecord(snapshot,{...original,receivedAt:'2026-12-23T17:00:00+08:00'})
+ const result=review(snapshot,{...makeExecutionRequest(),submittedAt:'2026-12-23T17:30:00+08:00'})
+ assert.equal(result.allowed,true,JSON.stringify(result))
+ assert.deepEqual(result.reasons,[])
+})
+
+
+test('retransmission of any pre-confirmation conflicting version does not require a new signoff',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const original=snapshot.replay.records.find(row=>row.eventId==='E3')
+ const correction={...original,receivedAt:'2026-12-23T12:00:00+08:00',payload:{actual:false}}
+ addTestRecord(snapshot,correction)
+ const retransmission={...original,receivedAt:'2026-12-23T17:00:00+08:00'}
+ addTestRecord(snapshot,retransmission)
+ const result=review(snapshot,{...makeExecutionRequest(),submittedAt:'2026-12-23T17:30:00+08:00'})
+ assert.equal(result.allowed,true,JSON.stringify(result))
+ assert.deepEqual(result.reasons,[])
+})
+
+
+test('retransmitted contradictory evidence already known at confirmation does not require another signoff',()=>{
+ for(const [label,record] of [
+  ['loaded stage',testRecord('KNOWN-LOADED-BEFORE-MANUAL','船公司','LOADED',{occurredAt:'2026-12-23T09:40:00+08:00',receivedAt:'2026-12-23T10:30:00+08:00'})],
+  ['authoritative reply',testReply('KNOWN-H01-CONTRADICTION','船公司','H01',true,{occurredAt:'2026-12-23T09:55:00+08:00',receivedAt:'2026-12-23T10:30:00+08:00'})]
+ ]){
+  const snapshot=makeExecutionSnapshot()
+  addTestRecord(snapshot,record)
+  assert.equal(review(snapshot).allowed,true,label+' baseline '+JSON.stringify(review(snapshot)))
+  addTestRecord(snapshot,{...record,receivedAt:'2026-12-23T17:00:00+08:00'})
+  const result=review(snapshot,{...makeExecutionRequest(),submittedAt:'2026-12-23T17:30:00+08:00'})
+  assert.equal(result.allowed,true,label+' retransmission '+JSON.stringify(result))
+ }
+})
+
+test('contradictory authoritative reply after manual confirmation requires re-review',()=>{
+ const snapshot=makeExecutionSnapshot()
+ addTestRecord(snapshot,testReply('H01-CONTRADICTS-MANUAL','船公司','H01',true,{occurredAt:'2026-12-23T16:55:00+08:00',receivedAt:'2026-12-23T17:00:00+08:00'}))
+ const result=review(snapshot,{...makeExecutionRequest(),submittedAt:'2026-12-23T17:30:00+08:00'})
+ assert.equal(result.allowed,false)
+ assert.equal(result.checks.manual,'fail')
+ assert.ok(result.reasons.some(x=>/重审|新证据/.test(x)),JSON.stringify(result))
+})
+
+
+test('contradictory evidence exactly at confirmation time is an unresolved same-time conflict',()=>{
+ for(const [label,makeRecord] of [
+  ['loaded stage',at=>testRecord('EQUAL-LOADED-CONFLICT','船公司','LOADED',{occurredAt:at,receivedAt:at})],
+  ['authoritative reply',at=>testReply('EQUAL-H01-CONFLICT','船公司','H01',true,{occurredAt:at,receivedAt:at})]
+ ]){
+  const snapshot=makeExecutionSnapshot()
+  addTestRecord(snapshot,makeRecord(snapshot.manual.confirmedAt))
+  const result=review(snapshot)
+  assert.equal(result.allowed,false,label+' '+JSON.stringify(result))
+  assert.equal(result.checks.manual,'fail',label)
+  assert.ok(result.reasons.some(x=>/重审|新证据|同时/.test(x)),label+' '+JSON.stringify(result))
+ }
+})
+
+test('evidence exactly at manual confirmation time can bind that confirmation',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const at=snapshot.manual.confirmedAt
+ snapshot.manual.evidenceIds=[
+  addTestRecord(snapshot,testReply('H01-NEG-EQUAL','船公司','H01',false,{occurredAt:at,receivedAt:at})),
+  addTestRecord(snapshot,testReply('H02-POS-EQUAL','码头','H02',true,{occurredAt:at,receivedAt:at}))
+ ]
+ const result=review(snapshot)
+ assert.equal(result.allowed,true,JSON.stringify(result))
+ assert.equal(result.checks.manual,'pass')
+})
+
+test('new explicit confirmation after re-review restores execution',()=>{
+ const stale=makeExecutionSnapshot()
+ addTestRecord(stale,testRecord('LATE-LOADED-FOR-RECOVERY','船公司','LOADED',{occurredAt:'2026-12-23T16:50:00+08:00',receivedAt:'2026-12-23T17:00:00+08:00'}))
+ const blocked=review(stale,{...makeExecutionRequest(),submittedAt:'2026-12-23T17:30:00+08:00'})
+ assert.equal(blocked.allowed,false)
+ assert.ok(blocked.reasons.some(x=>/重审|新证据/.test(x)),JSON.stringify(blocked))
+ const recovered=structuredClone(stale)
+ const correction=addTestRecord(recovered,testReply('H01-NEG-RECONFIRMED','船公司','H01',false,{occurredAt:'2026-12-23T17:10:00+08:00',receivedAt:'2026-12-23T17:15:00+08:00'}))
+ recovered.manual.evidenceIds=[correction,recovered.manual.evidenceIds[1]]
+ recovered.manual.confirmedAt='2026-12-23T17:30:00+08:00'
+ const result=review(recovered,{...makeExecutionRequest(),submittedAt:'2026-12-23T17:45:00+08:00'})
+ assert.equal(result.allowed,true,JSON.stringify(result))
+ assert.deepEqual(result.reasons,[])
+})
+
+
+test('stage-changing evidence follows the asOf visibility boundary',()=>{
+ const make=(receivedAt)=>{
+  const snapshot=makeExecutionSnapshot()
+  addTestRecord(snapshot,testRecord('LATE-LOADED-ASOF-'+receivedAt,'船公司','LOADED',{occurredAt:'2026-12-23T16:50:00+08:00',receivedAt}))
+  return review(snapshot,{...makeExecutionRequest(),submittedAt:'2026-12-23T17:30:00+08:00'})
+ }
+ assert.equal(make('2026-12-23T18:00:01+08:00').allowed,true)
+ const boundary=make('2026-12-23T18:00:00+08:00')
+ assert.equal(boundary.allowed,false)
+ assert.ok(boundary.reasons.some(x=>/重审|新证据/.test(x)),JSON.stringify(boundary))
+})
+
+test('positive actual stage receipts must come from the responsible business source',()=>{
+ const keyOf=record=>JSON.stringify([record.caseId,record.source,record.eventId])
+ const addRecord=(snapshot,record)=>{
+  snapshot.replay.records.push(record)
+  const id=keyOf(record)
+  snapshot.replay.evidenceIds.push(id)
+  snapshot.replay.revision=snapshot.replay.records.length
+  return id
+ }
+ const actual=(eventId,source,kind)=>({
+  caseId:'BK-2418',source,eventId,kind,
+  occurredAt:'2026-12-23T09:58:00+08:00',receivedAt:'2026-12-23T10:00:00+08:00',
+  billId:'H1',boxId:'BOX1',payload:{actual:true}
+ })
+ const reply=(eventId,source,question,answer)=>({
+  caseId:'BK-2418',source,eventId,kind:'REPLY',
+  occurredAt:'2026-12-23T09:59:00+08:00',receivedAt:'2026-12-23T10:00:00+08:00',
+  billId:'H1',boxId:'BOX1',payload:{actual:true,question,answer}
+ })
+ const configure=(snapshot,index,source)=>{
+  const kind=['LOADED','GATED','PICKED'][index]
+  const positive=addRecord(snapshot,actual('H0'+(index+1)+'-ACTUAL-'+source,source,kind))
+  if(index===0){
+   snapshot.manual.result='05';snapshot.manual.path=[true];snapshot.manual.evidenceIds=[positive]
+  }else if(index===1){
+   snapshot.manual.result='04';snapshot.manual.path=[false,true];snapshot.manual.evidenceIds=[snapshot.manual.evidenceIds[0],positive]
+  }else{
+   const h02No=addRecord(snapshot,reply('H02-NEG-FOR-H03','码头','H02',false))
+   snapshot.manual.result='03';snapshot.manual.path=[false,false,true];snapshot.manual.evidenceIds=[snapshot.manual.evidenceIds[0],h02No,positive]
+  }
+ }
+ for(const [index,correctSources,wrongSource] of [
+  [0,['船公司','船司'],'码头'],
+  [1,['码头','场站'],'船公司'],
+  [2,['车队','堆场'],'船公司']
+ ]){
+  const missing='H0'+(index+1)+' 分流结论语义对应证据'
+  for(const source of correctSources){
+   const snapshot=makeExecutionSnapshot()
+   configure(snapshot,index,source)
+   const result=review(snapshot)
+   assert.equal(result.missingEvidence.includes(missing),false,'correct source '+source+' '+JSON.stringify(result))
+  }
+  const snapshot=makeExecutionSnapshot()
+  configure(snapshot,index,wrongSource)
+  const result=review(snapshot)
+  assert.ok(result.missingEvidence.includes(missing),'wrong source '+wrongSource+' must not bind '+missing+': '+JSON.stringify(result))
+ }
+})
+
+test('negative reply evidence must come from the responsible business source for every manual question',()=>{
+ const keyOf=record=>JSON.stringify([record.caseId,record.source,record.eventId])
+ const addRecord=(snapshot,record)=>{
+  snapshot.replay.records.push(record)
+  const id=keyOf(record)
+  snapshot.replay.evidenceIds.push(id)
+  snapshot.replay.revision=snapshot.replay.records.length
+  return id
+ }
+ const reply=(eventId,source,question,answer)=>({
+  caseId:'BK-2418',source,eventId,kind:'REPLY',
+  occurredAt:'2026-12-23T09:59:00+08:00',receivedAt:'2026-12-23T10:00:00+08:00',
+  billId:'H1',boxId:'BOX1',payload:{actual:true,question,answer}
+ })
+ const configure=(snapshot,sources)=>{
+  snapshot.manual.result='02'
+  snapshot.manual.path=[false,false,false]
+  snapshot.manual.evidenceIds=sources.map((source,index)=>addRecord(snapshot,reply('H0'+(index+1)+'-NEG-'+source,source,'H0'+(index+1),false)))
+ }
+ const correct=['船公司','码头','车队']
+ const valid=makeExecutionSnapshot()
+ configure(valid,correct)
+ const validResult=review(valid)
+ for(let index=0;index<3;index++)assert.equal(validResult.missingEvidence.includes('H0'+(index+1)+' 分流结论语义对应证据'),false,JSON.stringify(validResult))
+ for(let index=0;index<3;index++){
+  const snapshot=makeExecutionSnapshot()
+  const sources=[...correct]
+  sources[index]='客户'
+  configure(snapshot,sources)
+  const result=review(snapshot)
+  assert.ok(result.missingEvidence.includes('H0'+(index+1)+' 分流结论语义对应证据'),'wrong negative source for H0'+(index+1)+': '+JSON.stringify(result))
  }
 })
 

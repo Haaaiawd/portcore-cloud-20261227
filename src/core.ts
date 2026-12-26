@@ -1,5 +1,6 @@
 // Page 04 fixture. Amounts are whole CNY, dates refer to January 2027.
 import {route as manualRoute} from './confirmation.ts'
+import {replay as replayEvents} from './events.ts'
 type Choice = 0 | 1
 type Input = {
   v:number; plan:Choice; fee:number; limit:number; due:number
@@ -358,14 +359,126 @@ function sameAnswerPath(path:unknown,answers:boolean[]){
 function replayEvidenceKey(record:any){
  return JSON.stringify([record.caseId,record.source,record.eventId])
 }
+function manualSourceMatches(record:any,index:number){
+ if(index===0)return /船公司|船司|ship/i.test(record.source)
+ if(index===1)return /码头|场站|terminal|yard/i.test(record.source)
+ return /车队|堆场|truck|depot/i.test(record.source)
+}
+function canonicalValue(value:any):string{
+ if(Array.isArray(value))return '['+value.map(canonicalValue).join(',')+']'
+ if(value&&typeof value==='object')return '{'+Object.entries(value).sort(([a],[b])=>a<b?-1:a>b?1:0).map(([key,item])=>JSON.stringify(key)+':'+canonicalValue(item)).join(',')+'}'
+ return JSON.stringify(value)
+}
+function replayBodyKey(record:any){
+ const {receivedAt,...body}=record
+ return canonicalValue(body)
+}
+const manualStageKinds=new Set(['BOOKED','PICKED','GATED','LOADED','DELIVERED'])
+const positiveStageAnswers:Record<string,number>={PICKED:2,GATED:1,LOADED:0,DELIVERED:0}
+function manualQuestionIndex(record:any){
+ if(record.kind!=='REPLY'||record.payload?.actual!==true)return -1
+ const match=/^H0([123])$/.exec(record.payload?.question)
+ return match?Number(match[1])-1:-1
+}
+function manualCurrentnessRelevant(record:any,path:any[]){
+ if(manualStageKinds.has(record.kind))return true
+ const index=manualQuestionIndex(record)
+ return index>=0&&index<path.length&&typeof path[index]==='boolean'&&manualSourceMatches(record,index)
+}
+function projectManualStage(records:any[],snapshot:any){
+ const scope:{caseId:string;boxId?:string}={caseId:snapshot.caseId}
+ if(snapshot.boxId)scope.boxId=snapshot.boxId
+ return replayEvents(records.filter(record=>manualStageKinds.has(record.kind)),snapshot.asOf,scope)
+}
+function projectionSignature(projection:any){
+ return JSON.stringify({
+  stage:projection.stage,
+  conflicts:projection.conflicts.map((record:any)=>replayEvidenceKey(record)).sort()
+ })
+}
+function recordContradictsManualAnswer(record:any,index:number,answer:boolean){
+ if(manualQuestionIndex(record)===index&&record.payload?.answer!==answer&&manualSourceMatches(record,index))return true
+ return answer===false&&record.payload?.actual===true&&positiveStageAnswers[record.kind]===index
+}
+function manualConfirmationStale(snapshot:any,manual:any){
+ const visible=snapshot.replay.records.filter((record:any)=>!afterSnapshot(record.receivedAt,snapshot.asOf))
+ const confirmedMs=Date.parse(manual.confirmedAt)
+ const receivedMs=(record:any)=>Date.parse(record.receivedAt)
+ const prior=visible.filter((record:any)=>receivedMs(record)<confirmedMs)
+ const equalTime=visible.filter((record:any)=>receivedMs(record)===confirmedMs)
+ const basis=visible.filter((record:any)=>!afterSnapshot(record.receivedAt,manual.confirmedAt))
+ const later=visible.filter((record:any)=>afterSnapshot(record.receivedAt,manual.confirmedAt))
+ if(!later.length&&!equalTime.length)return false
+ const priorBodies=new Map<string,Set<string>>()
+ for(const record of prior){
+  if(!manualCurrentnessRelevant(record,manual.path))continue
+  const key=replayEvidenceKey(record),versions=priorBodies.get(key)??new Set<string>()
+  versions.add(replayBodyKey(record))
+  priorBodies.set(key,versions)
+ }
+ const substantiveEqual=[]
+ for(const record of equalTime){
+  if(!manualCurrentnessRelevant(record,manual.path))continue
+  const versions=priorBodies.get(replayEvidenceKey(record))
+  if(versions?.has(replayBodyKey(record)))continue
+  substantiveEqual.push(record)
+  if(versions)return true
+  if(manual.path.some((answer:any,index:number)=>typeof answer==='boolean'&&recordContradictsManualAnswer(record,index,answer)))return true
+ }
+ const equalStages=substantiveEqual.filter((record:any)=>manualStageKinds.has(record.kind))
+ if(equalStages.length){
+  try{
+   const before=projectManualStage(prior.filter((record:any)=>manualStageKinds.has(record.kind)),snapshot)
+   const after=projectManualStage([...prior,...substantiveEqual].filter((record:any)=>manualStageKinds.has(record.kind)),snapshot)
+   if(projectionSignature(before)!==projectionSignature(after))return true
+  }catch{
+   return true
+  }
+ }
+ if(!later.length)return false
+ const basisBodies=new Map<string,Set<string>>()
+ for(const record of basis){
+  if(!manualCurrentnessRelevant(record,manual.path))continue
+  const key=replayEvidenceKey(record),versions=basisBodies.get(key)??new Set<string>()
+  versions.add(replayBodyKey(record))
+  basisBodies.set(key,versions)
+ }
+ for(const record of later){
+  if(!manualCurrentnessRelevant(record,manual.path))continue
+  const before=basisBodies.get(replayEvidenceKey(record))
+  if(before&&!before.has(replayBodyKey(record)))return true
+ }
+ const substantiveLater=later.filter((record:any)=>!basisBodies.get(replayEvidenceKey(record))?.has(replayBodyKey(record)))
+ const contradicted=manual.path.some((answer:any,index:number)=>{
+  if(typeof answer!=='boolean')return false
+  return substantiveLater.some((record:any)=>recordContradictsManualAnswer(record,index,answer))
+ })
+ if(contradicted)return true
+ const stageLater=later.filter((record:any)=>manualStageKinds.has(record.kind))
+ if(!stageLater.length)return false
+ stageLater.sort((a:any,b:any)=>Date.parse(a.receivedAt)-Date.parse(b.receivedAt)||replayEvidenceKey(a).localeCompare(replayEvidenceKey(b)))
+ let current=basis.filter((record:any)=>manualStageKinds.has(record.kind))
+ let index=0
+ try{
+  while(index<stageLater.length){
+   const receivedAt=stageLater[index].receivedAt,batch=[]
+   while(index<stageLater.length&&stageLater[index].receivedAt===receivedAt)batch.push(stageLater[index++])
+   const before=projectManualStage(current,snapshot)
+   const next=[...current,...batch]
+   const after=projectManualStage(next,snapshot)
+   if(projectionSignature(before)!==projectionSignature(after))return true
+   current=next
+  }
+ }catch{
+  return true
+ }
+ return false
+}
 function manualEvidenceMatches(record:any,index:number,answer:boolean,snapshot:any){
  if(snapshot.boxId&&record.boxId!==snapshot.boxId)return false
  const question='H0'+(index+1),payload=record.payload
- if(record.kind==='REPLY'&&payload.actual===true&&payload.question===question&&payload.answer===answer){
-  if(index===0)return /船公司|船司|ship/i.test(record.source)
-  if(index===1)return /码头|场站|terminal|yard/i.test(record.source)
-  return /车队|堆场|truck|depot/i.test(record.source)
- }
+ if(!manualSourceMatches(record,index))return false
+ if(record.kind==='REPLY'&&payload.actual===true&&payload.question===question&&payload.answer===answer)return true
  if(answer!==true||payload.actual!==true)return false
  return (index===0&&record.kind==='LOADED')||(index===1&&record.kind==='GATED')||(index===2&&record.kind==='PICKED')
 }
@@ -441,6 +554,11 @@ function manualCheck(snapshot:any,out:any){
   if(!evidencePass){
    pass=false
    out.reason('人工分流结论缺少证据')
+  }
+  if(manualConfirmationStale(snapshot,manual)){
+   pass=false
+   out.reason('人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径')
+   out.missing('确认后重审的 H01–H03 人工分流签认')
   }
  }
  if(pass)checks.manual='pass'
@@ -702,6 +820,7 @@ export function reviewExecution(snapshot:unknown,request:unknown){
 }
 export function recordExecution(snapshot:unknown,event:unknown){
  const s=validateSnapshot(snapshot),row=validateExecutionEvent(event,'execution event')
+ if(row.type==='receipt'&&!Object.hasOwn(row,'request'))bad('execution event 缺少请求 payload，不能写入新 receipt')
  if(s.executions.some((x:any)=>afterSnapshot(x.at,s.asOf as string)))bad('snapshot.executions 时间晚于快照时间')
  if(afterSnapshot(row.at,s.asOf as string))bad('execution event 时间晚于快照时间，不能记录未来回执')
  if(s.executions.some((x:any)=>x.operationId===row.operationId))bad('execution event 重复操作号')

@@ -1,0 +1,148 @@
+[
+  {
+    "name": "baseline allows",
+    "result": {
+      "allowed": true,
+      "reasons": [],
+      "missingEvidence": [],
+      "checks": {
+        "manual": "pass",
+        "version": "pass",
+        "quote": "pass",
+        "space": "pass",
+        "permits": {
+          "declaration": "pass",
+          "inspection": "pass",
+          "release": "pass",
+          "yard": "pass"
+        },
+        "authorization": "pass"
+      }
+    }
+  },
+  {
+    "name": "manual path with fully evidenced extra fourth answer",
+    "result": {
+      "allowed": false,
+      "manualCheck": "fail",
+      "reasons": [
+        "人工分流路径不是 H01–H03 的合法确认路径",
+        "人工分流结论缺少证据"
+      ],
+      "missingEvidence": [
+        "合法的 H01–H03 人工分流路径",
+        "H03 分流结论语义对应证据"
+      ],
+      "path": [
+        false,
+        true,
+        null,
+        true
+      ],
+      "evidenceIds": [
+        "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
+        "[\"BK-2418\",\"码头\",\"H02-POS\"]",
+        "[\"BK-2418\",\"fixture\",\"E1\"]",
+        "[\"BK-2418\",\"fixture\",\"E2\"]"
+      ]
+    }
+  },
+  {
+    "name": "same evidence id reused for H01 and H02",
+    "result": {
+      "allowed": false,
+      "manualCheck": "fail",
+      "reasons": [
+        "人工分流结论缺少证据"
+      ],
+      "missingEvidence": [
+        "各确认位置相互独立的人工分流证据",
+        "H02 分流结论语义对应证据"
+      ],
+      "evidenceIds": [
+        "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
+        "[\"BK-2418\",\"船公司\",\"H01-NEG\"]"
+      ]
+    }
+  },
+  {
+    "name": "unrelated but existing replay evidence ids accepted for H01/H02",
+    "result": {
+      "allowed": false,
+      "manualCheck": "fail",
+      "reasons": [
+        "人工分流结论缺少证据"
+      ],
+      "missingEvidence": [
+        "H01 分流结论语义对应证据",
+        "H02 分流结论语义对应证据"
+      ],
+      "evidenceIds": [
+        "[\"BK-2418\",\"fixture\",\"E1\"]",
+        "[\"BK-2418\",\"fixture\",\"E2\"]"
+      ]
+    }
+  },
+  {
+    "name": "current replay stage changed after manual confirmation still allows",
+    "result": {
+      "allowed": true,
+      "manualCheck": "pass",
+      "reasons": [],
+      "missingEvidence": [],
+      "replayStage": "05",
+      "manualResult": "04"
+    }
+  },
+  {
+    "name": "same request key can produce receipts under two plan versions",
+    "result": {
+      "review2Allowed": false,
+      "review2Duplicate": true,
+      "recordError": "BAD_INPUT: execution event 重复幂等键",
+      "executions": null
+    }
+  },
+  {
+    "name": "prepare with arbitrary execution-like operation label is allowed",
+    "result": {
+      "allowed": false,
+      "reasons": [
+        "准备动作不在安全白名单"
+      ],
+      "missingEvidence": [
+        "独立的询价或准备动作"
+      ],
+      "checks": {
+        "manual": "pass",
+        "version": "not-required",
+        "quote": "not-required",
+        "space": "not-required",
+        "permits": {
+          "declaration": "not-required",
+          "inspection": "not-required",
+          "release": "not-required",
+          "yard": "not-required"
+        },
+        "authorization": "not-required"
+      },
+      "operation": "MOVE_BOX_AS_PREPARE"
+    }
+  },
+  {
+    "name": "failed permit with fabricated non-empty evidence id passes permit dimension",
+    "result": {
+      "allowed": false,
+      "yardCheck": "fail",
+      "reasons": [
+        "场站许可否定结论缺少有效证据"
+      ],
+      "missingEvidence": [
+        "场站许可否定依据"
+      ],
+      "allReasons": [
+        "场站许可否定结论缺少有效证据"
+      ]
+    }
+  }
+]

@@ -4,7 +4,7 @@
     "name": "PortCore",
     "status": "building",
     "created_at": "2026-12-22T01:09:11.880Z",
-    "updated_at": "2026-12-26T11:15:56.079Z"
+    "updated_at": "2026-12-26T12:33:37.490Z"
   },
   "understanding": {
     "confirmed": [
@@ -172,10 +172,11 @@
         "scope": "TASK-003",
         "text": "The existing 04 core/gates probes are legacy single-bill pure-function checks: auth is one object, hold merges inspection/permit states, done is only a boolean, and reviewRoute accepts any non-empty note such as \"x\" as a negative-decision reason. They are useful regression checks but do not yet prove per-bill authorization, separated quote/space/operation-permit/manual-route inputs, evidence-bound negative confirmations, or first-operation-id idempotent duplicate handling; TASK-003 must add stateful snapshot/request cases rather than treating the current 0/9 and 3/3 gate output as full H13-H16 coverage.",
         "severity": "minor",
-        "status": "open",
+        "status": "closed",
         "source_run_id": "portcore-keeper-baseline-20261226T095439Z",
-        "closure_evidence": "",
-        "at": "2026-12-26T09:55:41.992Z"
+        "closure_evidence": "原 coverage advisory 的指定缺口已有状态化 snapshot/request 回归：npm test 99/99 覆盖逐票授权、quote/space/permits/manual 分列、否定结论证据、跨版本与 payload 幂等、prepare 边界、未来/边界时间和恢复办理；eval gates 独立复跑仍为 false allows 0/9、valid allows 3/3，R04 independent-probe-r2 8/8、logic-probe 6/6。新发现的人工确认当前性问题另列 blocking finding，不抵消该 coverage advisory 的特定修复。",
+        "at": "2026-12-26T09:55:41.992Z",
+        "closed_at": "2026-12-26T12:33:37.490Z"
       },
       {
         "id": "FND-006",
@@ -192,30 +193,53 @@
         "scope": "TASK-003",
         "text": "src/core.ts reviewExecution/recordExecution 的幂等只按 (requestKey, planVersion) 命中，没有 request payload 绑定或跨版本 key 冲突处理。独立复现：同一 REQ-MOVE-001 先在 planVersion=1 记录 OP-V1；改价到 V2 并重新授权后，同一 key、同一 MOVE_BOX 操作 reviewExecution 返回 allowed=true、duplicate=false，recordExecution 又写入 OP-V2，最终存在 [receipt OP-V1 v1, receipt OP-V2 v2]。这不是“误幂等”，但会造成同一逻辑请求键的重复外部办理；设计文档未记录这种跨版本重复办理是有意取舍。",
         "severity": "blocking",
-        "status": "open",
+        "status": "closed",
         "source_run_id": "portcore-task003-keeper-20261226T111455Z",
-        "closure_evidence": "",
-        "at": "2026-12-26T11:15:56.079Z"
+        "closure_evidence": "独立复跑原 boundary probe：跨 planVersion 同 requestKey review2Allowed=false、duplicate=true、operationId 首次为 OP-V1，recordExecution 抛 BAD_INPUT: execution event 重复幂等键；independent-boundary-probe 进一步实测同 key 不同 operation/scope/billIds 均为显式幂等键冲突且 duplicate=false，legacy receipt 缺 payload 也显式冲突，不同 requestKey 仍 allowed=true，手工构造同 key 第二张 receipt 的 snapshot 被 BAD_INPUT 拒绝。review、recordExecution 与 snapshot validation 的核心重复写入路径一致。",
+        "at": "2026-12-26T11:15:56.079Z",
+        "closed_at": "2026-12-26T12:33:37.490Z"
       },
       {
         "id": "FND-008",
         "scope": "TASK-003",
         "text": "src/core.ts 对 type=prepare 的请求直接跳过 version/quote/space/permits/authorization，只在 operation 字符串等于当前 proposal.operation 时拒绝；没有检查 scope 是否覆盖执行范围，也没有安全 prepare 操作白名单。独立复现：operation=QUOTE_INQUIRY 或 MOVE_BOX_AS_PREPARE、scope=['CUSTOMS_CANCEL','MOVE_BOX']、billIds=['H1','H2'] 时返回 allowed=true、reasons=[]、missingEvidence=[]，与 R01 README 所称“独立询价准备只允许不覆盖执行范围的动作”不一致，调用方可用 prepare 标签绕过执行核验。",
         "severity": "blocking",
-        "status": "open",
+        "status": "closed",
         "source_run_id": "portcore-task003-keeper-20261226T111455Z",
-        "closure_evidence": "",
-        "at": "2026-12-26T11:15:56.079Z"
+        "closure_evidence": "独立复跑原 boundary probe：MOVE_BOX_AS_PREPARE 且 scope=CUSTOMS_CANCEL/MOVE_BOX 返回 allowed=false，合法 baseline 与 QUOTE_INQUIRY 正例仍 allowed=true。independent-boundary-probe 实测执行 scope、任意 operation 标签、当前执行 operation 改标 prepare、近似大小写、空 scope 均拒绝；合法 QUOTE_INQUIRY+['QUOTE'] 保留。",
+        "at": "2026-12-26T11:15:56.079Z",
+        "closed_at": "2026-12-26T12:33:37.490Z"
       },
       {
         "id": "FND-009",
         "scope": "TASK-003",
         "text": "research/runs/T003-R03/execution-cases.json 的 expected/actual/checks 经重构输入复算 12/12 一致，不是手工伪造；但每行保存的 input.snapshot 缺少 replay、manual.candidate、manual.actor、manual.confirmedAt 等 reviewExecution 必填字段，直接把保存的 input 喂回 reviewExecution 会抛 BAD_INPUT: snapshot 字段。证据包声称完整保存输入，实际不能独立重放，需另存完整输入或生成脚本哈希。",
         "severity": "minor",
-        "status": "open",
+        "status": "closed",
         "source_run_id": "portcore-task003-keeper-20261226T111455Z",
+        "closure_evidence": "亲自重跑 node --experimental-strip-types eval/gates.mjs 后，eval/gates-result.json 与 research/runs/T003-R04/execution-cases.json SHA-256 均为 aabd6eff43611251e702fdbcab4df69b4e3d3c259142af523ab9ab267690a7ab 且 cmp_exit=0；R04 replay-check 直接读取保存的完整 input 逐行调用 reviewExecution，12/12 pass。独立核验 manifest.json 33/33 个 artifact 的 SHA-256 与字节数全部匹配。",
+        "at": "2026-12-26T11:15:56.079Z",
+        "closed_at": "2026-12-26T12:33:37.490Z"
+      },
+      {
+        "id": "FND-010",
+        "scope": "TASK-003",
+        "text": "人工分流确认没有当前性/重审不变量。构造一致快照：14:30 已按有效证据确认 04，17:00 收到同箱 LOADED 实际证据并把 replay.stage 变为 05，17:30 提交同一 MOVE_BOX 请求、asOf=18:00；reviewExecution 仍返回 allowed=true、checks.manual=pass、reasons=[]、missingEvidence=[]。docs/Human-Checks.md 要求新证据改变上游结论时重审受影响路径，且 H16 办理前重核当前事实；旧的人工签认不能冻结后续箱况。独立复现见 scratch independent-boundary-probe.mjs 的 later stage-changing evidence 用例。",
+        "severity": "blocking",
+        "status": "open",
+        "source_run_id": "portcore-task003-keeper-r2-20261226T123135Z",
         "closure_evidence": "",
-        "at": "2026-12-26T11:15:56.079Z"
+        "at": "2026-12-26T12:33:37.490Z"
+      },
+      {
+        "id": "FND-011",
+        "scope": "TASK-003",
+        "text": "recordExecution 仍接受没有 request payload 的新 receipt（实测 write=accepted），虽然 review 之后能安全降级为显式幂等键冲突。.skeinn/design/replay.md 要求新 receipt 保存 operation、scope、billIds 供冲突判断；写入端不强制会使新数据继续退化为不可安全重放的 legacy 形态。该问题失败方向是拒绝而非重复办理，故列为 minor 硬化缺口。",
+        "severity": "minor",
+        "status": "open",
+        "source_run_id": "portcore-task003-keeper-r2-20261226T123135Z",
+        "closure_evidence": "",
+        "at": "2026-12-26T12:33:37.490Z"
       }
     ],
     "checkpoints": [
@@ -412,6 +436,40 @@
         "snapshot_digest": "290cc5da1cf85a153d2914d817fd4c7d9fa61b372a415036948214f8ff9d99b2",
         "epoch": 1,
         "at": "2026-12-26T11:15:56.079Z"
+      },
+      {
+        "id": "CHK-007",
+        "run_id": "portcore-task003-keeper-r2-20261226T123135Z",
+        "milestone": "in-flight",
+        "verdict": "drift_detected",
+        "summary": "R2 修复使 FND-007/008/009 的核心边界闭合，且状态化覆盖已足以关闭 FND-005；npm test 99/99、build/policy/gates/view/screen/replay/manifest 均独立复跑通过，回滚到 8ae307b 时同一安全检查变红。但 FND-006 不能关闭：肯定结论的实际阶段回执仍不核对来源角色，独立探针用船公司来源的 GATED 记录冒充 H02 场站进场证据时 allowed=true。另有新 blocking drift：人工 04 确认后收到改变箱况的 LOADED 证据，系统在请求提交于新证据之后、asOf 更新后的情况下仍 allowed=true，未要求重审受影响路径。因此不允许 TASK-003 合入 main 或关闭。",
+        "dirty_artifacts": [
+          ".skeinn/design/replay.md"
+        ],
+        "findings_added": 2,
+        "closures": 4,
+        "review": {
+          "mode": "independent",
+          "reviewer_id": "devin-cli-independent-keeper-r2-20261226T123135Z",
+          "evidence": "Fresh Devin CLI Keeper session in /home/haa/sites/portcore-task003 at HEAD 80562e50c7e589a22c6f2770c734747766e6c30b. The reviewer did not edit product code, implement TASK-004, close tasks, modify Cron, start another Devin, or use real accounts/production/credentials. Writes were limited to scratch logs, this canonical JSON, and the required Skeinn checkpoint record; verification used local anonymized fixtures only."
+        },
+        "evidence": [
+          "现场 HEAD=80562e50c7e589a22c6f2770c734747766e6c30b，git status --short 在审查前为空；验证命令后仍为空。git diff --stat 8ae307b..HEAD 只含 src/core.ts、test/execution*、eval/gates*、.skeinn/design/replay.md、合法 .skeinn/state.json checkpoint 与 research/runs/T003-R04 证据包；未见 TASK-004 的 src/agent/、serve.mjs、build.mjs、package.json 实现改动或调试残留。",
+          "npm test exit 0：99 tests / 99 pass / 0 fail；日志 /home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-keeper-r2-run/npm-test.log。npm run build exit 0；python3 test/policy.py exit 0：31 tables, 124 simulated tests, incomplete, invalid ZIP, digest, A5 and baseline OK；node --experimental-strip-types eval/gates.mjs exit 0：04 | false allows 0/9 | valid allows 3/3。",
+          "python3 test/view.py scratch/view-1440.png scratch/view-390.png scratch/browser-export.json exit 0，输出 1440 OK/1024 OK/390 OK；真实 Playwright 下载的 browser-export.json manual=2、receipts=4、末次 path=[false,true]、result=04；截图 SHA-256 与 R04 artifact 相同，导出差仅 savedAt/elapsedMs。node test/screen.mjs exit 0：Screen logic OK, simulated DOM；node tools/review.mjs exit 0：本轮仅允许 TASK-003。",
+          "原 Keeper boundary-probe 独立复跑 exit 0：baseline allowed=true；额外第四答案、重复证据、无关 E1/E2 均 allowed=false；跨版本同 key duplicate=true 且第二张 receipt 写入抛错；execution-scope prepare allowed=false；fabricated failed permit evidence 返回场站许可否定依据缺失。日志 scratch/portcore-task003-keeper-r2-run/boundary-probe.log。",
+          "R04 replay-check exit 0：12/12 直接重放一致；R04 independent-probe-r2 exit 0：8/8；R03 logic-probe exit 0：6/6。R03 independent-probe 复跑 exit 1、6/7，唯一失败是旧断言 receipt for a different plan version cannot satisfy idempotency 期望 allowed=true；该旧语义允许同一逻辑 key 跨版本再次外部办理，和 R2 brief 与 .skeinn/design/replay.md 的跨版本幂等修订直接冲突，因此判为正当过时，不是无害行为被破坏。",
+          "回滚验证在独立 scratch 副本 rollback-8ae307b 中用 git show 8ae307b:<file> 重建旧 core/events/confirmation/fixture/seed，未触碰当前工作树；同一 boundary-safety-check 对旧版 exit 1，观察到 extraManualAllowed=true、reusedEvidenceAllowed=true、unrelatedEvidenceAllowed=true、跨版本 OP-V1/OP-V2 两张 receipt、prepareAllowed=true、fabricated permit missingEvidence=[]；对当前版本同一检查 exit 0、7/7。日志 rollback-safety-check.log 与 current-safety-check.log。",
+          "新增独立边界探针 scratch/portcore-task003-keeper-r2-run/independent-boundary-probe.mjs：40 例中 38 通过、2 失败。已通过额外/缺失/终止后重复答案、候选冒充、错问题、错来源 REPLY、错答案方向、重复证据、未来证据、等时边界、无箱/跨箱、空值/数组/__proto__ 证据、跨版本幂等、payload 冲突、legacy 缺 payload、不同 key、prepare 正误例、failed/verified permit 伪造、方向、未来、箱级和案件绑定。两项失败构成阻塞证据：source=船公司 的 GATED 实际记录仍可冒充 H02 场站进场肯定证据并 allowed=true；LOADED 在人工确认后到达且请求在新证据之后提交时仍 allowed=true。",
+          "FND-006 不关闭原因：src/core.ts manualEvidenceMatches 对 REPLY 明确核对来源角色，但对肯定答案的实际阶段回执只检查 kind LOADED/GATED/PICKED 与 actual/box，不核对 docs/Human-Checks.md 表中的船公司/场站/车队或堆场来源；这不是测试输出解读，而是独立探针实测 allowed=true。",
+          "failed permit 与 verified permit 核验：fabricated evidenceId、方向相反证据、未来证据、yard 无同箱绑定均被拒绝；跨案件 evidenceStore 记录触发 BAD_INPUT。相关 7 个 permit 边界用例在 independent-boundary-probe 中均 pass。",
+          "artifact 核验：R04 manifest.json 33/33 个条目存在且 SHA-256/bytes 匹配；eval/gates-result.json 与 R04 execution-cases.json 字节相同（SHA-256 aabd6eff43611251e702fdbcab4df69b4e3d3c259142af523ab9ab267690a7ab），说明 expected/actual 来自当前真实生成而非手编副本。",
+          ".skeinn/state.json 在 R2 diff 中只包含 CHK-006 及 FND-006~009 的合法 checkpoint 记录；审查前 checkpoint_count=6，open findings 为 FND-005~009，FND-004 已关闭。play replay.md 的跨版本幂等与 prepare 修订和代码/测试一致；人工证据修订与 docs/Human-Checks.md 在肯定实际回执来源和确认后重审两点上仍不一致。",
+          "未验边界：并发在途提交、数据库事务、真实业务回执、真实账号、真实模型和人工计时实验不在本阶段；本审查没有把 npm test 或固定 gate 通过等同于业务逻辑正确，业务否定来自上述独立边界探针。"
+        ],
+        "snapshot_digest": "092ddb08126373e211e9628f40b9245c8585134e3e38e5a2290d485a2a0bbff5",
+        "epoch": 1,
+        "at": "2026-12-26T12:33:37.490Z"
       }
     ],
     "reviewed_digests": {

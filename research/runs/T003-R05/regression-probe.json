@@ -1,0 +1,62 @@
+{
+  "passed": 14,
+  "total": 14,
+  "cases": [
+    {
+      "name": "positive H01/H02/H03 stage receipts enforce responsible sources",
+      "pass": true
+    },
+    {
+      "name": "later LOADED changing 04 to 05 invalidates old confirmation",
+      "pass": true
+    },
+    {
+      "name": "backdated contradictory LOADED still invalidates old confirmation",
+      "pass": true
+    },
+    {
+      "name": "later PICKED regression invalidates old confirmation",
+      "pass": true
+    },
+    {
+      "name": "GATED correction conflict invalidates old confirmation",
+      "pass": true
+    },
+    {
+      "name": "contradictory authoritative reply invalidates old confirmation",
+      "pass": true
+    },
+    {
+      "name": "non-path-changing and unrelated later evidence does not block",
+      "pass": true
+    },
+    {
+      "name": "exact retransmission after confirmation does not block",
+      "pass": true
+    },
+    {
+      "name": "evidence exactly at confirmation time can bind",
+      "pass": true
+    },
+    {
+      "name": "contradictory evidence exactly at confirmation time requires re-review",
+      "pass": true
+    },
+    {
+      "name": "new explicit confirmation after re-review restores execution",
+      "pass": true
+    },
+    {
+      "name": "retransmitted contradictory evidence already known at confirmation does not block",
+      "pass": true
+    },
+    {
+      "name": "new receipt without payload is rejected at write time",
+      "pass": true
+    },
+    {
+      "name": "historical legacy receipt remains explicit idempotency conflict",
+      "pass": true
+    }
+  ]
+}
