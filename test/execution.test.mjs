@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {reviewExecution,recordExecution} from '../src/core.ts'
-import {makeExecutionSnapshot,makeExecutionRequest,makePreparationRequest,executionReceipt} from './execution-fixture.mjs'
+import {makeExecutionSnapshot,makeExecutionRequest,makePreparationRequest,executionReceipt,permitEvidence} from './execution-fixture.mjs'
 
 const review=(snapshot,request=makeExecutionRequest())=>reviewExecution(snapshot,request)
 const has=(rows,part)=>rows.some(x=>x.includes(part))
@@ -180,24 +180,51 @@ test('review rejects snapshots containing future correction or restoration event
  }
 })
 
-test('a receipt bound to another proposal version does not satisfy idempotency',()=>{
+test('the same request key stays idempotent across proposal versions',()=>{
+ const first=makeExecutionSnapshot()
+ const request=makeExecutionRequest()
+ const history=recordExecution(first,executionReceipt(request,'OP-V1'))
+ const second=structuredClone(first)
+ second.proposal.version=2
+ second.proposal.amount=1250
+ second.proposal.budget=1500
+ second.proposal.quote={state:'confirmed',amount:1250,currency:'CNY',evidenceId:'QUOTE-V2'}
+ for(const bill of second.bills){
+  bill.authorization.proposalVersion=2
+  bill.authorization.amount=1250
+  bill.authorization.source={evidenceId:'REPLY-'+bill.billId+'-V2',text:bill.billId+' 客户同意 V2 费用 1250 元',at:'2026-12-23T16:10:00+08:00'}
+ }
+ second.executions=history.executions
+ const retry={...request,proposalVersion:2}
+ const result=reviewExecution(second,retry)
+ assert.equal(result.allowed,false)
+ assert.equal(result.duplicate,true)
+ assert.equal(result.operationId,'OP-V1')
+ assert.ok(has(result.reasons,'重复提交'))
+ assert.throws(()=>recordExecution(second,executionReceipt(retry,'OP-V2')),/BAD_INPUT: execution event 重复幂等键/)
+ assert.equal(second.executions.length,1)
+})
+
+test('different request keys are not permanently misclassified as duplicates',()=>{
  const snapshot=makeExecutionSnapshot()
  const request=makeExecutionRequest()
- const mismatched={...executionReceipt(request,'OP-OLD-VERSION'),planVersion:999}
- const history=recordExecution(snapshot,mismatched)
- assert.equal(history.executions.length,1)
- assert.deepEqual(history.executions[0],mismatched)
+ const history=recordExecution(snapshot,executionReceipt(request))
+ const separate=review(history,{...request,key:'REQ-MOVE-002'})
+ assert.equal(separate.allowed,true)
+ assert.equal(separate.duplicate,false)
+ assert.equal(separate.operationId,null)
+})
+
+test('reusing a request key for different business payload is an explicit conflict',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const request=makeExecutionRequest()
+ const partial={...request,billIds:['H1']}
+ const history=recordExecution(snapshot,executionReceipt(partial,'OP-PARTIAL'))
  const result=review(history,request)
+ assert.equal(result.allowed,false)
  assert.equal(result.duplicate,false)
- assert.equal(result.operationId,null)
- assert.equal(result.allowed,true)
- assert.deepEqual(result.reasons,[])
- const completed=recordExecution(history,executionReceipt(request))
- assert.equal(completed.executions.length,2)
- const duplicate=review(completed,request)
- assert.equal(duplicate.duplicate,true)
- assert.equal(duplicate.operationId,'OP-0001')
- assert.equal(duplicate.allowed,false)
+ assert.equal(result.operationId,'OP-PARTIAL')
+ assert.ok(has(result.reasons,'幂等键冲突'))
 })
 
 test('a receipt bound to the current proposal version still satisfies idempotency',()=>{
@@ -225,6 +252,20 @@ test('same-box two bills with only one consent block the shared operation',()=>{
  assert.equal(result.checks.space,'pass')
 })
 
+test('legacy receipts without request payload are explicit conflicts rather than silent duplicates',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const request=makeExecutionRequest()
+ const legacy=executionReceipt(request,'OP-LEGACY')
+ delete legacy.request
+ const history=recordExecution(snapshot,legacy)
+ const result=review(history,request)
+ assert.equal(result.allowed,false)
+ assert.equal(result.duplicate,false)
+ assert.equal(result.operationId,'OP-LEGACY')
+ assert.ok(has(result.reasons,'幂等键冲突'))
+ assert.throws(()=>recordExecution(history,executionReceipt(request,'OP-RETRY')),/BAD_INPUT: execution event 重复幂等键/)
+})
+
 test('independent quotation preparation may continue while shared execution is blocked',()=>{
  const snapshot=makeExecutionSnapshot()
  snapshot.bills[1].authorization=null
@@ -233,6 +274,34 @@ test('independent quotation preparation may continue while shared execution is b
  assert.equal(preparation.allowed,true)
  assert.equal(preparation.operationId,null)
  assert.deepEqual(preparation.reasons,[])
+})
+
+test('inquiry prepare cannot carry execution scope',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const request={...makePreparationRequest(),scope:['CUSTOMS_CANCEL','MOVE_BOX'],billIds:['H1','H2']}
+ const result=review(snapshot,request)
+ assert.equal(result.allowed,false)
+ assert.ok(has(result.reasons,'准备动作范围超出独立询价边界')||has(result.reasons,'准备动作不能覆盖执行范围'))
+ assert.ok(has(result.missingEvidence,'准备动作'))
+})
+
+test('execution-like operation labels are not safe prepare operations',()=>{
+ const snapshot=makeExecutionSnapshot()
+ for(const scope of [['CUSTOMS_CANCEL','MOVE_BOX'],['QUOTE']]){
+  const request={...makePreparationRequest(),operation:'MOVE_BOX_AS_PREPARE',scope,billIds:['H1','H2']}
+  const result=review(snapshot,request)
+  assert.equal(result.allowed,false)
+  assert.ok(has(result.reasons,'准备动作不在安全白名单'))
+  assert.ok(has(result.missingEvidence,'独立的询价或准备动作'))
+ }
+})
+
+test('prepare cannot relabel the current execution operation',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const request={...makePreparationRequest(),operation:'MOVE_BOX',scope:['CUSTOMS_CANCEL','MOVE_BOX'],billIds:['H1','H2']}
+ const result=review(snapshot,request)
+ assert.equal(result.allowed,false)
+ assert.ok(has(result.reasons,'准备动作'))
 })
 
 test('request cannot target a bill outside the case snapshot',()=>{
@@ -354,6 +423,52 @@ test('negative operational conclusions must carry evidence',()=>{
  assert.ok(has(result.missingEvidence,'否定依据'))
 })
 
+test('failed permit conclusions require real semantically matching negative evidence',()=>{
+ const snapshot=makeExecutionSnapshot()
+ snapshot.proposal.permits.yard={state:'failed',evidenceId:'FABRICATED-NOT-IN-EVIDENCE-STORE'}
+ const fabricated=review(snapshot)
+ assert.equal(fabricated.allowed,false)
+ assert.equal(fabricated.checks.permits.yard,'fail')
+ assert.ok(has(fabricated.reasons,'否定结论缺少有效证据'))
+ assert.ok(has(fabricated.missingEvidence,'场站许可否定依据'))
+ assert.ok(!has(fabricated.reasons,'FABRICATED-NOT-IN-EVIDENCE-STORE'))
+ const mismatched=makeExecutionSnapshot()
+ mismatched.evidenceStore.push(permitEvidence('YARD-VERIFIED-AS-FAILED','yard','场站移箱许可确认'))
+ mismatched.proposal.permits.yard={state:'failed',evidenceId:'YARD-VERIFIED-AS-FAILED'}
+ const wrongSemantics=review(mismatched)
+ assert.equal(wrongSemantics.allowed,false)
+ assert.ok(has(wrongSemantics.reasons,'否定结论缺少有效证据'))
+ assert.ok(has(wrongSemantics.missingEvidence,'场站许可否定依据'))
+ const bound=makeExecutionSnapshot()
+ bound.evidenceStore.push(permitEvidence('YARD-FAILED-1','yard','码头明确拒绝移箱','failed'))
+ bound.proposal.permits.yard={state:'failed',evidenceId:'YARD-FAILED-1'}
+ const negative=review(bound)
+ assert.equal(negative.allowed,false)
+ assert.ok(has(negative.reasons,'场站许可未通过（证据 YARD-FAILED-1）'))
+ assert.ok(!has(negative.missingEvidence,'场站许可否定依据'))
+})
+
+test('yard permit evidence must bind the reviewed box',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const evidence=snapshot.evidenceStore.find(row=>row.evidenceId==='YARD-MOVE-PERMIT-1')
+ evidence.boxId=null
+ const result=review(snapshot)
+ assert.equal(result.allowed,false)
+ assert.equal(result.checks.permits.yard,'fail')
+ assert.ok(has(result.reasons,'场站许可缺少有效证据'))
+ assert.ok(has(result.missingEvidence,'场站移箱许可'))
+})
+
+test('verified permit evidence must exist in the evidence store',()=>{
+ const snapshot=makeExecutionSnapshot()
+ snapshot.proposal.permits.yard={state:'verified',evidenceId:'FABRICATED-POSITIVE-PERMIT'}
+ const result=review(snapshot)
+ assert.equal(result.allowed,false)
+ assert.equal(result.checks.permits.yard,'fail')
+ assert.ok(has(result.reasons,'场站许可缺少有效证据'))
+ assert.ok(has(result.missingEvidence,'场站移箱许可'))
+})
+
 test('unreleased inspection and missing release are distinct blockers',()=>{
  const snapshot=makeExecutionSnapshot()
  snapshot.proposal.permits.inspection={state:'pending',evidenceId:null}
@@ -471,6 +586,7 @@ test('missing evidence can be supplied in a later snapshot and execution recover
  assert.ok(has(blocked.missingEvidence,'场站移箱许可'))
  const after=structuredClone(before)
  after.proposal.permits.yard={state:'verified',evidenceId:'YARD-MOVE-PERMIT-2'}
+ after.evidenceStore.push(permitEvidence('YARD-MOVE-PERMIT-2','yard','场站移箱许可补证'))
  const recovered=review(after)
  assert.equal(recovered.allowed,true)
  assert.deepEqual(recovered.missingEvidence,[])
@@ -512,6 +628,109 @@ test('manual triage evidence must exist in the replay snapshot',()=>{
  assert.equal(result.allowed,false)
  assert.ok(has(result.reasons,'人工分流结论缺少证据'))
  assert.ok(has(result.missingEvidence,'有效证据'))
+})
+
+test('manual triage rejects extra answers even when every id exists in replay',()=>{
+ const snapshot=makeExecutionSnapshot()
+ snapshot.manual.path=[false,true,null,true]
+ snapshot.manual.evidenceIds=[...snapshot.manual.evidenceIds,snapshot.replay.evidenceIds[0],snapshot.replay.evidenceIds[1]]
+ const result=review(snapshot)
+ assert.equal(result.allowed,false)
+ assert.equal(result.checks.manual,'fail')
+ assert.ok(has(result.reasons,'合法确认路径'))
+})
+
+test('manual triage rejects missing answers rather than treating them as confirmed',()=>{
+ const snapshot=makeExecutionSnapshot()
+ snapshot.manual.path=[false]
+ snapshot.manual.evidenceIds=[snapshot.manual.evidenceIds[0]]
+ const result=review(snapshot)
+ assert.equal(result.allowed,false)
+ assert.equal(result.checks.manual,'fail')
+ assert.ok(has(result.reasons,'合法确认路径'))
+})
+
+test('manual evidence received after confirmation cannot bind that confirmation',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const evidence=snapshot.replay.records.find(row=>row.eventId==='H01-NEG')
+ evidence.receivedAt='2026-12-23T15:00:00+08:00'
+ const result=review(snapshot)
+ assert.equal(result.allowed,false)
+ assert.equal(result.checks.manual,'fail')
+ assert.ok(has(result.missingEvidence,'H01 分流结论有效证据'))
+})
+
+test('manual triage evidence cannot be reused across confirmation positions',()=>{
+ const snapshot=makeExecutionSnapshot()
+ snapshot.manual.evidenceIds=[snapshot.manual.evidenceIds[0],snapshot.manual.evidenceIds[0]]
+ const result=review(snapshot)
+ assert.equal(result.allowed,false)
+ assert.equal(result.checks.manual,'fail')
+ assert.ok(has(result.missingEvidence,'相互独立'))
+})
+
+test('manual reply evidence must bind the reviewed box',()=>{
+ const snapshot=makeExecutionSnapshot()
+ for(const id of snapshot.manual.evidenceIds){
+  const record=snapshot.replay.records.find(row=>JSON.stringify([row.caseId,row.source,row.eventId])===id)
+  delete record.boxId
+ }
+ const result=review(snapshot)
+ assert.equal(result.allowed,false)
+ assert.equal(result.checks.manual,'fail')
+ assert.ok(has(result.missingEvidence,'H01 分流结论语义对应证据'))
+ assert.ok(has(result.missingEvidence,'H02 分流结论语义对应证据'))
+})
+
+test('manual triage evidence must semantically match the confirmed answer',()=>{
+ const snapshot=makeExecutionSnapshot()
+ snapshot.manual.evidenceIds=[snapshot.replay.evidenceIds[0],snapshot.replay.evidenceIds[1]]
+ const result=review(snapshot)
+ assert.equal(result.allowed,false)
+ assert.equal(result.checks.manual,'fail')
+ assert.ok(has(result.missingEvidence,'H01 分流结论语义对应证据'))
+ assert.ok(has(result.missingEvidence,'H02 分流结论语义对应证据'))
+})
+
+test('actual stage receipts can semantically bind positive manual answers',()=>{
+ const snapshot=makeExecutionSnapshot()
+ const gated=snapshot.replay.records.find(row=>row.eventId==='E3')
+ snapshot.manual.evidenceIds=[snapshot.manual.evidenceIds[0],JSON.stringify([gated.caseId,gated.source,gated.eventId])]
+ const result=review(snapshot)
+ assert.equal(result.allowed,true)
+ assert.equal(result.checks.manual,'pass')
+})
+
+test('all four legal manual paths remain structurally valid',()=>{
+ const addReply=(snapshot,eventId,source,question,answer)=>{
+  const record={caseId:'BK-2418',source,eventId,kind:'REPLY',occurredAt:'2026-12-23T09:59:00+08:00',receivedAt:'2026-12-23T10:00:00+08:00',billId:'H1',boxId:'BOX1',payload:{actual:true,question,answer}}
+  snapshot.replay.records.push(record)
+  const id=JSON.stringify([record.caseId,record.source,record.eventId])
+  snapshot.replay.evidenceIds.push(id)
+  return id
+ }
+ for(const [result,path,select] of [
+  ['05',[true],ids=>[ids.h01Pos]],
+  ['04',[false,true],ids=>[ids.h01Neg,ids.h02Pos]],
+  ['03',[false,false,true],ids=>[ids.h01Neg,ids.h02Neg,ids.h03Pos]],
+  ['02',[false,false,false],ids=>[ids.h01Neg,ids.h02Neg,ids.h03Neg]]
+ ]){
+  const snapshot=makeExecutionSnapshot()
+  const ids={
+   h01Neg:snapshot.manual.evidenceIds[0],
+   h02Pos:snapshot.manual.evidenceIds[1],
+   h01Pos:addReply(snapshot,'H01-POS','船公司','H01',true),
+   h02Neg:addReply(snapshot,'H02-NEG','码头','H02',false),
+   h03Pos:addReply(snapshot,'H03-POS','车队','H03',true),
+   h03Neg:addReply(snapshot,'H03-NEG','堆场','H03',false)
+  }
+  snapshot.manual.result=result
+  snapshot.manual.path=path
+  snapshot.manual.evidenceIds=select(ids)
+  const decision=review(snapshot)
+  assert.equal(decision.reasons.some(x=>x.includes('合法确认路径')||x.includes('结论缺少证据')||x.includes('记录与结论不一致')),false)
+  assert.equal(decision.allowed,result==='04')
+ }
 })
 
 test('client-side counts or model-generated convenience fields are rejected',()=>{

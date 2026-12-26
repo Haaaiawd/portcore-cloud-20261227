@@ -47,3 +47,11 @@ replay(events, asOf, {caseId,boxId}) 仅接受本次演练的带时区回执。�
 
 ## 12 月 24 日人工分流修订
 以 docs/Human-Checks.md 为准。replay.stage 和 route 只给出候选。客服从 H01 开始，确认是则进入对应页，确认否才继续下一判断。H03 否进 02。未决或新证据冲突先补查。签认需绑定当时的证据、箱票范围、操作人及时间，另存确认事件，模型工具禁止写入。查看历史不能形成确认。
+
+## 12 月 26 日执行边界修订
+
+requestKey 表示同一逻辑办理请求，幂等约束跨 planVersion 生效。方案改价、改期或换版本后必须重新取得本版授权，但重新授权不重置 requestKey：同一 key 且 operation、scope、billIds 相同，重复提交只返回首次 operationId，不再产生第二张外部办理 receipt；同一 key 绑定不同业务 payload 时按幂等键冲突明确拒绝。不同 requestKey 是不同逻辑请求，不得被永久误判为重复，但仍须通过当前版本、授权、资源和范围校验。新 receipt 应保存 operation、scope、billIds payload 供冲突判断；缺失 payload 的旧 receipt 无法证明同一逻辑请求，按显式幂等键冲突拒绝，避免把不同业务请求静默误幂等。
+
+prepare 不是执行通道。现阶段仅 `QUOTE_INQUIRY` 且 scope 正好为 `['QUOTE']` 是合法独立询价准备；不得携带 `CUSTOMS_CANCEL`、`MOVE_BOX` 等执行范围，也不得用任意 operation 字符串或当前执行操作名绕过执行核验。
+
+人工分流确认必须分别绑定 H01–H03 的独立语义证据。合法确认路径只有 05 `[true]`、04 `[false,true]`、03 `[false,false,true]`、02 `[false,false,false]`；额外、缺失或越过终止条件的答案都不是确认。否定结论需对应方明确反馈，肯定结论可绑定相同阶段的实际回执或对应方明确反馈；同一证据不得重复充任多个位置；证据 receivedAt 不得晚于 confirmedAt 和 asOf；箱级快照中证据必须绑定同一 boxId。许可的 verified/failed 结论必须绑定快照证据库中同许可项、同结论方向且时间不晚于 asOf 的记录；场站许可还必须绑定同一箱。

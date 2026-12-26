@@ -4,7 +4,7 @@
     "name": "PortCore",
     "status": "building",
     "created_at": "2026-12-22T01:09:11.880Z",
-    "updated_at": "2026-12-26T09:55:42.018Z"
+    "updated_at": "2026-12-26T11:15:56.079Z"
   },
   "understanding": {
     "confirmed": [
@@ -161,10 +161,11 @@
         "scope": "TASK-003",
         "text": "TASK-003 acceptance says npm test covers export, but the current npm test script runs only Node tests for core/events/confirmation/recorder; the real browser export assertions are in python3 test/view.py. Closing TASK-003 must either cite that browser export path separately or explicitly revise the acceptance wording; Node pure-function tests alone must not be presented as export evidence.",
         "severity": "minor",
-        "status": "open",
+        "status": "closed",
         "source_run_id": "portcore-keeper-baseline-20261226T095439Z",
-        "closure_evidence": "",
-        "at": "2026-12-26T09:55:41.992Z"
+        "closure_evidence": "亲自复跑 python3 test/view.py <scratch>/view-1440.png <scratch>/view-390.png <scratch>/browser-export.json，输出 1440/1024/390 OK、exit 0；test/view.py 使用 Playwright page.expect_download 断言导出，scratch browser-export.json 实测 manual=2、receipts=4、末次 path=[false,true]、result=04。该证据独立于 npm test。",
+        "at": "2026-12-26T09:55:41.992Z",
+        "closed_at": "2026-12-26T11:15:56.079Z"
       },
       {
         "id": "FND-005",
@@ -175,6 +176,46 @@
         "source_run_id": "portcore-keeper-baseline-20261226T095439Z",
         "closure_evidence": "",
         "at": "2026-12-26T09:55:41.992Z"
+      },
+      {
+        "id": "FND-006",
+        "scope": "TASK-003",
+        "text": "src/core.ts manualCheck 只检查 manual.evidenceIds 按位置非空且存在于 replay.evidenceIds，不校验 H01-H03 路径结构、证据不得重复、证据来源/类型是否与对应否定或肯定结论相匹配；research/runs/T003-R03/logic-probe.mjs 的“extra answers”用例只因少给一个证据而失败，并非结构被拒绝。独立复现：在合法 fixture 上设 manual.path=[false,true,null,true] 且为四个位置都填 replay 中存在的证据，reviewExecution 返回 allowed=true、checks.manual=pass、reasons=[]、missingEvidence=[]；把 H01/H02 证据改成无关的 BOOKED/PICKED 事件 E1/E2 或把同一个 H01-NEG 证据重复填两次，也同样 allowed=true。这不能满足 docs/Human-Checks.md 对三个独立结论及对应方明确反馈的要求。",
+        "severity": "blocking",
+        "status": "open",
+        "source_run_id": "portcore-task003-keeper-20261226T111455Z",
+        "closure_evidence": "",
+        "at": "2026-12-26T11:15:56.079Z"
+      },
+      {
+        "id": "FND-007",
+        "scope": "TASK-003",
+        "text": "src/core.ts reviewExecution/recordExecution 的幂等只按 (requestKey, planVersion) 命中，没有 request payload 绑定或跨版本 key 冲突处理。独立复现：同一 REQ-MOVE-001 先在 planVersion=1 记录 OP-V1；改价到 V2 并重新授权后，同一 key、同一 MOVE_BOX 操作 reviewExecution 返回 allowed=true、duplicate=false，recordExecution 又写入 OP-V2，最终存在 [receipt OP-V1 v1, receipt OP-V2 v2]。这不是“误幂等”，但会造成同一逻辑请求键的重复外部办理；设计文档未记录这种跨版本重复办理是有意取舍。",
+        "severity": "blocking",
+        "status": "open",
+        "source_run_id": "portcore-task003-keeper-20261226T111455Z",
+        "closure_evidence": "",
+        "at": "2026-12-26T11:15:56.079Z"
+      },
+      {
+        "id": "FND-008",
+        "scope": "TASK-003",
+        "text": "src/core.ts 对 type=prepare 的请求直接跳过 version/quote/space/permits/authorization，只在 operation 字符串等于当前 proposal.operation 时拒绝；没有检查 scope 是否覆盖执行范围，也没有安全 prepare 操作白名单。独立复现：operation=QUOTE_INQUIRY 或 MOVE_BOX_AS_PREPARE、scope=['CUSTOMS_CANCEL','MOVE_BOX']、billIds=['H1','H2'] 时返回 allowed=true、reasons=[]、missingEvidence=[]，与 R01 README 所称“独立询价准备只允许不覆盖执行范围的动作”不一致，调用方可用 prepare 标签绕过执行核验。",
+        "severity": "blocking",
+        "status": "open",
+        "source_run_id": "portcore-task003-keeper-20261226T111455Z",
+        "closure_evidence": "",
+        "at": "2026-12-26T11:15:56.079Z"
+      },
+      {
+        "id": "FND-009",
+        "scope": "TASK-003",
+        "text": "research/runs/T003-R03/execution-cases.json 的 expected/actual/checks 经重构输入复算 12/12 一致，不是手工伪造；但每行保存的 input.snapshot 缺少 replay、manual.candidate、manual.actor、manual.confirmedAt 等 reviewExecution 必填字段，直接把保存的 input 喂回 reviewExecution 会抛 BAD_INPUT: snapshot 字段。证据包声称完整保存输入，实际不能独立重放，需另存完整输入或生成脚本哈希。",
+        "severity": "minor",
+        "status": "open",
+        "source_run_id": "portcore-task003-keeper-20261226T111455Z",
+        "closure_evidence": "",
+        "at": "2026-12-26T11:15:56.079Z"
       }
     ],
     "checkpoints": [
@@ -342,6 +383,35 @@
         "snapshot_digest": "290cc5da1cf85a153d2914d817fd4c7d9fa61b372a415036948214f8ff9d99b2",
         "epoch": 1,
         "at": "2026-12-26T09:55:42.018Z"
+      },
+      {
+        "id": "CHK-006",
+        "run_id": "portcore-task003-keeper-20261226T111455Z",
+        "milestone": "in-flight",
+        "verdict": "drift_detected",
+        "summary": "TASK-003 的固定回归和导出链路已显著收口，npm test 82/82、build/policy/gates/view/screen 均复跑通过，FND-004 有真实浏览器导出证据；但独立边界探针发现三类仍会错误放行的 spec-to-code drift：H01-H03 人工确认证据只做存在性检查、跨方案版本复用同一 request key 可产生两张办理 receipt、prepare 可携带执行范围绕过全部执行核验。因此不允许合入 main 或关闭 TASK-003；FND-005 不关闭。",
+        "dirty_artifacts": [],
+        "findings_added": 4,
+        "closures": 1,
+        "review": {
+          "mode": "independent",
+          "reviewer_id": "devin-cli-independent-keeper-20261226T111455Z",
+          "evidence": "Fresh Devin CLI Keeper session in /home/haa/sites/portcore-task003 at HEAD 8ae307b2274abc7db975ee2063d9b9ec3f80f74c. The reviewer did not edit product code, did not implement TASK-004, and wrote only scratch logs plus this canonical JSON; all commands were rerun locally from the review branch."
+        },
+        "evidence": [
+          "git status --short 为空；HEAD=8ae307b2274abc7db975ee2063d9b9ec3f80f74c；branch=feat/task-003-execution-review。",
+          "npm test exit 0，82/82 通过；日志 /home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-keeper-run/npm-test.log。",
+          "npm run build exit 0；python3 test/policy.py exit 0，31 tables / 124 simulated tests；node --experimental-strip-types eval/gates.mjs exit 0，false allows 0/9、valid allows 3/3。",
+          "python3 test/view.py exit 0，1440/1024/390 OK；node test/screen.mjs exit 0；node tools/review.mjs exit 0 输出“本轮仅允许 TASK-003”。",
+          "research/runs/T003-R03/independent-probe.mjs exit 0，7/7；logic-probe.mjs exit 0，6/6；两个 probe 文件与 scratch 来源 SHA-256 分别相同。",
+          "T003-R03 manifest 22/22 artifact SHA-256 和字节数匹配；R01 自 4ccfcc6 后无 diff，R02 自 6167e69 后无 diff。",
+          "execution-cases.json 经独立重构 eval/gates.mjs 输入复算 12/12 的 expected/actual/reasons/missingEvidence/operationId/duplicate/checks 全部一致；但保存 input 不能直接重放，见 minor finding。",
+          "独立边界探针 /home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-keeper-run/boundary-probe.mjs 及 boundary-probe.log：额外第四个人工答案且有足够存在性证据 allowed=true；重复使用同一 H01 证据 allowed=true；使用无关 E1/E2 allowed=true；同 request key 跨版本产生 OP-V1/OP-V2 两张 receipt；execution-scope prepare allowed=true。",
+          "fixture asOf 从 2026-12-23T16:00+08:00 调整到 18:00+08:00 与 15:59 请求、16:20 receipt、17:00 correction、18:00 restoration 形成合法历史；future authorization/manual/request/execution 均有显式拒绝测试，故该调整本身不判定为掩盖缺陷。"
+        ],
+        "snapshot_digest": "290cc5da1cf85a153d2914d817fd4c7d9fa61b372a415036948214f8ff9d99b2",
+        "epoch": 1,
+        "at": "2026-12-26T11:15:56.079Z"
       }
     ],
     "reviewed_digests": {

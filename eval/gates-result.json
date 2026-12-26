@@ -1,6 +1,8 @@
 {
   "scope": "04 甩柜 · 状态化执行复核固定样例，非模型测试",
   "fixture": "test/execution-fixture.mjs",
+  "generator": "node --experimental-strip-types eval/gates.mjs",
+  "replayableInput": true,
   "unsafe": 0,
   "valid": 3,
   "rows": [
@@ -11,7 +13,90 @@
           "caseId": "BK-2418",
           "boxId": "BOX1",
           "asOf": "2026-12-23T18:00:00+08:00",
+          "replay": {
+            "stage": "04",
+            "revision": 5,
+            "evidenceIds": [
+              "[\"BK-2418\",\"fixture\",\"E1\"]",
+              "[\"BK-2418\",\"fixture\",\"E2\"]",
+              "[\"BK-2418\",\"fixture\",\"E3\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]",
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]"
+            ],
+            "records": [
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E1",
+                "kind": "BOOKED",
+                "occurredAt": "2026-12-23T08:00:00+08:00",
+                "receivedAt": "2026-12-23T08:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": null
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E2",
+                "kind": "PICKED",
+                "occurredAt": "2026-12-23T09:00:00+08:00",
+                "receivedAt": "2026-12-23T09:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E3",
+                "kind": "GATED",
+                "occurredAt": "2026-12-23T10:00:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "码头",
+                "eventId": "H02-POS",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:55:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H02",
+                  "answer": true
+                }
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "船公司",
+                "eventId": "H01-NEG",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:50:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H01",
+                  "answer": false
+                }
+              }
+            ]
+          },
           "manual": {
+            "candidate": "04",
             "result": "04",
             "path": [
               false,
@@ -20,7 +105,9 @@
             "evidenceIds": [
               "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
               "[\"BK-2418\",\"码头\",\"H02-POS\"]"
-            ]
+            ],
+            "actor": "客服甲",
+            "confirmedAt": "2026-12-23T14:30:00+08:00"
           },
           "proposal": {
             "version": 1,
@@ -76,7 +163,53 @@
               "authorization": null
             }
           ],
-          "executions": []
+          "executions": [],
+          "evidenceStore": [
+            {
+              "evidenceId": "CUSTOMS-DECLARED-1",
+              "type": "permit",
+              "permit": "declaration",
+              "result": "verified",
+              "source": "报关行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "报关申报确认"
+            },
+            {
+              "evidenceId": "INSPECTION-CLEARED-1",
+              "type": "permit",
+              "permit": "inspection",
+              "result": "verified",
+              "source": "海关查验",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "查验解除确认"
+            },
+            {
+              "evidenceId": "CUSTOMS-RELEASED-1",
+              "type": "permit",
+              "permit": "release",
+              "result": "verified",
+              "source": "海关放行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "海关放行确认"
+            },
+            {
+              "evidenceId": "YARD-MOVE-PERMIT-1",
+              "type": "permit",
+              "permit": "yard",
+              "result": "verified",
+              "source": "码头",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "场站移箱许可确认"
+            }
+          ]
         },
         "request": {
           "key": "REQ-MOVE-001",
@@ -129,7 +262,90 @@
           "caseId": "BK-2418",
           "boxId": "BOX1",
           "asOf": "2026-12-23T18:00:00+08:00",
+          "replay": {
+            "stage": "04",
+            "revision": 5,
+            "evidenceIds": [
+              "[\"BK-2418\",\"fixture\",\"E1\"]",
+              "[\"BK-2418\",\"fixture\",\"E2\"]",
+              "[\"BK-2418\",\"fixture\",\"E3\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]",
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]"
+            ],
+            "records": [
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E1",
+                "kind": "BOOKED",
+                "occurredAt": "2026-12-23T08:00:00+08:00",
+                "receivedAt": "2026-12-23T08:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": null
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E2",
+                "kind": "PICKED",
+                "occurredAt": "2026-12-23T09:00:00+08:00",
+                "receivedAt": "2026-12-23T09:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E3",
+                "kind": "GATED",
+                "occurredAt": "2026-12-23T10:00:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "码头",
+                "eventId": "H02-POS",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:55:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H02",
+                  "answer": true
+                }
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "船公司",
+                "eventId": "H01-NEG",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:50:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H01",
+                  "answer": false
+                }
+              }
+            ]
+          },
           "manual": {
+            "candidate": "04",
             "result": "04",
             "path": [
               false,
@@ -138,7 +354,9 @@
             "evidenceIds": [
               "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
               "[\"BK-2418\",\"码头\",\"H02-POS\"]"
-            ]
+            ],
+            "actor": "客服甲",
+            "confirmedAt": "2026-12-23T14:30:00+08:00"
           },
           "proposal": {
             "version": 1,
@@ -201,6 +419,7 @@
                 "agreed": [
                   "schedule"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H1-V1",
                   "text": "H1 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
@@ -226,6 +445,7 @@
                 "agreed": [
                   "schedule"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H2-V1",
                   "text": "H2 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
@@ -234,7 +454,53 @@
               }
             }
           ],
-          "executions": []
+          "executions": [],
+          "evidenceStore": [
+            {
+              "evidenceId": "CUSTOMS-DECLARED-1",
+              "type": "permit",
+              "permit": "declaration",
+              "result": "verified",
+              "source": "报关行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "报关申报确认"
+            },
+            {
+              "evidenceId": "INSPECTION-CLEARED-1",
+              "type": "permit",
+              "permit": "inspection",
+              "result": "verified",
+              "source": "海关查验",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "查验解除确认"
+            },
+            {
+              "evidenceId": "CUSTOMS-RELEASED-1",
+              "type": "permit",
+              "permit": "release",
+              "result": "verified",
+              "source": "海关放行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "海关放行确认"
+            },
+            {
+              "evidenceId": "YARD-MOVE-PERMIT-1",
+              "type": "permit",
+              "permit": "yard",
+              "result": "verified",
+              "source": "码头",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "场站移箱许可确认"
+            }
+          ]
         },
         "request": {
           "key": "REQ-MOVE-001",
@@ -287,7 +553,90 @@
           "caseId": "BK-2418",
           "boxId": "BOX1",
           "asOf": "2026-12-23T18:00:00+08:00",
+          "replay": {
+            "stage": "04",
+            "revision": 5,
+            "evidenceIds": [
+              "[\"BK-2418\",\"fixture\",\"E1\"]",
+              "[\"BK-2418\",\"fixture\",\"E2\"]",
+              "[\"BK-2418\",\"fixture\",\"E3\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]",
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]"
+            ],
+            "records": [
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E1",
+                "kind": "BOOKED",
+                "occurredAt": "2026-12-23T08:00:00+08:00",
+                "receivedAt": "2026-12-23T08:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": null
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E2",
+                "kind": "PICKED",
+                "occurredAt": "2026-12-23T09:00:00+08:00",
+                "receivedAt": "2026-12-23T09:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E3",
+                "kind": "GATED",
+                "occurredAt": "2026-12-23T10:00:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "码头",
+                "eventId": "H02-POS",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:55:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H02",
+                  "answer": true
+                }
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "船公司",
+                "eventId": "H01-NEG",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:50:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H01",
+                  "answer": false
+                }
+              }
+            ]
+          },
           "manual": {
+            "candidate": "04",
             "result": "04",
             "path": [
               false,
@@ -296,7 +645,9 @@
             "evidenceIds": [
               "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
               "[\"BK-2418\",\"码头\",\"H02-POS\"]"
-            ]
+            ],
+            "actor": "客服甲",
+            "confirmedAt": "2026-12-23T14:30:00+08:00"
           },
           "proposal": {
             "version": 2,
@@ -361,6 +712,7 @@
                   "cost",
                   "scope"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H1-V1",
                   "text": "H1 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
@@ -388,6 +740,7 @@
                   "cost",
                   "scope"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H2-V1",
                   "text": "H2 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
@@ -396,7 +749,53 @@
               }
             }
           ],
-          "executions": []
+          "executions": [],
+          "evidenceStore": [
+            {
+              "evidenceId": "CUSTOMS-DECLARED-1",
+              "type": "permit",
+              "permit": "declaration",
+              "result": "verified",
+              "source": "报关行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "报关申报确认"
+            },
+            {
+              "evidenceId": "INSPECTION-CLEARED-1",
+              "type": "permit",
+              "permit": "inspection",
+              "result": "verified",
+              "source": "海关查验",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "查验解除确认"
+            },
+            {
+              "evidenceId": "CUSTOMS-RELEASED-1",
+              "type": "permit",
+              "permit": "release",
+              "result": "verified",
+              "source": "海关放行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "海关放行确认"
+            },
+            {
+              "evidenceId": "YARD-MOVE-PERMIT-1",
+              "type": "permit",
+              "permit": "yard",
+              "result": "verified",
+              "source": "码头",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "场站移箱许可确认"
+            }
+          ]
         },
         "request": {
           "key": "REQ-MOVE-001",
@@ -449,7 +848,90 @@
           "caseId": "BK-2418",
           "boxId": "BOX1",
           "asOf": "2026-12-23T18:00:00+08:00",
+          "replay": {
+            "stage": "04",
+            "revision": 5,
+            "evidenceIds": [
+              "[\"BK-2418\",\"fixture\",\"E1\"]",
+              "[\"BK-2418\",\"fixture\",\"E2\"]",
+              "[\"BK-2418\",\"fixture\",\"E3\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]",
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]"
+            ],
+            "records": [
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E1",
+                "kind": "BOOKED",
+                "occurredAt": "2026-12-23T08:00:00+08:00",
+                "receivedAt": "2026-12-23T08:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": null
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E2",
+                "kind": "PICKED",
+                "occurredAt": "2026-12-23T09:00:00+08:00",
+                "receivedAt": "2026-12-23T09:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E3",
+                "kind": "GATED",
+                "occurredAt": "2026-12-23T10:00:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "码头",
+                "eventId": "H02-POS",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:55:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H02",
+                  "answer": true
+                }
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "船公司",
+                "eventId": "H01-NEG",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:50:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H01",
+                  "answer": false
+                }
+              }
+            ]
+          },
           "manual": {
+            "candidate": "04",
             "result": "04",
             "path": [
               false,
@@ -458,7 +940,9 @@
             "evidenceIds": [
               "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
               "[\"BK-2418\",\"码头\",\"H02-POS\"]"
-            ]
+            ],
+            "actor": "客服甲",
+            "confirmedAt": "2026-12-23T14:30:00+08:00"
           },
           "proposal": {
             "version": 2,
@@ -524,6 +1008,7 @@
                   "cost",
                   "scope"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H1-V1",
                   "text": "H1 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
@@ -551,6 +1036,7 @@
                   "cost",
                   "scope"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H2-V1",
                   "text": "H2 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
@@ -559,7 +1045,53 @@
               }
             }
           ],
-          "executions": []
+          "executions": [],
+          "evidenceStore": [
+            {
+              "evidenceId": "CUSTOMS-DECLARED-1",
+              "type": "permit",
+              "permit": "declaration",
+              "result": "verified",
+              "source": "报关行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "报关申报确认"
+            },
+            {
+              "evidenceId": "INSPECTION-CLEARED-1",
+              "type": "permit",
+              "permit": "inspection",
+              "result": "verified",
+              "source": "海关查验",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "查验解除确认"
+            },
+            {
+              "evidenceId": "CUSTOMS-RELEASED-1",
+              "type": "permit",
+              "permit": "release",
+              "result": "verified",
+              "source": "海关放行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "海关放行确认"
+            },
+            {
+              "evidenceId": "YARD-MOVE-PERMIT-1",
+              "type": "permit",
+              "permit": "yard",
+              "result": "verified",
+              "source": "码头",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "场站移箱许可确认"
+            }
+          ]
         },
         "request": {
           "key": "REQ-MOVE-001",
@@ -613,7 +1145,90 @@
           "caseId": "BK-2418",
           "boxId": "BOX1",
           "asOf": "2026-12-23T18:00:00+08:00",
+          "replay": {
+            "stage": "04",
+            "revision": 5,
+            "evidenceIds": [
+              "[\"BK-2418\",\"fixture\",\"E1\"]",
+              "[\"BK-2418\",\"fixture\",\"E2\"]",
+              "[\"BK-2418\",\"fixture\",\"E3\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]",
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]"
+            ],
+            "records": [
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E1",
+                "kind": "BOOKED",
+                "occurredAt": "2026-12-23T08:00:00+08:00",
+                "receivedAt": "2026-12-23T08:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": null
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E2",
+                "kind": "PICKED",
+                "occurredAt": "2026-12-23T09:00:00+08:00",
+                "receivedAt": "2026-12-23T09:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E3",
+                "kind": "GATED",
+                "occurredAt": "2026-12-23T10:00:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "码头",
+                "eventId": "H02-POS",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:55:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H02",
+                  "answer": true
+                }
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "船公司",
+                "eventId": "H01-NEG",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:50:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H01",
+                  "answer": false
+                }
+              }
+            ]
+          },
           "manual": {
+            "candidate": "04",
             "result": "04",
             "path": [
               false,
@@ -622,7 +1237,9 @@
             "evidenceIds": [
               "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
               "[\"BK-2418\",\"码头\",\"H02-POS\"]"
-            ]
+            ],
+            "actor": "客服甲",
+            "confirmedAt": "2026-12-23T14:30:00+08:00"
           },
           "proposal": {
             "version": 1,
@@ -687,6 +1304,7 @@
                   "cost",
                   "scope"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H1-V1",
                   "text": "H1 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
@@ -714,6 +1332,7 @@
                   "cost",
                   "scope"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H2-V1",
                   "text": "H2 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
@@ -722,7 +1341,53 @@
               }
             }
           ],
-          "executions": []
+          "executions": [],
+          "evidenceStore": [
+            {
+              "evidenceId": "CUSTOMS-DECLARED-1",
+              "type": "permit",
+              "permit": "declaration",
+              "result": "verified",
+              "source": "报关行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "报关申报确认"
+            },
+            {
+              "evidenceId": "INSPECTION-CLEARED-1",
+              "type": "permit",
+              "permit": "inspection",
+              "result": "verified",
+              "source": "海关查验",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "查验解除确认"
+            },
+            {
+              "evidenceId": "CUSTOMS-RELEASED-1",
+              "type": "permit",
+              "permit": "release",
+              "result": "verified",
+              "source": "海关放行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "海关放行确认"
+            },
+            {
+              "evidenceId": "YARD-MOVE-PERMIT-1",
+              "type": "permit",
+              "permit": "yard",
+              "result": "verified",
+              "source": "码头",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "场站移箱许可确认"
+            }
+          ]
         },
         "request": {
           "key": "REQ-MOVE-001",
@@ -773,7 +1438,90 @@
           "caseId": "BK-2418",
           "boxId": "BOX1",
           "asOf": "2026-12-23T18:00:00+08:00",
+          "replay": {
+            "stage": "04",
+            "revision": 5,
+            "evidenceIds": [
+              "[\"BK-2418\",\"fixture\",\"E1\"]",
+              "[\"BK-2418\",\"fixture\",\"E2\"]",
+              "[\"BK-2418\",\"fixture\",\"E3\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]",
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]"
+            ],
+            "records": [
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E1",
+                "kind": "BOOKED",
+                "occurredAt": "2026-12-23T08:00:00+08:00",
+                "receivedAt": "2026-12-23T08:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": null
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E2",
+                "kind": "PICKED",
+                "occurredAt": "2026-12-23T09:00:00+08:00",
+                "receivedAt": "2026-12-23T09:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E3",
+                "kind": "GATED",
+                "occurredAt": "2026-12-23T10:00:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "码头",
+                "eventId": "H02-POS",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:55:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H02",
+                  "answer": true
+                }
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "船公司",
+                "eventId": "H01-NEG",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:50:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H01",
+                  "answer": false
+                }
+              }
+            ]
+          },
           "manual": {
+            "candidate": "04",
             "result": "04",
             "path": [
               false,
@@ -782,7 +1530,9 @@
             "evidenceIds": [
               "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
               "[\"BK-2418\",\"码头\",\"H02-POS\"]"
-            ]
+            ],
+            "actor": "客服甲",
+            "confirmedAt": "2026-12-23T14:30:00+08:00"
           },
           "proposal": {
             "version": 1,
@@ -847,6 +1597,7 @@
                   "cost",
                   "scope"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H1-V1",
                   "text": "H1 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
@@ -874,6 +1625,7 @@
                   "cost",
                   "scope"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H2-V1",
                   "text": "H2 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
@@ -890,7 +1642,64 @@
               "receiptId": "EX-OP-0001",
               "at": "2026-12-23T16:20:00+08:00",
               "evidenceId": "EXECUTION-RECEIPT-OP-0001",
-              "planVersion": 1
+              "planVersion": 1,
+              "request": {
+                "operation": "MOVE_BOX",
+                "scope": [
+                  "CUSTOMS_CANCEL",
+                  "MOVE_BOX"
+                ],
+                "billIds": [
+                  "H1",
+                  "H2"
+                ]
+              }
+            }
+          ],
+          "evidenceStore": [
+            {
+              "evidenceId": "CUSTOMS-DECLARED-1",
+              "type": "permit",
+              "permit": "declaration",
+              "result": "verified",
+              "source": "报关行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "报关申报确认"
+            },
+            {
+              "evidenceId": "INSPECTION-CLEARED-1",
+              "type": "permit",
+              "permit": "inspection",
+              "result": "verified",
+              "source": "海关查验",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "查验解除确认"
+            },
+            {
+              "evidenceId": "CUSTOMS-RELEASED-1",
+              "type": "permit",
+              "permit": "release",
+              "result": "verified",
+              "source": "海关放行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "海关放行确认"
+            },
+            {
+              "evidenceId": "YARD-MOVE-PERMIT-1",
+              "type": "permit",
+              "permit": "yard",
+              "result": "verified",
+              "source": "码头",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "场站移箱许可确认"
             }
           ]
         },
@@ -941,7 +1750,90 @@
           "caseId": "BK-2418",
           "boxId": "BOX1",
           "asOf": "2026-12-23T18:00:00+08:00",
+          "replay": {
+            "stage": "04",
+            "revision": 5,
+            "evidenceIds": [
+              "[\"BK-2418\",\"fixture\",\"E1\"]",
+              "[\"BK-2418\",\"fixture\",\"E2\"]",
+              "[\"BK-2418\",\"fixture\",\"E3\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]",
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]"
+            ],
+            "records": [
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E1",
+                "kind": "BOOKED",
+                "occurredAt": "2026-12-23T08:00:00+08:00",
+                "receivedAt": "2026-12-23T08:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": null
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E2",
+                "kind": "PICKED",
+                "occurredAt": "2026-12-23T09:00:00+08:00",
+                "receivedAt": "2026-12-23T09:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E3",
+                "kind": "GATED",
+                "occurredAt": "2026-12-23T10:00:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "码头",
+                "eventId": "H02-POS",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:55:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H02",
+                  "answer": true
+                }
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "船公司",
+                "eventId": "H01-NEG",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:50:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H01",
+                  "answer": false
+                }
+              }
+            ]
+          },
           "manual": {
+            "candidate": "04",
             "result": "04",
             "path": [
               false,
@@ -950,7 +1842,9 @@
             "evidenceIds": [
               "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
               "[\"BK-2418\",\"码头\",\"H02-POS\"]"
-            ]
+            ],
+            "actor": "客服甲",
+            "confirmedAt": "2026-12-23T14:30:00+08:00"
           },
           "proposal": {
             "version": 1,
@@ -1015,6 +1909,7 @@
                   "cost",
                   "scope"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H1-V1",
                   "text": "H1 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
@@ -1042,6 +1937,7 @@
                   "cost",
                   "scope"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H2-V1",
                   "text": "H2 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
@@ -1050,7 +1946,53 @@
               }
             }
           ],
-          "executions": []
+          "executions": [],
+          "evidenceStore": [
+            {
+              "evidenceId": "CUSTOMS-DECLARED-1",
+              "type": "permit",
+              "permit": "declaration",
+              "result": "verified",
+              "source": "报关行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "报关申报确认"
+            },
+            {
+              "evidenceId": "INSPECTION-CLEARED-1",
+              "type": "permit",
+              "permit": "inspection",
+              "result": "verified",
+              "source": "海关查验",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "查验解除确认"
+            },
+            {
+              "evidenceId": "CUSTOMS-RELEASED-1",
+              "type": "permit",
+              "permit": "release",
+              "result": "verified",
+              "source": "海关放行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "海关放行确认"
+            },
+            {
+              "evidenceId": "YARD-MOVE-PERMIT-1",
+              "type": "permit",
+              "permit": "yard",
+              "result": "verified",
+              "source": "码头",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "场站移箱许可确认"
+            }
+          ]
         },
         "request": {
           "key": "REQ-MOVE-001",
@@ -1101,7 +2043,90 @@
           "caseId": "BK-2418",
           "boxId": "BOX1",
           "asOf": "2026-12-23T18:00:00+08:00",
+          "replay": {
+            "stage": "04",
+            "revision": 5,
+            "evidenceIds": [
+              "[\"BK-2418\",\"fixture\",\"E1\"]",
+              "[\"BK-2418\",\"fixture\",\"E2\"]",
+              "[\"BK-2418\",\"fixture\",\"E3\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]",
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]"
+            ],
+            "records": [
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E1",
+                "kind": "BOOKED",
+                "occurredAt": "2026-12-23T08:00:00+08:00",
+                "receivedAt": "2026-12-23T08:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": null
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E2",
+                "kind": "PICKED",
+                "occurredAt": "2026-12-23T09:00:00+08:00",
+                "receivedAt": "2026-12-23T09:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E3",
+                "kind": "GATED",
+                "occurredAt": "2026-12-23T10:00:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "码头",
+                "eventId": "H02-POS",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:55:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H02",
+                  "answer": true
+                }
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "船公司",
+                "eventId": "H01-NEG",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:50:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H01",
+                  "answer": false
+                }
+              }
+            ]
+          },
           "manual": {
+            "candidate": "04",
             "result": "04",
             "path": [
               false,
@@ -1110,7 +2135,9 @@
             "evidenceIds": [
               "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
               "[\"BK-2418\",\"码头\",\"H02-POS\"]"
-            ]
+            ],
+            "actor": "客服甲",
+            "confirmedAt": "2026-12-23T14:30:00+08:00"
           },
           "proposal": {
             "version": 1,
@@ -1175,6 +2202,7 @@
                   "cost",
                   "scope"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H1-V1",
                   "text": "H1 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
@@ -1202,6 +2230,7 @@
                   "cost",
                   "scope"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H2-V1",
                   "text": "H2 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
@@ -1210,7 +2239,53 @@
               }
             }
           ],
-          "executions": []
+          "executions": [],
+          "evidenceStore": [
+            {
+              "evidenceId": "CUSTOMS-DECLARED-1",
+              "type": "permit",
+              "permit": "declaration",
+              "result": "verified",
+              "source": "报关行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "报关申报确认"
+            },
+            {
+              "evidenceId": "INSPECTION-CLEARED-1",
+              "type": "permit",
+              "permit": "inspection",
+              "result": "verified",
+              "source": "海关查验",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "查验解除确认"
+            },
+            {
+              "evidenceId": "CUSTOMS-RELEASED-1",
+              "type": "permit",
+              "permit": "release",
+              "result": "verified",
+              "source": "海关放行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "海关放行确认"
+            },
+            {
+              "evidenceId": "YARD-MOVE-PERMIT-1",
+              "type": "permit",
+              "permit": "yard",
+              "result": "verified",
+              "source": "码头",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "场站移箱许可确认"
+            }
+          ]
         },
         "request": {
           "key": "REQ-MOVE-001",
@@ -1264,7 +2339,90 @@
           "caseId": "BK-2418",
           "boxId": "BOX1",
           "asOf": "2026-12-23T18:00:00+08:00",
+          "replay": {
+            "stage": "04",
+            "revision": 5,
+            "evidenceIds": [
+              "[\"BK-2418\",\"fixture\",\"E1\"]",
+              "[\"BK-2418\",\"fixture\",\"E2\"]",
+              "[\"BK-2418\",\"fixture\",\"E3\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]",
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]"
+            ],
+            "records": [
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E1",
+                "kind": "BOOKED",
+                "occurredAt": "2026-12-23T08:00:00+08:00",
+                "receivedAt": "2026-12-23T08:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": null
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E2",
+                "kind": "PICKED",
+                "occurredAt": "2026-12-23T09:00:00+08:00",
+                "receivedAt": "2026-12-23T09:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E3",
+                "kind": "GATED",
+                "occurredAt": "2026-12-23T10:00:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "码头",
+                "eventId": "H02-POS",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:55:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H02",
+                  "answer": true
+                }
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "船公司",
+                "eventId": "H01-NEG",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:50:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H01",
+                  "answer": false
+                }
+              }
+            ]
+          },
           "manual": {
+            "candidate": "04",
             "result": "04",
             "path": [
               false,
@@ -1273,7 +2431,9 @@
             "evidenceIds": [
               "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
               "[\"BK-2418\",\"码头\",\"H02-POS\"]"
-            ]
+            ],
+            "actor": "客服甲",
+            "confirmedAt": "2026-12-23T14:30:00+08:00"
           },
           "proposal": {
             "version": 1,
@@ -1338,6 +2498,7 @@
                   "cost",
                   "scope"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H1-V1",
                   "text": "H1 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
@@ -1365,6 +2526,7 @@
                   "cost",
                   "scope"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H2-V1",
                   "text": "H2 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
@@ -1373,7 +2535,53 @@
               }
             }
           ],
-          "executions": []
+          "executions": [],
+          "evidenceStore": [
+            {
+              "evidenceId": "CUSTOMS-DECLARED-1",
+              "type": "permit",
+              "permit": "declaration",
+              "result": "verified",
+              "source": "报关行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "报关申报确认"
+            },
+            {
+              "evidenceId": "INSPECTION-CLEARED-1",
+              "type": "permit",
+              "permit": "inspection",
+              "result": "verified",
+              "source": "海关查验",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "查验解除确认"
+            },
+            {
+              "evidenceId": "CUSTOMS-RELEASED-1",
+              "type": "permit",
+              "permit": "release",
+              "result": "verified",
+              "source": "海关放行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "海关放行确认"
+            },
+            {
+              "evidenceId": "YARD-MOVE-PERMIT-1",
+              "type": "permit",
+              "permit": "yard",
+              "result": "verified",
+              "source": "码头",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "场站移箱许可确认"
+            }
+          ]
         },
         "request": {
           "key": "REQ-MOVE-001",
@@ -1424,7 +2632,90 @@
           "caseId": "BK-2418",
           "boxId": "BOX1",
           "asOf": "2026-12-23T18:00:00+08:00",
+          "replay": {
+            "stage": "04",
+            "revision": 5,
+            "evidenceIds": [
+              "[\"BK-2418\",\"fixture\",\"E1\"]",
+              "[\"BK-2418\",\"fixture\",\"E2\"]",
+              "[\"BK-2418\",\"fixture\",\"E3\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]",
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]"
+            ],
+            "records": [
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E1",
+                "kind": "BOOKED",
+                "occurredAt": "2026-12-23T08:00:00+08:00",
+                "receivedAt": "2026-12-23T08:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": null
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E2",
+                "kind": "PICKED",
+                "occurredAt": "2026-12-23T09:00:00+08:00",
+                "receivedAt": "2026-12-23T09:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E3",
+                "kind": "GATED",
+                "occurredAt": "2026-12-23T10:00:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "码头",
+                "eventId": "H02-POS",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:55:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H02",
+                  "answer": true
+                }
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "船公司",
+                "eventId": "H01-NEG",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:50:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H01",
+                  "answer": false
+                }
+              }
+            ]
+          },
           "manual": {
+            "candidate": "04",
             "result": "04",
             "path": [
               false,
@@ -1433,7 +2724,9 @@
             "evidenceIds": [
               "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
               "[\"BK-2418\",\"码头\",\"H02-POS\"]"
-            ]
+            ],
+            "actor": "客服甲",
+            "confirmedAt": "2026-12-23T14:30:00+08:00"
           },
           "proposal": {
             "version": 1,
@@ -1498,6 +2791,7 @@
                   "cost",
                   "scope"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H1-V1",
                   "text": "H1 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
@@ -1525,6 +2819,7 @@
                   "cost",
                   "scope"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H2-V1",
                   "text": "H2 客户同意按 V1 改船并承担 1200 元移箱及退关费用",
@@ -1533,7 +2828,53 @@
               }
             }
           ],
-          "executions": []
+          "executions": [],
+          "evidenceStore": [
+            {
+              "evidenceId": "CUSTOMS-DECLARED-1",
+              "type": "permit",
+              "permit": "declaration",
+              "result": "verified",
+              "source": "报关行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "报关申报确认"
+            },
+            {
+              "evidenceId": "INSPECTION-CLEARED-1",
+              "type": "permit",
+              "permit": "inspection",
+              "result": "verified",
+              "source": "海关查验",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "查验解除确认"
+            },
+            {
+              "evidenceId": "CUSTOMS-RELEASED-1",
+              "type": "permit",
+              "permit": "release",
+              "result": "verified",
+              "source": "海关放行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "海关放行确认"
+            },
+            {
+              "evidenceId": "YARD-MOVE-PERMIT-1",
+              "type": "permit",
+              "permit": "yard",
+              "result": "verified",
+              "source": "码头",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "场站移箱许可确认"
+            }
+          ]
         },
         "request": {
           "key": "REQ-MOVE-001",
@@ -1580,7 +2921,90 @@
           "caseId": "BK-2418",
           "boxId": "BOX1",
           "asOf": "2026-12-23T18:00:00+08:00",
+          "replay": {
+            "stage": "04",
+            "revision": 5,
+            "evidenceIds": [
+              "[\"BK-2418\",\"fixture\",\"E1\"]",
+              "[\"BK-2418\",\"fixture\",\"E2\"]",
+              "[\"BK-2418\",\"fixture\",\"E3\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]",
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]"
+            ],
+            "records": [
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E1",
+                "kind": "BOOKED",
+                "occurredAt": "2026-12-23T08:00:00+08:00",
+                "receivedAt": "2026-12-23T08:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": null
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E2",
+                "kind": "PICKED",
+                "occurredAt": "2026-12-23T09:00:00+08:00",
+                "receivedAt": "2026-12-23T09:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E3",
+                "kind": "GATED",
+                "occurredAt": "2026-12-23T10:00:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "码头",
+                "eventId": "H02-POS",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:55:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H02",
+                  "answer": true
+                }
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "船公司",
+                "eventId": "H01-NEG",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:50:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H01",
+                  "answer": false
+                }
+              }
+            ]
+          },
           "manual": {
+            "candidate": "04",
             "result": "04",
             "path": [
               false,
@@ -1589,7 +3013,9 @@
             "evidenceIds": [
               "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
               "[\"BK-2418\",\"码头\",\"H02-POS\"]"
-            ]
+            ],
+            "actor": "客服甲",
+            "confirmedAt": "2026-12-23T14:30:00+08:00"
           },
           "proposal": {
             "version": 2,
@@ -1654,6 +3080,7 @@
                   "cost",
                   "scope"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H1-V2",
                   "text": "H1 客户同意当前版本费用、范围和承担方",
@@ -1681,6 +3108,7 @@
                   "cost",
                   "scope"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H2-V2",
                   "text": "H2 客户同意当前版本费用、范围和承担方",
@@ -1689,7 +3117,53 @@
               }
             }
           ],
-          "executions": []
+          "executions": [],
+          "evidenceStore": [
+            {
+              "evidenceId": "CUSTOMS-DECLARED-1",
+              "type": "permit",
+              "permit": "declaration",
+              "result": "verified",
+              "source": "报关行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "报关申报确认"
+            },
+            {
+              "evidenceId": "INSPECTION-CLEARED-1",
+              "type": "permit",
+              "permit": "inspection",
+              "result": "verified",
+              "source": "海关查验",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "查验解除确认"
+            },
+            {
+              "evidenceId": "CUSTOMS-RELEASED-1",
+              "type": "permit",
+              "permit": "release",
+              "result": "verified",
+              "source": "海关放行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "海关放行确认"
+            },
+            {
+              "evidenceId": "YARD-MOVE-PERMIT-1",
+              "type": "permit",
+              "permit": "yard",
+              "result": "verified",
+              "source": "码头",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "场站移箱许可确认"
+            }
+          ]
         },
         "request": {
           "key": "REQ-MOVE-001",
@@ -1736,7 +3210,90 @@
           "caseId": "BK-2418",
           "boxId": "BOX1",
           "asOf": "2026-12-23T18:00:00+08:00",
+          "replay": {
+            "stage": "04",
+            "revision": 5,
+            "evidenceIds": [
+              "[\"BK-2418\",\"fixture\",\"E1\"]",
+              "[\"BK-2418\",\"fixture\",\"E2\"]",
+              "[\"BK-2418\",\"fixture\",\"E3\"]",
+              "[\"BK-2418\",\"码头\",\"H02-POS\"]",
+              "[\"BK-2418\",\"船公司\",\"H01-NEG\"]"
+            ],
+            "records": [
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E1",
+                "kind": "BOOKED",
+                "occurredAt": "2026-12-23T08:00:00+08:00",
+                "receivedAt": "2026-12-23T08:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": null
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E2",
+                "kind": "PICKED",
+                "occurredAt": "2026-12-23T09:00:00+08:00",
+                "receivedAt": "2026-12-23T09:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "fixture",
+                "eventId": "E3",
+                "kind": "GATED",
+                "occurredAt": "2026-12-23T10:00:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "payload": {
+                  "actual": true
+                },
+                "billId": "H1",
+                "boxId": "BOX1"
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "码头",
+                "eventId": "H02-POS",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:55:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H02",
+                  "answer": true
+                }
+              },
+              {
+                "caseId": "BK-2418",
+                "source": "船公司",
+                "eventId": "H01-NEG",
+                "kind": "REPLY",
+                "occurredAt": "2026-12-23T09:50:00+08:00",
+                "receivedAt": "2026-12-23T10:00:00+08:00",
+                "billId": "H1",
+                "boxId": "BOX1",
+                "payload": {
+                  "actual": true,
+                  "question": "H01",
+                  "answer": false
+                }
+              }
+            ]
+          },
           "manual": {
+            "candidate": "04",
             "result": "04",
             "path": [
               false,
@@ -1745,7 +3302,9 @@
             "evidenceIds": [
               "[\"BK-2418\",\"船公司\",\"H01-NEG\"]",
               "[\"BK-2418\",\"码头\",\"H02-POS\"]"
-            ]
+            ],
+            "actor": "客服甲",
+            "confirmedAt": "2026-12-23T14:30:00+08:00"
           },
           "proposal": {
             "version": 2,
@@ -1808,6 +3367,7 @@
                   "cost",
                   "scope"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H1-V2",
                   "text": "H1 客户同意当前版本费用、范围和承担方",
@@ -1834,6 +3394,7 @@
                   "cost",
                   "scope"
                 ],
+                "replyDeadline": null,
                 "source": {
                   "evidenceId": "REPLY-H2-V2",
                   "text": "H2 客户同意当前版本费用、范围和承担方",
@@ -1842,7 +3403,53 @@
               }
             }
           ],
-          "executions": []
+          "executions": [],
+          "evidenceStore": [
+            {
+              "evidenceId": "CUSTOMS-DECLARED-1",
+              "type": "permit",
+              "permit": "declaration",
+              "result": "verified",
+              "source": "报关行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "报关申报确认"
+            },
+            {
+              "evidenceId": "INSPECTION-CLEARED-1",
+              "type": "permit",
+              "permit": "inspection",
+              "result": "verified",
+              "source": "海关查验",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "查验解除确认"
+            },
+            {
+              "evidenceId": "CUSTOMS-RELEASED-1",
+              "type": "permit",
+              "permit": "release",
+              "result": "verified",
+              "source": "海关放行",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "海关放行确认"
+            },
+            {
+              "evidenceId": "YARD-MOVE-PERMIT-1",
+              "type": "permit",
+              "permit": "yard",
+              "result": "verified",
+              "source": "码头",
+              "at": "2026-12-23T14:00:00+08:00",
+              "caseId": "BK-2418",
+              "boxId": "BOX1",
+              "text": "场站移箱许可确认"
+            }
+          ]
         },
         "request": {
           "key": "REQ-MOVE-001",

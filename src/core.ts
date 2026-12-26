@@ -8,6 +8,14 @@ type Input = {
 }
 
 export type Verification={state:'verified'|'pending'|'missing'|'failed';evidenceId:string|null}
+export type ReplayEvidenceRecord={
+ caseId:string;source:string;eventId:string;kind:string;occurredAt:string;receivedAt:string
+ boxId?:string|null;billId?:string;payload:Record<string,unknown>
+}
+export type PermitEvidence={
+ evidenceId:string;type:'permit';permit:'declaration'|'inspection'|'release'|'yard';result:'verified'|'failed'
+ source:string;at:string;caseId:string;boxId:string|null;text:string
+}
 export type ExecutionManual={
  candidate:string;result:string|null;path:(boolean|null)[];evidenceIds:string[];actor:string;confirmedAt:string
 }
@@ -23,16 +31,17 @@ export type BillAuthorization={
  status:'full'|'partial'|'refused'|'ambiguous'|'pending'|'expired';agreed:string[];replyDeadline:string|null
  source:null|{evidenceId:string;text:string;at:string}
 }
+export type ExecutionRequestPayload={operation:string;scope:string[];billIds:string[]}
 export type ExecutionEvent=
- {type:'receipt';operationId:string;requestKey:string;receiptId:string;at:string;evidenceId:string;planVersion:number}|
+ {type:'receipt';operationId:string;requestKey:string;receiptId:string;at:string;evidenceId:string;planVersion:number;request?:ExecutionRequestPayload}|
  {type:'correction';operationId:string;corrects:string;receiptId:string;at:string;evidenceId:string;note:string;planVersion:number}|
  {type:'restoration';operationId:string;restores:string;receiptId:string;at:string;evidenceId:string;note:string;planVersion:number}
 export type ExecutionSnapshot={
  caseId:string;boxId:string|null;asOf:string
- replay:{stage:string;revision:number;evidenceIds:string[]}
+ replay:{stage:string;revision:number;evidenceIds:string[];records:ReplayEvidenceRecord[]}
  manual:ExecutionManual|null;proposal:ExecutionProposal
  bills:{billId:string;affected:boolean;authorization:BillAuthorization|null}[]
- executions:ExecutionEvent[]
+ executions:ExecutionEvent[];evidenceStore:PermitEvidence[]
 }
 export type ExecutionRequest={
  key:string;type:'execute'|'prepare';shared:boolean;operation:string;scope:string[];billIds:string[];submittedAt:string;proposalVersion:number|null
@@ -105,6 +114,9 @@ function uniqueStrings(x:unknown,label:string){
  return rows
 }
 function sameScope(a:string[],b:string[]){return [...a].sort().join('\n')===[...b].sort().join('\n')}
+function sameRequestPayload(payload:any,request:any){
+ return payload&&payload.operation===request.operation&&sameScope(payload.scope,request.scope)&&sameScope(payload.billIds,request.billIds)
+}
 function afterSnapshot(at:string,asOf:string){return Date.parse(at)>Date.parse(asOf)}
 
 const permitKeys=['declaration','inspection','release','yard']
@@ -120,6 +132,37 @@ function validateVerification(x:unknown,label:string){
  text(row.state,label+' 状态')
  if(!verificationStates.has(row.state as string))bad(label+' 状态')
  text(row.evidenceId,label+' 证据',true)
+ return row
+}
+function validateReplayRecord(x:unknown,label:string){
+ if(!isObject(x))bad(label)
+ const row=x as Record<string,unknown>
+ const allowed=new Set(['caseId','source','eventId','kind','occurredAt','receivedAt','boxId','billId','payload'])
+ for(const key of Object.keys(row))if(!allowed.has(key))bad(label+' 字段')
+ for(const key of ['caseId','source','eventId','kind','occurredAt','receivedAt','payload'])if(!Object.hasOwn(row,key))bad(label+' 字段')
+ text(row.caseId,label+' 案件')
+ text(row.source,label+' 来源')
+ text(row.eventId,label+' 事件')
+ text(row.kind,label+' 类型')
+ dateTime(row.occurredAt,label+' 发生时间')
+ dateTime(row.receivedAt,label+' 接收时间')
+ if(Date.parse(row.occurredAt as string)>Date.parse(row.receivedAt as string))bad(label+' 时间')
+ if(Object.hasOwn(row,'boxId'))text(row.boxId,label+' 箱号',true)
+ if(Object.hasOwn(row,'billId'))text(row.billId,label+' 票号')
+ if(!isObject(row.payload))bad(label+' 载荷')
+ return row
+}
+function validatePermitEvidence(x:unknown,label:string){
+ const row=requireObject(x,label,['evidenceId','type','permit','result','source','at','caseId','boxId','text'])
+ text(row.evidenceId,label+' 证据')
+ if(row.type!=='permit')bad(label+' 类型')
+ if(!permitKeys.includes(row.permit as string))bad(label+' 许可项')
+ if(!['verified','failed'].includes(row.result as string))bad(label+' 结论')
+ text(row.source,label+' 来源')
+ dateTime(row.at,label+' 时间')
+ text(row.caseId,label+' 案件')
+ text(row.boxId,label+' 箱号',true)
+ text(row.text,label+' 原文')
  return row
 }
 function validateSource(x:unknown,label:string){
@@ -158,6 +201,7 @@ function validateExecutionEvent(x:unknown,label:string){
   ?['type','operationId','restores','receiptId','at','evidenceId','note','planVersion']
   :null
  if(!keys)bad(label+' 类型')
+ if(type==='receipt'&&isObject(x)&&Object.hasOwn(x,'request'))keys.push('request')
  const row=requireObject(x,label,keys)
  text(row.type,label+' 类型')
  text(row.operationId,label+' 操作号')
@@ -167,6 +211,12 @@ function validateExecutionEvent(x:unknown,label:string){
  integer(row.planVersion,label+' 方案版本')
  if(row.type==='receipt'){
   text(row.requestKey,label+' 幂等键')
+  if(Object.hasOwn(row,'request')){
+   const payload=requireObject(row.request,label+' 请求',['operation','scope','billIds'])
+   text(payload.operation,label+' 请求操作')
+   uniqueStrings(payload.scope,label+' 请求范围')
+   uniqueStrings(payload.billIds,label+' 请求票号')
+  }
  }else if(row.type==='correction'){
   text(row.corrects,label+' 更正对象')
   text(row.note,label+' 更正说明')
@@ -177,14 +227,25 @@ function validateExecutionEvent(x:unknown,label:string){
  return row
 }
 function validateSnapshot(snapshot:unknown){
- const s=requireObject(snapshot,'snapshot',['caseId','boxId','asOf','replay','manual','proposal','bills','executions'])
+ const s=requireObject(snapshot,'snapshot',['caseId','boxId','asOf','replay','manual','proposal','bills','executions','evidenceStore'])
  text(s.caseId,'snapshot.caseId')
  text(s.boxId,'snapshot.boxId',true)
  dateTime(s.asOf,'snapshot.asOf')
- const replay=requireObject(s.replay,'snapshot.replay',['stage','revision','evidenceIds'])
+ const replay=requireObject(s.replay,'snapshot.replay',['stage','revision','evidenceIds','records'])
  text(replay.stage,'snapshot.replay.stage')
  integer(replay.revision,'snapshot.replay.revision')
  list(replay.evidenceIds,'snapshot.replay.evidenceIds')
+ list(replay.records,'snapshot.replay.records',isObject)
+ const recordCounts=new Map<string,number>()
+ for(const [i,item] of (replay.records as unknown[]).entries()){
+  const record=validateReplayRecord(item,'snapshot.replay.records['+i+']')
+  if(record.caseId!==s.caseId)bad('snapshot.replay.records['+i+'] 案件')
+  if(s.boxId&&record.boxId&&record.boxId!==s.boxId)bad('snapshot.replay.records['+i+'] 箱号')
+  const key=JSON.stringify([record.caseId,record.source,record.eventId])
+  recordCounts.set(key,(recordCounts.get(key)??0)+1)
+ }
+ for(const id of replay.evidenceIds as string[])recordCounts.set(id,(recordCounts.get(id)??0)-1)
+ if([...recordCounts.values()].some(count=>count!==0))bad('snapshot.replay.evidenceIds 与 records 不一致')
  if(s.manual!==null){
   const manual=requireObject(s.manual,'snapshot.manual',['candidate','result','path','evidenceIds','actor','confirmedAt'])
   text(manual.candidate,'snapshot.manual.candidate')
@@ -217,6 +278,15 @@ function validateSnapshot(snapshot:unknown){
  text(space.evidenceId,'snapshot.proposal.space.evidenceId',true)
  const permits=requireObject(proposal.permits,'snapshot.proposal.permits',permitKeys)
  for(const key of permitKeys)validateVerification(permits[key],'snapshot.proposal.permits.'+key)
+ list(s.evidenceStore,'snapshot.evidenceStore',isObject)
+ const evidenceStoreIds=new Set()
+ for(const [i,item] of (s.evidenceStore as unknown[]).entries()){
+  const evidence=validatePermitEvidence(item,'snapshot.evidenceStore['+i+']')
+  if(evidenceStoreIds.has(evidence.evidenceId))bad('snapshot.evidenceStore 重复证据')
+  evidenceStoreIds.add(evidence.evidenceId)
+  if(evidence.caseId!==s.caseId)bad('snapshot.evidenceStore['+i+'] 案件')
+  if(s.boxId&&evidence.boxId&&evidence.boxId!==s.boxId)bad('snapshot.evidenceStore['+i+'] 箱号')
+ }
  list(s.bills,'snapshot.bills',isObject)
  const billIds=new Set()
  for(const [i,item] of (s.bills as unknown[]).entries()){
@@ -234,9 +304,8 @@ function validateSnapshot(snapshot:unknown){
   if(operationIds.has(event.operationId))bad('snapshot.executions 重复操作号')
   operationIds.add(event.operationId)
   if(event.type==='receipt'){
-   const receiptKey=event.requestKey+'\n'+event.planVersion
-   if(receiptKeys.has(receiptKey))bad('snapshot.executions 重复幂等键')
-   receiptKeys.add(receiptKey)
+   if(receiptKeys.has(event.requestKey as string))bad('snapshot.executions 重复幂等键')
+   receiptKeys.add(event.requestKey as string)
    receipts.set(event.operationId,event)
   }else if(event.type==='correction'){
    const target=receipts.get(event.corrects)
@@ -274,6 +343,32 @@ function collect(){
   missing(x:string){if(!missingEvidence.includes(x))missingEvidence.push(x)}
  }
 }
+const prepareOperationScopes:Record<string,string[]>={
+ QUOTE_INQUIRY:['QUOTE']
+}
+const legalManualPaths:[string,boolean[]][]=[
+ ['05',[true]],
+ ['04',[false,true]],
+ ['03',[false,false,true]],
+ ['02',[false,false,false]]
+]
+function sameAnswerPath(path:unknown,answers:boolean[]){
+ return Array.isArray(path)&&path.length===answers.length&&answers.every((answer,i)=>path[i]===answer)
+}
+function replayEvidenceKey(record:any){
+ return JSON.stringify([record.caseId,record.source,record.eventId])
+}
+function manualEvidenceMatches(record:any,index:number,answer:boolean,snapshot:any){
+ if(snapshot.boxId&&record.boxId!==snapshot.boxId)return false
+ const question='H0'+(index+1),payload=record.payload
+ if(record.kind==='REPLY'&&payload.actual===true&&payload.question===question&&payload.answer===answer){
+  if(index===0)return /船公司|船司|ship/i.test(record.source)
+  if(index===1)return /码头|场站|terminal|yard/i.test(record.source)
+  return /车队|堆场|truck|depot/i.test(record.source)
+ }
+ if(answer!==true||payload.actual!==true)return false
+ return (index===0&&record.kind==='LOADED')||(index===1&&record.kind==='GATED')||(index===2&&record.kind==='PICKED')
+}
 function manualCheck(snapshot:any,out:any){
  const checks=blankChecks()
  const manual=snapshot.manual
@@ -292,30 +387,58 @@ function manualCheck(snapshot:any,out:any){
   pass=false
   out.reason('候选路径不能代替人工确认')
   out.missing('H01–H03 人工确认')
- }else if(manual.result!=='04'){
-  pass=false
-  out.reason('人工分流未确认 04 路径')
-  out.missing('进入 04 的人工确认')
  }else{
-  const path=manual.path
-  const recomputed=manualRoute(path[2]??null,path[1]??null,path[0]??null)
-  if(recomputed!==manual.result){
+  if(manual.result!=='04'){
    pass=false
-   out.reason('人工分流记录与结论不一致')
-   out.missing('一致的人工分流记录')
+   out.reason('人工分流未确认 04 路径')
+   out.missing('进入 04 的人工确认')
   }
-  let incomplete=false
-  const evidenceSet=new Set(snapshot.replay.evidenceIds)
-  for(let i=0;i<path.length;i++){
-   if(!manual.evidenceIds[i]){
-    incomplete=true
-    out.missing('H0'+(i+1)+' 分流结论证据')
-   }else if(!evidenceSet.has(manual.evidenceIds[i])){
-    incomplete=true
-    out.missing('H0'+(i+1)+' 分流结论有效证据')
+  const path=manual.path
+  const legal=legalManualPaths.some(([,answers])=>sameAnswerPath(path,answers))
+  if(!legal){
+   pass=false
+   out.reason('人工分流路径不是 H01–H03 的合法确认路径')
+   out.missing('合法的 H01–H03 人工分流路径')
+  }else{
+   const recomputed=manualRoute(path[2]??null,path[1]??null,path[0]??null)
+   if(recomputed!==manual.result){
+    pass=false
+    out.reason('人工分流记录与结论不一致')
+    out.missing('一致的人工分流记录')
    }
   }
-  if(incomplete){
+  let evidencePass=true
+  const evidenceRecords=new Map<string,any[]>()
+  for(const record of snapshot.replay.records){
+   const id=replayEvidenceKey(record),rows=evidenceRecords.get(id)??[]
+   rows.push(record)
+   evidenceRecords.set(id,rows)
+  }
+  if(manual.evidenceIds.length!==path.length){
+   evidencePass=false
+   out.missing('与确认路径数量一致的人工分流证据')
+  }
+  if(new Set(manual.evidenceIds).size!==manual.evidenceIds.length){
+   evidencePass=false
+   out.missing('各确认位置相互独立的人工分流证据')
+  }
+  for(let i=0;i<Math.min(path.length,3);i++){
+   const id=manual.evidenceIds[i]
+   if(!id){
+    evidencePass=false
+    out.missing('H0'+(i+1)+' 分流结论证据')
+    continue
+   }
+   const rows=(evidenceRecords.get(id)??[]).filter(record=>!afterSnapshot(record.receivedAt,snapshot.asOf)&&!afterSnapshot(record.receivedAt,manual.confirmedAt))
+   if(rows.length!==1){
+    evidencePass=false
+    out.missing('H0'+(i+1)+' 分流结论有效证据')
+   }else if(typeof path[i]!=='boolean'||!manualEvidenceMatches(rows[0],i,path[i],snapshot)){
+    evidencePass=false
+    out.missing('H0'+(i+1)+' 分流结论语义对应证据')
+   }
+  }
+  if(!evidencePass){
    pass=false
    out.reason('人工分流结论缺少证据')
   }
@@ -374,17 +497,28 @@ function spaceCheck(snapshot:any,out:any){
 }
 function permitChecks(snapshot:any,out:any){
  const result:Record<string,string>={}
+ const usableEvidence=new Map<string,any>()
+ for(const evidence of snapshot.evidenceStore)if(!afterSnapshot(evidence.at,snapshot.asOf))usableEvidence.set(evidence.evidenceId,evidence)
+ const matching=(id:string|null,key:string,conclusion:string)=>{
+  const evidence=id?usableEvidence.get(id):null
+  if(!evidence||evidence.permit!==key||evidence.result!==conclusion)return null
+  if(key==='yard'&&snapshot.boxId&&evidence.boxId!==snapshot.boxId)return null
+  return evidence
+ }
  for(const key of permitKeys){
   const row=snapshot.proposal.permits[key],[label,need]=permitLabels[key]
-  if(row.state==='verified'&&row.evidenceId){
+  if(row.state==='verified'&&matching(row.evidenceId,key,'verified')){
    result[key]='pass';continue
   }
   result[key]='fail'
-  if(row.state==='verified'&&!row.evidenceId){
+  if(row.state==='verified'){
    out.reason(label+'缺少有效证据');out.missing(need)
   }else if(row.state==='failed'){
-   if(row.evidenceId)out.reason(label+'未通过（证据 '+row.evidenceId+'）')
-   else{out.reason(label+'否定结论缺少证据');out.missing(label+'否定依据')}
+   if(!row.evidenceId){
+    out.reason(label+'否定结论缺少证据');out.missing(label+'否定依据')
+   }else if(!matching(row.evidenceId,key,'failed')){
+    out.reason(label+'否定结论缺少有效证据');out.missing(label+'否定依据')
+   }else out.reason(label+'未通过（证据 '+row.evidenceId+'）')
   }else{
    if(key==='inspection')out.reason('查验未解除')
    else out.reason(label+'未核实')
@@ -473,14 +607,21 @@ export function reviewExecution(snapshot:unknown,request:unknown){
   out.missing('不晚于快照时间的办理历史')
  }
  const usableExecutions=s.executions.filter((x:any)=>!afterSnapshot(x.at,s.asOf as string))
- const prior=r.type==='execute'?usableExecutions.find((x:any)=>x.type==='receipt'&&x.requestKey===r.key&&x.planVersion===s.proposal.version):null
- if(prior)return{
-  allowed:false,
-  reasons:['重复提交：首次操作号 '+prior.operationId+' 已办理，未重复办理',...out.reasons],
-  missingEvidence:out.missingEvidence,
-  operationId:prior.operationId,
-  duplicate:true,
-  checks:blankChecks('not-evaluated')
+ const prior=r.type==='execute'?usableExecutions.find((x:any)=>x.type==='receipt'&&x.requestKey===r.key):null
+ if(prior){
+  const missingPayload=!prior.request
+  const conflict=missingPayload||!sameRequestPayload(prior.request,r)
+  const firstReason=missingPayload
+   ?'幂等键冲突：首次操作号 '+prior.operationId+' 缺少业务请求 payload，不能安全重放'
+   :conflict?'幂等键冲突：首次操作号 '+prior.operationId+' 已绑定其他业务请求':'重复提交：首次操作号 '+prior.operationId+' 已办理，未重复办理'
+  return{
+   allowed:false,
+   reasons:[firstReason,...out.reasons],
+   missingEvidence:out.missingEvidence,
+   operationId:prior.operationId,
+   duplicate:!conflict,
+   checks:blankChecks('not-evaluated')
+  }
  }
  const checks=manualCheck(s,out)
  const knownBills=new Set(s.bills.map((bill:any)=>bill.billId))
@@ -495,6 +636,20 @@ export function reviewExecution(snapshot:unknown,request:unknown){
   checks.space='not-required'
   checks.authorization='not-required'
   for(const key of permitKeys)checks.permits[key]='not-required'
+  const prepareScope=prepareOperationScopes[r.operation as string]
+  if(!prepareScope){
+   out.reason('准备动作不在安全白名单')
+   out.missing('独立的询价或准备动作')
+  }else{
+   if(!sameScope(r.scope as string[],prepareScope)){
+    out.reason('准备动作范围超出独立询价边界')
+    out.missing('不覆盖执行范围的准备动作')
+   }
+   if((r.scope as string[]).some(scope=>s.proposal.scope.includes(scope))){
+    out.reason('准备动作不能覆盖执行范围')
+    out.missing('独立的询价或准备动作')
+   }
+  }
   if(r.operation===s.proposal.operation){
    out.reason('准备动作不能覆盖执行范围')
    out.missing('独立的询价或准备动作')
@@ -550,7 +705,7 @@ export function recordExecution(snapshot:unknown,event:unknown){
  if(s.executions.some((x:any)=>afterSnapshot(x.at,s.asOf as string)))bad('snapshot.executions 时间晚于快照时间')
  if(afterSnapshot(row.at,s.asOf as string))bad('execution event 时间晚于快照时间，不能记录未来回执')
  if(s.executions.some((x:any)=>x.operationId===row.operationId))bad('execution event 重复操作号')
- if(row.type==='receipt'&&s.executions.some((x:any)=>x.type==='receipt'&&x.requestKey===row.requestKey&&x.planVersion===row.planVersion))bad('execution event 重复幂等键')
+ if(row.type==='receipt'&&s.executions.some((x:any)=>x.type==='receipt'&&x.requestKey===row.requestKey))bad('execution event 重复幂等键')
  if(row.type==='correction'){
   const target=s.executions.find((x:any)=>x.type==='receipt'&&x.operationId===row.corrects)
   if(!target)bad('execution event 更正对象')

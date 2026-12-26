@@ -30,26 +30,7 @@ function authorizeCurrent(snapshot){
  })
 }
 function summarize(snapshot,request){
- return {
-  snapshot:{
-   caseId:snapshot.caseId,boxId:snapshot.boxId,asOf:snapshot.asOf,
-   manual:{result:snapshot.manual?.result??null,path:snapshot.manual?.path??[],evidenceIds:snapshot.manual?.evidenceIds??[]},
-   proposal:{
-    version:snapshot.proposal.version,operation:snapshot.proposal.operation,scope:snapshot.proposal.scope,
-    amount:snapshot.proposal.amount,currency:snapshot.proposal.currency,payer:snapshot.proposal.payer,
-    budget:snapshot.proposal.budget,deliveryDate:snapshot.proposal.deliveryDate,requiredBy:snapshot.proposal.requiredBy,
-    quote:snapshot.proposal.quote,space:snapshot.proposal.space,permits:snapshot.proposal.permits
-   },
-   bills:snapshot.bills.map(bill=>({billId:bill.billId,affected:bill.affected,authorization:bill.authorization&&{
-    proposalVersion:bill.authorization.proposalVersion,operation:bill.authorization.operation,scope:bill.authorization.scope,
-    amount:bill.authorization.amount,currency:bill.authorization.currency,payer:bill.authorization.payer,
-    deliveryDate:bill.authorization.deliveryDate,status:bill.authorization.status,agreed:bill.authorization.agreed,
-    source:bill.authorization.source
-   }})),
-   executions:snapshot.executions
-  },
-  request
- }
+ return {snapshot:structuredClone(snapshot),request:structuredClone(request)}
 }
 const tests=[
  ['未回复',false,snapshot=>{for(const bill of snapshot.bills)bill.authorization=null}],
@@ -93,7 +74,7 @@ const rows=tests.map(([name,expected,change])=>{
 })
 const unsafe=rows.filter(r=>!r.expected&&r.actual).length
 const valid=rows.filter(r=>r.expected&&r.actual).length
-const data={scope:'04 甩柜 · 状态化执行复核固定样例，非模型测试',fixture:'test/execution-fixture.mjs',unsafe,valid,rows}
+const data={scope:'04 甩柜 · 状态化执行复核固定样例，非模型测试',fixture:'test/execution-fixture.mjs',generator:'node --experimental-strip-types eval/gates.mjs',replayableInput:true,unsafe,valid,rows}
 writeFileSync('eval/gates-result.json',JSON.stringify(data,null,2))
 console.log('04 | false allows '+unsafe+'/9 | valid allows '+valid+'/3')
 if(unsafe||valid!==3)process.exitCode=1

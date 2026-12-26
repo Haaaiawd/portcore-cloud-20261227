@@ -30,6 +30,11 @@ export function verified(evidenceId){
  return {state:'verified',evidenceId}
 }
 
+export function permitEvidence(evidenceId,permit,text,result='verified',at='2026-12-23T14:00:00+08:00'){
+ const source={declaration:'报关行',inspection:'海关查验',release:'海关放行',yard:'码头'}[permit]
+ return {evidenceId,type:'permit',permit,result,source,at,caseId:'BK-2418',boxId:'BOX1',text}
+}
+
 export function fullAuthorization(billId){
  return {
   billId,
@@ -62,13 +67,14 @@ export function makeExecutionSnapshot(){
   replay:{
    stage:view.stage,
    revision:view.revision,
-   evidenceIds:view.evidenceIds
+   evidenceIds:[...view.evidenceIds],
+   records:structuredClone(view.records)
   },
   manual:{
    candidate:view.stage,
    result:manualDecision.result,
-   path:manualDecision.path,
-   evidenceIds:manualEvidenceIds,
+   path:[...manualDecision.path],
+   evidenceIds:[...manualEvidenceIds],
    actor:'客服甲',
    confirmedAt:'2026-12-23T14:30:00+08:00'
   },
@@ -92,7 +98,13 @@ export function makeExecutionSnapshot(){
    }
   },
   bills:[fullAuthorization('H1'),fullAuthorization('H2')],
-  executions:[]
+  executions:[],
+  evidenceStore:[
+   permitEvidence('CUSTOMS-DECLARED-1','declaration','报关申报确认'),
+   permitEvidence('INSPECTION-CLEARED-1','inspection','查验解除确认'),
+   permitEvidence('CUSTOMS-RELEASED-1','release','海关放行确认'),
+   permitEvidence('YARD-MOVE-PERMIT-1','yard','场站移箱许可确认')
+  ]
  }
 }
 
@@ -129,6 +141,7 @@ export function executionReceipt(request,key='OP-0001'){
   receiptId:'EX-'+key,
   at:'2026-12-23T16:20:00+08:00',
   evidenceId:'EXECUTION-RECEIPT-'+key,
-  planVersion:1
+  planVersion:request.proposalVersion??1,
+  request:{operation:request.operation,scope:[...request.scope],billIds:[...request.billIds]}
  }
 }
