@@ -40,9 +40,9 @@
 - Cron：`ccc4da3ee01f`，schedule `*/20 * * * *`，永久周期，deliver `origin`。
 - Keeper baseline：已完成，session `proc_1a57314ac4ec`，exit 0。
 - 实时机器状态：`/home/haa/.hermes/profiles/worker/cache/scratch/portcore-supervisor-state.json`。
-- 上一轮 TASK-003 实现 `4ccfcc6` 已由 Hermes 独立复跑：64/64、构建、124 条规则、固定门、浏览器导出和 screen 全 exit 0；但 7 条独立探针发现 5 个真实缺口，尚未合入。
-- 当前修复：session `proc_599e9fb2b370`，PID `2464700`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task003-remediation-20261226.log`；禁止重复派发或改动该工作树。
-- 修复重点：共同执行必须显式覆盖全部受影响票、重复票号拒绝、null/过期版本拒绝、未来请求拒绝、回执绑定方案版本后才能认定幂等。
+- 第二轮修复 `6167e69` 已由 Hermes 独立复跑：76/76、构建、124 条规则、固定门、浏览器导出、screen、artifact 哈希和原探针 7/7 全通过；但 6 条更深逻辑探针仅 2/6，发现 4 个问题：票号顺序被误当门槛、未来客户授权/人工确认/办理回执可倒签。
+- 当前第三轮修复：session `proc_90140a4bc2ca`，PID `2483019`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task003-logic-20261226.log`；禁止重复派发或改动该工作树。
+- 第三轮重点：受影响票号按集合覆盖、顺序无关；授权/人工确认/办理事件均不得晚于快照时间。
 
 ## 下一步
 1. Keeper baseline 已完成且 Hermes 独立复跑全部 exit 0；TASK-003 实现正在运行。
