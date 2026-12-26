@@ -37,7 +37,7 @@
 - TASK-001/002 有历史 lock violation warnings；不要抹除历史，只记录并在最终报告说明。
 
 ## 当前运行
-- Cron：`ccc4da3ee01f`，schedule `*/20 * * * *`，永久周期，deliver `origin`。
+- Cron：`ccc4da3ee01f`，schedule `*/20 * * * *`，永久周期，deliver `origin`；2026-12-26 15:45 因父会话协调临时 paused，已有 Cron R4 写者不受影响，本轮结束后恢复。
 - Keeper baseline：已完成，session `proc_1a57314ac4ec`，exit 0。
 - 实时机器状态：`/home/haa/.hermes/profiles/worker/cache/scratch/portcore-supervisor-state.json`。
 - TASK-003 第三轮修复 `8ae307b` 已通过 Hermes 独立复跑：82/82、构建、124 条规则、固定门、浏览器导出、screen、review、artifact 哈希、原探针 7/7、逻辑探针 6/6 全通过；R01/R02 保留，工作树干净。
@@ -47,10 +47,12 @@
 - Keeper R2（CHK-007）已结束：`drift_detected`。FND-005/007/008/009 已关闭；FND-006 仍开放（肯定阶段回执未核来源角色），新增 FND-010（确认后箱况变化未要求重审）与 minor FND-011（新 receipt 可缺 request payload）。Hermes 独立复跑 Keeper 探针 38/40，与报告一致；不允许合并。
 - TASK-003 R3 已提交 `654a7d2`，Hermes 独立复跑：114/114、构建、124 条规则、固定门、12/12 重放、8/8、6/6、浏览器导出、screen/review 全通过。原 Keeper 两项阻塞已转绿；40 例探针现为 39/40，唯一失败是旧探针用 `recordExecution` 构造无 payload legacy receipt，被 FND-011 新写入门拒绝；R3 用历史快照注入单独证明 legacy 显式冲突，14/14。
 - Keeper R3（CHK-008）已结束：`drift_detected`。FND-010/011 已关闭；FND-006 残余来源匹配过宽被列为 blocking FND-012（`shipper` 被误认船公司并可解锁执行）；另新增 minor FND-013（重审期间安全 `QUOTE_INQUIRY` prepare 被误拦）。Hermes 已亲自复跑 Keeper 11 例探针：9/11，两项失败与报告一致；不允许 TASK-003 合并或关闭。
-- 当前唯一 TASK-003 写者：R4 修复波次，brief `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-remediation-r4-brief.md`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task003-remediation-r4-20261226.log`；只修 FND-012/013，保留 CHK-008 state checkpoint，不改 `.skeinn/` 语义，不合并、不关闭。
+- 当前唯一 TASK-003 写者：Cron 已先派发的 R4 修复波次，brief `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task003-r4-brief.md`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task003-remediation-r4-20261226.log`，CLI PID `2762177`、ACP PID `2762244`；只修 FND-012/013，保留 CHK-008 state checkpoint，不改 `.skeinn/` 语义，不合并、不关闭。父会话重复派的那一份已终止，避免双写。
 - 下一步：R4 交付后 Hermes 独立复跑原 11 例探针及全套门禁；再派全新 Keeper。clean 后才合入 main、关闭 TASK-003。
 - 用户已明确允许不影响后续进度的隔离并行：TASK-004 worktree `/home/haa/sites/portcore-task004`，分支 `feat/task-004-agent-tools`，已以 merge 方式基于 TASK-003 `654a7d2`，基线提交 `7d42735`；与 TASK-003 文件隔离。TASK-004 只实现，不合 main、不关闭依赖。
-- TASK-004 已派实现：brief `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task004-brief.md`，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task004-agent-20261226.log`；会话 `proc_248128400fcc`，wrapper 2668547、CLI 2668562、ACP 2668629；只实现一个服务端智能体、三工具、假适配器与真实模型 runner，不合 main、不关闭任务。
+- TASK-004 已交付：实现 `9a2847c`、证据 `34988db`，工作树干净。Hermes 独立复跑：agent 15/15、npm test 129/129、build/policy/gates/view/screen/review 全 exit 0，真实 HTTP probe 10/10 场景符合预期。真实模型首请求被 `OPENAI_HTTP_402` 拒绝，16 次评测未执行、未伪造，仍为 blocked。
+- TASK-004 当前为 Hermes 独立 Keeper 审查波次：brief `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task004-keeper-r1-brief.md`，只写 scratch，不改产品、不提交、不合并、不关闭；辖区锁 `portcore-task004-verify` 由 `worker-parent-20261226` 持有。
+- 为避免 Cron 与手工会话重复派发，Cron `ccc4da3ee01f` 于 2026-12-26 15:45 临时 paused；已有 Cron R4 写者继续运行，未杀掉。完成本轮协调后必须恢复 Cron。
 - TASK-005 worktree：`/home/haa/sites/portcore-task005`，分支 `feat/task-005-case-flow`，基线 `a13059f`（main + TASK-003 `654a7d2` merge），基线 `npm test` 114/114 exit 0，工作树干净。brief `/home/haa/.hermes/profiles/worker/cache/scratch/portcore-task005-brief.md`，只做双入口回放、接驳异常与签收结案；不改 TASK-003/004 工作树、不提前关闭依赖、不合 main。
 - TASK-005 已派实现：会话 `proc_22daac7b18d9`，wrapper 2680453，日志 `/home/haa/.hermes/profiles/worker/cache/scratch/devin-portcore-task005-flow-20261226.log`；只实现双入口回放、接驳异常与签收结案，不合 main、不关闭任务。
 
