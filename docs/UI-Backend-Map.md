@@ -1,16 +1,18 @@
 # PortCore UI ↔ 后端业务内核对照表（UI-Backend-Map）
 
-本文档核对 `src/app/`（React + Shadcn UI 界面与 `createCaseController` 控制器）与只读业务内核（`src/events.ts`、`src/confirmation.ts`、`src/core.ts`、`src/flow.ts`、`src/policy.ts`）之间 8 条核心业务路径的接线、前置条件、状态变化、成功/阻断反馈及对应测试。
+本文档核对 `src/app/`（React + Shadcn UI 货运控制塔工作台与 `createCaseController` 控制器）与只读业务内核（`src/events.ts`、`src/confirmation.ts`、`src/core.ts`、`src/flow.ts`、`src/policy.ts`）之间 8 条核心业务路径的接线、前置条件、状态变化、成功/阻断反馈及对应测试。
 
-> **内核不变性核查结论**：本轮 Shadcn UI 升级未改动 `src/events.ts`、`src/confirmation.ts`、`src/core.ts`、`src/flow.ts`、`src/policy.ts` 任何一行代码；UI 通过 `src/app/controller.ts` 与 `src/types/kernel/{core,flow}.d.ts` 类型边界调用既有内核。核对过程中未发现需要绕过或修改内核逻辑的阻塞缺陷；既有边界约束（例如时间游标、多票授权一致、签认失效重审、确认失约重评、结案前置条件）均在 UI 端真实暴露且未隐藏阻断。
+> **内核不变性核查结论**：本轮控制塔布局重组（R5）未改动 `src/events.ts`、`src/confirmation.ts`、`src/core.ts`、`src/flow.ts`、`src/policy.ts` 任何一行代码；UI 通过 `src/app/controller.ts` 与 `src/types/kernel/{core,flow}.d.ts` 类型边界调用既有内核。核对过程中未发现需要绕过或修改内核逻辑的阻塞缺陷；既有边界约束（例如时间游标、多票授权一致、签认失效重审、确认失约重评、结案前置条件）均在 UI 端真实暴露且未隐藏阻断。
+>
+> **R5 界面位置变化**：原横向 5 点步进条已升级为左侧主舞台垂直运输时间线（`#voyage` / `#legs`），`05` 阶段在途与交付节点（`#miles`）并入主时间线底部；右侧常驻「当前办理与待办」区（`#flowCard`）统一承载下一责任人、阻断、唯一主操作、3×2 关口条（`#phaseLine`）与折叠区「费用、授权与办理依据」（`#execDetails`）。所有业务入口 ID、表单字段与导出结构保持完全兼容。
 
 ---
 
 ## 1. 箱况确认 / 分流（`reviewRoute` / `confirmRoute`）
 
 - **UI 入口**
-  - 处理页左侧「箱况待确认 / 装船记录冲突」卡片右上角主按钮 `#editRoute`（「核对箱况」）；
-  - `< 1280px` 视口（1024px / 390px）当流程处于待核实或签认需重审态时，办理与跟踪卡片内提供快捷主按钮 `#flowRouteBtn`（「核对箱况」），点击后展开 `#routeForm` 并平滑定位；
+  - 处理页左侧主舞台垂直时间线（`#voyage`）下方锚定的「箱况待确认 / 装船记录冲突」核查卡片右上角按钮 `#editRoute`（「核对箱况」；当流程无其他主操作且处于桌面 `>=1024px` 时呈现为唯一实色主按钮，否则为次级轮廓按钮）；
+  - `< 1024px` 视口（如 390px 移动端）当流程处于待核实或签认需重审态时，首屏「当前办理与待办」区（`#flowCard`）内提供唯一实色主按钮 `#flowRouteBtn`（「核对箱况」），点击后展开 `#routeForm` 并平滑定位；
   - 表单内包含三问逐级选择 `#check0` / `#check1` / `#check2`（无障碍标签绑定 `H01`–`H03`）、可选 A5 追加事实 `[data-fact="..."]`、依据输入框 `#reason` 与提交按钮 `#submitRoute`。
 - **前置条件**
   - 实时预审调用 `previewRoute()` -> `reviewRoute(x.stage, answers, reason)`，若注入策略包（A5）则再经 `decide(policyRule, facts)` 复核；
@@ -40,7 +42,7 @@
 ## 2. 客户授权（`recordAuthorization`）
 
 - **UI 入口**
-  - 处理页右侧「办理与跟踪」卡片：在 `04` 或 `05` 阶段且仍有未完成完整授权的受影响分提单时，主按钮 `#authBtn`（「录入客户授权」）；否则收纳在 `#moreActions`（「更多操作」）下拉菜单中；
+  - 处理页右侧常驻「当前办理与待办」区（`#flowCard`）：在 `04` 或 `05` 阶段且仍有未完成完整授权的受影响分提单时，主按钮 `#authBtn`（「录入客户授权」）；否则收纳在 `#moreActions`（「更多操作」）下拉菜单中；
   - 点击打开 Shadcn `Dialog`（`#flowForm`），包含分提单选择 `#flowBill`（仅列 `bill.affected === true`）、人工说明 `#flowNote`、核对勾选 `#flowCheck` 与提交 `#flowSubmit`。
 - **前置条件**
   - 案件未结案（`!p.closed`）且阶段为 `04` 或 `05`；
@@ -133,7 +135,7 @@
   - 若在 `05` 阶段补入 `CONNECT` / `ARRIVED` / `AVAILABLE` / `DELIVERED` / `SIGN`，对应里程碑或 `signEvidenceId` 实时更新；回拨游标至新回执之前，未来回执自动不可见。
 - **成功可见结果**
   - 弹窗关闭；顶部 `#clock` 与「证据」页 `#count` / `#plot` 同步新增一条回执；
-  - 处理页 `#miles` 里程碑状态更新（如 `按时接驳`、`有凭证`）；「记录」页时间线与 `#rows` 明细表同步展示。
+  - 处理页中央主时间线底部 `#miles`（「中转与目的港交付节点」）里程碑状态与「计划 / 实际」时间实时更新（如 `按时接驳`、`有凭证`）；「记录」页时间线与 `#rows` 明细表同步展示。
 - **阻断可见结果**
   - 实际回执发生时间晚于当前游标时点：`#flowError` 提示 `业务发生时间不能晚于当前接收时点`，弹窗保持打开；
   - 若内核 `validateReceipt` 校验失败（如非法时区或跨案/跨箱）：抛 `BAD_INPUT` 并由 `#flowError` 展示。

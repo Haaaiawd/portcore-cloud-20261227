@@ -3,15 +3,17 @@ import {
   AlertTriangle,
   Building2,
   ChevronDown,
+  ChevronRight,
   ClipboardCheck,
   Clock3,
   Files,
+  GitBranch,
   Ship,
   ShieldCheck,
   UserCheck,
 } from 'lucide-react'
 import type {CaseController} from './controller.ts'
-import {delay, routeLabels, time} from './controller.ts'
+import {day, delay, routeLabels, time} from './controller.ts'
 import {iconFor} from './shared.tsx'
 import {Button} from '@/components/ui/button'
 import {Badge} from '@/components/ui/badge'
@@ -34,17 +36,28 @@ const actionDefs=[
 ] as const
 
 export function ProcessPage({controller:ctl}:{controller:CaseController}){
-  const c=ctl.c,x=ctl.x,decision=ctl.decisionView()
+  const c=ctl.c,x=ctl.x,decision=ctl.decisionView(),flow=ctl.flowView()
   const r=c.events[ctl.pos]
   const late=x.records.filter((a:any)=>ctl.note(a)==='迟到回执')
   const max=Math.max(0,...late.map(delay))
   const stateTone=x.stage==='VERIFY'||x.incidents.length?'bad':'ok'
   const stats=[
-    {name:'回执状态',icon:Ship,value:ctl.status(x),unit:'',foot:x.current?(x.current.boxId||'待分配箱号'):'等待船公司核实',tone:stateTone,id:'state'},
-    {name:'去重后记录',icon:Files,value:x.revision,unit:'条',foot:'合并重复 '+(ctl.pos+1-x.revision)+' 条',tone:'',id:''},
+    {name:'当前箱况',icon:Ship,value:ctl.status(x),unit:'',foot:x.current?(x.current.boxId||'待分配箱号'):'待船公司核实',tone:stateTone,id:'state'},
+    {name:'去重回执',icon:Files,value:x.revision,unit:'条',foot:'合并重复 '+(ctl.pos+1-x.revision)+' 条',tone:'',id:''},
     {name:'最长补传延迟',icon:Clock3,value:max,unit:'分钟',foot:'迟到 '+late.length+' 条',tone:late.length?'warn':'',id:''},
     {name:'信息来源',icon:Building2,value:new Set(x.records.map((a:any)=>a.source)).size,unit:'处',foot:'最近 · '+r.source,tone:'',id:''},
   ]
+
+  const legContexts=[
+    '厦门起运 · '+c.events[0].billId,
+    '海沧堆场 · '+(c.box||'待分配箱号'),
+    '海沧港区 · 集港进场',
+    c.ship,
+    decision.missed?(c.transfer?c.transfer+'中转 → '+c.port:'中转港 → '+c.port+' '+c.code):(c.port+' '+c.code),
+  ]
+
+  const hasFlowPrimary=Boolean(flow.primaryAction)&&!flow.p.closed
+  const routeIsSolePrimary=!hasFlowPrimary&&!flow.p.closed
 
   return (
     <div className="space-y-3">
@@ -53,56 +66,134 @@ export function ProcessPage({controller:ctl}:{controller:CaseController}){
           const Icon=item.icon
           return (
             <div key={item.name} data-tone={item.tone||undefined} className="stat-cell">
-              <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
-                <span>{item.name}</span>
+              <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                <span className="truncate font-medium">{item.name}</span>
                 <Icon className="size-3.5 shrink-0"/>
               </div>
-              <div className="mt-1 flex items-baseline gap-1 text-base font-semibold tracking-tight md:text-lg">
-                <b id={item.id||undefined} aria-live={index===0?'polite':undefined}>{item.value}</b>
-                {item.unit&&<small className="text-xs font-normal text-muted-foreground">{item.unit}</small>}
+              <div className="mt-0.5 flex flex-wrap items-baseline justify-between gap-x-2">
+                <div className="flex items-baseline gap-1 text-[15px] font-semibold tracking-tight md:text-base">
+                  <b id={item.id||undefined} aria-live={index===0?'polite':undefined}>{item.value}</b>
+                  {item.unit&&<small className="text-xs font-normal text-muted-foreground">{item.unit}</small>}
+                </div>
+                <span className="truncate text-xs text-muted-foreground">{item.foot}</span>
               </div>
-              <div className="mt-0.5 truncate text-xs text-muted-foreground">{item.foot}</div>
             </div>
           )
         })}
       </Card>
 
-      <div className="grid gap-3 lg:grid-cols-[minmax(0,0.96fr)_minmax(380px,1.04fr)] xl:grid-cols-[minmax(0,1.02fr)_minmax(430px,.98fr)]">
+      <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1.18fr)_minmax(330px,0.88fr)] xl:grid-cols-[minmax(0,1.32fr)_minmax(390px,0.9fr)]">
         <div className="order-2 space-y-3 lg:order-1">
-          <Card id="voyage" className="p-3.5 shadow-xs xl:p-4">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold">运输进程</h2>
-              <span id="voyageBox" className="rounded-md border bg-muted px-2 py-0.5 font-mono text-xs">{c.id+' · '+(x.records.some((row:any)=>row.boxId)?c.box:'待分配箱号')}</span>
+          <Card id="voyage" className="overflow-hidden p-0 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b bg-muted/40 px-4 py-2.5">
+              <div className="flex items-center gap-2">
+                <h2 className="text-sm font-semibold">运输时间线</h2>
+                <span className="text-xs text-muted-foreground">厦门 → {c.transfer?c.transfer+' → ':''}{c.port}</span>
+              </div>
+              <span id="voyageBox" className="rounded-md border bg-card px-2 py-0.5 font-mono text-xs text-foreground/85">{c.id+' · '+(x.records.some((row:any)=>row.boxId)?c.box:'待分配箱号')}</span>
             </div>
-            <div id="legs" className="grid grid-cols-5">
-              {decision.legs.map((leg:any,index:number)=>{
-                const Icon=leg.ev?iconFor(leg.ev.kind):null
-                return (
-                  <button key={leg.name} type="button" disabled={leg.disabled} onClick={()=>leg.ev&&ctl.inspectReceipt(leg.ev)} className={cn('leg-button',leg.kind,leg.linked&&'linked')} title={leg.ev?'点击查看对应回执原文':undefined}>
-                    <b>{leg.kind==='danger'?'!':leg.kind==='past'?'✓':leg.kind==='here'?'●':''}</b>
-                    <span>{leg.name}</span>
-                    <small>{leg.text}</small>
-                    {Icon&&<Icon className="sr-only"/>}
-                    <i className="hidden">{index}</i>
-                  </button>
-                )
-              })}
+
+            <div className="px-3.5 py-2.5">
+              <div id="legs" className="flex flex-col">
+                {decision.legs.map((leg:any,index:number)=>{
+                  const Icon=leg.ev?iconFor(leg.ev.kind):null
+                  const ev=leg.ev
+                  const nodeSymbol=leg.kind==='danger'?'!':leg.kind==='past'?'✓':leg.kind==='here'?'●':String(index+1)
+                  const excerpt=leg.kind==='danger'
+                    ?(decision.conflict?'同号装船与在场回执矛盾，等待核对原文后人工分流':ev?.payload?.text??'已确认异常')
+                    :ev?.payload?.text??'尚未收到该节点回执'
+                  return (
+                    <div key={leg.name} className={cn('timeline-leg',leg.kind,leg.linked&&'linked')}>
+                      <div className="timeline-spine" aria-hidden="true">
+                        <span className="timeline-node">{nodeSymbol}</span>
+                      </div>
+                      <div className="leg-body">
+                        <button
+                          type="button"
+                          disabled={leg.disabled}
+                          onClick={()=>ev&&ctl.inspectReceipt(ev)}
+                          className={cn('leg-button',leg.kind,leg.linked&&'linked')}
+                          title={ev?'点击查看对应回执原文':undefined}
+                        >
+                          <span className="leg-main">
+                            <span className="leg-head">
+                              <span className="leg-name">{leg.name}</span>
+                              <span className="leg-context">{legContexts[index]}</span>
+                            </span>
+                            <span className="leg-excerpt block">{excerpt}</span>
+                          </span>
+                          <span className="leg-right">
+                            <span className="leg-time">{leg.text}</span>
+                            {ev&&<span className="leg-link-hint">{ev.source} · 原文</span>}
+                          </span>
+                          {Icon&&<Icon className="sr-only"/>}
+                        </button>
+
+                        {ev&&(
+                          <details className="leg-details">
+                            <summary><ChevronRight className="size-3.5"/>航段与回执详情</summary>
+                            <div className="leg-details-panel">
+                              <div><span>来源</span>{ev.source}</div>
+                              <div><span>回执号</span><code className="font-mono text-xs">{ev.eventId}</code></div>
+                              <div><span>发生时间</span>{day(ev.occurredAt)+' '+time(ev.occurredAt)}</div>
+                              <div><span>接收时间</span>{day(ev.receivedAt)+' '+time(ev.receivedAt)}</div>
+                              <div><span>船名航次</span>{c.ship}</div>
+                              <div><span>补传延迟</span>{delay(ev)} 分钟</div>
+                            </div>
+                          </details>
+                        )}
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+
+              {flow.inFive&&(
+                <div className="mt-3 border-t pt-3">
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <h3 className="flex items-center gap-1.5 text-[13px] font-semibold text-foreground"><GitBranch className="size-3.5 text-muted-foreground"/>中转与目的港交付节点</h3>
+                    <span className="text-xs text-muted-foreground">计划与实际对照</span>
+                  </div>
+                  <div className="miles grid gap-2 sm:grid-cols-2" id="miles">
+                    {flow.milestones.map((m:any)=>(
+                      <div key={m.key} className={cn('mile',m.state)}>
+                        <b>{m.label}<span>{m.stateText}</span></b>
+                        <small>计划 {m.planned} · 实际 {m.actual}</small>
+                        <small>责任：{m.owner}</small>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </Card>
 
           <Card className="confirmCard shadow-xs" data-alert={decision.alert}>
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b px-4 py-3">
+            <div className="flex flex-wrap items-start justify-between gap-2.5 border-b px-4 py-2.5 sm:flex-nowrap">
               <div className="min-w-0">
                 <h2 id="decisionTitle" className="text-sm font-semibold">{decision.title}</h2>
-                <p id="decisionHint" className="mt-1 text-[13px] leading-5 text-muted-foreground">{decision.hint}</p>
+                <p id="decisionHint" className="mt-0.5 text-[13px] leading-5 text-muted-foreground">{decision.hint}</p>
               </div>
-              <Button type="button" id="editRoute" size="sm" variant={decision.alert==='done'?'outline':'default'} data-tone={decision.alert==='block'?'danger':undefined} className={cn(decision.alert==='block'&&'bg-destructive text-white hover:bg-destructive/90')} onClick={()=>ctl.openRoute()}>
+              <Button
+                type="button"
+                id="editRoute"
+                size="sm"
+                variant="outline"
+                data-tone={decision.alert==='block'&&routeIsSolePrimary?'danger':undefined}
+                data-primary-desktop={routeIsSolePrimary?'true':undefined}
+                className={cn(
+                  'shrink-0',
+                  routeIsSolePrimary&&decision.alert==='block'&&'lg:border-destructive lg:bg-destructive lg:text-white lg:hover:bg-destructive/90',
+                  routeIsSolePrimary&&decision.alert!=='block'&&'lg:border-primary lg:bg-primary lg:text-primary-foreground lg:hover:bg-primary/90'
+                )}
+                onClick={()=>ctl.openRoute()}
+              >
                 <ClipboardCheck/>核对箱况
               </Button>
             </div>
-            <div className="space-y-3 px-4 py-3">
+            <div className="space-y-2.5 px-4 py-3">
               {decision.compare.length>0&&(
-                <div id="compare" className="grid gap-2 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                <div id="compare" className="grid gap-2 md:grid-cols-2">
                   {decision.compare.map((ev:any)=>(
                     <button key={ev.source+ev.eventId+ev.receivedAt} type="button" onClick={()=>ctl.inspectReceipt(ev)} className="conflict-card">
                       <span className="flex items-center justify-between gap-2 text-xs text-muted-foreground"><span>{ev.source} · {time(ev.receivedAt)} 收到</span><span>查看原文 →</span></span>
@@ -143,7 +234,7 @@ function RouteForm({controller:ctl}:{controller:CaseController}){
     ctl.submitRoute()
   }
   return (
-    <form id="routeForm" onSubmit={submit} className="space-y-3 rounded-lg border bg-muted/45 p-3">
+    <form id="routeForm" onSubmit={submit} className="space-y-3 rounded-lg border bg-card p-3">
       <div id="choices" className="grid gap-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
         {routeSelectIndices(ctl).map(i=>{
           const value=String(ctl.answers[i]??'null')
@@ -163,14 +254,14 @@ function RouteForm({controller:ctl}:{controller:CaseController}){
         })}
       </div>
       {ctl.policyKeys().length>0&&(
-        <div className="grid gap-2 rounded-md border bg-card p-2.5 md:grid-cols-2" aria-label="A5 追加证据条件">
+        <div className="grid gap-2 rounded-md border bg-muted/35 p-2.5 md:grid-cols-2" aria-label="A5 追加证据条件">
           {ctl.policyKeys().map(key=>{
             const raw=ctl.policyFacts[key]===true?'Y':ctl.policyFacts[key]===false?'N':''
             return (
               <label key={key} className="field-label">
                 <span>{key}</span>
                 <Select value={raw||'NULL'} onValueChange={v=>ctl.updatePolicyFact(key,v==='NULL'?'':v)}>
-                  <SelectTrigger data-fact={key} data-value={raw} className="h-9"><SelectValue placeholder="待核实"/></SelectTrigger>
+                  <SelectTrigger data-fact={key} data-value={raw} className="h-9 bg-card"><SelectValue placeholder="待核实"/></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="NULL" data-value="">待核实</SelectItem>
                     <SelectItem value="Y" data-value="Y">是</SelectItem>
@@ -208,6 +299,10 @@ function FlowCard({controller:ctl}:{controller:CaseController}){
   const secondary=visible.filter(([id])=>id!==flow.primaryAction)
   const needsRoutePrimary=!primary&&!p.closed
   const routeDanger=flow.flowTone==='bad'
+  const verifiedPermits=flow.permitChips.filter((c:any)=>c.tone==='ok').length
+  const summaryTag=flow.inFive
+    ?`授权 ${flow.fullBills}/${flow.affected} · ${flow.p.tracking.exception?'失约已留档':'在途跟踪'}`
+    :`授权 ${flow.fullBills}/${flow.affected} · 许可 ${verifiedPermits}/${flow.permitChips.length}`
 
   function openRouteFromFlow(){
     ctl.openRoute()
@@ -217,17 +312,19 @@ function FlowCard({controller:ctl}:{controller:CaseController}){
   }
 
   return (
-    <Card id="flowCard" className="order-1 flex flex-col gap-0 overflow-hidden p-0 shadow-xs lg:order-2">
-      <div className="flex min-h-11 items-center justify-between gap-2 border-b bg-muted/50 px-4 py-2">
-        <h2 id="flowTitle" className="flex items-center gap-2 text-sm font-semibold"><ShieldCheck className="size-4 text-muted-foreground"/>办理与跟踪</h2>
+    <Card id="flowCard" className="order-1 flex flex-col gap-0 overflow-hidden p-0 shadow-xs lg:sticky lg:top-[132px] lg:order-2">
+      <div className="flex min-h-10 items-center justify-between gap-2 border-b bg-muted/40 px-4 py-2">
+        <h2 id="flowTitle" className="flex items-center gap-2 text-sm font-semibold"><ShieldCheck className="size-4 text-primary"/>当前办理与待办</h2>
         <Badge id="flowState" data-tone={flow.flowTone} variant="outline" className={cn('status-badge',`tone-${flow.flowTone}`)}>{flow.flowStateText}</Badge>
       </div>
+
       <div className="flex flex-1 flex-col gap-3 px-4 py-3">
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 2xl:grid-cols-2">
+        <div className="space-y-2">
           <div className={cn('ownerBox',flow.flowTone==='ok'&&'tone-ok')} id="ownerBox" data-tone={p.closed?'ok':(p.manualStatus?.reviewRequired||p.tracking.reassessmentRequired)?'bad':''}>
             <strong className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground"><UserCheck className="size-3.5"/>下一责任人</strong>
-            <p id="ownerText" className="mt-1 text-sm font-semibold leading-5">{p.nextOwner}</p>
+            <p id="ownerText" className="mt-0.5 text-[15px] font-semibold leading-5">{p.nextOwner}</p>
           </div>
+
           <Alert
             id="blockerBox"
             variant={flow.blocks.length?'destructive':'default'}
@@ -246,7 +343,17 @@ function FlowCard({controller:ctl}:{controller:CaseController}){
           <div className="flowActionHint text-[13px] leading-5 text-foreground/90" id="flowActionHint">{flow.hint}</div>
           <div className="flowActions mt-2.5 flex flex-wrap items-center gap-2">
             {primary&&(
-              <Button key={primary[0]} type="button" id={primary[0]} data-tone={flow.primaryTone==='danger'?'danger':flow.primaryTone==='ok'?'ok':undefined} variant={flow.primaryTone==='danger'?'destructive':'default'} className={cn(flow.primaryTone==='ok'&&'bg-[#146c54] hover:bg-[#105844]')} onClick={()=>ctl.openFlow(primary[1])}>{primary[2]}</Button>
+              <Button
+                key={primary[0]}
+                type="button"
+                id={primary[0]}
+                data-tone={flow.primaryTone==='danger'?'danger':flow.primaryTone==='ok'?'ok':undefined}
+                variant={flow.primaryTone==='danger'?'destructive':'default'}
+                className={cn(flow.primaryTone==='ok'&&'bg-[#0f6a4b] text-white hover:bg-[#0c563d]')}
+                onClick={()=>ctl.openFlow(primary[1])}
+              >
+                {primary[2]}
+              </Button>
             )}
             {needsRoutePrimary&&(
               <Button type="button" id="flowRouteBtn" variant={routeDanger?'destructive':'default'} className="lg:hidden" onClick={openRouteFromFlow}>
@@ -268,30 +375,24 @@ function FlowCard({controller:ctl}:{controller:CaseController}){
           </div>
         </div>
 
-        <div className="phase-strip grid grid-cols-3 divide-x divide-y overflow-hidden rounded-lg border bg-card sm:grid-cols-6 sm:divide-y-0 lg:grid-cols-3 lg:divide-y xl:grid-cols-6 xl:divide-y-0" id="phaseLine">
-          {flow.phases.map((phase:any)=>(
-            <div key={phase.name} className={cn('phase-cell',phase.tone&&'tone-'+phase.tone)}>
-              <span>{phase.name}</span>
-              <b>{phase.value}</b>
-            </div>
-          ))}
-        </div>
-
-        {flow.inFive&&(
-          <div className="miles grid gap-2 sm:grid-cols-2" id="miles">
-            {flow.milestones.map((m:any)=>(
-              <div key={m.key} className={cn('mile',m.state)}>
-                <b>{m.label}<span>{m.stateText}</span></b>
-                <small>计划 {m.planned} · 实际 {m.actual}</small>
-                <small>责任：{m.owner}</small>
+        <div>
+          <div className="mb-1.5 text-xs font-medium text-muted-foreground">办理进度关口</div>
+          <div className="phase-strip grid grid-cols-3 divide-x divide-y overflow-hidden rounded-lg border bg-card" id="phaseLine">
+            {flow.phases.map((phase:any)=>(
+              <div key={phase.name} className={cn('phase-cell',phase.tone&&'tone-'+phase.tone)}>
+                <span>{phase.name}</span>
+                <b>{phase.value}</b>
               </div>
             ))}
           </div>
-        )}
+        </div>
 
-        <details id="execDetails" className="mt-auto rounded-lg border bg-muted/30">
-          <summary className="cursor-pointer px-3 py-2 text-[13px] font-medium text-foreground/90">办理依据与规则映射</summary>
-          <div className="execGrid grid gap-2 border-t px-3 py-3 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2" id="execGrid">
+        <details id="execDetails" className="rounded-lg border bg-muted/25">
+          <summary className="flex cursor-pointer items-center justify-between gap-2 px-3 py-2 text-[13px] font-medium text-foreground/90">
+            <span className="shrink-0 whitespace-nowrap">费用、授权与办理依据</span>
+            <span className="truncate text-xs font-normal text-muted-foreground">{summaryTag}</span>
+          </summary>
+          <div className="execGrid grid gap-2 border-t px-3 py-3" id="execGrid">
             {flow.inFive?<FiveSections flow={flow}/>:<FourSections flow={flow}/>}
           </div>
         </details>

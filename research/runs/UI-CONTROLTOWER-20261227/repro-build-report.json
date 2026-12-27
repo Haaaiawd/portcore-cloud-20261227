@@ -1,0 +1,20 @@
+{
+  "deterministic": true,
+  "runs": [
+    {
+      "mode": "clean-dist-first-build",
+      "sha256": "dd5907ba7f5ec84651d28d6ae95a66e9927a49314191700250e8397134ec3101",
+      "bytes": 693285
+    },
+    {
+      "mode": "preserve-dist-rebuild",
+      "sha256": "dd5907ba7f5ec84651d28d6ae95a66e9927a49314191700250e8397134ec3101",
+      "bytes": 693285
+    },
+    {
+      "mode": "full-worktree-rebuild",
+      "sha256": "dd5907ba7f5ec84651d28d6ae95a66e9927a49314191700250e8397134ec3101",
+      "bytes": 693285
+    }
+  ]
+}

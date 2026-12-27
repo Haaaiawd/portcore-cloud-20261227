@@ -20,8 +20,8 @@ export function RecordsPage({controller:ctl,onExport}:{controller:CaseController
     <div className="space-y-3" id="ledgerArea">
       <div className="grid gap-3 xl:grid-cols-[minmax(0,.92fr)_minmax(420px,1.08fr)]">
         <Card className="gap-0 overflow-hidden p-0 shadow-xs">
-          <div className="flex min-h-11 items-center justify-between border-b bg-muted/50 px-4 py-2">
-            <h2 className="flex items-center gap-2 text-sm font-semibold"><List className="size-4 text-muted-foreground"/>人工处理与合并时间线</h2>
+          <div className="flex min-h-10 items-center justify-between border-b bg-muted/40 px-4 py-2">
+            <h2 className="flex items-center gap-2 text-sm font-semibold"><List className="size-4 text-primary"/>人工处理与合并时间线</h2>
             <span id="flowTimelineCount" className="text-xs text-muted-foreground">共 {flow.timeline.length} 条</span>
           </div>
           <div className="space-y-3 px-4 py-3">
@@ -52,8 +52,8 @@ export function RecordsPage({controller:ctl,onExport}:{controller:CaseController
         </Card>
 
         <Card className="gap-0 overflow-hidden p-0 shadow-xs">
-          <div className="flex min-h-11 items-center justify-between gap-2 border-b bg-muted/50 px-4 py-2">
-            <h2 className="flex items-center gap-2 text-sm font-semibold"><List className="size-4 text-muted-foreground"/>回执明细表</h2>
+          <div className="flex min-h-10 items-center justify-between gap-2 border-b bg-muted/40 px-4 py-2">
+            <h2 className="flex items-center gap-2 text-sm font-semibold"><List className="size-4 text-primary"/>回执明细表</h2>
             <div className="flex items-center gap-2">
               <span className="filter-tag" id="activeFilter" hidden={!evidence.activeTag}>{evidence.activeTag?evidence.activeTag+' · '+evidence.result.length+' 条':''}</span>
               <Button type="button" variant="outline" size="sm" id="order" onClick={()=>ctl.toggleSort()}><ArrowDownUp/><span>{ctl.byActual?'发生时间':'接收时间'}</span></Button>

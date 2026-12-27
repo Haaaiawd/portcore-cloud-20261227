@@ -1,0 +1,955 @@
+{
+  "offlineAudit": {
+    "file": "dist/Case.html",
+    "sizeBytes": 693285,
+    "sizeKB": 677.0,
+    "externalScripts": [],
+    "externalStylesheets": [],
+    "cdnUrls": [],
+    "basecoatReferences": [],
+    "inlineWoff2Fonts": 5
+  },
+  "viewports": {
+    "1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 940
+      },
+      "cases": {
+        "BK-2436": {
+          "overflowOk": true,
+          "scrollWidth": 1440,
+          "scrollHeight": 940,
+          "statusBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 16,
+            "bottom": 38,
+            "left": 472,
+            "right": 526,
+            "width": 54,
+            "height": 22,
+            "unoccluded": true,
+            "hitTag": "SPAN#headBadge"
+          },
+          "stateBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 147,
+            "bottom": 171,
+            "left": 273,
+            "right": 351,
+            "width": 78,
+            "height": 24,
+            "unoccluded": true,
+            "hitTag": "B#state"
+          },
+          "ownerBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 273,
+            "bottom": 293,
+            "left": 986,
+            "right": 1391,
+            "width": 405,
+            "height": 20,
+            "unoccluded": true,
+            "hitTag": "P#ownerText"
+          },
+          "legsBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 246,
+            "bottom": 609,
+            "left": 275,
+            "right": 928,
+            "width": 653,
+            "height": 363,
+            "unoccluded": true,
+            "hitTag": "SPAN#"
+          },
+          "voyageBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 192,
+            "bottom": 620,
+            "left": 260,
+            "right": 943,
+            "width": 683,
+            "height": 428,
+            "unoccluded": true,
+            "hitTag": "SPAN#"
+          },
+          "primaryAction": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 643,
+            "bottom": 675,
+            "left": 826,
+            "right": 926,
+            "width": 100,
+            "height": 32,
+            "unoccluded": true,
+            "hitTag": "BUTTON#editRoute"
+          },
+          "visiblePrimaryButtons": [
+            {
+              "id": "editRoute",
+              "text": "核对箱况",
+              "variant": "outline"
+            }
+          ],
+          "fontAudit": {
+            "minFontPx": 12,
+            "below12": []
+          }
+        },
+        "BK-2418": {
+          "overflowOk": true,
+          "scrollWidth": 1440,
+          "scrollHeight": 1019,
+          "statusBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 16,
+            "bottom": 38,
+            "left": 492,
+            "right": 600,
+            "width": 108,
+            "height": 22,
+            "unoccluded": true,
+            "hitTag": "SPAN#headBadge"
+          },
+          "stateBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 147,
+            "bottom": 171,
+            "left": 273,
+            "right": 320,
+            "width": 47,
+            "height": 24,
+            "unoccluded": true,
+            "hitTag": "B#state"
+          },
+          "ownerBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 273,
+            "bottom": 293,
+            "left": 986,
+            "right": 1391,
+            "width": 405,
+            "height": 20,
+            "unoccluded": true,
+            "hitTag": "P#ownerText"
+          },
+          "legsBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 246,
+            "bottom": 635,
+            "left": 275,
+            "right": 928,
+            "width": 653,
+            "height": 389,
+            "unoccluded": true,
+            "hitTag": "SPAN#"
+          },
+          "voyageBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 192,
+            "bottom": 867,
+            "left": 260,
+            "right": 943,
+            "width": 683,
+            "height": 675,
+            "unoccluded": true,
+            "hitTag": "SPAN#"
+          },
+          "primaryAction": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 464,
+            "bottom": 500,
+            "left": 985,
+            "right": 1101,
+            "width": 116,
+            "height": 36,
+            "unoccluded": true,
+            "hitTag": "BUTTON#authBtn"
+          },
+          "visiblePrimaryButtons": [
+            {
+              "id": "authBtn",
+              "text": "录入客户授权",
+              "variant": "default"
+            }
+          ],
+          "fontAudit": {
+            "minFontPx": 12,
+            "below12": []
+          }
+        },
+        "BK-2451": {
+          "overflowOk": true,
+          "scrollWidth": 1440,
+          "scrollHeight": 992,
+          "statusBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 16,
+            "bottom": 38,
+            "left": 492,
+            "right": 600,
+            "width": 108,
+            "height": 22,
+            "unoccluded": true,
+            "hitTag": "SPAN#headBadge"
+          },
+          "stateBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 147,
+            "bottom": 171,
+            "left": 273,
+            "right": 335,
+            "width": 62,
+            "height": 24,
+            "unoccluded": true,
+            "hitTag": "B#state"
+          },
+          "ownerBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 273,
+            "bottom": 293,
+            "left": 986,
+            "right": 1391,
+            "width": 405,
+            "height": 20,
+            "unoccluded": true,
+            "hitTag": "P#ownerText"
+          },
+          "legsBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 246,
+            "bottom": 609,
+            "left": 275,
+            "right": 928,
+            "width": 653,
+            "height": 363,
+            "unoccluded": true,
+            "hitTag": "DETAILS#"
+          },
+          "voyageBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 192,
+            "bottom": 840,
+            "left": 260,
+            "right": 943,
+            "width": 683,
+            "height": 648,
+            "unoccluded": true,
+            "hitTag": "DETAILS#"
+          },
+          "primaryAction": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 464,
+            "bottom": 500,
+            "left": 985,
+            "right": 1087,
+            "width": 102,
+            "height": 36,
+            "unoccluded": true,
+            "hitTag": "BUTTON#reassessBtn"
+          },
+          "visiblePrimaryButtons": [
+            {
+              "id": "reassessBtn",
+              "text": "失约后重评",
+              "variant": "destructive"
+            }
+          ],
+          "fontAudit": {
+            "minFontPx": 12,
+            "below12": []
+          }
+        }
+      },
+      "tabs": {
+        "evidence": {
+          "overflowOk": true,
+          "pairedConflictCount": 2,
+          "rawDetailsOpenByDefault": false,
+          "fontAudit": {
+            "minFontPx": 12,
+            "below12": []
+          }
+        },
+        "records": {
+          "overflowOk": true,
+          "timelineRows": 6,
+          "tableRows": 6,
+          "fontAudit": {
+            "minFontPx": 12,
+            "below12": []
+          }
+        }
+      }
+    },
+    "1024": {
+      "viewport": {
+        "width": 1024,
+        "height": 940
+      },
+      "cases": {
+        "BK-2436": {
+          "overflowOk": true,
+          "scrollWidth": 1024,
+          "scrollHeight": 940,
+          "statusBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 16,
+            "bottom": 38,
+            "left": 436,
+            "right": 490,
+            "width": 54,
+            "height": 22,
+            "unoccluded": true,
+            "hitTag": "SPAN#headBadge"
+          },
+          "stateBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 167,
+            "bottom": 191,
+            "left": 237,
+            "right": 315,
+            "width": 78,
+            "height": 24,
+            "unoccluded": true,
+            "hitTag": "B#state"
+          },
+          "ownerBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 293,
+            "bottom": 313,
+            "left": 709,
+            "right": 979,
+            "width": 270,
+            "height": 20,
+            "unoccluded": true,
+            "hitTag": "P#ownerText"
+          },
+          "legsBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 266,
+            "bottom": 628,
+            "left": 239,
+            "right": 651,
+            "width": 412,
+            "height": 363,
+            "unoccluded": true,
+            "hitTag": "SPAN#"
+          },
+          "voyageBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 212,
+            "bottom": 639,
+            "left": 224,
+            "right": 666,
+            "width": 442,
+            "height": 428,
+            "unoccluded": true,
+            "hitTag": "SPAN#"
+          },
+          "primaryAction": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 662,
+            "bottom": 694,
+            "left": 549,
+            "right": 649,
+            "width": 100,
+            "height": 32,
+            "unoccluded": true,
+            "hitTag": "BUTTON#editRoute"
+          },
+          "visiblePrimaryButtons": [
+            {
+              "id": "editRoute",
+              "text": "核对箱况",
+              "variant": "outline"
+            }
+          ],
+          "fontAudit": {
+            "minFontPx": 12,
+            "below12": []
+          }
+        },
+        "BK-2418": {
+          "overflowOk": true,
+          "scrollWidth": 1024,
+          "scrollHeight": 1038,
+          "statusBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 16,
+            "bottom": 38,
+            "left": 456,
+            "right": 564,
+            "width": 108,
+            "height": 22,
+            "unoccluded": true,
+            "hitTag": "SPAN#headBadge"
+          },
+          "stateBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 167,
+            "bottom": 191,
+            "left": 237,
+            "right": 284,
+            "width": 47,
+            "height": 24,
+            "unoccluded": true,
+            "hitTag": "B#state"
+          },
+          "ownerBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 293,
+            "bottom": 313,
+            "left": 709,
+            "right": 979,
+            "width": 270,
+            "height": 20,
+            "unoccluded": true,
+            "hitTag": "P#ownerText"
+          },
+          "legsBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 266,
+            "bottom": 655,
+            "left": 239,
+            "right": 651,
+            "width": 412,
+            "height": 389,
+            "unoccluded": true,
+            "hitTag": "SPAN#"
+          },
+          "voyageBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 212,
+            "bottom": 886,
+            "left": 224,
+            "right": 666,
+            "width": 442,
+            "height": 675,
+            "unoccluded": true,
+            "hitTag": "SPAN#"
+          },
+          "primaryAction": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 524,
+            "bottom": 560,
+            "left": 708,
+            "right": 824,
+            "width": 116,
+            "height": 36,
+            "unoccluded": true,
+            "hitTag": "BUTTON#authBtn"
+          },
+          "visiblePrimaryButtons": [
+            {
+              "id": "authBtn",
+              "text": "录入客户授权",
+              "variant": "default"
+            }
+          ],
+          "fontAudit": {
+            "minFontPx": 12,
+            "below12": []
+          }
+        },
+        "BK-2451": {
+          "overflowOk": true,
+          "scrollWidth": 1024,
+          "scrollHeight": 1012,
+          "statusBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 16,
+            "bottom": 38,
+            "left": 456,
+            "right": 564,
+            "width": 108,
+            "height": 22,
+            "unoccluded": true,
+            "hitTag": "SPAN#headBadge"
+          },
+          "stateBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 167,
+            "bottom": 191,
+            "left": 237,
+            "right": 299,
+            "width": 62,
+            "height": 24,
+            "unoccluded": true,
+            "hitTag": "B#state"
+          },
+          "ownerBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 293,
+            "bottom": 313,
+            "left": 709,
+            "right": 979,
+            "width": 270,
+            "height": 20,
+            "unoccluded": true,
+            "hitTag": "P#ownerText"
+          },
+          "legsBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 266,
+            "bottom": 628,
+            "left": 239,
+            "right": 651,
+            "width": 412,
+            "height": 363,
+            "unoccluded": true,
+            "hitTag": "DETAILS#"
+          },
+          "voyageBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 212,
+            "bottom": 860,
+            "left": 224,
+            "right": 666,
+            "width": 442,
+            "height": 648,
+            "unoccluded": true,
+            "hitTag": "DETAILS#"
+          },
+          "primaryAction": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 504,
+            "bottom": 540,
+            "left": 708,
+            "right": 810,
+            "width": 102,
+            "height": 36,
+            "unoccluded": true,
+            "hitTag": "BUTTON#reassessBtn"
+          },
+          "visiblePrimaryButtons": [
+            {
+              "id": "reassessBtn",
+              "text": "失约后重评",
+              "variant": "destructive"
+            }
+          ],
+          "fontAudit": {
+            "minFontPx": 12,
+            "below12": []
+          }
+        }
+      },
+      "tabs": {
+        "evidence": {
+          "overflowOk": true,
+          "pairedConflictCount": 2,
+          "rawDetailsOpenByDefault": false,
+          "fontAudit": {
+            "minFontPx": 12,
+            "below12": []
+          }
+        },
+        "records": {
+          "overflowOk": true,
+          "timelineRows": 6,
+          "tableRows": 6,
+          "fontAudit": {
+            "minFontPx": 12,
+            "below12": []
+          }
+        }
+      }
+    },
+    "390": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "cases": {
+        "BK-2436": {
+          "overflowOk": true,
+          "scrollWidth": 390,
+          "scrollHeight": 1671,
+          "statusBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 78,
+            "bottom": 100,
+            "left": 192,
+            "right": 246,
+            "width": 54,
+            "height": 22,
+            "unoccluded": true,
+            "hitTag": "SPAN#headBadge"
+          },
+          "stateBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 236,
+            "bottom": 259,
+            "left": 23,
+            "right": 96,
+            "width": 73,
+            "height": 23,
+            "unoccluded": true,
+            "hitTag": "B#state"
+          },
+          "ownerBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 413,
+            "bottom": 433,
+            "left": 43,
+            "right": 349,
+            "width": 306,
+            "height": 20,
+            "unoccluded": true,
+            "hitTag": "P#ownerText"
+          },
+          "legsBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": false,
+            "top": 953,
+            "bottom": 1316,
+            "left": 27,
+            "right": 363,
+            "width": 336,
+            "height": 363,
+            "unoccluded": false,
+            "hitTag": "SUMMARY#"
+          },
+          "voyageBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": false,
+            "top": 871,
+            "bottom": 1327,
+            "left": 12,
+            "right": 378,
+            "width": 366,
+            "height": 456,
+            "unoccluded": false,
+            "hitTag": "SUMMARY#"
+          },
+          "primaryAction": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 604,
+            "bottom": 640,
+            "left": 42,
+            "right": 146,
+            "width": 104,
+            "height": 36,
+            "unoccluded": true,
+            "hitTag": "BUTTON#flowRouteBtn"
+          },
+          "visiblePrimaryButtons": [
+            {
+              "id": "flowRouteBtn",
+              "text": "核对箱况",
+              "variant": "destructive"
+            }
+          ],
+          "fontAudit": {
+            "minFontPx": 12,
+            "below12": []
+          }
+        },
+        "BK-2418": {
+          "overflowOk": true,
+          "scrollWidth": 390,
+          "scrollHeight": 1919,
+          "statusBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 78,
+            "bottom": 100,
+            "left": 208,
+            "right": 316,
+            "width": 108,
+            "height": 22,
+            "unoccluded": true,
+            "hitTag": "SPAN#headBadge"
+          },
+          "stateBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 236,
+            "bottom": 259,
+            "left": 23,
+            "right": 67,
+            "width": 44,
+            "height": 23,
+            "unoccluded": true,
+            "hitTag": "B#state"
+          },
+          "ownerBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 413,
+            "bottom": 433,
+            "left": 43,
+            "right": 349,
+            "width": 306,
+            "height": 20,
+            "unoccluded": true,
+            "hitTag": "P#ownerText"
+          },
+          "legsBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": false,
+            "top": 973,
+            "bottom": 1362,
+            "left": 27,
+            "right": 363,
+            "width": 336,
+            "height": 389,
+            "unoccluded": false,
+            "hitTag": "SUMMARY#"
+          },
+          "voyageBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": false,
+            "top": 891,
+            "bottom": 1770,
+            "left": 12,
+            "right": 378,
+            "width": 366,
+            "height": 879,
+            "unoccluded": false,
+            "hitTag": "SUMMARY#"
+          },
+          "primaryAction": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 624,
+            "bottom": 660,
+            "left": 42,
+            "right": 158,
+            "width": 116,
+            "height": 36,
+            "unoccluded": true,
+            "hitTag": "BUTTON#authBtn"
+          },
+          "visiblePrimaryButtons": [
+            {
+              "id": "authBtn",
+              "text": "录入客户授权",
+              "variant": "default"
+            }
+          ],
+          "fontAudit": {
+            "minFontPx": 12,
+            "below12": []
+          }
+        },
+        "BK-2451": {
+          "overflowOk": true,
+          "scrollWidth": 390,
+          "scrollHeight": 1893,
+          "statusBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 78,
+            "bottom": 100,
+            "left": 208,
+            "right": 316,
+            "width": 108,
+            "height": 22,
+            "unoccluded": true,
+            "hitTag": "SPAN#headBadge"
+          },
+          "stateBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 236,
+            "bottom": 259,
+            "left": 23,
+            "right": 82,
+            "width": 59,
+            "height": 23,
+            "unoccluded": true,
+            "hitTag": "B#state"
+          },
+          "ownerBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 413,
+            "bottom": 433,
+            "left": 43,
+            "right": 349,
+            "width": 306,
+            "height": 20,
+            "unoccluded": true,
+            "hitTag": "P#ownerText"
+          },
+          "legsBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": false,
+            "top": 973,
+            "bottom": 1336,
+            "left": 27,
+            "right": 363,
+            "width": 336,
+            "height": 363,
+            "unoccluded": false,
+            "hitTag": "SUMMARY#"
+          },
+          "voyageBox": {
+            "found": true,
+            "visible": true,
+            "inViewport": false,
+            "top": 891,
+            "bottom": 1743,
+            "left": 12,
+            "right": 378,
+            "width": 366,
+            "height": 852,
+            "unoccluded": false,
+            "hitTag": "SUMMARY#"
+          },
+          "primaryAction": {
+            "found": true,
+            "visible": true,
+            "inViewport": true,
+            "top": 624,
+            "bottom": 660,
+            "left": 42,
+            "right": 144,
+            "width": 102,
+            "height": 36,
+            "unoccluded": true,
+            "hitTag": "BUTTON#reassessBtn"
+          },
+          "visiblePrimaryButtons": [
+            {
+              "id": "reassessBtn",
+              "text": "失约后重评",
+              "variant": "destructive"
+            }
+          ],
+          "fontAudit": {
+            "minFontPx": 12,
+            "below12": []
+          }
+        }
+      },
+      "tabs": {
+        "evidence": {
+          "overflowOk": true,
+          "pairedConflictCount": 2,
+          "rawDetailsOpenByDefault": false,
+          "fontAudit": {
+            "minFontPx": 12,
+            "below12": []
+          }
+        },
+        "records": {
+          "overflowOk": true,
+          "timelineRows": 6,
+          "tableRows": 6,
+          "fontAudit": {
+            "minFontPx": 12,
+            "below12": []
+          }
+        }
+      }
+    }
+  },
+  "interactions": {
+    "legDetailExpands": true,
+    "legsButtonCountStillFive": true,
+    "routeFormOpens": true,
+    "routeSubmitDisabledWithoutReason": true,
+    "dropdownToDialogOpens": true,
+    "dialogValidationErrorShown": true,
+    "dialogClosesOnEscape": true,
+    "keyboardFocusWorks": true
+  },
+  "errors": []
+}
