@@ -19,32 +19,34 @@ interface SwimlaneChartProps {
   onTriggerNodeAction: (node: SwimlaneNode) => void
 }
 
-/* Salt-Mist Day Mode SVG Tokens */
+/* Adaptive SVG Tokens (Salt-Mist Day & Deep-Harbor Dark via CSS Variables) */
 const PALETTE = {
-  rulerBg: '#EFECE6',
-  lane0Bg: '#F7F6F2',
-  laneOddBg: '#FFFFFF',
-  laneEvenBg: '#FAF9F6',
-  line: '#E2DFD7',
-  lineSoft: '#ECEAE3',
-  lineStrong: '#C9C4B8',
-  ink: '#141A21',
-  muted: '#545E69',
-  primary: '#183652',
-  ai: '#266D7A',
-  aiBg: '#E9F3F5',
-  aiBd: '#B9D8DE',
-  ok: '#1D6348',
-  okBg: '#E6F2EC',
-  okBd: '#BDDAC9',
-  warn: '#9A5B13',
-  warnBg: '#FAF0E1',
-  warnBd: '#E6CCA4',
-  bad: '#A63232',
-  badBg: '#FAEAEA',
-  badBd: '#E5B9B9',
-  dot: '#DCD8CE',
-  white: '#FFFFFF',
+  rulerBg: 'var(--secondary)',
+  lane0Bg: 'var(--background)',
+  laneOddBg: 'var(--card)',
+  laneEvenBg: 'var(--lane-even)',
+  line: 'var(--border)',
+  lineSoft: 'var(--lane-soft)',
+  lineStrong: 'var(--line-strong)',
+  ink: 'var(--foreground)',
+  muted: 'var(--muted-foreground)',
+  primary: 'var(--primary)',
+  ai: 'var(--ai)',
+  aiBg: 'var(--ai-bg)',
+  aiBd: 'var(--ai-bd)',
+  ok: 'var(--ok)',
+  okBg: 'var(--ok-bg)',
+  okBd: 'var(--ok-bd)',
+  warn: 'var(--warn)',
+  warnBg: 'var(--warn-bg)',
+  warnBd: 'var(--warn-bd)',
+  bad: 'var(--bad)',
+  badBg: 'var(--bad-bg)',
+  badBd: 'var(--bad-bd)',
+  dot: 'var(--lane-dot)',
+  white: 'var(--card)',
+  onPrimary: 'var(--primary-foreground)',
+  onSolid: '#FFFFFF',
 }
 
 function CircleReticle({cx, cy, r, accent}: {cx: number; cy: number; r: number; accent: string}) {
@@ -176,15 +178,15 @@ export function SwimlaneChart({
   }, [model.caseId, model.columns.length])
 
   const isMobile = viewport.width <= 900
-  const isCompactDesktop = !isMobile && (viewport.height <= 800 || viewport.width <= 1100)
+  const isCompactDesktop = !isMobile && (viewport.height <= 800 || viewport.width <= 1120)
 
-  const labelW = isMobile ? 88 : isCompactDesktop ? 132 : 152
-  const topM = isMobile ? 44 : 46
+  const labelW = isMobile ? 88 : isCompactDesktop ? 136 : 162
+  const topM = isMobile ? 44 : isCompactDesktop ? 48 : 52
   const laneHeights = isMobile
-    ? [84, 88, 78, 84]
+    ? [88, 92, 82, 88]
     : isCompactDesktop
-      ? [88, 90, 80, 86]
-      : [98, 98, 88, 94]
+      ? [104, 104, 96, 100]
+      : [118, 118, 108, 114]
   const laneTops = [topM]
   for (let i = 1; i < 4; i++) laneTops.push(laneTops[i - 1] + laneHeights[i - 1])
   const totalH = laneTops[3] + laneHeights[3]
@@ -196,11 +198,11 @@ export function SwimlaneChart({
   const minSvgW = isMobile
     ? Math.max(colCount * 126, 760)
     : isCompactDesktop
-      ? Math.max(colCount * 120, 840)
-      : Math.max(colCount * 134, 940)
+      ? Math.max(colCount * 126, 860)
+      : Math.max(colCount * 146, 1020)
   const svgW = isMobile ? minSvgW : Math.max(availW, minSvgW)
-  const padL = isMobile ? 28 : isCompactDesktop ? 24 : 36
-  const padR = isMobile ? 36 : isCompactDesktop ? 28 : 44
+  const padL = isMobile ? 28 : isCompactDesktop ? 28 : 42
+  const padR = isMobile ? 36 : isCompactDesktop ? 32 : 48
   const colStep = (svgW - padL - padR) / colCount
   const colX = (i: number) => padL + (i + 0.5) * colStep
 
@@ -313,12 +315,12 @@ export function SwimlaneChart({
 
   return (
     <section id="swimlane" className="swimlane-frame" aria-label="多方时序泳道主图">
-      {/* Compact Header + Visual Legend (No verbose micro-instructions) */}
+      {/* Compact Header + Visual Legend (Embedded seamlessly in floating hero sheet) */}
       <div className="swimlane-head">
         <div className="flex items-center gap-3 min-w-0">
           <span className="text-[15px] font-semibold tracking-tight text-foreground whitespace-nowrap">多方时序泳道</span>
-          <span className="type-mono text-muted-foreground hidden sm:inline">
-            {ctl.c.id} · {ctl.x.records.some((r: any) => r.boxId) ? ctl.c.box : '待分配箱号'}
+          <span className="text-[14px] text-muted-foreground hidden sm:inline">
+            点击任意节点核对事实与原文
           </span>
         </div>
 

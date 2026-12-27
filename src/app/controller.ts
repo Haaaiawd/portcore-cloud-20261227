@@ -35,10 +35,13 @@ export type Receipt = {
 }
 export type CaseData = {
   id:string
+  bookingNo?:string
   transfer?:string
   port:string
   code:string
   ship:string
+  vessel?:string
+  voyage?:string
   box:string|null
   events:Receipt[]
 }

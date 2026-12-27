@@ -1,8 +1,22 @@
 import {useEffect, useMemo, useState, type FormEvent, type ReactNode} from 'react'
-import {ChevronDown, ChevronUp, ClipboardCheck} from 'lucide-react'
+import {
+  AlertTriangle,
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Circle,
+  ClipboardCheck,
+  Clock,
+  FileText,
+  History,
+  Package,
+  Ship,
+  XCircle,
+} from 'lucide-react'
 import type {CaseController} from './controller.ts'
 import {day, routeLabels, time} from './controller.ts'
-import {buildSwimlaneModel, type SwimlaneNode} from './swimlane-model.ts'
+import {buildSwimlaneModel, type ItineraryStop, type SwimlaneNode} from './swimlane-model.ts'
 import {SwimlaneChart} from './SwimlaneChart.tsx'
 import {Button} from '@/components/ui/button'
 import {Badge} from '@/components/ui/badge'
@@ -86,6 +100,14 @@ export function ProcessPage({controller: ctl}: {controller: CaseController}) {
     setActiveRuleId(matchedRule ? matchedRule.id : null)
   }
 
+  function focusNodeFromBelow(nodeId: string) {
+    if (!model.catalog[nodeId]) return
+    handleSelectNode(nodeId, false)
+    requestAnimationFrame(() => {
+      document.getElementById('swimlane')?.scrollIntoView({behavior: 'smooth', block: 'nearest'})
+    })
+  }
+
   function handleSelectRule(ruleId: string, keepDock = false) {
     if (activeRuleId === ruleId && !keepDock) {
       setActiveRuleId(null)
@@ -135,31 +157,33 @@ export function ProcessPage({controller: ctl}: {controller: CaseController}) {
   const secondaryFlowDefs = visibleActions.filter(([id]) => id !== flow.primaryAction)
   const routeIsSolePrimary = !primaryFlowDef && !p.closed
 
-  // Unified sole primary CTA styling across READY / STOP / CHECK (Deep Harbor Blue #183652 / dark #6AA2CE)
-  function primaryCtaClass(): string {
-    return 'cta-primary'
-  }
+  const id = model.identity
+  const prop = model.proposalSummary
+  const routeTitleText = id.transfer
+    ? `${id.origin} → ${id.transfer} → ${id.destination}`
+    : `${id.origin} → ${id.destination}`
 
-  const routeTitleText = c.transfer ? `厦门 → ${c.transfer} → ${c.port}` : `厦门 → ${c.port}`
   const passCount = model.rules.filter((r) => r.status === 'pass').length
   const issueRules = model.rules.filter((r) => r.status !== 'pass')
   const verifiedPermits = flow.permitChips.filter((ch: any) => ch.tone === 'ok').length
   const execSummaryTag = flow.inFive
     ? `授权 ${flow.fullBills}/${flow.affected} · ${p.tracking.exception ? '失约已留档' : '在途跟踪'}`
     : `授权 ${flow.fullBills}/${flow.affected} · 许可 ${verifiedPermits}/${flow.permitChips.length}`
-  const activeBox = x.records.some((row: any) => row.boxId) ? c.box : '待分配箱号'
-  const deliveryTarget = flow.proposal?.deliveryDate ? flow.proposal.deliveryDate.slice(5).replace('-', '/') : ''
+
+  const deliveryTargetShort =
+    prop.deliveryDate && prop.deliveryDate !== '待定'
+      ? prop.deliveryDate.slice(5).replace('-', '/')
+      : ''
   const ownerSub = p.closed
     ? '只读留痕'
     : p.stage === '04'
-      ? `V${flow.proposal.version} ¥${flow.proposal.amount ?? '待定'}`
+      ? `V${prop.version} · ${prop.amountText}`
       : p.tracking.connection.plannedAt
-        ? `原计划 ${time(p.tracking.connection.plannedAt)}`
-        : deliveryTarget
-          ? `预计交付 ${deliveryTarget}`
+        ? `原计划接驳 ${time(p.tracking.connection.plannedAt)}`
+        : deliveryTargetShort
+          ? `预计交付 ${deliveryTargetShort}`
           : ''
 
-  // Active evidence displayed in the converged causal dock
   const activeRuleObj = model.rules.find((r) => r.id === activeRuleId) ?? null
   const selectedNodeObj = selectedNodeId ? model.catalog[selectedNodeId] ?? null : null
   const dockReceipt =
@@ -168,31 +192,23 @@ export function ProcessPage({controller: ctl}: {controller: CaseController}) {
     ctl.c.events[ctl.pos]
 
   return (
-    <div className="flex-1 flex flex-col">
-      {/* 1. Unified Case Judgment & Action Band (Integrated above Swimlane) */}
-      <section className="judgment-band" data-tone={model.verdictTone} aria-label="案件裁决与主操作">
-        <div className="mx-auto max-w-[1440px] px-3 py-3 md:px-5 md:py-3.5">
+    <div className="mx-auto w-full max-w-[1440px] flex-1 px-3 pt-1 pb-10 md:px-6 xl:px-7 space-y-6">
+      {/* ═══════════════════════════════════════════════════════════════════
+          HERO FLOATING SURFACE: Case Identity Cluster + Enlarged Swimlane
+         ═══════════════════════════════════════════════════════════════════ */}
+      <article className="case-hero-sheet" data-tone={model.verdictTone} aria-label="案件核心视图与多方时序泳道">
+        {/* 1. Integrated Case Header: Route + Verdict + Primary Human Action */}
+        <header className="case-hero-header">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            {/* Left: Destination + Status + Verdict */}
-            <div className="flex flex-col gap-1.5 min-w-0 lg:flex-row lg:items-center lg:gap-4 lg:flex-wrap">
-              <div className="flex flex-wrap items-baseline gap-2.5">
+            {/* Left: Case Route, Status & Verdict */}
+            <div className="min-w-0 space-y-1.5">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
                 <h1 id="heading" className="type-display text-foreground">
                   {routeTitleText}
                 </h1>
                 <span className="type-mono text-muted-foreground">
-                  {c.code} · {c.id}
+                  {id.originCode} → {id.destinationCode}
                 </span>
-                <span id="replayPill" hidden={!historic} className="replay-pill">
-                  <span>历史回放</span>
-                  <button type="button" id="backLatest" onClick={() => ctl.seekAndStop(c.events.length - 1)}>
-                    回到最新
-                  </button>
-                </span>
-              </div>
-
-              <span className="hidden h-6 w-px bg-border lg:block" aria-hidden="true"/>
-
-              <div className="flex flex-wrap items-center gap-2 min-w-0">
                 <Badge
                   id="headBadge"
                   data-tone={model.verdictTone}
@@ -201,11 +217,20 @@ export function ProcessPage({controller: ctl}: {controller: CaseController}) {
                 >
                   {model.verdictGlyph} {model.verdictCode}
                 </Badge>
+                <span id="replayPill" hidden={!historic} className="replay-pill">
+                  <span>历史回放</span>
+                  <button type="button" id="backLatest" onClick={() => ctl.seekAndStop(c.events.length - 1)}>
+                    回到最新
+                  </button>
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px]">
                 <span
                   id="flowState"
                   data-tone={flow.flowTone}
                   className={cn(
-                    'text-[14px] font-semibold',
+                    'font-semibold',
                     model.verdictTone === 'bad'
                       ? 'text-[var(--bad)]'
                       : model.verdictTone === 'warn'
@@ -215,21 +240,21 @@ export function ProcessPage({controller: ctl}: {controller: CaseController}) {
                 >
                   {flow.flowStateText}
                 </span>
-                <span className="text-border">·</span>
-                <span id="state" aria-live="polite" className="text-[14px] font-medium text-muted-foreground">
+                <span className="text-border" aria-hidden="true">·</span>
+                <span id="state" aria-live="polite" className="font-medium text-muted-foreground">
                   {ctl.status(x)}
                 </span>
-                <span className="text-border hidden sm:inline">·</span>
-                <span id="decisionTitle" className="text-[15px] font-semibold text-foreground">
+                <span className="text-border" aria-hidden="true">·</span>
+                <span id="decisionTitle" className="font-semibold text-foreground">
                   {decision.title}
                 </span>
               </div>
             </div>
 
-            {/* Right: Next Owner + Sole Primary CTA + Secondary Controls */}
+            {/* Right: Next Owner + Unique Deep Harbor Blue Primary CTA + Secondary Controls */}
             <div className="flex flex-wrap items-center justify-between gap-3 lg:justify-end shrink-0">
               <div id="ownerBox" className="text-left lg:text-right">
-                <div id="ownerText" className="text-[15px] font-semibold text-foreground leading-tight">
+                <div id="ownerText" className="text-[15px] font-semibold text-foreground leading-snug">
                   {p.nextOwner}
                 </div>
                 {ownerSub && (
@@ -244,7 +269,7 @@ export function ProcessPage({controller: ctl}: {controller: CaseController}) {
                     type="button"
                     id={primaryFlowDef[0]}
                     data-tone={flow.primaryTone === 'danger' ? 'danger' : flow.primaryTone === 'ok' ? 'ok' : undefined}
-                    className={cn('h-9 px-4 text-[14px] font-semibold', primaryCtaClass())}
+                    className="h-10 px-4 text-[14px] font-semibold cta-primary"
                     onClick={() => ctl.openFlow(primaryFlowDef[1])}
                   >
                     {primaryFlowDef[2]}
@@ -258,7 +283,7 @@ export function ProcessPage({controller: ctl}: {controller: CaseController}) {
                     variant={routeIsSolePrimary ? 'default' : 'outline'}
                     data-tone={routeIsSolePrimary && decision.alert === 'block' ? 'danger' : undefined}
                     className={cn(
-                      'h-9 text-[14px]',
+                      'h-10 text-[14px]',
                       routeIsSolePrimary
                         ? 'px-4 font-semibold cta-primary'
                         : 'bg-card font-medium'
@@ -273,14 +298,14 @@ export function ProcessPage({controller: ctl}: {controller: CaseController}) {
                 {secondaryFlowDefs.length > 0 && (
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button type="button" id="moreActions" variant="outline" className="h-9 bg-card text-[14px]">
+                      <Button type="button" id="moreActions" variant="outline" className="h-10 bg-card text-[14px]">
                         更多操作
                         <ChevronDown className="size-4"/>
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      {secondaryFlowDefs.map(([id, mode, label]) => (
-                        <DropdownMenuItem key={id} id={id} className="text-[14px]" onSelect={() => ctl.openFlow(mode)}>
+                      {secondaryFlowDefs.map(([actionId, mode, label]) => (
+                        <DropdownMenuItem key={actionId} id={actionId} className="text-[14px]" onSelect={() => ctl.openFlow(mode)}>
                           {label}
                         </DropdownMenuItem>
                       ))}
@@ -290,92 +315,388 @@ export function ProcessPage({controller: ctl}: {controller: CaseController}) {
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* 1b. Inline Human Sign-off Drawer (Hidden by default, opens directly under Judgment Band) */}
-      {ctl.routeOpen && (
-        <section className="signoff-drawer" aria-label="人工箱况签认">
-          <div className="mx-auto max-w-[1440px] px-3 py-3.5 md:px-5">
+          {/* 2. Connected Case Identity Cluster (Case → Booking → Vessel/Voyage → Container → Affected Bills) */}
+          <div id="caseIdentity" className="case-identity-cluster" aria-label="案件与航次提单关联关系">
+            {/* Node 1: Case & Booking */}
+            <div className="id-group">
+              <div className="id-kicker">
+                <span>案件详情</span>
+                <span className="id-dot" aria-hidden="true">·</span>
+                <span>订舱号</span>
+              </div>
+              <div className="id-value-row">
+                <strong className="type-mono text-[15px] font-bold text-foreground">{id.caseId}</strong>
+                <ArrowRight className="size-3.5 text-muted-foreground shrink-0" aria-hidden="true"/>
+                <span className="type-mono text-[15px] font-semibold text-primary">{id.bookingNo}</span>
+              </div>
+            </div>
+
+            {/* Node 2: Vessel & Voyage */}
+            <div className="id-group">
+              <div className="id-kicker">
+                <Ship className="size-3.5 text-muted-foreground shrink-0" aria-hidden="true"/>
+                <span>船名与航次</span>
+              </div>
+              <div className="id-value-row">
+                <strong className="type-mono text-[15px] font-semibold text-foreground">{id.vessel}</strong>
+                <span className="id-voyage type-mono">航次 {id.voyage}</span>
+              </div>
+            </div>
+
+            {/* Node 3: Container & All Affected House Bills */}
+            <div className="id-group id-group-wide">
+              <div className="id-kicker">
+                <Package className="size-3.5 text-muted-foreground shrink-0" aria-hidden="true"/>
+                <span>集装箱与受影响分提单</span>
+                {id.bills.length > 1 && (
+                  <span className="id-shared-tag">同箱 {id.bills.length} 票</span>
+                )}
+              </div>
+              <div className="id-value-row flex-wrap">
+                <strong className="type-mono text-[15px] font-semibold text-foreground">{id.containerNo}</strong>
+                <ArrowRight className="size-3.5 text-muted-foreground shrink-0" aria-hidden="true"/>
+                <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+                  {id.bills.map((bill, idx) => (
+                    <span key={bill.billId} className="inline-flex items-center gap-1.5">
+                      {idx > 0 && <span className="text-muted-foreground" aria-hidden="true">+</span>}
+                      <span className="id-bill-link">
+                        <span className={cn('id-bill-dot', `tone-${bill.tone}`)} aria-hidden="true"/>
+                        <span className="type-mono font-semibold text-foreground">{bill.billId}</span>
+                      </span>
+                    </span>
+                  ))}
+                </span>
+              </div>
+            </div>
+
+            {/* Node 4: Target Delivery & Route Context */}
+            <div className="id-group id-group-compact">
+              <div className="id-kicker">
+                <span>航线与目标交付</span>
+              </div>
+              <div className="id-value-row">
+                <span className="text-[14px] font-medium text-foreground">
+                  {id.transfer ? `经${id.transfer}中转` : '直达航线'}
+                </span>
+                <span className="text-border" aria-hidden="true">·</span>
+                <span className="type-mono text-muted-foreground">
+                  {prop.deliveryDate !== '待定' ? `交付 ${prop.deliveryDate}` : '交期待定'}
+                </span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        {/* Inline Human Sign-off Drawer (Directly below Identity Cluster, above Swimlane) */}
+        {ctl.routeOpen && (
+          <div className="border-b border-border bg-secondary/70 px-4 py-4 md:px-6" aria-label="人工箱况签认">
             <RouteForm controller={ctl}/>
           </div>
-        </section>
-      )}
+        )}
 
-      {/* 2. HERO STAGE: Swimlane Canvas + Converged Causal & Handling Bar */}
-      <div className="mx-auto w-full max-w-[1440px] flex-1 px-3 py-3.5 md:px-5 md:py-4 space-y-3.5">
-        {/* Swimlane Hero + Stage-05 Continuation Milestones */}
-        <div>
-          <SwimlaneChart
-            controller={ctl}
-            model={model}
-            selectedNodeId={selectedNodeId}
-            activeRuleId={activeRuleId}
-            dockOpen={dockOpen}
-            onSelectNode={handleSelectNode}
-            onSelectRule={handleSelectRule}
-            onToggleDock={(force) => setDockOpen((prev) => (typeof force === 'boolean' ? force : !prev))}
-            onTriggerNodeAction={handleTriggerNodeAction}
-          />
+        {/* 3. ENLARGED HERO SWIMLANE (Embedded seamlessly in the floating sheet) */}
+        <SwimlaneChart
+          controller={ctl}
+          model={model}
+          selectedNodeId={selectedNodeId}
+          activeRuleId={activeRuleId}
+          dockOpen={dockOpen}
+          onSelectNode={handleSelectNode}
+          onSelectRule={handleSelectRule}
+          onToggleDock={(force) => setDockOpen((prev) => (typeof force === 'boolean' ? force : !prev))}
+          onTriggerNodeAction={handleTriggerNodeAction}
+        />
 
-          {/* Stage-05 Post-Loading Milestones Continuation (Only visible in 05/Closed) */}
-          {flow.inFive && (
-            <div className="miles-strip rounded-b-lg border-x border-b border-border -mt-1.5 pt-3">
-              <div id="miles" className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-                {flow.milestones.map((m: any) => (
-                  <div key={m.key} className={cn('mile', m.state)}>
-                    <b>
-                      <span>{m.label}</span>
-                      <span>{m.stateText}</span>
-                    </b>
-                    <small>计划 {m.planned} · 实际 {m.actual}</small>
-                    <small>{m.owner}</small>
+        {/* Stage-05 Post-Loading Milestones Continuation (Only visible in 05 / Closed) */}
+        {flow.inFive && (
+          <div className="miles-strip">
+            <div id="miles" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {flow.milestones.map((m: any) => (
+                <div key={m.key} className={cn('mile', m.state)}>
+                  <b>
+                    <span>{m.label}</span>
+                    <span>{m.stateText}</span>
+                  </b>
+                  <small>计划 {m.planned} · 实际 {m.actual}</small>
+                  <small>{m.owner}</small>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </article>
+
+      {/* ═══════════════════════════════════════════════════════════════════
+          ZONE 1: PLAIN-LANGUAGE OPERATIONAL STORY & NEXT ACTION
+         ═══════════════════════════════════════════════════════════════════ */}
+      <section className="grid gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(340px,1fr)]" aria-label="当前局势说明与下一步行动">
+        {/* Left: What Happened & Why It Matters */}
+        <div className="story-surface" data-tone={model.verdictTone}>
+          <div className="story-eyebrow" data-tone={model.verdictTone}>
+            {model.story.eyebrow}
+          </div>
+          <h2 className="mt-2 text-[20px] font-bold leading-snug tracking-tight text-foreground">
+            {model.story.headline}
+          </h2>
+          <p className="mt-3 text-[15px] md:text-[16px] leading-7 text-foreground/85">
+            {model.story.body}
+          </p>
+
+          {/* Unverified Conflict Verbatim Comparison (#compare — strictly visible while conflict is unverified) */}
+          {decision.compare.length > 0 ? (
+            <div id="compare" className="mt-4 grid gap-3 sm:grid-cols-2" aria-label="同号冲突回执对比">
+              {decision.compare.map((ev: any, idx: number) => (
+                <button
+                  key={ev.source + ev.eventId + ev.receivedAt}
+                  type="button"
+                  onClick={() => ctl.inspectReceipt(ev)}
+                  className="conflict-card"
+                >
+                  <div className="flex items-center justify-between gap-2 text-[14px] text-[var(--bad)] font-semibold">
+                    <span className="type-mono">
+                      {idx === 0 ? '◆ 冲突回执 A' : '◇ 冲突回执 B'} · {ev.source} · {time(ev.receivedAt)}
+                    </span>
+                    <span>原文 →</span>
                   </div>
+                  <div className="mt-2 text-[15px] font-semibold text-foreground leading-relaxed">
+                    “{ev.payload.text}”
+                  </div>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div id="compare" hidden/>
+          )}
+
+          {/* Arrived Written Verification Replies (Clickable to spotlight on swimlane) */}
+          {model.story.replies.length > 0 && (
+            <div className="mt-4 rounded-xl border border-[var(--ok-bd)] bg-[var(--ok-bg)]/55 p-3.5 space-y-2">
+              <div className="text-[14px] font-semibold text-[var(--ok)]">
+                已收到的责任方书面核实（点击定位到泳道）
+              </div>
+              <div className="space-y-1.5">
+                {model.story.replies.map((rep) => (
+                  <button
+                    key={rep.nodeId}
+                    type="button"
+                    onClick={() => focusNodeFromBelow(rep.nodeId)}
+                    className="flex w-full items-baseline justify-between gap-3 rounded-lg bg-card/85 px-3 py-2 text-left text-[14px] border border-transparent hover:border-[var(--ok-bd)] transition-colors"
+                  >
+                    <span className="text-foreground leading-6">
+                      <strong className="font-semibold text-[var(--ok)] mr-2">{rep.source}</strong>
+                      {rep.summary}
+                    </span>
+                    <span className="type-mono text-muted-foreground shrink-0">{rep.timeText}</span>
+                  </button>
                 ))}
               </div>
             </div>
           )}
         </div>
 
-        {/* Unverified Conflict Verbatim Comparison Strip (#compare — visible ONLY while conflict is unverified) */}
-        {decision.compare.length > 0 ? (
-          <div id="compare" className="grid gap-2.5 md:grid-cols-2" aria-label="同号冲突回执对比">
-            {decision.compare.map((ev: any, idx: number) => (
-              <button
-                key={ev.source + ev.eventId + ev.receivedAt}
-                type="button"
-                onClick={() => ctl.inspectReceipt(ev)}
-                className="conflict-card"
-              >
-                <div className="flex items-center justify-between gap-2 text-[14px] text-[var(--bad)] font-semibold">
-                  <span className="type-mono">
-                    {idx === 0 ? '◆ 冲突回执 A' : '◇ 冲突回执 B'} · {ev.source} · {time(ev.receivedAt)} 收到
-                  </span>
-                  <span>查看原文 →</span>
-                </div>
-                <div className="mt-1.5 text-[15px] font-semibold text-foreground leading-snug">
-                  {ev.payload.text}
-                </div>
-              </button>
-            ))}
+        {/* Right: Next Step, Owner & Human Gate Boundary */}
+        <aside className="action-story-card" data-tone={model.verdictTone}>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[14px] font-semibold text-muted-foreground">下一步怎么做</span>
+            <span className="text-[14px] font-semibold text-primary">{p.nextOwner}</span>
           </div>
-        ) : (
-          <div id="compare" hidden/>
-        )}
 
-        {/* 3. Converged Rules, Checkpoints & Handling Bar (Details collapsed by default) */}
-        <section className="causal-shell" aria-label="办理关口与规则依据">
-          {/* Compact 6-Gate Handling Strip (#phaseLine) */}
-          <div id="phaseLine" className="phase-strip">
-            {flow.phases.map((phase: any) => (
-              <div key={phase.name} className={cn('phase-cell', phase.tone && 'tone-' + phase.tone)}>
-                <span>{phase.name}</span>
-                <b>{phase.value}</b>
+          <h3 className="mt-2 text-[18px] font-bold leading-snug text-foreground">
+            {model.story.nextStepTitle}
+          </h3>
+          <p className="mt-2.5 text-[15px] leading-7 text-foreground/85">
+            {model.story.nextStepDetail}
+          </p>
+
+          {model.story.humanGateNote && (
+            <p className="mt-3 rounded-lg border border-border bg-background px-3.5 py-2.5 text-[14px] leading-6 text-muted-foreground">
+              {model.story.humanGateNote}
+            </p>
+          )}
+
+          {/* Clear Operational Boundary (#blockerBox / #blockerText + #action) */}
+          <div
+            id="blockerBox"
+            data-blocked={flow.blocks.length ? 'true' : 'false'}
+            className="mt-4 pt-3.5 border-t border-border space-y-2 text-[14px] leading-6"
+          >
+            <div id="blockerText" className="text-foreground/85">
+              <span>
+                {flow.can}
+                {flow.blocks.length > 0 ? (
+                  <>
+                    {' '}
+                    <span className="blk-alert">阻断：{flow.blocks.slice(0, 3).join('；')}</span>
+                  </>
+                ) : (
+                  ' 当前无新增阻断。'
+                )}
+              </span>
+            </div>
+            <div className="text-muted-foreground">
+              <span className="mr-1.5">跟进要点：</span>
+              <span id="action" className="font-medium text-foreground">{decision.action}</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════
+          ZONE 2: VOYAGE ITINERARY & PHYSICAL JOURNEY
+         ═══════════════════════════════════════════════════════════════════ */}
+      <section className="floating-section p-5 md:p-6" aria-label="本票行程说明与当前位置">
+        <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h2 className="text-[18px] font-bold text-foreground">本票行程与当前位置</h2>
+            <span className="text-[14px] font-semibold text-primary">
+              {model.itinerary.currentStageLabel}
+            </span>
+          </div>
+          <div className="type-mono text-muted-foreground">
+            {prop.deliveryDate !== '待定'
+              ? `目标交付 ${prop.deliveryDate}${prop.requiredBy !== '待定' ? ` · 最晚 ${prop.requiredBy}` : ''}`
+              : '目标交付待定'}
+          </div>
+        </div>
+
+        <p className="mt-2.5 text-[15px] leading-7 text-foreground/85 max-w-4xl">
+          {model.itinerary.narrative}
+        </p>
+
+        {/* Visual Connected Route Milestones */}
+        <ol className="itinerary-track mt-5" aria-label="运输节点进度">
+          {model.itinerary.stops.map((stop, index) => (
+            <ItineraryStopItem
+              key={stop.id}
+              stop={stop}
+              isLast={index === model.itinerary.stops.length - 1}
+              onSelect={stop.nodeId ? () => focusNodeFromBelow(stop.nodeId!) : undefined}
+            />
+          ))}
+        </ol>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════
+          ZONE 3: CASE DOSSIER — PROPOSAL, PER-BILL CONSENT, GATES & RULES
+         ═══════════════════════════════════════════════════════════════════ */}
+      <section className="floating-section overflow-hidden" aria-label="案件档案、逐票授权与规则依据">
+        <div className="grid divide-y divide-border lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+          {/* Left: Proposal, Budget, Space & Permits */}
+          <div className="p-5 md:p-6 space-y-4">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="text-[16px] font-bold text-foreground">当前方案与作业条件</h2>
+              <span className="type-mono text-muted-foreground">方案 V{prop.version}</span>
+            </div>
+
+            <dl className="dossier-dl">
+              <div className="dossier-row">
+                <dt>作业与范围</dt>
+                <dd>
+                  <strong className="font-semibold text-foreground">{prop.operationLabel}</strong>
+                  {prop.scopeLabels.length > 0 && (
+                    <span className="text-muted-foreground ml-2">（{prop.scopeLabels.join('、')}）</span>
+                  )}
+                </dd>
               </div>
-            ))}
+              <div className="dossier-row">
+                <dt>报价与预算</dt>
+                <dd className="flex flex-wrap items-center gap-2">
+                  <span className="type-mono font-semibold text-foreground">{prop.amountText}</span>
+                  <span className="text-muted-foreground">/ 预算 {prop.budgetText}</span>
+                  <span className={cn('text-[14px] font-semibold', prop.budgetOk ? 'text-[var(--ok)]' : 'text-[var(--warn)]')}>
+                    · {prop.budgetOk ? '预算内' : '待核预算'}
+                  </span>
+                </dd>
+              </div>
+              <div className="dossier-row">
+                <dt>承担方与舱位</dt>
+                <dd className="flex flex-wrap items-center gap-2">
+                  <span className="text-foreground">{prop.payerLabel}</span>
+                  <span className="text-border">·</span>
+                  <span className={cn(
+                    'font-semibold',
+                    prop.spaceTone === 'ok' ? 'text-[var(--ok)]' : prop.spaceTone === 'bad' ? 'text-[var(--bad)]' : 'text-[var(--warn)]'
+                  )}>
+                    舱位{prop.spaceLabel}
+                  </span>
+                </dd>
+              </div>
+              <div className="dossier-row">
+                <dt>四项许可</dt>
+                <dd className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                  {prop.permits.map((pm) => (
+                    <span key={pm.key} className="inline-flex items-center gap-1.5 text-[14px]">
+                      <span
+                        className={cn(
+                          'size-2 rounded-full shrink-0',
+                          pm.tone === 'ok' ? 'bg-[var(--ok)]' : pm.tone === 'bad' ? 'bg-[var(--bad)]' : 'bg-[var(--warn)]'
+                        )}
+                        aria-hidden="true"
+                      />
+                      <span className="text-foreground">{pm.label}</span>
+                      <span className="text-muted-foreground">{pm.stateText}</span>
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            </dl>
           </div>
 
-          {/* Converged Rules Summary Toggle */}
+          {/* Right: Per-Bill Authorization & 6-Gate Handling Progress */}
+          <div className="p-5 md:p-6 space-y-4">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="text-[16px] font-bold text-foreground">
+                逐票客户授权（{id.fullAuthCount}/{id.affectedCount}）
+              </h2>
+              <span className="type-mono text-muted-foreground">箱号 {id.containerNo}</span>
+            </div>
+
+            <div className="space-y-2.5">
+              {id.bills.map((bill) => (
+                <div key={bill.billId} className="rounded-lg border border-border bg-background/70 px-3.5 py-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="type-mono font-semibold text-foreground">{bill.billId}</span>
+                    <span
+                      className={cn(
+                        'text-[14px] font-semibold',
+                        bill.tone === 'ok'
+                          ? 'text-[var(--ok)]'
+                          : bill.tone === 'bad'
+                            ? 'text-[var(--bad)]'
+                            : 'text-[var(--warn)]'
+                      )}
+                    >
+                      {bill.status}
+                    </span>
+                  </div>
+                  {bill.sourceText && (
+                    <p className="mt-1.5 text-[14px] leading-6 text-muted-foreground">
+                      “{bill.sourceText}”
+                      {bill.sourceAt && <span className="type-mono ml-2">{bill.sourceAt}</span>}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Quiet 6-Checkpoint Handling Progress (#phaseLine) */}
+            <div className="pt-1">
+              <div className="text-[14px] font-medium text-muted-foreground mb-2">案件办理关口</div>
+              <div id="phaseLine" className="phase-strip-quiet">
+                {flow.phases.map((phase: any) => (
+                  <div key={phase.name} className={cn('phase-step', phase.tone && 'tone-' + phase.tone)}>
+                    <span>{phase.name}</span>
+                    <b>{phase.value}</b>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Expandable Rules & Verbatim Evidence Dock (Bidirectionally synced with Swimlane) */}
+        <div className="border-t border-border">
           <button
             type="button"
             id="causalToggle"
@@ -384,46 +705,33 @@ export function ProcessPage({controller: ctl}: {controller: CaseController}) {
             aria-controls="causalDock"
             onClick={() => setDockOpen((v) => !v)}
           >
-            <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-              <span className="text-[14px] font-semibold text-foreground whitespace-nowrap">规则依据与原文</span>
-              <span className="type-mono rounded bg-secondary px-2 py-0.5 text-muted-foreground whitespace-nowrap">
-                {passCount}/{model.rules.length} 满足
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 min-w-0">
+              <span className="text-[15px] font-semibold text-foreground whitespace-nowrap">规则核验依据与原文</span>
+              <span className="type-mono text-muted-foreground whitespace-nowrap">
+                {passCount}/{model.rules.length} 项满足
               </span>
-              <div className="flex flex-wrap items-center gap-1.5">
-                {issueRules.length > 0 ? (
-                  issueRules.map((rule) => (
-                    <span
-                      key={rule.id}
-                      className={cn(
-                        'cs-pill',
-                        rule.status,
-                        activeRuleId === rule.id && 'linked'
-                      )}
-                    >
-                      <span>{rule.status === 'fail' ? '✕' : '?'}</span>
-                      <span className="truncate">{rule.name}</span>
-                    </span>
-                  ))
-                ) : (
-                  <span className="cs-pill pass">✓ 全部规则满足，无阻断项</span>
-                )}
-              </div>
+              {issueRules.length > 0 ? (
+                <span className="text-[14px] text-muted-foreground truncate">
+                  待处理：{issueRules.map((r) => r.name).join(' · ')}
+                </span>
+              ) : (
+                <span className="text-[14px] font-medium text-[var(--ok)]">全部规则满足，无阻断项</span>
+              )}
             </div>
-            <span className="inline-flex items-center gap-1 text-[14px] font-medium text-muted-foreground whitespace-nowrap shrink-0">
-              {dockOpen ? '收起规则与原文' : '展开规则与原文'}
+            <span className="inline-flex items-center gap-1 text-[14px] font-medium text-primary whitespace-nowrap shrink-0">
+              {dockOpen ? '收起详情' : '展开核对'}
               {dockOpen ? <ChevronUp className="size-4"/> : <ChevronDown className="size-4"/>}
             </span>
           </button>
 
-          {/* Expandable 2-Column Rules & Verbatim Evidence Dock (Bidirectionally synced with Swimlane) */}
           {dockOpen && (
-            <div id="causalDock" className="grid border-t border-border bg-background lg:grid-cols-[44%_56%]">
-              <div className="p-4 border-b lg:border-b-0 lg:border-r border-border">
+            <div id="causalDock" className="grid border-t border-border bg-background/70 lg:grid-cols-[44%_56%]">
+              <div className="p-4 md:p-5 border-b lg:border-b-0 lg:border-r border-border">
                 <div className="flex items-baseline justify-between gap-2 mb-2.5">
-                  <span className="text-[14px] font-semibold text-muted-foreground">规则依据</span>
+                  <span className="text-[14px] font-semibold text-muted-foreground">规则条目（点击高亮泳道）</span>
                   <span className="type-mono text-muted-foreground">{passCount}/{model.rules.length}</span>
                 </div>
-                <div className="rounded-md border border-border bg-card overflow-hidden">
+                <div className="rounded-lg border border-border bg-card overflow-hidden">
                   {model.rules.map((rule) => {
                     const sym = rule.status === 'pass' ? '✓' : rule.status === 'fail' ? '✕' : '?'
                     return (
@@ -456,7 +764,7 @@ export function ProcessPage({controller: ctl}: {controller: CaseController}) {
                 </div>
               </div>
 
-              <div className="p-4">
+              <div className="p-4 md:p-5">
                 <div className="flex items-baseline justify-between gap-2 mb-2.5">
                   <span className="text-[14px] font-semibold text-muted-foreground">
                     {model.hasConflictFreeze && (!selectedNodeObj || selectedNodeObj.evidenceMode === 'conflictPair')
@@ -471,11 +779,11 @@ export function ProcessPage({controller: ctl}: {controller: CaseController}) {
                 {model.hasConflictFreeze &&
                 model.conflictReceipts.length >= 2 &&
                 (!selectedNodeObj || selectedNodeObj.evidenceMode === 'conflictPair') ? (
-                  <div className="grid gap-2.5 sm:grid-cols-2">
+                  <div className="grid gap-3 sm:grid-cols-2">
                     {model.conflictReceipts.slice(0, 2).map((ev, idx) => (
                       <div
                         key={ev.eventId + ev.receivedAt + ev.kind}
-                        className="rounded-md border border-[var(--bad-bd)] border-t-2 border-t-[var(--bad)] bg-card p-3.5"
+                        className="rounded-lg border border-[var(--bad-bd)] border-t-2 border-t-[var(--bad)] bg-card p-3.5"
                       >
                         <div className="type-mono flex justify-between text-[var(--bad)] font-semibold mb-1.5">
                           <span>{idx === 0 ? '◆ 回执 A' : '◇ 回执 B'}</span>
@@ -488,7 +796,7 @@ export function ProcessPage({controller: ctl}: {controller: CaseController}) {
                     ))}
                   </div>
                 ) : (
-                  <div className="rounded-md border border-border border-l-3 border-l-[var(--primary)] bg-card p-3.5">
+                  <div className="rounded-lg border border-border border-l-3 border-l-[var(--primary)] bg-card p-4">
                     <p className="text-[15px] font-medium text-foreground leading-relaxed">
                       “{dockReceipt?.payload?.text ?? selectedNodeObj?.text ?? ''}”
                     </p>
@@ -503,64 +811,109 @@ export function ProcessPage({controller: ctl}: {controller: CaseController}) {
               </div>
             </div>
           )}
-
-          {/* Concise Inline Handling & Blocker Summary (#blockerBox / #blockerText + #action) */}
-          <div
-            id="blockerBox"
-            data-blocked={flow.blocks.length ? 'true' : 'false'}
-            className="blocker-inline flex flex-col gap-1 md:flex-row md:items-center md:justify-between md:gap-4"
-          >
-            <div id="blockerText" className="min-w-0">
-              <span>
-                {flow.can}
-                {flow.blocks.length > 0 ? (
-                  <>
-                    {' '}
-                    <span className="blk-alert">阻断：{flow.blocks.slice(0, 3).join('；')}</span>
-                  </>
-                ) : (
-                  ' 当前无新增阻断。'
-                )}
-              </span>
-            </div>
-            <div className="shrink-0 text-muted-foreground">
-              <span id="action" className="font-medium text-foreground">{decision.action}</span>
-            </div>
-          </div>
-
-          {/* Collapsible Compliance, Cost & Authorization Details (#execDetails — collapsed by default) */}
-          <details id="execDetails" className="border-t border-border bg-card">
-            <summary className="flex cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-[14px] font-medium text-foreground hover:bg-background">
-              <span className="whitespace-nowrap">费用、授权与办理依据</span>
-              <span className="type-mono truncate text-muted-foreground">{execSummaryTag}</span>
-            </summary>
-            <div id="execGrid" className="execGrid grid gap-3 border-t border-border bg-background p-4 md:grid-cols-2">
-              {flow.inFive ? <FiveSections flow={flow}/> : <FourSections flow={flow}/>}
-            </div>
-          </details>
-        </section>
-      </div>
-
-      {/* 4. Whisper-Quiet Metadata Footer */}
-      <footer className="mt-auto border-t border-border bg-card">
-        <div className="mx-auto max-w-[1440px] px-3 py-2.5 md:px-5 flex flex-wrap items-center justify-between gap-3">
-          <div id="meta" className="type-mono flex flex-wrap items-center gap-x-5 gap-y-1 text-muted-foreground">
-            <span>船名 {c.ship}</span>
-            <span>箱号 {activeBox}</span>
-            <span>提单 {flow.p.bills.map((b: any) => b.billId).join(' / ')}</span>
-            {c.transfer && <span>中转 {c.transfer}</span>}
-            {deliveryTarget && <span>目标交付 {deliveryTarget}</span>}
-          </div>
-          <button
-            type="button"
-            onClick={() => ctl.setTab('records')}
-            className="text-[14px] text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
-          >
-            操作留痕（{flow.timeline.length} 条）→
-          </button>
         </div>
-      </footer>
+
+        {/* Collapsible Full H13–H20 Compliance, Cost & Authorization Ledger (#execDetails) */}
+        <details id="execDetails" className="border-t border-border bg-card">
+          <summary className="flex flex-wrap cursor-pointer items-center justify-between gap-x-3 gap-y-1 px-4 py-3.5 md:px-5 text-[15px] font-semibold text-foreground hover:bg-background/60">
+            <span>完整办理核验明细</span>
+            <span className="type-mono font-normal text-muted-foreground">{execSummaryTag}</span>
+          </summary>
+          <div id="execGrid" className="execGrid grid gap-3.5 border-t border-border bg-background/70 p-5 md:grid-cols-2">
+            {flow.inFive ? <FiveSections flow={flow}/> : <FourSections flow={flow}/>}
+          </div>
+        </details>
+
+        {/* Quiet Case Archive Navigation Footer inside Dossier */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-background/50 px-5 py-3">
+          <div id="meta" className="type-mono flex flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground">
+            <span>案件 {id.caseId}</span>
+            <span>订舱 {id.bookingNo}</span>
+            <span>船名航次 {id.ship}</span>
+            <span>箱号 {id.containerNo}</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={() => ctl.setTab('evidence')}
+              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
+            >
+              <FileText className="size-4"/>
+              <span>回执原文核验（{ctl.pos + 1} 条）</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => ctl.setTab('records')}
+              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
+            >
+              <History className="size-4"/>
+              <span>操作留痕（{flow.timeline.length} 条）→</span>
+            </button>
+          </div>
+        </div>
+      </section>
     </div>
+  )
+}
+
+function ItineraryStopItem({
+  stop,
+  isLast,
+  onSelect,
+}: {
+  stop: ItineraryStop
+  isLast: boolean
+  onSelect?: () => void
+}) {
+  const icon =
+    stop.state === 'done' ? (
+      <CheckCircle2 className="size-5 text-[var(--ok)] shrink-0"/>
+    ) : stop.state === 'conflict' ? (
+      <XCircle className="size-5 text-[var(--bad)] shrink-0"/>
+    ) : stop.state === 'missed' ? (
+      <AlertTriangle className="size-5 text-[var(--warn)] shrink-0"/>
+    ) : stop.state === 'current' ? (
+      <Clock className="size-5 text-primary shrink-0"/>
+    ) : (
+      <Circle className="size-5 text-muted-foreground/55 shrink-0"/>
+    )
+
+  const content = (
+    <div className={cn('itinerary-card', `state-${stop.state}`, onSelect && 'clickable')}>
+      <div className="flex items-center gap-2">
+        {icon}
+        <span className="text-[15px] font-semibold text-foreground leading-tight">{stop.label}</span>
+      </div>
+      <div className="mt-1.5 text-[14px] text-muted-foreground">{stop.location}</div>
+      <div
+        className={cn(
+          'mt-1 text-[14px] leading-snug',
+          stop.state === 'conflict'
+            ? 'font-semibold text-[var(--bad)]'
+            : stop.state === 'missed'
+              ? 'font-semibold text-[var(--warn)]'
+              : stop.state === 'current'
+                ? 'font-semibold text-primary'
+                : stop.state === 'done'
+                  ? 'text-[var(--ok)]'
+                  : 'text-muted-foreground'
+        )}
+      >
+        {stop.detail}
+      </div>
+    </div>
+  )
+
+  return (
+    <li className={cn('itinerary-item', !isLast && 'has-next', `state-${stop.state}`)}>
+      {onSelect ? (
+        <button type="button" onClick={onSelect} className="w-full text-left">
+          {content}
+        </button>
+      ) : (
+        content
+      )}
+    </li>
   )
 }
 
@@ -589,7 +942,7 @@ function RouteForm({controller: ctl}: {controller: CaseController}) {
   }
 
   return (
-    <form id="routeForm" onSubmit={submit} className="space-y-3 rounded-lg border border-border bg-card p-4 shadow-xs">
+    <form id="routeForm" onSubmit={submit} className="space-y-3 rounded-xl border border-border bg-card p-4 shadow-xs">
       <div id="choices" className="grid gap-3 md:grid-cols-3">
         {routeSelectIndices(ctl).map((i) => {
           const value = String(ctl.answers[i] ?? 'null')

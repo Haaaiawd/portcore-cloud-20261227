@@ -1,10 +1,13 @@
 [
   {
     "id": "BK-2418",
+    "bookingNo": "BK-2418-BKG",
     "transfer": "釜山",
     "port": "洛杉矶",
     "code": "USLAX",
     "ship": "PACIFIC PINE 062E",
+    "vessel": "PACIFIC PINE",
+    "voyage": "062E",
     "box": "PCOU 362418 2",
     "events": [
       {
@@ -95,9 +98,12 @@
   },
   {
     "id": "BK-2436",
+    "bookingNo": "BK-2436-BKG",
     "port": "长滩",
     "code": "USLGB",
     "ship": "CORAL SEA 018E",
+    "vessel": "CORAL SEA",
+    "voyage": "018E",
     "box": "PCOU 362436 2",
     "events": [
       {
@@ -192,9 +198,12 @@
   },
   {
     "id": "BK-2451",
+    "bookingNo": "BK-2451-BKG",
     "port": "奥克兰",
     "code": "USOAK",
     "ship": "OCEAN LARK 112E",
+    "vessel": "OCEAN LARK",
+    "voyage": "112E",
     "box": "PCOU 362451 2",
     "events": [
       {

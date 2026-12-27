@@ -46,25 +46,25 @@ export function App({controller: ctl}: {controller: CaseController}) {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       <Tabs value={ctl.activeTab} onValueChange={(v) => ctl.setTab(v as TabName)} className="gap-0 flex-1 flex flex-col">
-        {/* Unified Top Command & Case Navigation Bar */}
-        <header className="workbench-topbar sticky top-0 z-30">
-          <div className="mx-auto max-w-[1440px] px-2.5 md:px-4 xl:px-5">
-            <div className="flex flex-wrap items-center justify-between gap-x-1.5 md:flex-nowrap md:gap-x-3 md:min-h-[50px]">
-              {/* Order 1: Brand Mark */}
-              <div className="order-1 flex items-center gap-1.5 py-2 md:gap-2 md:py-2.5 md:pr-3 md:border-r md:border-border shrink-0">
+        {/* Frameless Floating Case Context Controls — No Full-Width Sticky Navbar */}
+        <div className="mx-auto w-full max-w-[1440px] px-3 pt-3 pb-2 md:px-6 md:pt-4 md:pb-2.5 xl:px-7">
+          <div className="floating-context-row flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+            {/* Left: Quiet Brand Identity + Floating Case Switcher */}
+            <div className="flex flex-wrap items-center gap-2 md:gap-3 min-w-0">
+              <div className="flex items-center gap-2 pr-1 shrink-0">
                 <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                  <rect x="1.5" y="2.5" width="15" height="2.6" rx="1.2" fill="#1D6348"/>
-                  <rect x="1.5" y="7.7" width="10.5" height="2.6" rx="1.2" fill="#183652"/>
-                  <rect x="1.5" y="12.9" width="13" height="2.6" rx="1.2" fill="#545E69"/>
+                  <rect x="1.5" y="2.5" width="15" height="2.6" rx="1.2" fill="var(--ok)"/>
+                  <rect x="1.5" y="7.7" width="10.5" height="2.6" rx="1.2" fill="var(--primary)"/>
+                  <rect x="1.5" y="12.9" width="13" height="2.6" rx="1.2" fill="var(--muted-foreground)"/>
                 </svg>
-                <span className="text-[14px] md:text-[15px] font-bold tracking-tight text-foreground whitespace-nowrap">港序</span>
+                <span className="text-[15px] font-bold tracking-tight text-foreground whitespace-nowrap">港序</span>
+                <span className="hidden lg:inline text-[14px] text-muted-foreground whitespace-nowrap">/ 案件工作台</span>
               </div>
 
-              {/* Order 3 on mobile (full-width 3-col row), Order 2 on desktop (inline tabs) */}
               <nav
                 id="list"
                 aria-label="案件切换"
-                className="order-3 -mx-2.5 grid w-[calc(100%+1.25rem)] grid-cols-3 border-t border-border md:order-2 md:mx-0 md:flex md:w-auto md:flex-1 md:items-stretch md:gap-0.5 md:border-t-0"
+                className="floating-case-switcher"
               >
                 {ctl.cases.map((item, index) => {
                   const projection = index === ctl.caseIndex ? ctl.x : ctl.project(item, item.events.length - 1)
@@ -77,48 +77,45 @@ export function App({controller: ctl}: {controller: CaseController}) {
                       data-tone={tone}
                       aria-pressed={active}
                       onClick={() => ctl.openCase(index)}
-                      className={cn(
-                        'case-tab justify-center px-1.5 py-2 md:justify-start md:px-2.5 lg:px-3.5 md:py-2.5',
-                        active && 'active'
-                      )}
+                      className={cn('floating-case-pill', active && 'active')}
                     >
                       <span className={cn('case-glyph', tone)} aria-hidden="true"/>
-                      <span className="type-mono font-semibold text-[14px]">{item.id}</span>
-                      <span className="hidden xl:inline text-[14px] text-muted-foreground">{item.port}</span>
+                      <span className="type-mono font-semibold">{item.id}</span>
+                      <span className="hidden lg:inline text-[14px] text-muted-foreground">{item.port}</span>
                       <span className="sr-only">{ctl.status(projection)}</span>
                     </button>
                   )
                 })}
               </nav>
+            </div>
 
-              {/* Order 2 on mobile, Order 3 on desktop: Converged View Switch + Clock / Replay / Export */}
-              <div className="order-2 flex items-center gap-1 py-1.5 md:order-3 md:gap-1.5 lg:gap-2 shrink-0">
-                <TabsList variant="line" className="h-8 gap-0 border-0 p-0 md:h-9 md:gap-1">
-                  {tabs.map(({value, label}) => {
-                    const count =
-                      value === 'evidence'
-                        ? ctl.pos + 1
-                        : value === 'records'
-                          ? flow.timeline.length
-                          : null
-                    return (
-                      <TabsTrigger
-                        key={value}
-                        id={'tab-' + value}
-                        value={value}
-                        className="flex-none rounded-none px-1.5 pb-1.5 pt-1 text-[14px] md:px-2 lg:px-2.5 md:pb-2 md:pt-1.5 focus-visible:border-transparent focus-visible:ring-0 focus-visible:outline-none data-[state=active]:font-semibold data-[state=active]:text-primary"
-                      >
-                        <span>{label}</span>
-                        {count !== null && (
-                          <span className="type-mono ml-1 hidden text-muted-foreground font-normal xl:inline">{count}</span>
-                        )}
-                      </TabsTrigger>
-                    )
-                  })}
-                </TabsList>
+            {/* Right: Quiet Segmented View Switch + Time / Replay / Export */}
+            <div className="flex flex-wrap items-center gap-1.5 md:gap-2 shrink-0">
+              <TabsList className="floating-view-tabs h-9 p-1 gap-0.5">
+                {tabs.map(({value, label}) => {
+                  const count =
+                    value === 'evidence'
+                      ? ctl.pos + 1
+                      : value === 'records'
+                        ? flow.timeline.length
+                        : null
+                  return (
+                    <TabsTrigger
+                      key={value}
+                      id={'tab-' + value}
+                      value={value}
+                      className="floating-view-tab h-7 px-2.5 text-[14px] focus-visible:ring-1"
+                    >
+                      <span>{label}</span>
+                      {count !== null && (
+                        <span className="type-mono ml-1 hidden text-muted-foreground font-normal sm:inline">{count}</span>
+                      )}
+                    </TabsTrigger>
+                  )
+                })}
+              </TabsList>
 
-                <div className="hidden h-5 w-px bg-border sm:block" aria-hidden="true"/>
-
+              <div className="flex items-center gap-1.5">
                 <Button
                   type="button"
                   id="date"
@@ -126,11 +123,11 @@ export function App({controller: ctl}: {controller: CaseController}) {
                   size="sm"
                   data-historic={historic ? 'true' : 'false'}
                   title="回到最后一条回执"
-                  className="bg-card h-8 px-1.5 text-[14px] md:px-2.5"
+                  className="floating-util-btn h-9 px-2.5 text-[14px]"
                   onClick={() => ctl.seekAndStop(c.events.length - 1)}
                 >
-                  <CalendarDays className="hidden size-3.5 lg:inline"/>
-                  <span id="clock" className="type-mono text-[14px]">
+                  <CalendarDays className="hidden size-4 md:inline text-muted-foreground"/>
+                  <span id="clock" className="type-mono">
                     {cursorReceipt ? `${day(cursorReceipt.receivedAt)} ${time(cursorReceipt.receivedAt)}` : ''}
                   </span>
                 </Button>
@@ -141,10 +138,10 @@ export function App({controller: ctl}: {controller: CaseController}) {
                   variant="outline"
                   size="sm"
                   data-playing={ctl.playing ? 'true' : 'false'}
-                  className="bg-card h-8 px-1.5 text-[14px] md:px-2.5"
+                  className="floating-util-btn h-9 px-2.5 text-[14px]"
                   onClick={() => ctl.togglePlay()}
                 >
-                  {ctl.playing ? <Pause className="size-3.5"/> : <Play className="size-3.5"/>}
+                  {ctl.playing ? <Pause className="size-4"/> : <Play className="size-4"/>}
                   <span className="hidden md:inline">{ctl.playing ? '暂停' : '回放'}</span>
                 </Button>
 
@@ -153,10 +150,10 @@ export function App({controller: ctl}: {controller: CaseController}) {
                   id="export"
                   variant="outline"
                   size="sm"
-                  className="hidden md:inline-flex bg-card h-8 px-2.5 text-[14px]"
+                  className="hidden md:inline-flex floating-util-btn h-9 px-2.5 text-[14px]"
                   onClick={downloadExport}
                 >
-                  <Download className="size-3.5"/>
+                  <Download className="size-4"/>
                   <span>导出</span>
                 </Button>
                 <Button
@@ -165,28 +162,28 @@ export function App({controller: ctl}: {controller: CaseController}) {
                   variant="outline"
                   size="sm"
                   aria-label="导出记录"
-                  className="md:hidden bg-card h-8 px-1.5 text-[14px]"
+                  className="md:hidden floating-util-btn h-9 px-2 text-[14px]"
                   onClick={downloadExport}
                 >
-                  <Download className="size-3.5"/>
+                  <Download className="size-4"/>
                 </Button>
               </div>
             </div>
           </div>
-        </header>
+        </div>
 
-        {/* Main Workspace Canvas */}
+        {/* Main Floating Workspace Canvas */}
         <main className="flex-1 flex flex-col">
           <TabsContent value="process" className="mt-0 flex-1 flex flex-col">
             <ProcessPage controller={ctl}/>
           </TabsContent>
           <TabsContent value="evidence" className="mt-0 flex-1">
-            <div className="mx-auto max-w-[1440px] px-3 py-4 md:px-5">
+            <div className="mx-auto max-w-[1440px] px-3 pt-1 pb-8 md:px-6 xl:px-7">
               <EvidencePage controller={ctl}/>
             </div>
           </TabsContent>
           <TabsContent value="records" className="mt-0 flex-1">
-            <div className="mx-auto max-w-[1440px] px-3 py-4 md:px-5">
+            <div className="mx-auto max-w-[1440px] px-3 pt-1 pb-8 md:px-6 xl:px-7">
               <RecordsPage controller={ctl} onExport={downloadExport}/>
             </div>
           </TabsContent>
