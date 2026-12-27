@@ -46,7 +46,7 @@ export function App({controller:ctl}:{controller:CaseController}){
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <aside aria-label="案件导航" className="z-30 border-b bg-sidebar md:fixed md:inset-y-0 md:left-0 md:flex md:w-60 md:flex-col md:border-r md:border-b-0">
+      <aside aria-label="案件导航" className="z-30 border-b bg-sidebar md:fixed md:inset-y-0 md:left-0 md:flex md:w-52 md:flex-col md:border-r md:border-b-0 xl:w-60">
         <div className="hidden items-center gap-3 px-4 pt-4 md:flex">
           <div className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground"><Layers3 className="size-5"/></div>
           <div className="text-[15px] font-semibold tracking-tight">港序海运</div>
@@ -76,8 +76,8 @@ export function App({controller:ctl}:{controller:CaseController}){
         </div>
       </aside>
 
-      <div className="md:ml-60">
-        <header className="sticky top-0 z-20 flex h-11 items-center justify-between border-b bg-card/95 px-3 backdrop-blur md:h-12 md:px-5">
+      <div className="md:ml-52 xl:ml-60">
+        <header className="sticky top-0 z-20 flex h-11 items-center justify-between border-b bg-card/95 px-3 backdrop-blur md:h-12 md:px-4 xl:px-5">
           <div className="flex min-w-0 items-center gap-2 text-[13px]">
             <span className="text-muted-foreground">海运工作台</span>
             <span className="text-muted-foreground">/</span>
@@ -94,7 +94,7 @@ export function App({controller:ctl}:{controller:CaseController}){
         </header>
 
         <Tabs value={ctl.activeTab} onValueChange={v=>ctl.setTab(v as TabName)} className="gap-0">
-          <div className="border-b bg-card px-3 pb-0 md:px-5">
+          <div className="border-b bg-card px-3 pb-0 md:px-4 xl:px-5">
             <div className="mx-auto max-w-[1440px]">
               <div className="flex flex-wrap items-center justify-between gap-2 py-2.5 md:items-end md:py-3">
                 <div className="min-w-0">
@@ -128,7 +128,7 @@ export function App({controller:ctl}:{controller:CaseController}){
             </div>
           </div>
 
-          <main className="px-3 py-3 md:px-5 md:py-4">
+          <main className="px-3 py-3 md:px-4 md:py-4 xl:px-5">
             <div className="mx-auto max-w-[1440px]">
               <TabsContent value="process"><ProcessPage controller={ctl}/></TabsContent>
               <TabsContent value="evidence"><EvidencePage controller={ctl}/></TabsContent>

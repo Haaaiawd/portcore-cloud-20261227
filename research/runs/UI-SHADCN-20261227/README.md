@@ -62,3 +62,39 @@
 2. **单文件体积**：因完整内联 React 19、Radix UI、Lucide 与 5 份 Geist Variable woff2 字体，`dist/Case.html` 约为 675.3 KB（纯离线零外链，加载瞬时完成）。
 3. **测试选择器适配**：`test/view.py`、`test/policy.py`、`test/browser-flow.py` 针对 Radix `Select`、`DropdownMenu` 与「处理 / 证据 / 记录」三页结构调整了元素选择器，业务断言与负向阻断规则未删减、未放宽。
 4. **配套静态页与业务数据范围**：`eval/Review.html`、`rules/PortCore-Tasks.html`、`fixtures/`、`rules/` 保持原样未改；真实模型接入与阶段评审推进仍按 `START.md` 后续阶段执行。
+
+---
+
+## 5. R3：1024×940 首屏布局修复与复验记录
+
+### 5.1 根因与最小修复
+- **问题定位**：R2 基线中「处理」页四格 KPI 条（`#stats`）与主区双列布局仅在 `xl`（`>=1280px`）生效，导致 `1024×940` 视口退化为 `2×2` 指标条与单列堆叠；当案件处于 `05` 阶段（`BK-2418` / `BK-2451` 展示 4 格里程碑 `#miles`）时，`#flowCard` 将左侧「运输进程」`#legs` 挤到 `940px` 首屏折线以下。
+- **最小响应式改动（零业务内核、零测试断言、零字号缩水）**：
+  - `src/app/App.tsx`：侧栏宽度在 `md/lg` 调整为 `md:w-52 xl:w-60`（1024px 为 208px，1440px 保持 240px），内容区边距同步为 `md:ml-52 xl:ml-60` 与 `md:px-4 xl:px-5`。
+  - `src/app/ProcessPage.tsx`：将 `#stats` 四格横条与主区双列网格提前至 `lg`（1024px）断点生效（`lg:grid-cols-4`、`lg:grid-cols-[minmax(0,0.96fr)_minmax(380px,1.04fr)]`），保持 `xl`（1440px）与移动端（390px）既有布局不变；同步调整 1024px 下的 `#compare`（`lg:grid-cols-1 xl:grid-cols-2`）、`#choices`（`lg:grid-cols-2 xl:grid-cols-3`）、`#phaseLine`（`lg:grid-cols-3 xl:grid-cols-6`）、`#execGrid`（`lg:grid-cols-1 xl:grid-cols-2`）与 `#flowRouteBtn`（`lg:hidden`），避免紧凑列宽内截断或重复按钮。
+
+### 5.2 R3 门禁与实测结果
+| 检查项 | 命令 | 结果 | 实测摘要 |
+|---|---|---|---|
+| TypeScript 类型检查 | `npm run typecheck` | PASS (exit 0) | `tsc --noEmit` 0 错误 |
+| 核心单元测试 | `npm test` | PASS (exit 0) | **136 / 136** 通过 |
+| 离线单文件构建 | `npm run build` | PASS (exit 0) | `dist/Case.html` 重新生成，零外链 |
+| 策略包与 A5 注入门禁 | `python3 test/policy.py` | PASS (exit 0) | 31 表、124 模拟测试、摘要、A5 与基线一致 |
+| 三视口基础交互门禁 | `python3 test/view.py` | PASS (exit 0) | `1440 OK` / `1024 OK` / `390 OK`，0 pageerror |
+| 无 DOM 业务控制器门禁 | `node test/screen.mjs` | PASS (exit 0) | DOM-independent business flow OK |
+| 多视口首屏与三页复验 | Chromium `file://` 走查 | PASS (exit 0) | **54 / 54** 检查全绿，0 外部网络请求，0 pageerror，正文字号均 `>=12px`；1024×940 下 BK-2418 / BK-2436 / BK-2451 三案 `#legs` 均完整位于首屏 `y=326..401` 且无遮挡，`#state`（`y=209..237`）、`#ownerText`（`y=364..384`）与当前唯一主操作同屏可见；报告见 [r3/viewport-report.json](./r3/viewport-report.json) |
+| 本地服务全流程状态机 | `node serve.mjs` + `python3 test/browser-flow.py http://127.0.0.1:4173/ research/runs/UI-SHADCN-20261227/browser-flow-r3` | PASS (exit 0) | **59 assertions / 27 snapshots** 全绿，证据见 [browser-flow-r3/browser-log.json](./browser-flow-r3/browser-log.json) |
+
+### 5.3 R3 新增截图与报告索引
+- 审计报告：[r3/viewport-report.json](./r3/viewport-report.json)
+- **1024×940 视口首屏**：
+  - 处理页 BK-2418（含 `#legs` 首屏验证）：[r3/viewport-1024-bk-2418-viewport.png](./r3/viewport-1024-bk-2418-viewport.png)
+  - 处理页 BK-2436（冲突核实）：[r3/viewport-1024-bk-2436-viewport.png](./r3/viewport-1024-bk-2436-viewport.png)
+  - 处理页 BK-2451（接驳失约）：[r3/viewport-1024-bk-2451-viewport.png](./r3/viewport-1024-bk-2451-viewport.png)
+  - 处理页 BK-2436 核对箱况表单展开：[r3/viewport-1024-bk2436-routeform.png](./r3/viewport-1024-bk2436-routeform.png)
+  - 证据页：[r3/viewport-1024-evidence.png](./r3/viewport-1024-evidence.png)
+  - 记录页：[r3/viewport-1024-records.png](./r3/viewport-1024-records.png)
+- **1440×940 与 390×844 回归对照**：
+  - 1440×940：[r3/viewport-1440-bk-2418-viewport.png](./r3/viewport-1440-bk-2418-viewport.png)、[r3/viewport-1440-evidence.png](./r3/viewport-1440-evidence.png)、[r3/viewport-1440-records.png](./r3/viewport-1440-records.png)
+  - 390×844：[r3/viewport-390-bk-2418-viewport.png](./r3/viewport-390-bk-2418-viewport.png)、[r3/viewport-390-bk-2436-viewport.png](./r3/viewport-390-bk-2436-viewport.png)、[r3/viewport-390-evidence.png](./r3/viewport-390-evidence.png)、[r3/viewport-390-records.png](./r3/viewport-390-records.png)
+- **R3 端到端浏览器状态机**：[browser-flow-r3/](./browser-flow-r3/)

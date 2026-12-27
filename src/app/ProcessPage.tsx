@@ -48,7 +48,7 @@ export function ProcessPage({controller:ctl}:{controller:CaseController}){
 
   return (
     <div className="space-y-3">
-      <Card id="stats" aria-label="案件关键指标" className="grid grid-cols-2 gap-0 divide-x divide-y overflow-hidden rounded-xl p-0 shadow-xs xl:grid-cols-4 xl:divide-y-0">
+      <Card id="stats" aria-label="案件关键指标" className="grid grid-cols-2 gap-0 divide-x divide-y overflow-hidden rounded-xl p-0 shadow-xs lg:grid-cols-4 lg:divide-y-0">
         {stats.map((item,index)=>{
           const Icon=item.icon
           return (
@@ -67,9 +67,9 @@ export function ProcessPage({controller:ctl}:{controller:CaseController}){
         })}
       </Card>
 
-      <div className="grid gap-3 xl:grid-cols-[minmax(0,1.02fr)_minmax(430px,.98fr)]">
-        <div className="order-2 space-y-3 xl:order-1">
-          <Card id="voyage" className="p-4 shadow-xs">
+      <div className="grid gap-3 lg:grid-cols-[minmax(0,0.96fr)_minmax(380px,1.04fr)] xl:grid-cols-[minmax(0,1.02fr)_minmax(430px,.98fr)]">
+        <div className="order-2 space-y-3 lg:order-1">
+          <Card id="voyage" className="p-3.5 shadow-xs xl:p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-semibold">运输进程</h2>
               <span id="voyageBox" className="rounded-md border bg-muted px-2 py-0.5 font-mono text-xs">{c.id+' · '+(x.records.some((row:any)=>row.boxId)?c.box:'待分配箱号')}</span>
@@ -102,7 +102,7 @@ export function ProcessPage({controller:ctl}:{controller:CaseController}){
             </div>
             <div className="space-y-3 px-4 py-3">
               {decision.compare.length>0&&(
-                <div id="compare" className="grid gap-2 md:grid-cols-2">
+                <div id="compare" className="grid gap-2 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                   {decision.compare.map((ev:any)=>(
                     <button key={ev.source+ev.eventId+ev.receivedAt} type="button" onClick={()=>ctl.inspectReceipt(ev)} className="conflict-card">
                       <span className="flex items-center justify-between gap-2 text-xs text-muted-foreground"><span>{ev.source} · {time(ev.receivedAt)} 收到</span><span>查看原文 →</span></span>
@@ -144,7 +144,7 @@ function RouteForm({controller:ctl}:{controller:CaseController}){
   }
   return (
     <form id="routeForm" onSubmit={submit} className="space-y-3 rounded-lg border bg-muted/45 p-3">
-      <div id="choices" className="grid gap-2 md:grid-cols-3">
+      <div id="choices" className="grid gap-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
         {routeSelectIndices(ctl).map(i=>{
           const value=String(ctl.answers[i]??'null')
           return (
@@ -217,13 +217,13 @@ function FlowCard({controller:ctl}:{controller:CaseController}){
   }
 
   return (
-    <Card id="flowCard" className="order-1 flex flex-col gap-0 overflow-hidden p-0 shadow-xs xl:order-2">
+    <Card id="flowCard" className="order-1 flex flex-col gap-0 overflow-hidden p-0 shadow-xs lg:order-2">
       <div className="flex min-h-11 items-center justify-between gap-2 border-b bg-muted/50 px-4 py-2">
         <h2 id="flowTitle" className="flex items-center gap-2 text-sm font-semibold"><ShieldCheck className="size-4 text-muted-foreground"/>办理与跟踪</h2>
         <Badge id="flowState" data-tone={flow.flowTone} variant="outline" className={cn('status-badge',`tone-${flow.flowTone}`)}>{flow.flowStateText}</Badge>
       </div>
       <div className="flex flex-1 flex-col gap-3 px-4 py-3">
-        <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 2xl:grid-cols-2">
           <div className={cn('ownerBox',flow.flowTone==='ok'&&'tone-ok')} id="ownerBox" data-tone={p.closed?'ok':(p.manualStatus?.reviewRequired||p.tracking.reassessmentRequired)?'bad':''}>
             <strong className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground"><UserCheck className="size-3.5"/>下一责任人</strong>
             <p id="ownerText" className="mt-1 text-sm font-semibold leading-5">{p.nextOwner}</p>
@@ -249,7 +249,7 @@ function FlowCard({controller:ctl}:{controller:CaseController}){
               <Button key={primary[0]} type="button" id={primary[0]} data-tone={flow.primaryTone==='danger'?'danger':flow.primaryTone==='ok'?'ok':undefined} variant={flow.primaryTone==='danger'?'destructive':'default'} className={cn(flow.primaryTone==='ok'&&'bg-[#146c54] hover:bg-[#105844]')} onClick={()=>ctl.openFlow(primary[1])}>{primary[2]}</Button>
             )}
             {needsRoutePrimary&&(
-              <Button type="button" id="flowRouteBtn" variant={routeDanger?'destructive':'default'} className="xl:hidden" onClick={openRouteFromFlow}>
+              <Button type="button" id="flowRouteBtn" variant={routeDanger?'destructive':'default'} className="lg:hidden" onClick={openRouteFromFlow}>
                 <ClipboardCheck/>核对箱况
               </Button>
             )}
@@ -268,7 +268,7 @@ function FlowCard({controller:ctl}:{controller:CaseController}){
           </div>
         </div>
 
-        <div className="phase-strip grid grid-cols-3 divide-x divide-y overflow-hidden rounded-lg border bg-card sm:grid-cols-6 sm:divide-y-0" id="phaseLine">
+        <div className="phase-strip grid grid-cols-3 divide-x divide-y overflow-hidden rounded-lg border bg-card sm:grid-cols-6 sm:divide-y-0 lg:grid-cols-3 lg:divide-y xl:grid-cols-6 xl:divide-y-0" id="phaseLine">
           {flow.phases.map((phase:any)=>(
             <div key={phase.name} className={cn('phase-cell',phase.tone&&'tone-'+phase.tone)}>
               <span>{phase.name}</span>
@@ -291,7 +291,7 @@ function FlowCard({controller:ctl}:{controller:CaseController}){
 
         <details id="execDetails" className="mt-auto rounded-lg border bg-muted/30">
           <summary className="cursor-pointer px-3 py-2 text-[13px] font-medium text-foreground/90">办理依据与规则映射</summary>
-          <div className="execGrid grid gap-2 border-t px-3 py-3 md:grid-cols-2" id="execGrid">
+          <div className="execGrid grid gap-2 border-t px-3 py-3 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2" id="execGrid">
             {flow.inFive?<FiveSections flow={flow}/>:<FourSections flow={flow}/>}
           </div>
         </details>

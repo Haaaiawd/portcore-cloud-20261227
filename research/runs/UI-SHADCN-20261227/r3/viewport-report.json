@@ -1,0 +1,1384 @@
+{
+  "checks": [
+    {
+      "name": "viewport-1440 page loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport-1440 no horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport-1440 state in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'B#state', 'top': 209, 'left': 273, 'bottom': 237, 'right': 326, 'width': 53, 'height': 28}"
+    },
+    {
+      "name": "viewport-1440 next owner in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'P#ownerText', 'top': 364, 'left': 888, 'bottom': 384, 'right': 1391, 'width': 503, 'height': 20}"
+    },
+    {
+      "name": "viewport-1440 primary action in first screen",
+      "pass": true,
+      "detail": "['authBtn', 'editRoute']"
+    },
+    {
+      "name": "viewport-1440 at most one core action in first screen",
+      "pass": true,
+      "detail": "['authBtn']"
+    },
+    {
+      "name": "viewport-1440 transport progress in first screen (BK-2418)",
+      "pass": true,
+      "detail": "{'legs': {'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'SPAN', 'top': 328, 'left': 277, 'bottom': 403, 'right': 828, 'width': 551, 'height': 75}, 'ok': True}"
+    },
+    {
+      "name": "viewport-1440 processing view does not expand detail table",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport-1440 no visible business text below 12px",
+      "pass": true,
+      "detail": "{'minFontPx': 12, 'below12': []}"
+    },
+    {
+      "name": "viewport-1440 BK-2436 no horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport-1440 BK-2436 state & owner in first screen",
+      "pass": true,
+      "detail": "{'state': 237, 'owner': 384}"
+    },
+    {
+      "name": "viewport-1440 BK-2436 primary action in first screen",
+      "pass": true,
+      "detail": "['editRoute']"
+    },
+    {
+      "name": "viewport-1440 transport progress in first screen (BK-2436)",
+      "pass": true,
+      "detail": "{'legs': {'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'SPAN', 'top': 328, 'left': 277, 'bottom': 403, 'right': 828, 'width': 551, 'height': 75}, 'ok': True}"
+    },
+    {
+      "name": "viewport-1440 BK-2451 no horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport-1440 BK-2451 state & owner in first screen",
+      "pass": true,
+      "detail": "{'state': 237, 'owner': 384}"
+    },
+    {
+      "name": "viewport-1440 BK-2451 primary action in first screen",
+      "pass": true,
+      "detail": "['reassessBtn', 'editRoute']"
+    },
+    {
+      "name": "viewport-1440 transport progress in first screen (BK-2451)",
+      "pass": true,
+      "detail": "{'legs': {'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'SPAN', 'top': 328, 'left': 277, 'bottom': 403, 'right': 828, 'width': 551, 'height': 75}, 'ok': True}"
+    },
+    {
+      "name": "viewport-1440 processing/evidence/records navigation works",
+      "pass": true,
+      "detail": "{'证据': True, '记录': True, '处理': True}"
+    },
+    {
+      "name": "viewport-1024 page loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport-1024 no horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport-1024 state in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'B#state', 'top': 209, 'left': 237, 'bottom': 237, 'right': 290, 'width': 53, 'height': 28}"
+    },
+    {
+      "name": "viewport-1024 next owner in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'P#ownerText', 'top': 364, 'left': 638, 'bottom': 384, 'right': 979, 'width': 341, 'height': 20}"
+    },
+    {
+      "name": "viewport-1024 primary action in first screen",
+      "pass": true,
+      "detail": "['authBtn', 'editRoute']"
+    },
+    {
+      "name": "viewport-1024 at most one core action in first screen",
+      "pass": true,
+      "detail": "['authBtn']"
+    },
+    {
+      "name": "viewport-1024 transport progress in first screen (BK-2418)",
+      "pass": true,
+      "detail": "{'legs': {'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'SPAN', 'top': 326, 'left': 239, 'bottom': 401, 'right': 580, 'width': 341, 'height': 75}, 'ok': True}"
+    },
+    {
+      "name": "viewport-1024 processing view does not expand detail table",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport-1024 no visible business text below 12px",
+      "pass": true,
+      "detail": "{'minFontPx': 12, 'below12': []}"
+    },
+    {
+      "name": "viewport-1024 BK-2436 no horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport-1024 BK-2436 state & owner in first screen",
+      "pass": true,
+      "detail": "{'state': 237, 'owner': 384}"
+    },
+    {
+      "name": "viewport-1024 BK-2436 primary action in first screen",
+      "pass": true,
+      "detail": "['editRoute']"
+    },
+    {
+      "name": "viewport-1024 transport progress in first screen (BK-2436)",
+      "pass": true,
+      "detail": "{'legs': {'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'SPAN', 'top': 326, 'left': 239, 'bottom': 401, 'right': 580, 'width': 341, 'height': 75}, 'ok': True}"
+    },
+    {
+      "name": "viewport-1024 BK-2451 no horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport-1024 BK-2451 state & owner in first screen",
+      "pass": true,
+      "detail": "{'state': 237, 'owner': 384}"
+    },
+    {
+      "name": "viewport-1024 BK-2451 primary action in first screen",
+      "pass": true,
+      "detail": "['reassessBtn', 'editRoute']"
+    },
+    {
+      "name": "viewport-1024 transport progress in first screen (BK-2451)",
+      "pass": true,
+      "detail": "{'legs': {'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'SPAN', 'top': 326, 'left': 239, 'bottom': 401, 'right': 580, 'width': 341, 'height': 75}, 'ok': True}"
+    },
+    {
+      "name": "viewport-1024 processing/evidence/records navigation works",
+      "pass": true,
+      "detail": "{'证据': True, '记录': True, '处理': True}"
+    },
+    {
+      "name": "viewport-1024 routeForm opens without overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport-390 page loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport-390 no horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport-390 state in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'B#state', 'top': 300, 'left': 23, 'bottom': 324, 'right': 70, 'width': 47, 'height': 24}"
+    },
+    {
+      "name": "viewport-390 next owner in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'P#ownerText', 'top': 527, 'left': 43, 'bottom': 547, 'right': 349, 'width': 306, 'height': 20}"
+    },
+    {
+      "name": "viewport-390 primary action in first screen",
+      "pass": true,
+      "detail": "['authBtn']"
+    },
+    {
+      "name": "viewport-390 at most one core action in first screen",
+      "pass": true,
+      "detail": "['authBtn']"
+    },
+    {
+      "name": "viewport-390 processing view does not expand detail table",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport-390 no visible business text below 12px",
+      "pass": true,
+      "detail": "{'minFontPx': 12, 'below12': []}"
+    },
+    {
+      "name": "viewport-390 BK-2436 no horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport-390 BK-2436 state & owner in first screen",
+      "pass": true,
+      "detail": "{'state': 324, 'owner': 547}"
+    },
+    {
+      "name": "viewport-390 BK-2436 primary action in first screen",
+      "pass": true,
+      "detail": "['flowRouteBtn']"
+    },
+    {
+      "name": "viewport-390 BK-2451 no horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport-390 BK-2451 state & owner in first screen",
+      "pass": true,
+      "detail": "{'state': 324, 'owner': 547}"
+    },
+    {
+      "name": "viewport-390 BK-2451 primary action in first screen",
+      "pass": true,
+      "detail": "['reassessBtn']"
+    },
+    {
+      "name": "viewport-390 processing/evidence/records navigation works",
+      "pass": true,
+      "detail": "{'证据': True, '记录': True, '处理': True}"
+    },
+    {
+      "name": "no external network requests on file://",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no browser page errors across viewports",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "metrics": {
+    "offline": {},
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 940,
+        "cases": {
+          "BK-2418": {
+            "overflowOk": true,
+            "state": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "B#state",
+              "top": 209,
+              "left": 273,
+              "bottom": 237,
+              "right": 326,
+              "width": 53,
+              "height": 28
+            },
+            "owner": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "P#ownerText",
+              "top": 364,
+              "left": 888,
+              "bottom": 384,
+              "right": 1391,
+              "width": 503,
+              "height": 20
+            },
+            "legs": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "SPAN",
+              "top": 328,
+              "left": 277,
+              "bottom": 403,
+              "right": 828,
+              "width": 551,
+              "height": 75
+            },
+            "legsButtons": {
+              "ok": true,
+              "count": 5,
+              "buttons": [
+                {
+                  "index": 0,
+                  "text": "✓ 订舱 08:00",
+                  "top": 328,
+                  "bottom": 403,
+                  "left": 277,
+                  "right": 387,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 1,
+                  "text": "✓ 提空箱 09:00",
+                  "top": 328,
+                  "bottom": 403,
+                  "left": 387,
+                  "right": 498,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 2,
+                  "text": "✓ 重箱进场 10:00",
+                  "top": 328,
+                  "bottom": 403,
+                  "left": 498,
+                  "right": 608,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 3,
+                  "text": "● 首程装船 11:00",
+                  "top": 328,
+                  "bottom": 403,
+                  "left": 608,
+                  "right": 718,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 4,
+                  "text": "交付 —",
+                  "top": 328,
+                  "bottom": 403,
+                  "left": 718,
+                  "right": 828,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                }
+              ]
+            },
+            "visibleActions": [
+              "authBtn",
+              "editRoute"
+            ],
+            "coreActions": [
+              "authBtn"
+            ],
+            "rowsVisible": false,
+            "fontAudit": {
+              "minFontPx": 12,
+              "below12": []
+            }
+          },
+          "BK-2436": {
+            "overflowOk": true,
+            "state": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "B#state",
+              "top": 209,
+              "left": 273,
+              "bottom": 237,
+              "right": 361,
+              "width": 88,
+              "height": 28
+            },
+            "owner": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "P#ownerText",
+              "top": 364,
+              "left": 888,
+              "bottom": 384,
+              "right": 1391,
+              "width": 503,
+              "height": 20
+            },
+            "legs": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "SPAN",
+              "top": 328,
+              "left": 277,
+              "bottom": 403,
+              "right": 828,
+              "width": 551,
+              "height": 75
+            },
+            "legsButtons": {
+              "ok": true,
+              "count": 5,
+              "buttons": [
+                {
+                  "index": 0,
+                  "text": "订舱 —",
+                  "top": 328,
+                  "bottom": 403,
+                  "left": 277,
+                  "right": 387,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 1,
+                  "text": "✓ 提空箱 08:00",
+                  "top": 328,
+                  "bottom": 403,
+                  "left": 387,
+                  "right": 498,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 2,
+                  "text": "✓ 重箱进场 09:00",
+                  "top": 328,
+                  "bottom": 403,
+                  "left": 498,
+                  "right": 608,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 3,
+                  "text": "! 首程装船 有冲突",
+                  "top": 328,
+                  "bottom": 403,
+                  "left": 608,
+                  "right": 718,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 4,
+                  "text": "交付 —",
+                  "top": 328,
+                  "bottom": 403,
+                  "left": 718,
+                  "right": 828,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                }
+              ]
+            },
+            "visibleActions": [
+              "editRoute"
+            ],
+            "coreActions": [],
+            "rowsVisible": false,
+            "fontAudit": {
+              "minFontPx": 12,
+              "below12": []
+            }
+          },
+          "BK-2451": {
+            "overflowOk": true,
+            "state": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "B#state",
+              "top": 209,
+              "left": 273,
+              "bottom": 237,
+              "right": 343,
+              "width": 70,
+              "height": 28
+            },
+            "owner": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "P#ownerText",
+              "top": 364,
+              "left": 888,
+              "bottom": 384,
+              "right": 1391,
+              "width": 503,
+              "height": 20
+            },
+            "legs": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "SPAN",
+              "top": 328,
+              "left": 277,
+              "bottom": 403,
+              "right": 828,
+              "width": 551,
+              "height": 75
+            },
+            "legsButtons": {
+              "ok": true,
+              "count": 5,
+              "buttons": [
+                {
+                  "index": 0,
+                  "text": "订舱 —",
+                  "top": 328,
+                  "bottom": 403,
+                  "left": 277,
+                  "right": 387,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 1,
+                  "text": "提空箱 —",
+                  "top": 328,
+                  "bottom": 403,
+                  "left": 387,
+                  "right": 498,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 2,
+                  "text": "✓ 重箱进场 08:00",
+                  "top": 328,
+                  "bottom": 403,
+                  "left": 498,
+                  "right": 608,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 3,
+                  "text": "● 首程装船 09:00",
+                  "top": 328,
+                  "bottom": 403,
+                  "left": 608,
+                  "right": 718,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 4,
+                  "text": "! 中转接驳 已失约",
+                  "top": 328,
+                  "bottom": 403,
+                  "left": 718,
+                  "right": 828,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                }
+              ]
+            },
+            "visibleActions": [
+              "reassessBtn",
+              "editRoute"
+            ],
+            "coreActions": [
+              "reassessBtn"
+            ],
+            "rowsVisible": false,
+            "fontAudit": {
+              "minFontPx": 12,
+              "below12": []
+            }
+          }
+        },
+        "tabs": {
+          "证据": true,
+          "记录": true,
+          "处理": true
+        }
+      },
+      {
+        "width": 1024,
+        "height": 940,
+        "cases": {
+          "BK-2418": {
+            "overflowOk": true,
+            "state": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "B#state",
+              "top": 209,
+              "left": 237,
+              "bottom": 237,
+              "right": 290,
+              "width": 53,
+              "height": 28
+            },
+            "owner": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "P#ownerText",
+              "top": 364,
+              "left": 638,
+              "bottom": 384,
+              "right": 979,
+              "width": 341,
+              "height": 20
+            },
+            "legs": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "SPAN",
+              "top": 326,
+              "left": 239,
+              "bottom": 401,
+              "right": 580,
+              "width": 341,
+              "height": 75
+            },
+            "legsButtons": {
+              "ok": true,
+              "count": 5,
+              "buttons": [
+                {
+                  "index": 0,
+                  "text": "✓ 订舱 08:00",
+                  "top": 326,
+                  "bottom": 401,
+                  "left": 239,
+                  "right": 307,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 1,
+                  "text": "✓ 提空箱 09:00",
+                  "top": 326,
+                  "bottom": 401,
+                  "left": 307,
+                  "right": 375,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 2,
+                  "text": "✓ 重箱进场 10:00",
+                  "top": 326,
+                  "bottom": 401,
+                  "left": 375,
+                  "right": 443,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 3,
+                  "text": "● 首程装船 11:00",
+                  "top": 326,
+                  "bottom": 401,
+                  "left": 443,
+                  "right": 511,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 4,
+                  "text": "交付 —",
+                  "top": 326,
+                  "bottom": 401,
+                  "left": 511,
+                  "right": 580,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                }
+              ]
+            },
+            "visibleActions": [
+              "authBtn",
+              "editRoute"
+            ],
+            "coreActions": [
+              "authBtn"
+            ],
+            "rowsVisible": false,
+            "fontAudit": {
+              "minFontPx": 12,
+              "below12": []
+            }
+          },
+          "BK-2436": {
+            "overflowOk": true,
+            "state": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "B#state",
+              "top": 209,
+              "left": 237,
+              "bottom": 237,
+              "right": 325,
+              "width": 88,
+              "height": 28
+            },
+            "owner": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "P#ownerText",
+              "top": 364,
+              "left": 638,
+              "bottom": 384,
+              "right": 979,
+              "width": 341,
+              "height": 20
+            },
+            "legs": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "SPAN",
+              "top": 326,
+              "left": 239,
+              "bottom": 401,
+              "right": 580,
+              "width": 341,
+              "height": 75
+            },
+            "legsButtons": {
+              "ok": true,
+              "count": 5,
+              "buttons": [
+                {
+                  "index": 0,
+                  "text": "订舱 —",
+                  "top": 326,
+                  "bottom": 401,
+                  "left": 239,
+                  "right": 307,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 1,
+                  "text": "✓ 提空箱 08:00",
+                  "top": 326,
+                  "bottom": 401,
+                  "left": 307,
+                  "right": 375,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 2,
+                  "text": "✓ 重箱进场 09:00",
+                  "top": 326,
+                  "bottom": 401,
+                  "left": 375,
+                  "right": 443,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 3,
+                  "text": "! 首程装船 有冲突",
+                  "top": 326,
+                  "bottom": 401,
+                  "left": 443,
+                  "right": 511,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 4,
+                  "text": "交付 —",
+                  "top": 326,
+                  "bottom": 401,
+                  "left": 511,
+                  "right": 580,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                }
+              ]
+            },
+            "visibleActions": [
+              "editRoute"
+            ],
+            "coreActions": [],
+            "rowsVisible": false,
+            "fontAudit": {
+              "minFontPx": 12,
+              "below12": []
+            }
+          },
+          "BK-2451": {
+            "overflowOk": true,
+            "state": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "B#state",
+              "top": 209,
+              "left": 237,
+              "bottom": 237,
+              "right": 307,
+              "width": 70,
+              "height": 28
+            },
+            "owner": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "P#ownerText",
+              "top": 364,
+              "left": 638,
+              "bottom": 384,
+              "right": 979,
+              "width": 341,
+              "height": 20
+            },
+            "legs": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "SPAN",
+              "top": 326,
+              "left": 239,
+              "bottom": 401,
+              "right": 580,
+              "width": 341,
+              "height": 75
+            },
+            "legsButtons": {
+              "ok": true,
+              "count": 5,
+              "buttons": [
+                {
+                  "index": 0,
+                  "text": "订舱 —",
+                  "top": 326,
+                  "bottom": 401,
+                  "left": 239,
+                  "right": 307,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 1,
+                  "text": "提空箱 —",
+                  "top": 326,
+                  "bottom": 401,
+                  "left": 307,
+                  "right": 375,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 2,
+                  "text": "✓ 重箱进场 08:00",
+                  "top": 326,
+                  "bottom": 401,
+                  "left": 375,
+                  "right": 443,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 3,
+                  "text": "● 首程装船 09:00",
+                  "top": 326,
+                  "bottom": 401,
+                  "left": 443,
+                  "right": 511,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                },
+                {
+                  "index": 4,
+                  "text": "! 中转接驳 已失约",
+                  "top": 326,
+                  "bottom": 401,
+                  "left": 511,
+                  "right": 580,
+                  "inViewport": true,
+                  "unoccluded": true,
+                  "overlapsAside": false,
+                  "hit": "SPAN"
+                }
+              ]
+            },
+            "visibleActions": [
+              "reassessBtn",
+              "editRoute"
+            ],
+            "coreActions": [
+              "reassessBtn"
+            ],
+            "rowsVisible": false,
+            "fontAudit": {
+              "minFontPx": 12,
+              "below12": []
+            }
+          }
+        },
+        "tabs": {
+          "证据": true,
+          "记录": true,
+          "处理": true
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "cases": {
+          "BK-2418": {
+            "overflowOk": true,
+            "state": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "B#state",
+              "top": 300,
+              "left": 23,
+              "bottom": 324,
+              "right": 70,
+              "width": 47,
+              "height": 24
+            },
+            "owner": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "P#ownerText",
+              "top": 527,
+              "left": 43,
+              "bottom": 547,
+              "right": 349,
+              "width": 306,
+              "height": 20
+            },
+            "legs": {
+              "found": true,
+              "visible": true,
+              "inViewport": false,
+              "unoccluded": false,
+              "hitTag": null,
+              "top": 1390,
+              "left": 27,
+              "bottom": 1465,
+              "right": 363,
+              "width": 336,
+              "height": 75
+            },
+            "legsButtons": {
+              "ok": false,
+              "count": 5,
+              "buttons": [
+                {
+                  "index": 0,
+                  "text": "✓ 订舱 08:00",
+                  "top": 1390,
+                  "bottom": 1465,
+                  "left": 27,
+                  "right": 94,
+                  "inViewport": false,
+                  "unoccluded": false,
+                  "overlapsAside": false,
+                  "hit": null
+                },
+                {
+                  "index": 1,
+                  "text": "✓ 提空箱 09:00",
+                  "top": 1390,
+                  "bottom": 1465,
+                  "left": 94,
+                  "right": 161,
+                  "inViewport": false,
+                  "unoccluded": false,
+                  "overlapsAside": false,
+                  "hit": null
+                },
+                {
+                  "index": 2,
+                  "text": "✓ 重箱进场 10:00",
+                  "top": 1390,
+                  "bottom": 1465,
+                  "left": 161,
+                  "right": 229,
+                  "inViewport": false,
+                  "unoccluded": false,
+                  "overlapsAside": false,
+                  "hit": null
+                },
+                {
+                  "index": 3,
+                  "text": "● 首程装船 11:00",
+                  "top": 1390,
+                  "bottom": 1465,
+                  "left": 229,
+                  "right": 296,
+                  "inViewport": false,
+                  "unoccluded": false,
+                  "overlapsAside": false,
+                  "hit": null
+                },
+                {
+                  "index": 4,
+                  "text": "交付 —",
+                  "top": 1390,
+                  "bottom": 1465,
+                  "left": 296,
+                  "right": 363,
+                  "inViewport": false,
+                  "unoccluded": false,
+                  "overlapsAside": false,
+                  "hit": null
+                }
+              ]
+            },
+            "visibleActions": [
+              "authBtn"
+            ],
+            "coreActions": [
+              "authBtn"
+            ],
+            "rowsVisible": false,
+            "fontAudit": {
+              "minFontPx": 12,
+              "below12": []
+            }
+          },
+          "BK-2436": {
+            "overflowOk": true,
+            "state": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "B#state",
+              "top": 300,
+              "left": 23,
+              "bottom": 324,
+              "right": 101,
+              "width": 78,
+              "height": 24
+            },
+            "owner": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "P#ownerText",
+              "top": 527,
+              "left": 43,
+              "bottom": 547,
+              "right": 349,
+              "width": 306,
+              "height": 20
+            },
+            "legs": {
+              "found": true,
+              "visible": true,
+              "inViewport": false,
+              "unoccluded": false,
+              "hitTag": null,
+              "top": 1015,
+              "left": 27,
+              "bottom": 1090,
+              "right": 363,
+              "width": 336,
+              "height": 75
+            },
+            "legsButtons": {
+              "ok": false,
+              "count": 5,
+              "buttons": [
+                {
+                  "index": 0,
+                  "text": "订舱 —",
+                  "top": 1015,
+                  "bottom": 1090,
+                  "left": 27,
+                  "right": 94,
+                  "inViewport": false,
+                  "unoccluded": false,
+                  "overlapsAside": false,
+                  "hit": null
+                },
+                {
+                  "index": 1,
+                  "text": "✓ 提空箱 08:00",
+                  "top": 1015,
+                  "bottom": 1090,
+                  "left": 94,
+                  "right": 161,
+                  "inViewport": false,
+                  "unoccluded": false,
+                  "overlapsAside": false,
+                  "hit": null
+                },
+                {
+                  "index": 2,
+                  "text": "✓ 重箱进场 09:00",
+                  "top": 1015,
+                  "bottom": 1090,
+                  "left": 161,
+                  "right": 229,
+                  "inViewport": false,
+                  "unoccluded": false,
+                  "overlapsAside": false,
+                  "hit": null
+                },
+                {
+                  "index": 3,
+                  "text": "! 首程装船 有冲突",
+                  "top": 1015,
+                  "bottom": 1090,
+                  "left": 229,
+                  "right": 296,
+                  "inViewport": false,
+                  "unoccluded": false,
+                  "overlapsAside": false,
+                  "hit": null
+                },
+                {
+                  "index": 4,
+                  "text": "交付 —",
+                  "top": 1015,
+                  "bottom": 1090,
+                  "left": 296,
+                  "right": 363,
+                  "inViewport": false,
+                  "unoccluded": false,
+                  "overlapsAside": false,
+                  "hit": null
+                }
+              ]
+            },
+            "visibleActions": [
+              "flowRouteBtn"
+            ],
+            "coreActions": [],
+            "rowsVisible": false,
+            "fontAudit": {
+              "minFontPx": 12,
+              "below12": []
+            }
+          },
+          "BK-2451": {
+            "overflowOk": true,
+            "state": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "B#state",
+              "top": 300,
+              "left": 23,
+              "bottom": 324,
+              "right": 85,
+              "width": 62,
+              "height": 24
+            },
+            "owner": {
+              "found": true,
+              "visible": true,
+              "inViewport": true,
+              "unoccluded": true,
+              "hitTag": "P#ownerText",
+              "top": 527,
+              "left": 43,
+              "bottom": 547,
+              "right": 349,
+              "width": 306,
+              "height": 20
+            },
+            "legs": {
+              "found": true,
+              "visible": true,
+              "inViewport": false,
+              "unoccluded": false,
+              "hitTag": null,
+              "top": 1390,
+              "left": 27,
+              "bottom": 1465,
+              "right": 363,
+              "width": 336,
+              "height": 75
+            },
+            "legsButtons": {
+              "ok": false,
+              "count": 5,
+              "buttons": [
+                {
+                  "index": 0,
+                  "text": "订舱 —",
+                  "top": 1390,
+                  "bottom": 1465,
+                  "left": 27,
+                  "right": 94,
+                  "inViewport": false,
+                  "unoccluded": false,
+                  "overlapsAside": false,
+                  "hit": null
+                },
+                {
+                  "index": 1,
+                  "text": "提空箱 —",
+                  "top": 1390,
+                  "bottom": 1465,
+                  "left": 94,
+                  "right": 161,
+                  "inViewport": false,
+                  "unoccluded": false,
+                  "overlapsAside": false,
+                  "hit": null
+                },
+                {
+                  "index": 2,
+                  "text": "✓ 重箱进场 08:00",
+                  "top": 1390,
+                  "bottom": 1465,
+                  "left": 161,
+                  "right": 229,
+                  "inViewport": false,
+                  "unoccluded": false,
+                  "overlapsAside": false,
+                  "hit": null
+                },
+                {
+                  "index": 3,
+                  "text": "● 首程装船 09:00",
+                  "top": 1390,
+                  "bottom": 1465,
+                  "left": 229,
+                  "right": 296,
+                  "inViewport": false,
+                  "unoccluded": false,
+                  "overlapsAside": false,
+                  "hit": null
+                },
+                {
+                  "index": 4,
+                  "text": "! 中转接驳 已失约",
+                  "top": 1390,
+                  "bottom": 1465,
+                  "left": 296,
+                  "right": 363,
+                  "inViewport": false,
+                  "unoccluded": false,
+                  "overlapsAside": false,
+                  "hit": null
+                }
+              ]
+            },
+            "visibleActions": [
+              "reassessBtn"
+            ],
+            "coreActions": [
+              "reassessBtn"
+            ],
+            "rowsVisible": false,
+            "fontAudit": {
+              "minFontPx": 12,
+              "below12": []
+            }
+          }
+        },
+        "tabs": {
+          "证据": true,
+          "记录": true,
+          "处理": true
+        }
+      }
+    ]
+  },
+  "passed": true,
+  "networkRequests": [],
+  "pageErrors": []
+}
