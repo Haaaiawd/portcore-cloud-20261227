@@ -82,3 +82,12 @@ Current truth belongs in PROJECT.md and linked design documents. This file prese
 - Supersedes: none
 - Affects: .skeinn/design/handoff.md, .skeinn/capabilities/ocean.md
 - Recorded: 2026-12-24T09:38:40.739Z
+
+## D-010: R6 Swimlane-Centered Frontend Migration
+
+- Current decision: Replace the R5 vertical 5-step list and 4-KPI strip with a real-data multi-actor temporal swimlane hero stage, in-place node inspector, converged rules/evidence drawer, and salt-mist/deep-harbor visual tokens while keeping all kernel bindings and automation contracts.
+- Rationale: Directly fulfills the user's explicit approval of the swimlane prototype and unifies the workbench around one focal judgment canvas without altering read-only business kernels.
+- Source: conversation
+- Supersedes: none
+- Affects: src/index.css, src/app/, docs/UI-Backend-Map.md
+- Recorded: 2026-12-27T09:32:46.382Z

@@ -4,7 +4,7 @@
     "name": "PortCore",
     "status": "building",
     "created_at": "2026-12-22T01:09:11.880Z",
-    "updated_at": "2026-12-26T14:21:59.793Z"
+    "updated_at": "2026-12-27T09:32:46.452Z"
   },
   "understanding": {
     "confirmed": [
@@ -61,6 +61,24 @@
         "text": "老师明确修订第02、03页，其余待更新。",
         "source": "clarification",
         "at": "2026-12-24T09:38:40.739Z"
+      },
+      {
+        "id": "F-010",
+        "text": "用户已明确授权将 design/swimlane/approved-reference.html 的多方时序泳道图正式迁入现有 React 前端，以泳道图为核心统一整套工作台",
+        "source": "clarification",
+        "at": "2026-12-27T09:32:46.382Z"
+      },
+      {
+        "id": "F-011",
+        "text": "采用盐雾白 #F7F6F2、船舱白 #FFFFFF、暖砂灰 #EFECE6、缆绳灰 #E2DFD7、深渊墨 #141A21、港口灰 #545E69、深港蓝 #183652、声呐青 #266D7A 及三档字体系统",
+        "source": "clarification",
+        "at": "2026-12-27T09:32:46.382Z"
+      },
+      {
+        "id": "F-012",
+        "text": "禁止修改业务内核（events/confirmation/core/flow/policy），全部交互走既有 controller 与内核，保留旧契约与导出结构",
+        "source": "clarification",
+        "at": "2026-12-27T09:32:46.382Z"
       }
     ],
     "assumptions": [],
@@ -607,17 +625,17 @@
   "decision_events": [],
   "clarify": {
     "active": false,
-    "reason": "按老师 1224 修订 02、03 路径和交付口径",
-    "started_at": "2026-12-24T09:38:40.574Z",
-    "closed_at": "2026-12-24T09:38:40.871Z",
+    "reason": "R6 用户明确批准将多方时序泳道图正式迁入 React 前端并统一整套工作台视觉体系",
+    "started_at": "2026-12-27T09:32:46.324Z",
+    "closed_at": "2026-12-27T09:32:46.452Z",
     "rounds": [
       {
         "round": 1,
         "answered": [],
-        "confirmed": 1,
+        "confirmed": 3,
         "decisions": 1,
         "new_open": [],
-        "at": "2026-12-24T09:38:40.739Z"
+        "at": "2026-12-27T09:32:46.382Z"
       }
     ]
   },
@@ -630,6 +648,7 @@
     "D-006",
     "D-007",
     "D-008",
-    "D-009"
+    "D-009",
+    "D-010"
   ]
 }

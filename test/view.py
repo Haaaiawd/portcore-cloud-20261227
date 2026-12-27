@@ -33,7 +33,13 @@ with sync_playwright() as p:
     for w in [1440,1024,390]:
         page.set_viewport_size(dict(width=w,height=940))
         page.goto((Path(__file__).resolve().parents[1]/'dist/Case.html').as_uri())
-        assert page.locator('#legs button').count()==5 and page.locator('#compare button').count()==2
+        assert page.locator('#swimlaneCanvas .sw-node').count()>=7 and page.locator('#compare button').count()==2
+        assert page.locator('#swimlaneCanvas [data-node="anomaly-conflict"]').count()==1
+        assert page.locator('#swimlaneCanvas [data-node="human-gate"]').count()==1
+        page.locator('#swimlaneCanvas [data-node="anomaly-conflict"]').click()
+        assert page.locator('#nodeInspector').is_visible() and 'RC-2436-03' in read('#nodeInspector')
+        page.keyboard.press('Escape')
+        assert not page.locator('#nodeInspector').is_visible()
 
         # BK-2418 latest state, evidence count, search, sorting and filter behavior.
         page.locator('#list button').first.click()

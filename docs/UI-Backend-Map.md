@@ -2,9 +2,9 @@
 
 本文档核对 `src/app/`（React + Shadcn UI 货运控制塔工作台与 `createCaseController` 控制器）与只读业务内核（`src/events.ts`、`src/confirmation.ts`、`src/core.ts`、`src/flow.ts`、`src/policy.ts`）之间 8 条核心业务路径的接线、前置条件、状态变化、成功/阻断反馈及对应测试。
 
-> **内核不变性核查结论**：本轮控制塔布局重组（R5）未改动 `src/events.ts`、`src/confirmation.ts`、`src/core.ts`、`src/flow.ts`、`src/policy.ts` 任何一行代码；UI 通过 `src/app/controller.ts` 与 `src/types/kernel/{core,flow}.d.ts` 类型边界调用既有内核。核对过程中未发现需要绕过或修改内核逻辑的阻塞缺陷；既有边界约束（例如时间游标、多票授权一致、签认失效重审、确认失约重评、结案前置条件）均在 UI 端真实暴露且未隐藏阻断。
+> **内核不变性核查结论**：本轮泳道图核心工作台迁移（R6）未改动 `src/events.ts`、`src/confirmation.ts`、`src/core.ts`、`src/flow.ts`、`src/policy.ts` 任何一行代码；UI 通过 `src/app/controller.ts`、`src/app/swimlane-model.ts` 纯投影函数与 `src/types/kernel/{core,flow}.d.ts` 类型边界调用既有内核。核对过程中未发现需要绕过或修改内核逻辑的阻塞缺陷；既有边界约束（例如时间游标、多票授权一致、签认失效重审、确认失约重评、结案前置条件）均在 UI 端真实暴露且未隐藏阻断。
 >
-> **R5 界面位置变化**：原横向 5 点步进条已升级为左侧主舞台垂直运输时间线（`#voyage` / `#legs`），`05` 阶段在途与交付节点（`#miles`）并入主时间线底部；右侧常驻「当前办理与待办」区（`#flowCard`）统一承载下一责任人、阻断、唯一主操作、3×2 关口条（`#phaseLine`）与折叠区「费用、授权与办理依据」（`#execDetails`）。所有业务入口 ID、表单字段与导出结构保持完全兼容。
+> **R6 界面结构升级**：以多方时序泳道图（`#swimlane` / `#swimlaneCanvas` + 就地详情条 `#nodeInspector` + 集成游标 `#prev/#range/#next/#count`）取代 R5 的左侧边栏、4 格 KPI 指标条与 5 步垂直列表；案件目的地、状态、下一责任人与唯一主操作统一置于泳道图上方裁决带；`05` 阶段在途与交付节点（`#miles`）紧接泳道图底部延续展示；办理关口条（`#phaseLine`）、规则依据与原文（`#causalDock`）及费用/授权依据（`#execDetails`）统一收敛于图下方并默认折叠详情。所有业务入口 ID、表单字段与导出结构保持完全兼容。
 
 ---
 
