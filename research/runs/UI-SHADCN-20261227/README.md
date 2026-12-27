@@ -98,3 +98,47 @@
   - 1440×940：[r3/viewport-1440-bk-2418-viewport.png](./r3/viewport-1440-bk-2418-viewport.png)、[r3/viewport-1440-evidence.png](./r3/viewport-1440-evidence.png)、[r3/viewport-1440-records.png](./r3/viewport-1440-records.png)
   - 390×844：[r3/viewport-390-bk-2418-viewport.png](./r3/viewport-390-bk-2418-viewport.png)、[r3/viewport-390-bk-2436-viewport.png](./r3/viewport-390-bk-2436-viewport.png)、[r3/viewport-390-evidence.png](./r3/viewport-390-evidence.png)、[r3/viewport-390-records.png](./r3/viewport-390-records.png)
 - **R3 端到端浏览器状态机**：[browser-flow-r3/](./browser-flow-r3/)
+
+---
+
+## 6. R4：修复构建产物反馈污染与可重复构建验证
+
+### 6.1 根因分析与最小修复
+- **根因**：`src/index.css` 第 1 行原使用默认 `@import "tailwindcss";`。在 Tailwind CSS v4（`@tailwindcss/vite@4.3.5`）下，未显式声明 `source(...)` 时扫描根默认回退为 Vite 项目根目录（`**/*`），将已提交的构建产物 `dist/Case.html` 以及 `research/`、`docs/` 等非源码目录一并纳入候选类扫描（在无 `.git` 的干净归档环境中还会进一步偏离）。因此上一次构建内联进 `dist/Case.html` 的 CSS 选择器（以及被转义拆分出的子串）会被下一轮构建反向吸纳，导致构建结果随历史产物和工作树非源码文件漂移。
+- **最小修复**：仅修改 [src/index.css](../../../src/index.css) 第 1 行，将源码扫描边界显式锁定在 `src/` 目录：
+  ```css
+  @import "tailwindcss" source(".");
+  ```
+  验证 `@tailwindcss/oxide` 扫描文件集严格收敛为 `src/` 下 34 个真实源码文件，完全排除 `dist/`、`research/`、`docs/`、`test/`、`rules/` 等目录；对 R3 基线 CSS 差异比对确认：新增预期外选择器为 `0`，移除的 54 个选择器全部为历史反馈与非源码污染产物（例如 `md:ml-60`、`xl:grid-cols-4` 及转义拆分产生的裸 `.h-12`/`.bg-black`/`.size-3`），UI 真实样式零缺失，零外链单文件结构保持不变。
+
+### 6.2 修复前后构建 SHA-256 对照
+
+| 构建场景 | 字节数 | SHA-256 | 说明 |
+|---|---:|---|---|
+| 修复前：R3 提交态 `HEAD:dist/Case.html` | 693,129 | `ccc37793d854f9fa059968e94d550a10adbd667f229cd62b7f281f7ca156a410` | 含 R2 残留与历史反馈污染 |
+| 修复前：干净 archive 空 `dist/` 首次构建（A） | 738,321 | `7e3ca3327ec4f5c9f3a1a7e313131041acc73d02d9867794576979e0fb387ebc` | 无 `.git` 归档下默认全目录扫描 |
+| 修复前：干净 archive 放回产物后二次构建（A_FEEDBACK） | 739,709 | `628cc9e11424fa180800890c935466d4af3a853f1599b16941a3763c02a1f905` | 反馈污染导致字节与哈希漂移 |
+| **修复后：干净 archive 空 `dist/` 构建 #1** | **685,479** | **`cc1bf939d2cebd461a69576cdc18070d2de1259347c0a0dc920300c255f44e16`** | 仅扫描 `src/`，0 外链 |
+| **修复后：干净 archive 空 `dist/` 构建 #2** | **685,479** | **`cc1bf939d2cebd461a69576cdc18070d2de1259347c0a0dc920300c255f44e16`** | 与 #1 逐字节一致 |
+| **修复后：干净 archive 放回 #1 产物后构建 #3（反馈测试）** | **685,479** | **`cc1bf939d2cebd461a69576cdc18070d2de1259347c0a0dc920300c255f44e16`** | 与 #1 逐字节一致，零反馈污染 |
+| **修复后：含已提交 `dist/Case.html` 的完整工作树构建** | **685,479** | **`cc1bf939d2cebd461a69576cdc18070d2de1259347c0a0dc920300c255f44e16`** | 与干净 archive 构建逐字节一致 |
+
+### 6.3 R4 回归门禁与三视口复验结果
+
+| 检查项 | 命令 | 结果 | 实测摘要 |
+|---|---|---|---|
+| TypeScript 类型检查 | `npm run typecheck` | PASS (exit 0) | `tsc --noEmit` 0 错误 |
+| 核心单元测试 | `npm test` | PASS (exit 0) | **136 / 136** 通过 |
+| 离线单文件构建 | `npm run build` | PASS (exit 0) | `dist/Case.html`（685,479 bytes，0 外链） |
+| 策略包与 A5 注入门禁 | `python3 test/policy.py` | PASS (exit 0) | 31 表、124 模拟测试、非法/残缺 ZIP 拦截、摘要、A5 与基线一致 |
+| 三视口基础交互门禁 | `python3 test/view.py` | PASS (exit 0) | `1440 OK` / `1024 OK` / `390 OK`，0 pageerror |
+| 无 DOM 业务控制器门禁 | `node test/screen.mjs` | PASS (exit 0) | `Screen controller OK, DOM-independent business flow` |
+| 真实 Chromium 三视口复验 | Playwright `file://`（1440×940 / 1024×940 / 390×844） | PASS (exit 0) | **59 / 59** 全绿，0 pageerror，0 横向溢出，0 外部网络请求；三案 `#state`、`#ownerText`、唯一主操作首屏可见，1440/1024 桌面 `#legs` 首屏可见且无遮挡，正文字号 `>= 12px` |
+
+### 6.4 R4 证据文件索引
+- 构建可重复性报告：[r4/repro-build-report.json](./r4/repro-build-report.json)
+- 三视口复验报告：[r4/viewport-report.json](./r4/viewport-report.json)
+- 视口截图：
+  - 1440×940：[r4/viewport-1440-bk2418.png](./r4/viewport-1440-bk2418.png)、[r4/viewport-1440-bk2436.png](./r4/viewport-1440-bk2436.png)
+  - 1024×940：[r4/viewport-1024-bk2418.png](./r4/viewport-1024-bk2418.png)、[r4/viewport-1024-bk2436.png](./r4/viewport-1024-bk2436.png)
+  - 390×844：[r4/viewport-390-bk2418.png](./r4/viewport-390-bk2418.png)、[r4/viewport-390-bk2436.png](./r4/viewport-390-bk2436.png)

@@ -1,0 +1,306 @@
+{
+  "checks": [
+    {
+      "name": "1440x940 BK-2418 no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth=1440, innerWidth=1440"
+    },
+    {
+      "name": "1440x940 BK-2418 #state visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'B#state', 'top': 209, 'left': 273, 'bottom': 237, 'right': 326, 'width': 53, 'height': 28}"
+    },
+    {
+      "name": "1440x940 BK-2418 #ownerText visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'P#ownerText', 'top': 364, 'left': 888, 'bottom': 384, 'right': 1391, 'width': 503, 'height': 20}"
+    },
+    {
+      "name": "1440x940 BK-2418 primary action visible in first screen",
+      "pass": true,
+      "detail": "{'all': ['authBtn', 'editRoute'], 'core': ['authBtn']}"
+    },
+    {
+      "name": "1440x940 BK-2418 unique core primary action (<=1)",
+      "pass": true,
+      "detail": "['authBtn']"
+    },
+    {
+      "name": "1440x940 BK-2418 desktop #legs visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'SPAN', 'top': 328, 'left': 277, 'bottom': 403, 'right': 828, 'width': 551, 'height': 75}"
+    },
+    {
+      "name": "1440x940 BK-2418 min font >= 12px",
+      "pass": true,
+      "detail": "{'minFontPx': 12, 'below12': []}"
+    },
+    {
+      "name": "1440x940 BK-2436 no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth=1440, innerWidth=1440"
+    },
+    {
+      "name": "1440x940 BK-2436 #state visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'B#state', 'top': 209, 'left': 273, 'bottom': 237, 'right': 361, 'width': 88, 'height': 28}"
+    },
+    {
+      "name": "1440x940 BK-2436 #ownerText visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'P#ownerText', 'top': 364, 'left': 888, 'bottom': 384, 'right': 1391, 'width': 503, 'height': 20}"
+    },
+    {
+      "name": "1440x940 BK-2436 primary action visible in first screen",
+      "pass": true,
+      "detail": "{'all': ['editRoute'], 'core': []}"
+    },
+    {
+      "name": "1440x940 BK-2436 unique core primary action (<=1)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "1440x940 BK-2436 desktop #legs visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'SPAN', 'top': 328, 'left': 277, 'bottom': 403, 'right': 828, 'width': 551, 'height': 75}"
+    },
+    {
+      "name": "1440x940 BK-2451 no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth=1440, innerWidth=1440"
+    },
+    {
+      "name": "1440x940 BK-2451 #state visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'B#state', 'top': 209, 'left': 273, 'bottom': 237, 'right': 343, 'width': 70, 'height': 28}"
+    },
+    {
+      "name": "1440x940 BK-2451 #ownerText visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'P#ownerText', 'top': 364, 'left': 888, 'bottom': 384, 'right': 1391, 'width': 503, 'height': 20}"
+    },
+    {
+      "name": "1440x940 BK-2451 primary action visible in first screen",
+      "pass": true,
+      "detail": "{'all': ['reassessBtn', 'editRoute'], 'core': ['reassessBtn']}"
+    },
+    {
+      "name": "1440x940 BK-2451 unique core primary action (<=1)",
+      "pass": true,
+      "detail": "['reassessBtn']"
+    },
+    {
+      "name": "1440x940 BK-2451 desktop #legs visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'SPAN', 'top': 328, 'left': 277, 'bottom': 403, 'right': 828, 'width': 551, 'height': 75}"
+    },
+    {
+      "name": "1440x940 three-tab navigation",
+      "pass": true,
+      "detail": "{'evidence': True, 'records': True, 'process': True}"
+    },
+    {
+      "name": "1024x940 BK-2418 no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth=1024, innerWidth=1024"
+    },
+    {
+      "name": "1024x940 BK-2418 #state visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'B#state', 'top': 209, 'left': 237, 'bottom': 237, 'right': 290, 'width': 53, 'height': 28}"
+    },
+    {
+      "name": "1024x940 BK-2418 #ownerText visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'P#ownerText', 'top': 364, 'left': 638, 'bottom': 384, 'right': 979, 'width': 341, 'height': 20}"
+    },
+    {
+      "name": "1024x940 BK-2418 primary action visible in first screen",
+      "pass": true,
+      "detail": "{'all': ['authBtn', 'editRoute'], 'core': ['authBtn']}"
+    },
+    {
+      "name": "1024x940 BK-2418 unique core primary action (<=1)",
+      "pass": true,
+      "detail": "['authBtn']"
+    },
+    {
+      "name": "1024x940 BK-2418 desktop #legs visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'SPAN', 'top': 326, 'left': 239, 'bottom': 401, 'right': 580, 'width': 341, 'height': 75}"
+    },
+    {
+      "name": "1024x940 BK-2418 min font >= 12px",
+      "pass": true,
+      "detail": "{'minFontPx': 12, 'below12': []}"
+    },
+    {
+      "name": "1024x940 BK-2436 no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth=1024, innerWidth=1024"
+    },
+    {
+      "name": "1024x940 BK-2436 #state visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'B#state', 'top': 209, 'left': 237, 'bottom': 237, 'right': 325, 'width': 88, 'height': 28}"
+    },
+    {
+      "name": "1024x940 BK-2436 #ownerText visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'P#ownerText', 'top': 364, 'left': 638, 'bottom': 384, 'right': 979, 'width': 341, 'height': 20}"
+    },
+    {
+      "name": "1024x940 BK-2436 primary action visible in first screen",
+      "pass": true,
+      "detail": "{'all': ['editRoute'], 'core': []}"
+    },
+    {
+      "name": "1024x940 BK-2436 unique core primary action (<=1)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "1024x940 BK-2436 desktop #legs visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'SPAN', 'top': 326, 'left': 239, 'bottom': 401, 'right': 580, 'width': 341, 'height': 75}"
+    },
+    {
+      "name": "1024x940 BK-2451 no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth=1024, innerWidth=1024"
+    },
+    {
+      "name": "1024x940 BK-2451 #state visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'B#state', 'top': 209, 'left': 237, 'bottom': 237, 'right': 307, 'width': 70, 'height': 28}"
+    },
+    {
+      "name": "1024x940 BK-2451 #ownerText visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'P#ownerText', 'top': 364, 'left': 638, 'bottom': 384, 'right': 979, 'width': 341, 'height': 20}"
+    },
+    {
+      "name": "1024x940 BK-2451 primary action visible in first screen",
+      "pass": true,
+      "detail": "{'all': ['reassessBtn', 'editRoute'], 'core': ['reassessBtn']}"
+    },
+    {
+      "name": "1024x940 BK-2451 unique core primary action (<=1)",
+      "pass": true,
+      "detail": "['reassessBtn']"
+    },
+    {
+      "name": "1024x940 BK-2451 desktop #legs visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'SPAN', 'top': 326, 'left': 239, 'bottom': 401, 'right': 580, 'width': 341, 'height': 75}"
+    },
+    {
+      "name": "1024x940 three-tab navigation",
+      "pass": true,
+      "detail": "{'evidence': True, 'records': True, 'process': True}"
+    },
+    {
+      "name": "390x844 BK-2418 no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth=390, innerWidth=390"
+    },
+    {
+      "name": "390x844 BK-2418 #state visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'B#state', 'top': 300, 'left': 23, 'bottom': 324, 'right': 70, 'width': 47, 'height': 24}"
+    },
+    {
+      "name": "390x844 BK-2418 #ownerText visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'P#ownerText', 'top': 527, 'left': 43, 'bottom': 547, 'right': 349, 'width': 306, 'height': 20}"
+    },
+    {
+      "name": "390x844 BK-2418 primary action visible in first screen",
+      "pass": true,
+      "detail": "{'all': ['authBtn'], 'core': ['authBtn']}"
+    },
+    {
+      "name": "390x844 BK-2418 unique core primary action (<=1)",
+      "pass": true,
+      "detail": "['authBtn']"
+    },
+    {
+      "name": "390x844 BK-2418 min font >= 12px",
+      "pass": true,
+      "detail": "{'minFontPx': 12, 'below12': []}"
+    },
+    {
+      "name": "390x844 BK-2436 no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth=390, innerWidth=390"
+    },
+    {
+      "name": "390x844 BK-2436 #state visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'B#state', 'top': 300, 'left': 23, 'bottom': 324, 'right': 101, 'width': 78, 'height': 24}"
+    },
+    {
+      "name": "390x844 BK-2436 #ownerText visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'P#ownerText', 'top': 527, 'left': 43, 'bottom': 547, 'right': 349, 'width': 306, 'height': 20}"
+    },
+    {
+      "name": "390x844 BK-2436 primary action visible in first screen",
+      "pass": true,
+      "detail": "{'all': ['flowRouteBtn'], 'core': ['flowRouteBtn']}"
+    },
+    {
+      "name": "390x844 BK-2436 unique core primary action (<=1)",
+      "pass": true,
+      "detail": "['flowRouteBtn']"
+    },
+    {
+      "name": "390x844 BK-2451 no horizontal overflow",
+      "pass": true,
+      "detail": "scrollWidth=390, innerWidth=390"
+    },
+    {
+      "name": "390x844 BK-2451 #state visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'B#state', 'top': 300, 'left': 23, 'bottom': 324, 'right': 85, 'width': 62, 'height': 24}"
+    },
+    {
+      "name": "390x844 BK-2451 #ownerText visible in first screen",
+      "pass": true,
+      "detail": "{'found': True, 'visible': True, 'inViewport': True, 'unoccluded': True, 'hitTag': 'P#ownerText', 'top': 527, 'left': 43, 'bottom': 547, 'right': 349, 'width': 306, 'height': 20}"
+    },
+    {
+      "name": "390x844 BK-2451 primary action visible in first screen",
+      "pass": true,
+      "detail": "{'all': ['reassessBtn'], 'core': ['reassessBtn']}"
+    },
+    {
+      "name": "390x844 BK-2451 unique core primary action (<=1)",
+      "pass": true,
+      "detail": "['reassessBtn']"
+    },
+    {
+      "name": "390x844 three-tab navigation",
+      "pass": true,
+      "detail": "{'evidence': True, 'records': True, 'process': True}"
+    },
+    {
+      "name": "zero pageerrors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "zero external network requests",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "externalRequests": [],
+  "pageErrors": [],
+  "summary": {
+    "passed": 59,
+    "total": 59,
+    "allPass": true
+  }
+}

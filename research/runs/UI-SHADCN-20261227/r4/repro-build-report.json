@@ -1,0 +1,60 @@
+{
+  "round": "R4",
+  "baselineHead": "ae52471775867f466709c84f0e9faec15bac36fb",
+  "fix": {
+    "file": "src/index.css",
+    "before": "@import \"tailwindcss\";",
+    "after": "@import \"tailwindcss\" source(\".\");",
+    "scannedRoot": "src/",
+    "scannedFileCount": 34
+  },
+  "beforeFixEvidence": {
+    "emptyDistBuildA": {
+      "bytes": 738321,
+      "sha256": "7e3ca3327ec4f5c9f3a1a7e313131041acc73d02d9867794576979e0fb387ebc"
+    },
+    "feedbackDistBuildA": {
+      "bytes": 739709,
+      "sha256": "628cc9e11424fa180800890c935466d4af3a853f1599b16941a3763c02a1f905"
+    },
+    "workingTreeDirtyPreR4": {
+      "bytes": 727833,
+      "sha256": "36ac3c732751c67676f0296ff3f65724f367c62f33d49e2db5bce0ccf2762617"
+    },
+    "r3CommittedDist": {
+      "bytes": 693129,
+      "sha256": "ccc37793d854f9fa059968e94d550a10adbd667f229cd62b7f281f7ca156a410"
+    }
+  },
+  "afterFixVerification": {
+    "cleanArchiveEmptyBuild1": {
+      "bytes": 685479,
+      "sha256": "cc1bf939d2cebd461a69576cdc18070d2de1259347c0a0dc920300c255f44e16"
+    },
+    "cleanArchiveEmptyBuild2": {
+      "bytes": 685479,
+      "sha256": "cc1bf939d2cebd461a69576cdc18070d2de1259347c0a0dc920300c255f44e16"
+    },
+    "cleanArchiveFeedbackBuild": {
+      "bytes": 685479,
+      "sha256": "cc1bf939d2cebd461a69576cdc18070d2de1259347c0a0dc920300c255f44e16"
+    },
+    "workingTreeBuildWithCommittedDist": {
+      "bytes": 685479,
+      "sha256": "cc1bf939d2cebd461a69576cdc18070d2de1259347c0a0dc920300c255f44e16"
+    },
+    "byteIdenticalAllFour": true,
+    "externalLinksCount": 0,
+    "removedPollutedSelectorsCount": 54,
+    "unexpectedNewSelectorsCount": 0
+  },
+  "gates": {
+    "typecheck": "PASS (exit 0)",
+    "unitTests": "PASS (136/136)",
+    "build": "PASS (exit 0)",
+    "policy": "PASS (31 tables, 124 simulated tests, incomplete, invalid ZIP, digest, A5 and baseline OK)",
+    "view": "PASS (1440 OK, 1024 OK, 390 OK)",
+    "screen": "PASS (DOM-independent business flow OK)",
+    "chromiumViewports": "PASS (59/59, 0 pageerror, 0 external requests, 0 horizontal overflow)"
+  }
+}
