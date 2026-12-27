@@ -1,0 +1,1 @@
+UI/UX QA OK: {"pagesChecked": ["Case", "Review", "Tasks"], "contrastPass": "10/10", "minContrast": 5.93, "focusPass": true, "errors": 0}

@@ -1,0 +1,232 @@
+{
+  "viewports": [
+    "1440x940",
+    "1024x940",
+    "390x844"
+  ],
+  "pages": {
+    "Case": {
+      "1440x940": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "scrollHeight": 1967,
+        "overflowOk": true,
+        "visibleButtons": 38,
+        "inViewportOccluded": 0,
+        "errors": [],
+        "screenshot": "after/case-1440x940.png"
+      },
+      "1024x940": {
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "scrollHeight": 1955,
+        "overflowOk": true,
+        "visibleButtons": 38,
+        "inViewportOccluded": 0,
+        "errors": [],
+        "screenshot": "after/case-1024x940.png"
+      },
+      "390x844": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "scrollHeight": 2804,
+        "overflowOk": true,
+        "visibleButtons": 33,
+        "inViewportOccluded": 0,
+        "errors": [],
+        "screenshot": "after/case-390x844.png"
+      }
+    },
+    "Review": {
+      "1440x940": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "scrollHeight": 2321,
+        "overflowOk": true,
+        "visibleButtons": 2,
+        "inViewportOccluded": 0,
+        "errors": [],
+        "screenshot": "after/review-1440x940.png"
+      },
+      "1024x940": {
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "scrollHeight": 2342,
+        "overflowOk": true,
+        "visibleButtons": 2,
+        "inViewportOccluded": 0,
+        "errors": [],
+        "screenshot": "after/review-1024x940.png"
+      },
+      "390x844": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "scrollHeight": 2770,
+        "overflowOk": true,
+        "visibleButtons": 2,
+        "inViewportOccluded": 0,
+        "errors": [],
+        "screenshot": "after/review-390x844.png"
+      }
+    },
+    "Tasks": {
+      "1440x940": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "scrollHeight": 940,
+        "overflowOk": true,
+        "visibleButtons": 2,
+        "inViewportOccluded": 0,
+        "errors": [],
+        "screenshot": "after/tasks-1440x940.png"
+      },
+      "1024x940": {
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "scrollHeight": 940,
+        "overflowOk": true,
+        "visibleButtons": 2,
+        "inViewportOccluded": 0,
+        "errors": [],
+        "screenshot": "after/tasks-1024x940.png"
+      },
+      "390x844": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "scrollHeight": 966,
+        "overflowOk": true,
+        "visibleButtons": 2,
+        "inViewportOccluded": 0,
+        "errors": [],
+        "screenshot": "after/tasks-390x844.png"
+      }
+    }
+  },
+  "workflows": {
+    "1024x940": {
+      "pass": true,
+      "overflowOk": true,
+      "exportStage": "05",
+      "errors": []
+    },
+    "390x844": {
+      "pass": true,
+      "overflowOk": true,
+      "exportStage": "05",
+      "errors": []
+    },
+    "Review-interactive": {
+      "pass": true,
+      "recordsCount": 54
+    }
+  },
+  "contrast": [
+    {
+      "selector": "#editRoute",
+      "ratio": 5.93,
+      "passAA": true,
+      "color": "rgb(255, 255, 255)",
+      "bg": "rgb(180, 56, 41)"
+    },
+    {
+      "selector": "#play",
+      "ratio": 17.78,
+      "passAA": true,
+      "color": "rgb(24, 24, 22)",
+      "bg": "rgb(255, 255, 255)"
+    },
+    {
+      "selector": "#date",
+      "ratio": 17.78,
+      "passAA": true,
+      "color": "rgb(24, 24, 22)",
+      "bg": "rgb(255, 255, 255)"
+    },
+    {
+      "selector": "#evidenceBtn",
+      "ratio": 17.78,
+      "passAA": true,
+      "color": "rgb(24, 24, 22)",
+      "bg": "rgb(255, 255, 255)"
+    },
+    {
+      "selector": "#state",
+      "ratio": 6.12,
+      "passAA": true,
+      "color": "rgb(168, 50, 36)",
+      "bg": "rgb(246, 245, 242)"
+    },
+    {
+      "selector": "#ownerText",
+      "ratio": 16.01,
+      "passAA": true,
+      "color": "rgb(24, 24, 22)",
+      "bg": "rgb(244, 243, 239)"
+    },
+    {
+      "selector": "#blockerText",
+      "ratio": 10.88,
+      "passAA": true,
+      "color": "rgb(56, 56, 52)",
+      "bg": "rgb(253, 244, 242)"
+    },
+    {
+      "selector": "#find",
+      "ratio": 16.01,
+      "passAA": true,
+      "color": "rgb(24, 24, 22)",
+      "bg": "rgb(244, 243, 239)"
+    },
+    {
+      "selector": ".head-badge",
+      "ratio": 6.16,
+      "passAA": true,
+      "color": "rgb(168, 50, 36)",
+      "bg": "rgb(253, 244, 242)"
+    },
+    {
+      "selector": ".flow-badge",
+      "ratio": 6.16,
+      "passAA": true,
+      "color": "rgb(168, 50, 36)",
+      "bg": "rgb(253, 244, 242)"
+    }
+  ],
+  "focusChecks": [
+    {
+      "selector": "#editRoute",
+      "activeId": "editRoute",
+      "focusable": true
+    },
+    {
+      "selector": "#play",
+      "activeId": "play",
+      "focusable": true
+    },
+    {
+      "selector": "#find",
+      "activeId": "find",
+      "focusable": true
+    },
+    {
+      "selector": "#range",
+      "activeId": "range",
+      "focusable": true
+    },
+    {
+      "selector": "#order",
+      "activeId": "order",
+      "focusable": true
+    },
+    {
+      "keyboardTabNext": {
+        "id": "date",
+        "tag": "BUTTON",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px"
+      },
+      "hasVisibleOutline": true
+    }
+  ],
+  "errors": []
+}
