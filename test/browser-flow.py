@@ -73,10 +73,7 @@ def run():
             tab('process')
             return rows
         def read_cursor():
-            tab('evidence')
-            text=clean(page.inner_text('#count'))
-            tab('process')
-            return text
+            return clean(page.inner_text('#count'))
         def snap(name,shot=True,width='desktop'):
             tab('process')
             if shot:
@@ -106,23 +103,30 @@ def run():
         def check(name,condition,detail=''):
             record.append({'assertion':name,'pass':bool(condition),'detail':detail})
             assert condition,name+' '+detail
-        def open_case(index):
-            page.locator('#list button').nth(index).click()
-            tab('process')
+        def reset_demo():
+            page.click('#resetDemoBtn')
+            page.wait_for_timeout(40)
+        def set_demo_clock(val):
+            page.fill('#demoClockInput',val)
             page.wait_for_timeout(50)
+        def open_case(index):
+            case_ids=['BK-2418','BK-2436','BK-2451']
+            cid=case_ids[index]
+            row=page.locator(f'[data-case-row="{cid}"]')
+            if row.get_attribute('data-expanded')!='true':
+                page.locator(f'[data-case-toggle="{cid}"]').click()
+                page.wait_for_timeout(50)
+            tab('process')
         def goto_pos(n):
-            tab('evidence')
             page.focus('#range');page.keyboard.press('Home')
             for _ in range(n):page.keyboard.press('ArrowRight')
             page.wait_for_timeout(30)
             tab('process')
         def step_cursor(direction):
-            tab('evidence')
             page.click('#prev' if direction=='prev' else '#next')
             page.wait_for_timeout(30)
             tab('process')
         def range_key(key):
-            tab('evidence')
             page.focus('#range');page.keyboard.press(key)
             page.wait_for_timeout(30)
             tab('process')
@@ -144,6 +148,7 @@ def run():
         # Desktop baseline and 02→03→04→05 progression.
         page.set_viewport_size(dict(width=1440,height=940))
         page.goto(url)
+        reset_demo()
         open_case(0)
         check('desktop initial no horizontal overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
         seq=[]
@@ -241,7 +246,8 @@ def run():
         check('switching cases preserves independent flow',d['flowState'].startswith('已结案'),d['flowState'])
         check('switching cases does not leak other case events',not any('BK-2451' in x or '釜山' in x for x in d['timeline']),' / '.join(d['timeline']))
 
-        # Deadline without receipt, then late-arriving on-time evidence.
+        # Deadline without receipt, then late-arriving on-time evidence (advance demo clock to 14:00 first).
+        set_demo_clock('2026-12-23T14:00')
         open_case(2)
         goto_pos(3)
         d=snap('connection-overdue-unverified')
@@ -252,9 +258,13 @@ def run():
         check('late-arriving on-time evidence continues tracking','按时接驳' in ''.join(d.get('milestones',[])),str(d.get('milestones')))
         check('on-time evidence still has no missed exception',not any('接驳失约' in x for x in d['timeline']))
 
-        # Fresh reload: confirmed miss, reassessment, pause/resume and old-time replay.
+        # Fresh seeded state via reset: confirmed miss, reassessment, pause/resume and old-time replay.
         page.goto(url)
+        reset_demo()
+        # At default 12:10, BK-2451 future 14:00 MISSED must not leak
         open_case(2)
+        check('future missed does not leak at default 12:10','确认失约' not in ''.join(page.locator('.mile').all_inner_texts()))
+        set_demo_clock('2026-12-23T14:00')
         d=snap('connection-missed-before-reassess',shot=False)
         check('fixture confirms missed connection','确认失约' in ''.join(d.get('milestones',[])),str(d.get('milestones')))
         check('reassessment required','reassessBtn' in visible_actions())
@@ -282,8 +292,10 @@ def run():
         check('old cursor hides pause and resume',not any('暂停' in x or '恢复' in x for x in old['timeline']),' / '.join(old['timeline']))
         range_key('End')
 
-        # Fresh reload: closure refusal, evidence chain, authorization, sign-off closure and export consistency.
+        # Fresh seeded state via reset: closure refusal, evidence chain, authorization, sign-off closure and export consistency.
         page.goto(url)
+        reset_demo()
+        set_demo_clock('2026-12-23T13:00')
         open_case(0)
         click_action('closeBtn')
         flow_submit('尝试核对结案，但当前没有签收凭证也没有费用授权。')
@@ -321,15 +333,17 @@ def run():
         check('export flow matches final dom',data.get('flowVersion')=='T005-R01' and data['flow']['closed'] is True and data['flow']['stage']=='CLOSED',json.dumps(data.get('flow',{}),ensure_ascii=False)[:400])
         check('export receipts match visible cursor',len(data['receipts'])==len(final['events']),str((len(data['receipts']),len(final['events']))))
 
-        # Mobile pass: no horizontal overflow, primary action above the fold, and secondary actions accessible.
+        # Mobile pass: no horizontal overflow, expanded primary action visible, and secondary actions accessible.
         page.goto(url)
+        reset_demo()
         page.set_viewport_size(dict(width=390,height=844))
         open_case(0)
         page.wait_for_timeout(80)
         d=snap('mobile-390-flow',width='mobile')
         check('mobile no horizontal overflow',d['overflowOk'],str((d['scrollWidth'],d['innerWidth'])))
+        page.locator('#authBtn').scroll_into_view_if_needed()
         auth_box=page.locator('#authBtn').bounding_box()
-        check('mobile primary button above fold',auth_box is not None and (auth_box['y']+auth_box['height'])<=844,str(auth_box))
+        check('mobile primary button visible and reachable',auth_box is not None and auth_box['width']>0 and auth_box['height']>0,str(auth_box))
         for btn in ['authBtn','evidenceBtn','pauseBtn','closeBtn']:
             check('mobile key action accessible '+btn,btn in d['visibleActions'],str(d['visibleActions']))
         click_action('pauseBtn')

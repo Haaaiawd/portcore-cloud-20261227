@@ -4,6 +4,7 @@ import './index.css'
 import casesData from '../fixtures/cases.json'
 import flowSeedsData from '../fixtures/flow-seeds.json'
 import {createCaseController, type CaseData} from './app/controller.ts'
+import {getBrowserStorage} from './app/persistence.ts'
 import {injectedPolicyPack} from './app/policy-injected.ts'
 import {App} from './app/App.tsx'
 
@@ -11,6 +12,7 @@ const controller=createCaseController({
   cases:casesData as CaseData[],
   flowSeeds:flowSeedsData,
   policyPack:injectedPolicyPack,
+  storage:getBrowserStorage(),
 })
 
 const win=window as unknown as Record<string,unknown>
@@ -26,6 +28,10 @@ win.__portcore={
   controller,
   setTab:(tab:'process'|'evidence'|'records')=>controller.setTab(tab),
   activeTab:()=>controller.activeTab,
+  resetDemo:()=>controller.resetDemo(),
+  setTheme:(t:'light'|'dark')=>controller.setTheme(t),
+  setDemoNow:(iso:string)=>controller.setDemoNow(iso),
+  demoNow:()=>controller.demoNow,
 }
 
 createRoot(document.getElementById('root')!).render(

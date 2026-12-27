@@ -12,7 +12,7 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --experimental-strip-types --test test/core.test.mjs test/events.test.mjs test/confirmation.test.mjs test/execution.test.mjs test/flow.test.mjs research/recorder.test.mjs",
+    "test": "node --experimental-strip-types --test test/core.test.mjs test/events.test.mjs test/confirmation.test.mjs test/execution.test.mjs test/flow.test.mjs test/persistence.test.mjs research/recorder.test.mjs",
     "start": "node build.mjs && node serve.mjs",
     "dev": "vite",
     "typecheck": "tsc --noEmit"

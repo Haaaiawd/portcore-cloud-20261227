@@ -18,9 +18,45 @@ import {
   type FlowBill,
   type FlowProjection,
   type FlowSeed,
-  type FlowTimelineItem,
 } from '#kernel/flow'
 import {decide} from '../policy.ts'
+import {
+  DEFAULT_DEMO_NOW,
+  DEMO_SCHEMA_VERSION,
+  DEMO_STORAGE_KEY,
+  clearPersistedDemoState,
+  loadPersistedDemoState,
+  savePersistedDemoState,
+  type StorageLike,
+} from './persistence.ts'
+
+export {DEFAULT_DEMO_NOW, DEMO_STORAGE_KEY}
+
+export function normalizeDemoNow(input: string): string {
+  const trimmed = String(input ?? '').trim()
+  if (!trimmed) throw Error('BAD_INPUT: demoNow')
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(trimmed)) {
+    const iso = `${trimmed}:00+08:00`
+    if (!Number.isFinite(Date.parse(iso))) throw Error('BAD_INPUT: demoNow')
+    return iso
+  }
+  if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(trimmed)) {
+    const iso = `${trimmed.replace(' ', 'T')}:00+08:00`
+    if (!Number.isFinite(Date.parse(iso))) throw Error('BAD_INPUT: demoNow')
+    return iso
+  }
+  if (/(Z|[+-]\d\d:\d\d)$/.test(trimmed) && Number.isFinite(Date.parse(trimmed))) {
+    return trimmed
+  }
+  throw Error('BAD_INPUT: demoNow')
+}
+
+export function formatDemoNowLabel(iso: string): string {
+  const d = iso.slice(0, 10)
+  const t = iso.slice(11, 16)
+  const tz = iso.endsWith('Z') ? 'UTC' : iso.slice(19) || '+08:00'
+  return `${d} ${t} (${tz})`
+}
 
 export type Receipt = {
   caseId:string
@@ -50,6 +86,39 @@ export type PolicyPack = {
   reviewer:string
   rules:Record<string,{id:string;all:string[];any:string[];hold:string;resume:string}>
 } | null
+
+export type CaseRowSummary = {
+  index:number
+  caseId:string
+  bookingNo:string
+  port:string
+  code:string
+  transfer?:string
+  vessel:string
+  voyage:string
+  ship:string
+  box:string|null
+  deliveryDate:string
+  requiredBy:string
+  bills:{billId:string;status:string;tone:'ok'|'warn'|'bad'}[]
+  fullAuthCount:number
+  affectedCount:number
+  stage:string
+  statusText:string
+  flowStateText:string
+  verdictCode:'STOP'|'CHECK'|'READY'
+  tone:'ok'|'warn'|'bad'
+  closed:boolean
+  paused:boolean
+  stale:boolean
+  hasConflict:boolean
+  hasMissed:boolean
+  latestReceipt:Receipt|null
+  latestTimeLabel:string
+  latestSummary:string
+  nextOwner:string
+  receiptCount:number
+}
 
 function stamp(s:string){
   if(typeof s!=='string'||!/(Z|[+-]\d\d:\d\d)$/.test(s)||!Number.isFinite(Date.parse(s)))throw Error('BAD_INPUT: timestamp')
@@ -92,14 +161,14 @@ export const flowTitles:Record<string,string> = {
   close:'签收结案核对'
 }
 export const flowDescs:Record<string,string> = {
-  auth:'按当前方案版本为所选分提单登记完整客户授权（船期、费用、操作范围），提交后写入案件时间线。',
-  execute:'将逐票校验人工签认、授权版本、报价预算、舱位与四项许可；任一缺口都会被明确阻断并留痕。',
-  receipt:'基于已通过的实施复核登记实际操作回执号，用于幂等追踪与后续交接。',
-  evidence:'向当前游标后追加一条脱敏业务回执；接驳计划仅标记计划截止时间，不视作实际接驳。',
-  pause:'暂停当前在途跟踪并记录原因，不会删除或覆盖既有回执，随时可恢复。',
-  resume:'解除暂停状态并记录客户或现场的书面恢复依据。',
-  reassess:'针对已证实的接驳失约记录后续方案重评结论；重评完成后才允许继续结案核对。',
-  close:'核验签收凭证、全部受影响提单费用授权及签认时效；通过后案件转为已结案只读态。'
+  auth:'登记该票客户的完整书面确认（船期、费用、操作范围），保存后写入时间轴。',
+  execute:'逐票核对签认、授权、报价、舱位和四项许可，有缺口会拦下并留记录。',
+  receipt:'登记已完成的实际操作回执号，方便后续核对和交接。',
+  evidence:'补录一条外部回执。接驳计划只记截止时间，不算实际接驳。',
+  pause:'暂停在途跟进并写明原因，已有记录不变，随时可以恢复。',
+  resume:'写明客户或现场的书面恢复依据，解除暂停。',
+  reassess:'写明接驳失约后的替代安排和交期评估，重评完才能继续结案。',
+  close:'核对签收单、各票费用授权和签认状态，通过后案件结案归档。'
 }
 export const flowSubmitText:Record<string,string> = {auth:'保存授权',execute:'提交复核',receipt:'保存回执',evidence:'保存补证',pause:'确认暂停',resume:'确认恢复',reassess:'保存重评',close:'提交结案核对'}
 
@@ -107,21 +176,26 @@ export function createCaseController(options:{
   cases:CaseData[]
   flowSeeds:Record<string,AnyRec>
   policyPack?:PolicyPack
+  storage?:StorageLike|null
   now?:()=>Date
   performanceNow?:()=>number
   setIntervalFn?:typeof setInterval
   clearIntervalFn?:typeof clearInterval
 }){
-  const cases=options.cases
-  const flowSeeds=options.flowSeeds
+  const initialCases:CaseData[]=structuredClone(options.cases)
+  const initialFlowSeeds:Record<string,AnyRec>=structuredClone(options.flowSeeds)
+  let cases:CaseData[]=structuredClone(initialCases)
+  let flowSeeds:Record<string,AnyRec>=structuredClone(initialFlowSeeds)
   const policyPack=options.policyPack??null
-  const now=options.now??(()=>new Date())
+  const storage=options.storage??null
   const performanceNow=options.performanceNow??(()=>typeof performance==='undefined'?Date.now():performance.now())
   const setIntervalFn=options.setIntervalFn??setInterval
   const clearIntervalFn=options.clearIntervalFn??clearInterval
 
-  let caseIndex=0
-  let c:CaseData=cases[0]
+  let demoNow=DEFAULT_DEMO_NOW
+  let caseIndex=1
+  let c:CaseData=cases[caseIndex]??cases[0]
+  let expandedCaseId:string|null=null
   let pos=0
   let x:any=replay([],new Date(0).toISOString())
   let timer:TimerHandle|null=null
@@ -130,11 +204,15 @@ export function createCaseController(options:{
   let byActual=false
   let find=''
   let activeTab:'process'|'evidence'|'records'='process'
-  const journal:AnyRec[]=[]
-  const observations:AnyRec[]=[]
+  let theme:'light'|'dark'='light'
+  let journal:AnyRec[]=[]
+  let observations:AnyRec[]=[]
   let visit=0
   let openedAt=0
-  const flows:Record<string,CaseFlow>={}
+  let flows:Record<string,CaseFlow>={}
+  let appendedReceipts:Record<string,Receipt[]>={}
+  let cursors:Record<string,number>={}
+  let persistedDirty=false
   let answers:(boolean|null)[]=[]
   let initialAnswer=''
   let reason=''
@@ -162,31 +240,90 @@ export function createCaseController(options:{
     return ()=>listeners.delete(fn)
   }
   function getVersion(){return version}
-  function clampIndex(i:number){return Math.max(0,Math.min(c.events.length-1,i))}
-  const project=(v:CaseData,i:number)=>replay(v.events,v.events[i].receivedAt,{caseId:v.id,boxId:v.box??undefined})
+  function visibleEventsFor(item:CaseData,atIso:string=demoNow):Receipt[]{
+    const cutoff=stamp(atIso)
+    return item.events.filter(r=>stamp(r.receivedAt)<=cutoff)
+  }
+  function visibleEvents(){return visibleEventsFor(c)}
+  function clampIndexForVisible(vis:Receipt[],i:number){
+    if(!vis.length)return -1
+    return Math.max(0,Math.min(vis.length-1,i))
+  }
+  function clampIndex(i:number){return clampIndexForVisible(visibleEventsFor(c),i)}
+  function project(v:CaseData,i:number){
+    const vis=visibleEventsFor(v)
+    if(!vis.length)return replay([],demoNow,{caseId:v.id,boxId:v.box??undefined})
+    const idx=clampIndexForVisible(vis,i)
+    const historicCursor=idx<vis.length-1
+    const slice=historicCursor?vis.slice(0,idx+1):vis
+    const asOf=historicCursor?vis[idx].receivedAt:demoNow
+    return replay(slice,asOf,{caseId:v.id,boxId:v.box??undefined})
+  }
   const status=(v:any)=>v.stage==='VERIFY'?labels.VERIFY:v.incidents.length?'接驳失约':labels[v.stage]
   const note=(r:Receipt)=>x.conflicts.includes(r)?'同号冲突':!x.records.includes(r)?'重复回执':delay(r)>0?'迟到回执':'已接收'
-  const rows=()=>c.events.slice(0,pos+1)
+  const rows=()=>{
+    const vis=visibleEventsFor(c)
+    return pos<0?[]:vis.slice(0,pos+1)
+  }
   function stop(){
     if(timer!==null)clearIntervalFn(timer)
     timer=null
   }
   function logStep(step:string,ref=''){
-    observations.push({visit,caseId:c.id,step,ref,receiptCount:pos+1,elapsedMs:Math.round(performanceNow()-openedAt)})
+    observations.push({visit,caseId:c.id,step,ref,receiptCount:pos<0?0:pos+1,elapsedMs:Math.round(performanceNow()-openedAt)})
   }
   const recordKey=()=>JSON.stringify([c.id,c.box,x.stage,x.records])
-  const visibleNotes=()=>journal.filter(v=>v.caseId===c.id&&v.asOf<=c.events[pos].receivedAt).sort((a,b)=>a.asOf.localeCompare(b.asOf))
-  function flowFor():CaseFlow{
-    if(!flows[c.id]){
-      let flow=createFlow(structuredClone(flowSeeds[c.id]) as FlowSeed)
-      for(const r of c.events)flow=appendReceipt(flow,r)
-      flows[c.id]=flow
+  const visibleNotesFor=(caseId:string,asOf:string)=>journal.filter(v=>v.caseId===caseId&&v.asOf<=asOf).sort((a,b)=>a.asOf.localeCompare(b.asOf))
+  function cursorTime(){
+    const vis=visibleEventsFor(c)
+    if(!vis.length||pos<0)return demoNow
+    if(pos<vis.length-1)return vis[pos].receivedAt
+    return demoNow
+  }
+  const visibleNotes=()=>visibleNotesFor(c.id,cursorTime())
+  function flowForCase(caseId:string):CaseFlow{
+    if(!flows[caseId]){
+      const target=cases.find(item=>item.id===caseId)
+      let flow=createFlow(structuredClone(flowSeeds[caseId]) as FlowSeed)
+      if(target){
+        for(const r of target.events)flow=appendReceipt(flow,r)
+      }
+      flows[caseId]=flow
     }
-    return flows[c.id]
+    return flows[caseId]
+  }
+  function flowFor():CaseFlow{
+    return flowForCase(c.id)
   }
   function setFlow(flow:CaseFlow){flows[c.id]=flow}
-  const cursorTime=()=>c.events[pos].receivedAt
-  const flowNow=():FlowProjection=>projectFlow(flowFor(),cursorTime())
+  function flowSliceForVisible(flow:CaseFlow,visSlice:Receipt[]):CaseFlow{
+    // Match receipts in exact visible-slice order so rewinding across equal-timestamp receipts hides later ones cleanly.
+    const counts=new Map<string,number>()
+    const sig=(r:Receipt)=>`${r.eventId}|${r.receivedAt}|${r.kind}|${r.occurredAt}|${r.source}`
+    for(const r of visSlice){
+      const k=sig(r)
+      counts.set(k,(counts.get(k)??0)+1)
+    }
+    const kept:Receipt[]=[]
+    for(const r of flow.receipts){
+      const k=sig(r)
+      const rem=counts.get(k)??0
+      if(rem>0){
+        counts.set(k,rem-1)
+        kept.push(r)
+      }
+    }
+    return {...flow,receipts:kept}
+  }
+  const flowNow=():FlowProjection=>{
+    const vis=visibleEventsFor(c)
+    const base=flowFor()
+    const asOf=cursorTime()
+    if(vis.length&&pos>=0&&pos<vis.length-1){
+      return projectFlow(flowSliceForVisible(base,vis.slice(0,pos+1)),asOf)
+    }
+    return projectFlow(base,asOf)
+  }
   const flowKey=(r:Receipt)=>JSON.stringify([r.caseId,r.source,r.eventId])
   function latestFlowAction(type:string,fn:(a:FlowAction)=>boolean=()=>true):FlowAction|null{
     return flowNow().actions.filter((a)=>a.type===type&&fn(a)).at(-1)??null
@@ -198,6 +335,136 @@ export function createCaseController(options:{
       return manualEvidenceKeyForAnswer(x.records,{boxId:c.box,index:i,answer})
     })
   }
+
+  function persistState(){
+    if(pos>=0)cursors[c.id]=pos
+    persistedDirty=true
+    if(!storage)return
+    savePersistedDemoState(storage,{
+      schemaVersion:DEMO_SCHEMA_VERSION,
+      savedAt:demoNow,
+      demoNow,
+      expandedCaseId,
+      activeCaseId:c.id,
+      activeTab,
+      theme,
+      cursors:structuredClone(cursors),
+      appendedReceipts:structuredClone(appendedReceipts),
+      flows:structuredClone(flows),
+      journal:structuredClone(journal),
+      observations:structuredClone(observations),
+    })
+  }
+
+  function hydrateFromStorage(){
+    const saved=loadPersistedDemoState(storage,cases.map(item=>item.id))
+    if(!saved)return false
+    cases=structuredClone(initialCases)
+    flowSeeds=structuredClone(initialFlowSeeds)
+    demoNow=saved.demoNow
+    appendedReceipts={}
+    for(const item of cases){
+      const extra=saved.appendedReceipts[item.id]
+      if(extra&&extra.length){
+        appendedReceipts[item.id]=structuredClone(extra)
+        for(const r of extra){
+          const exists=item.events.some(e=>e.eventId===r.eventId&&e.receivedAt===r.receivedAt&&e.kind===r.kind)
+          if(!exists)item.events.push(structuredClone(r))
+        }
+        item.events.sort((a,b)=>stamp(a.receivedAt)-stamp(b.receivedAt))
+      }
+    }
+    flows=structuredClone(saved.flows)
+    journal=structuredClone(saved.journal)
+    observations=structuredClone(saved.observations)
+    cursors=structuredClone(saved.cursors)
+    theme=saved.theme
+    activeTab=saved.activeTab
+    expandedCaseId=saved.expandedCaseId
+    const idx=cases.findIndex(item=>item.id===saved.activeCaseId)
+    caseIndex=idx>=0?idx:Math.min(1,cases.length-1)
+    c=cases[caseIndex]
+    const vis=visibleEventsFor(c)
+    const savedPos=cursors[c.id]
+    pos=typeof savedPos==='number'?clampIndexForVisible(vis,savedPos):vis.length-1
+    selected=pos
+    x=project(c,pos)
+    persistedDirty=true
+    return true
+  }
+
+  function setDemoNow(next:string){
+    const normalized=normalizeDemoNow(next)
+    stop()
+    const prevVis=visibleEventsFor(c)
+    const wasAtLatest=prevVis.length===0||pos>=prevVis.length-1
+    demoNow=normalized
+    const nextVis=visibleEventsFor(c)
+    if(!nextVis.length){
+      pos=selected=-1
+    }else if(wasAtLatest||pos<0||pos>=nextVis.length){
+      pos=selected=nextVis.length-1
+    }else{
+      pos=clampIndexForVisible(nextVis,pos)
+      selected=pos
+    }
+    x=project(c,pos)
+    routeOpen=false
+    routeError=''
+    manualDetail=null
+    if(flowOpen&&flowMode==='evidence'){
+      flowError=''
+    }
+    persistState()
+    notify()
+    return demoNow
+  }
+
+  function resetDemoNow(){
+    return setDemoNow(DEFAULT_DEMO_NOW)
+  }
+
+  function resetDemo(){
+    stop()
+    clearPersistedDemoState(storage)
+    demoNow=DEFAULT_DEMO_NOW
+    cases=structuredClone(initialCases)
+    flowSeeds=structuredClone(initialFlowSeeds)
+    flows={}
+    appendedReceipts={}
+    cursors={}
+    journal=[]
+    observations=[]
+    persistedDirty=false
+    visit=0
+    openedAt=performanceNow()
+    caseIndex=Math.min(1,cases.length-1)
+    c=cases[caseIndex]
+    expandedCaseId=null
+    pos=selected=visibleEventsFor(c).length-1
+    x=project(c,pos)
+    mode=0
+    byActual=false
+    find=''
+    activeTab='process'
+    answers=[]
+    initialAnswer=''
+    reason=''
+    routeOpen=false
+    routeError=''
+    policyFacts={}
+    flowMode=''
+    flowOpen=false
+    flowError=''
+    flowNote=''
+    flowCheck=false
+    flowKind=''
+    flowOccur=''
+    flowBill=''
+    manualDetail=null
+    notify()
+  }
+
   function saveRouteToFlow(v:AnyRec){
     const input={id:'ROUTE-'+c.id+'-'+pos+'-'+journal.length,at:cursorTime(),actor:'业务员',answers:v.path,note:v.reason,evidenceIds:evidenceForAnswers(v.path)}
     const result=confirmRoute(flowFor(),input)
@@ -229,12 +496,15 @@ export function createCaseController(options:{
   function previewRoute(){
     return applyPolicy(reviewRoute(x.stage,answers,reason))
   }
-  function openCase(i:number){
+  function openCase(i:number,opts?:{expand?:boolean;persist?:boolean}){
     stop()
     visit++
     openedAt=performanceNow()
-    caseIndex=i
-    c=cases[i]
+    caseIndex=Math.max(0,Math.min(cases.length-1,i))
+    c=cases[caseIndex]
+    if(opts?.expand!==false){
+      expandedCaseId=c.id
+    }
     mode=0
     find=''
     routeOpen=false
@@ -242,9 +512,39 @@ export function createCaseController(options:{
     flowOpen=false
     flowError=''
     manualDetail=null
-    pos=selected=c.events.length-1
+    pos=selected=visibleEventsFor(c).length-1
     x=project(c,pos)
     logStep('open')
+    if(opts?.persist!==false)persistState()
+    notify()
+  }
+  function toggleExpand(i:number){
+    const target=cases[i]
+    if(!target)return
+    if(expandedCaseId===target.id){
+      stop()
+      expandedCaseId=null
+      routeOpen=false
+      routeError=''
+      flowOpen=false
+      flowError=''
+      manualDetail=null
+      persistState()
+      notify()
+      return
+    }
+    openCase(i,{expand:true,persist:true})
+  }
+  function collapseCase(){
+    if(expandedCaseId===null)return
+    stop()
+    expandedCaseId=null
+    routeOpen=false
+    routeError=''
+    flowOpen=false
+    flowError=''
+    manualDetail=null
+    persistState()
     notify()
   }
   function seek(i:number){
@@ -253,6 +553,7 @@ export function createCaseController(options:{
     routeOpen=false
     routeError=''
     manualDetail=null
+    persistState()
     notify()
   }
   function seekAndStop(i:number){
@@ -261,9 +562,10 @@ export function createCaseController(options:{
   }
   function choose(i:number){
     stop()
-    selected=clampIndex(i)
+    const vis=visibleEventsFor(c)
+    selected=clampIndexForVisible(vis,i)
     manualDetail=null
-    logStep('inspect',c.events[selected].eventId)
+    if(selected>=0&&vis[selected])logStep('inspect',vis[selected].eventId)
     notify()
   }
   function inspectReceipt(ev:Receipt){
@@ -305,18 +607,30 @@ export function createCaseController(options:{
       notify()
       return
     }
+    const vis=visibleEventsFor(c)
+    if(!vis.length)return
     mode=0
     find=''
     seek(0)
     timer=setIntervalFn(()=>{
+      const currentVis=visibleEventsFor(c)
       seek(pos+1)
-      if(pos===c.events.length-1)stop()
+      if(pos>=currentVis.length-1)stop()
     },1700)
     notify()
   }
   function setTab(tab:'process'|'evidence'|'records'){
     activeTab=tab
+    if(persistedDirty||expandedCaseId!==null)persistState()
     notify()
+  }
+  function setTheme(next:'light'|'dark'){
+    theme=next
+    persistState()
+    notify()
+  }
+  function toggleTheme(){
+    setTheme(theme==='dark'?'light':'dark')
   }
   function openRoute(){
     stop()
@@ -374,17 +688,19 @@ export function createCaseController(options:{
       return {ok:false,error:savedRoute.error}
     }
     logStep('submit',v.result)
-    journal.push({...v,key:recordKey(),actor:'业务员',caseId:c.id,boxId:x.records.find((r:Receipt)=>r.boxId)?.boxId??null,billId:c.events[pos].billId,
-      asOf:c.events[pos].receivedAt,sourceIds:x.records.map((r:Receipt)=>[r.source,r.eventId,r.receivedAt]),savedAt:now().toISOString(),candidate:x.stage})
+    const activeReceipt=rows().at(-1)??c.events[0]
+    journal.push({...v,key:recordKey(),actor:'业务员',caseId:c.id,boxId:x.records.find((r:Receipt)=>r.boxId)?.boxId??null,billId:activeReceipt?.billId,
+      asOf:cursorTime(),sourceIds:x.records.map((r:Receipt)=>[r.source,r.eventId,r.receivedAt]),savedAt:demoNow,candidate:x.stage})
     routeOpen=false
     routeError=''
+    persistState()
     notify()
     return {ok:true,result:v.result}
   }
   function evidenceOptions(stage:string){
     return stage==='04'?[['LOADED','实际装船']]:[['CONNECT_PLAN','接驳计划（非实际）'],['CONNECT','实际接驳'],['MISSED','确认失约'],['ARRIVED','到港'],['AVAILABLE','可提货'],['DELIVERED','送达'],['SIGN','签收凭证']]
   }
-  function openFlow(nextMode:string){
+  function openFlow(nextMode:string,preselectBill?:string){
     const p=flowNow()
     flowMode=nextMode
     flowOpen=true
@@ -394,7 +710,13 @@ export function createCaseController(options:{
     const options=evidenceOptions(p.stage)
     flowKind=String(options[0][0])
     flowOccur=isoLocal(cursorTime())
-    flowBill=p.bills.filter((b:AnyRec)=>b.affected)[0]?.billId??''
+    const affected=p.bills.filter((b:AnyRec)=>b.affected)
+    if(preselectBill&&affected.some((b:AnyRec)=>b.billId===preselectBill)){
+      flowBill=preselectBill
+    }else{
+      const firstIncomplete=affected.find((b:AnyRec)=>b.authorization?.status!=='full')
+      flowBill=firstIncomplete?.billId??affected[0]?.billId??''
+    }
     notify()
   }
   function cancelFlow(){
@@ -414,15 +736,18 @@ export function createCaseController(options:{
     const at=cursorTime()
     const source=({LOADED:'船公司',CONNECT:'船公司',MISSED:'船公司',ARRIVED:'船公司',AVAILABLE:'目的港代理',DELIVERED:'派送车队',SIGN:'收货人',CONNECT_PLAN:'船公司'}as Record<string,string>)[kind]??'船公司'
     const count=c.events.filter(r=>r.kind===kind).length+1
-    const receivedAt=plusSeconds(at)
-    const receipt:Receipt={caseId:c.id,boxId:c.box,billId:c.events[pos].billId??c.events[0].billId,source,eventId:kind+'-'+c.id+'-'+count+'-M',kind,occurredAt:kind==='CONNECT_PLAN'?receivedAt:occurredAt,receivedAt,payload:{actual:kind!=='CONNECT_PLAN',text}}
+    const receivedAt=at
+    const refReceipt=rows().at(-1)??c.events[0]
+    const receipt:Receipt={caseId:c.id,boxId:c.box,billId:refReceipt?.billId,source,eventId:kind+'-'+c.id+'-'+count+'-M',kind,occurredAt:kind==='CONNECT_PLAN'?receivedAt:occurredAt,receivedAt,payload:{actual:kind!=='CONNECT_PLAN',text}}
     if(kind==='CONNECT'&&occurredAt<=at)receipt.payload.onTime=true
     if(kind==='CONNECT_PLAN')receipt.payload.dueAt=occurredAt
     c.events.push(receipt)
     c.events.sort((a,b)=>stamp(a.receivedAt)-stamp(b.receivedAt))
+    if(!appendedReceipts[c.id])appendedReceipts[c.id]=[]
+    appendedReceipts[c.id].push(structuredClone(receipt))
     setFlow(appendReceipt(flowFor(),receipt))
     logStep('evidence',receipt.eventId)
-    seek(c.events.indexOf(receipt))
+    seek(visibleEventsFor(c).indexOf(receipt))
   }
   function submitFlow(){
     const note=flowNote.trim()
@@ -465,7 +790,7 @@ export function createCaseController(options:{
         logStep('execute-receipt',op)
       }else if(flowMode==='evidence'){
         const occurred=fromLocal(flowOccur)
-        if(flowKind!=='CONNECT_PLAN'&&Date.parse(occurred)>Date.parse(at))throw Error('业务发生时间不能晚于当前接收时点')
+        if(flowKind!=='CONNECT_PLAN'&&Date.parse(occurred)>Date.parse(at))throw Error('业务发生时间不能晚于当前系统时间（'+formatDemoNowLabel(at)+'）')
         addSimulatedReceipt(flowKind,note,occurred)
       }else if(flowMode==='pause'){
         const result=pauseFlow(flowFor(),{id:'PAUSE-'+c.id+'-'+actionCount('PAUSE-'),at,actor:'业务员',reason:note})
@@ -491,6 +816,7 @@ export function createCaseController(options:{
       }
       flowOpen=blocked
       if(!blocked)flowError=''
+      persistState()
       notify()
       return {ok:!blocked,error:blocked?flowError:''}
     }catch(err){
@@ -508,7 +834,8 @@ export function createCaseController(options:{
     const row:any=flowNow().timeline.find((v:AnyRec)=>v.id===id)
     if(!row)return null
     if(row.type==='receipt'){
-      const index=c.events.findIndex(r=>r.eventId===row.eventId&&r.receivedAt===row.at)
+      const vis=visibleEventsFor(c)
+      const index=vis.findIndex(r=>r.eventId===row.eventId&&r.receivedAt===row.at)
       if(index>=0&&index<=pos){
         mode=0
         find=''
@@ -521,6 +848,108 @@ export function createCaseController(options:{
     notify()
     return row
   }
+
+  function caseSummary(index:number):CaseRowSummary{
+    const item=cases[index]
+    const vis=visibleEventsFor(item)
+    const useCursor=index===caseIndex?pos:vis.length-1
+    const proj=index===caseIndex?x:project(item,useCursor)
+    const flowObj=flowForCase(item.id)
+    const isHistoric=index===caseIndex&&vis.length>0&&useCursor>=0&&useCursor<vis.length-1
+    const asOf=isHistoric?vis[useCursor].receivedAt:demoNow
+    const fp=isHistoric?projectFlow(flowSliceForVisible(flowObj,vis.slice(0,useCursor+1)),asOf):projectFlow(flowObj,asOf)
+    const affected=fp.bills.filter((b:FlowBill)=>b.affected)
+    const bills=affected.map((b:FlowBill)=>{
+      const a=b.authorization
+      const st=a?(authStatusNames[a.status]??a.status):'未回复'
+      const tone:'ok'|'warn'|'bad'=a?.status==='full'?'ok':(a?.status==='refused'||a?.status==='expired')?'bad':'warn'
+      return {billId:b.billId,status:st,tone}
+    })
+    const fullAuthCount=affected.filter((b:FlowBill)=>b.authorization?.status==='full').length
+    const hasConflict=proj.conflicts.length>=2&&!(fp.manual?.current&&fp.manual.result!=='VERIFY')
+    const hasMissed=Boolean(fp.tracking.exception&&fp.tracking.reassessmentRequired)
+    const stale=Boolean(fp.manualStatus?.reviewRequired)
+    const latestRev=fp.actions.filter(a=>a.type==='execution-review').at(-1)
+    const execRec=fp.actions.filter(a=>a.type==='execution-receipt').at(-1)
+    const flowStateText=(fp.stage==='CLOSED'?'已结案':(routeLabels[fp.stage]??fp.stage))+(fp.paused?' · 已暂停':'')+(stale?' · 签认需重审':'')
+    let verdictCode:'STOP'|'CHECK'|'READY'='READY'
+    let tone:'ok'|'warn'|'bad'='ok'
+    if(fp.closed){
+      verdictCode='READY';tone='ok'
+    }else if(hasConflict||stale){
+      verdictCode='STOP';tone='bad'
+    }else if(hasMissed||fp.paused||fp.tracking.connection.state==='overdue-unverified'||(fp.stage==='04'&&fullAuthCount<affected.length)||proj.stage==='VERIFY'){
+      verdictCode='CHECK';tone='warn'
+    }
+    let rowStatusText=status(proj)
+    if(fp.closed){
+      rowStatusText='已结案'
+    }else if(stale){
+      rowStatusText='签认需重审'
+    }else if(hasConflict){
+      rowStatusText='回执待核查'
+    }else if(hasMissed){
+      rowStatusText='接驳失约'
+    }else if(fp.stage==='04'){
+      if(execRec)rowStatusText='回执已登记'
+      else if(latestRev?.decision?.allowed)rowStatusText='复核允许 · 待办理'
+      else rowStatusText='04 场内待办'
+    }
+    const latestReceipt=useCursor>=0?vis[useCursor]??null:null
+    const latestTimeLabel=latestReceipt?`${day(latestReceipt.receivedAt)} ${time(latestReceipt.receivedAt)}`:'—'
+    let latestSummary=''
+    if(fp.closed){
+      latestSummary='已签收并结案'
+    }else if(stale){
+      latestSummary='新回执改变了箱况，原签认需重审'
+    }else if(hasConflict){
+      latestSummary='同号回执冲突：已装船 vs 仍在堆场'
+    }else if(hasMissed){
+      latestSummary='中转站确认失约，需人工重评'
+    }else if(fp.stage==='04'){
+      latestSummary=execRec?`已登记办理回执 ${execRec.event?.operationId??''}`:latestRev?.decision?.allowed?'复核已允许，待登记办理回执':`已签认 04 在场，授权 ${fullAuthCount}/${affected.length}`
+    }else if(latestReceipt){
+      latestSummary=`${names[latestReceipt.kind]??latestReceipt.kind}（${latestReceipt.source}）`
+    }else{
+      latestSummary='当前时点暂无回执'
+    }
+    const shipParts=(item.ship||'').split(' ')
+    const vessel=item.vessel??shipParts.slice(0,-1).join(' ')
+    const voyage=item.voyage??shipParts.at(-1)??''
+    return {
+      index,
+      caseId:item.id,
+      bookingNo:item.bookingNo??`${item.id}-BKG`,
+      port:item.port,
+      code:item.code,
+      transfer:item.transfer,
+      vessel,
+      voyage,
+      ship:item.ship,
+      box:item.box,
+      deliveryDate:String(flowObj.proposal.deliveryDate??'待定'),
+      requiredBy:String(flowObj.proposal.requiredBy??'待定'),
+      bills,
+      fullAuthCount,
+      affectedCount:affected.length,
+      stage:fp.stage,
+      statusText:rowStatusText,
+      flowStateText,
+      verdictCode,
+      tone,
+      closed:fp.closed,
+      paused:fp.paused,
+      stale,
+      hasConflict,
+      hasMissed,
+      latestReceipt,
+      latestTimeLabel,
+      latestSummary,
+      nextOwner:fp.nextOwner,
+      receiptCount:useCursor<0?0:useCursor+1,
+    }
+  }
+
   function decisionView(){
     const history=visibleNotes()
     const last=history.at(-1)
@@ -568,6 +997,7 @@ export function createCaseController(options:{
   function flowView(){
     const p=flowNow(),seed=flowFor(),proposal=seed.proposal
     const latestReview=latestFlowAction('execution-review'),receiptAction=latestFlowAction('execution-receipt')
+    const allReviews=p.actions.filter((a:FlowAction)=>a.type==='execution-review')
     const affectedBills=p.bills.filter((b:AnyRec)=>b.affected)
     const fullBills=affectedBills.filter((b:AnyRec)=>b.authorization?.status==='full').length,affected=affectedBills.length
     const manualState=p.manualStatus?.state
@@ -587,8 +1017,8 @@ export function createCaseController(options:{
     const reviewIndex=latestReview?p.actions.indexOf(latestReview):-1
     const authAfterReview=reviewIndex>=0&&p.actions.some((a:FlowAction,i:number)=>i>reviewIndex&&a.type==='manual-authorization')
     const reviewMissing=latestReview&&!latestReview.decision?.allowed&&!authAfterReview?[...(latestReview.decision?.reasons??[]),...(latestReview.decision?.missingEvidence??[])]:[]
-    const blocks=[...p.blockers,...reviewMissing].filter((v:string,i:number,a:string[])=>a.indexOf(v)===i)
-    const can=p.closed?'已结案，仅可回放历史。':p.stage==='04'?'可继续询价、补证和客户沟通；共同移箱或正式办理须通过授权、许可、报价、舱位复核。':p.stage==='05'?'可继续跟踪、补证和暂停/恢复；签收结案须同时具备签收凭证与费用授权核对。':'可先补查箱况和询价，不能把候选当成事实。'
+    const blocks=p.closed?[]:[...p.blockers,...reviewMissing].filter((v:string,i:number,a:string[])=>a.indexOf(v)===i)
+    const can=p.closed?'已结案，当前只读，可回放或导出记录。':p.stage==='04'?'可以先询价、补证、联系客户；移箱或正式办理要等授权、许可、报价和舱位复核通过。':p.stage==='05'?'继续在途跟进，收齐签收单和各票费用授权后再结案。':'先查清箱况再定路径，系统推测不算最终事实。'
     const inFive=p.stage==='05'||p.closed
     const reviewText=latestReview?(latestReview.decision?.allowed?'允许办理':'阻断：'+(latestReview.decision?.reasons??[]).slice(0,2).join('；')):'尚未复核'
     const reviewCls=latestReview?(latestReview.decision?.allowed?'ok':'bad'):'warn'
@@ -597,7 +1027,16 @@ export function createCaseController(options:{
       const st=a?(authStatusNames[a.status]??a.status):'未回复'
       const cls=a?.status==='full'?'ok':(a?.status==='refused'||a?.status==='expired')?'bad':'warn'
       const extra=a?.status==='partial'?'（仅 '+(a.agreed||[]).map((k:string)=>agreedNames[k]??k).join('/')+'）':''
-      return {billId:b.billId,status:st+extra,tone:cls}
+      const agreed=a?.agreed??[]
+      return {
+        billId:b.billId,
+        status:st+extra,
+        rawStatus:a?.status??'pending',
+        agreed,
+        tone:cls,
+        sourceText:a?.source?.text??'',
+        sourceAt:a?.source?.at??''
+      }
     })
     const permitChips=Object.entries(proposal.permits).map(([k,v])=>({
       key:k,label:permitNames[k]+':'+(v.state==='verified'?'已核实':v.state==='failed'?'未通过':'待核实'),tone:v.state==='verified'?'ok':v.state==='failed'?'bad':'warn'
@@ -618,31 +1057,31 @@ export function createCaseController(options:{
     let primaryTone='default'
     let hint=''
     if(p.closed){
-      hint='案件已结案：当前处于只读留痕状态，可通过记录页或时间游标回放全部历史。'
+      hint='案件已结案，当前只读，可回放记录或导出。'
     }else if(p.paused){
-      primaryAction='resumeBtn';primaryTone='default';hint='当前已暂停：异议或变更确认后，点击「恢复」继续跟踪。'
+      primaryAction='resumeBtn';primaryTone='default';hint='已暂停，拿到书面确认后点「恢复」。'
     }else if(p.tracking.reassessmentRequired){
-      primaryAction='reassessBtn';primaryTone='danger';hint='优先处置：已确认接驳失约，须先完成「失约后重评」再推进后续或结案。'
+      primaryAction='reassessBtn';primaryTone='danger';hint='已确认接驳失约，先完成「失约后重评」再继续。'
     }else if(p.manualStatus?.reviewRequired){
-      primaryAction='';primaryTone='default';hint='优先处置：收到改变箱况的新证据，请点击「核对箱况」重新签认。'
+      primaryAction='';primaryTone='default';hint='新回执改变了箱况，点「核对箱况」重新签认。'
     }else if(p.stage==='04'){
-      if(fullBills<affected){primaryAction='authBtn';hint='下一步建议：先逐票「录入客户授权」（当前 '+fullBills+'/'+affected+'），再执行办理条件复核。'}
-      else if(!latestReview?.decision?.allowed){primaryAction='executeBtn';hint='下一步建议：授权与许可已备齐，点击「复核办理条件」校验正式办理门槛。'}
-      else if(!receiptAction){primaryAction='receiptBtn';primaryTone='ok';hint='下一步建议：复核已放行，点击「登记办理回执」记录实际操作号。'}
-      else{primaryAction='evidenceBtn';hint='办理回执已登记；收到实际装船凭证后可通过「补证 / 登记回执」推进至 05 在途跟踪。'}
+      if(fullBills<affected){primaryAction='authBtn';hint='先逐票补齐客户授权（当前 '+fullBills+'/'+affected+'），再做复核。'}
+      else if(!latestReview?.decision?.allowed){primaryAction='executeBtn';hint='授权与许可已齐，点「复核办理条件」核验门槛。'}
+      else if(!receiptAction){primaryAction='receiptBtn';primaryTone='ok';hint='复核已放行，办理完成后登记实际操作号。'}
+      else{primaryAction='evidenceBtn';hint='回执已登记，收到装船凭证后补录进入在途跟踪。'}
     }else if(inFive){
-      if(canCloseReady){primaryAction='closeBtn';primaryTone='ok';hint='结案前提齐备：签收凭证与全票费用授权已就绪，可执行「签收结案核对」。'}
-      else if(fullBills<affected){primaryAction='authBtn';hint='在途跟进：可继续「补证 / 登记回执」或「录入客户授权」；结案须齐备签收凭证与全票费用授权。'}
-      else{primaryAction='evidenceBtn';hint='在途跟进：收到到港、可提货、送达或签收凭证后点击「补证 / 登记回执」留痕。'}
+      if(canCloseReady){primaryAction='closeBtn';primaryTone='ok';hint='签收单和费用授权已齐，可以提交结案核对。'}
+      else if(fullBills<affected){primaryAction='authBtn';hint='继续在途跟进，结案前需补齐签收单和客户费用授权。'}
+      else{primaryAction='evidenceBtn';hint='收到到港、放行、送达或签收凭证后补录留痕。'}
     }else{
       primaryAction=''
-      hint='当前处于分流前核查阶段：请点击「核对箱况」确认路径，或通过「补证 / 登记回执」补充外部凭证。'
+      hint='先核对箱况定路径，或补录外部回执。'
     }
     const timeline=p.timeline.map((row:AnyRec)=>{
       const kind=row.type==='receipt'?(names[row.kind]??row.kind):timelineTypeName[row.type]??row.type
       return {...row,kindLabel:kind,textLabel:inspectionText(row),actorLabel:row.actor??row.source??'',timeLabel:day(row.at)+' '+time(row.at)}
     })
-    return {p,proposal,latestReview,receiptAction,affectedBills,fullBills,affected,manualText,flowStateText,flowTone,phases,blocks,can,inFive,reviewText,reviewCls,billRows,permitChips,milestones,visibility,canCloseReady,primaryAction,primaryTone,hint,timeline,milestoneStateText,permitNames,spaceNames,agreedNames,authStatusNames}
+    return {p,proposal,latestReview,allReviews,receiptAction,affectedBills,fullBills,affected,manualText,flowStateText,flowTone,phases,blocks,can,inFive,reviewText,reviewCls,billRows,permitChips,milestones,visibility,canCloseReady,primaryAction,primaryTone,hint,timeline,milestoneStateText,permitNames,spaceNames,agreedNames,authStatusNames}
   }
   function evidenceRows(){
     const groups:[string,string,(r:Receipt)=>boolean][]=[['list','全部记录',()=>true],['history','迟到回执',r=>note(r)==='迟到回执'],['copy','重复回执',r=>note(r)==='重复回执'],['alert','同号冲突',r=>note(r)==='同号冲突']]
@@ -653,22 +1092,32 @@ export function createCaseController(options:{
     return {groups,result,q,activeTag:mode>0?groups[mode][1]:q?'搜索「'+q+'」':''}
   }
   function detailView(){
-    const a=c.events[selected]
+    const vis=visibleEventsFor(c)
+    const a=selected>=0?vis[selected]:undefined
+    if(!a)return {selected:null as Receipt|null,rows:[] as Receipt[],note:'暂无回执',isCurrent:true}
     const e=x.conflicts.includes(a)?x.conflicts:[a]
     return {selected:a,rows:e,note:note(a),isCurrent:note(a)==='已接收'}
   }
   function exportPayload(){
     const fp=flowNow()
-    return {version:'S01-R04',flowVersion:'T005-R01',visit,observations:observations.filter(o=>o.caseId===c.id&&o.receiptCount<=pos+1),receipts:rows(),manual:visibleNotes().map(({key,...v})=>v),flow:{stage:fp.stage,closed:fp.closed,paused:fp.paused,nextOwner:fp.nextOwner,blockers:fp.blockers,tracking:fp.tracking,bills:fp.bills,executions:fp.executions,manual:fp.manual,manualStatus:fp.manualStatus,timeline:fp.timeline}}
+    return {version:'S01-R04',flowVersion:'T005-R01',demoNow,asOf:cursorTime(),visit,observations:observations.filter(o=>o.caseId===c.id&&o.receiptCount<=(pos<0?0:pos+1)),receipts:rows(),manual:visibleNotes().map(({key,...v})=>v),flow:{stage:fp.stage,closed:fp.closed,paused:fp.paused,nextOwner:fp.nextOwner,blockers:fp.blockers,tracking:fp.tracking,bills:fp.bills,executions:fp.executions,manual:fp.manual,manualStatus:fp.manualStatus,timeline:fp.timeline}}
   }
 
-  openCase(1)
+  // Hydrate persisted demo state if present; otherwise start cleanly on MSC list (all rows collapsed).
+  if(!hydrateFromStorage()){
+    caseIndex=Math.min(1,cases.length-1)
+    c=cases[caseIndex]
+    expandedCaseId=null
+    pos=selected=visibleEventsFor(c).length-1
+    x=project(c,pos)
+    openedAt=performanceNow()
+  }
 
   return {
     subscribe,getVersion,
-    get caseIndex(){return caseIndex},get cases(){return cases},get c(){return c},get pos(){return pos},get x(){return x},get selected(){return selected},get mode(){return mode},get byActual(){return byActual},get find(){return find},get activeTab(){return activeTab},get playing(){return timer!==null},get journal(){return journal},get observations(){return observations},get visit(){return visit},get answers(){return answers},get reason(){return reason},get routeOpen(){return routeOpen},get routeError(){return routeError},get policyFacts(){return policyFacts},get flowMode(){return flowMode},get flowOpen(){return flowOpen},get flowError(){return flowError},get flowNote(){return flowNote},get flowCheck(){return flowCheck},get flowKind(){return flowKind},get flowOccur(){return flowOccur},get flowBill(){return flowBill},get manualDetail(){return manualDetail},
-    project,status,note,rows,stop,logStep,recordKey,visibleNotes,flowFor,cursorTime,flowNow,flowKey,latestFlowAction,previewRoute,policyKeys,
-    openCase,seek,seekAndStop,choose,inspectReceipt,filterRows,updateFind,clearFind,toggleSort,togglePlay,setTab,
+    get demoNow(){return demoNow},get caseIndex(){return caseIndex},get cases(){return cases},get c(){return c},get expandedCaseId(){return expandedCaseId},get pos(){return pos},get x(){return x},get selected(){return selected},get mode(){return mode},get byActual(){return byActual},get find(){return find},get activeTab(){return activeTab},get theme(){return theme},get playing(){return timer!==null},get journal(){return journal},get observations(){return observations},get visit(){return visit},get answers(){return answers},get reason(){return reason},get routeOpen(){return routeOpen},get routeError(){return routeError},get policyFacts(){return policyFacts},get flowMode(){return flowMode},get flowOpen(){return flowOpen},get flowError(){return flowError},get flowNote(){return flowNote},get flowCheck(){return flowCheck},get flowKind(){return flowKind},get flowOccur(){return flowOccur},get flowBill(){return flowBill},get manualDetail(){return manualDetail},get hasPersistedState(){return persistedDirty},
+    visibleEvents,visibleEventsFor,project,status,note,rows,stop,logStep,recordKey,visibleNotes,flowFor,cursorTime,flowNow,flowKey,latestFlowAction,previewRoute,policyKeys,caseSummary,
+    setDemoNow,resetDemoNow,openCase,toggleExpand,collapseCase,seek,seekAndStop,choose,inspectReceipt,filterRows,updateFind,clearFind,toggleSort,togglePlay,setTab,setTheme,toggleTheme,resetDemo,
     openRoute,cancelRoute,updateAnswer,updateReason,updatePolicyFact,submitRoute,
     evidenceOptions,openFlow,cancelFlow,updateFlowField,submitFlow,inspectionText,inspectFlowItem,decisionView,flowView,evidenceRows,detailView,exportPayload
   }

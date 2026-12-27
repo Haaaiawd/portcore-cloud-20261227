@@ -1,0 +1,144 @@
+{
+  "schema": "portcore.r11.remediation-evidence.v1",
+  "generatedAt": "2026-12-27T14:59:37+01:00",
+  "branch": "feat/portcore-oocl-ux",
+  "sourceArtifact": "dist/Case.html",
+  "sourceArtifactSha256": "74efad647021c489bf57c0772347b94a285a47cf19556b2c9a52eb9a6a62fb3a",
+  "simulatedData": true,
+  "visibleNameRemoved": {
+    "target": "港序",
+    "occurrencesInSrcAndDist": 0,
+    "retainedBrand": "PortCore"
+  },
+  "mandatoryAdditions": {
+    "receiptDialogHorizontalErrorFix": {
+      "rootCause": "src/components/ui/alert.tsx used grid-cols-[0_1fr] while FlowDialog placed <span id='flowError'> directly without col-start-2, collapsing text to a 0px track (1 char per line).",
+      "fix": "Refactored Alert to flex horizontal layout and wrapped #flowError in a min-w-0 flex-1 break-words container with AlertTriangle icon.",
+      "verifiedViewports": {
+        "desktop_1440": { "width": 466, "height": 24, "overflow": false },
+        "tablet_1024": { "width": 501, "height": 24, "overflow": false },
+        "mobile_390": { "width": 280, "height": 48, "overflow": false }
+      }
+    },
+    "demoSystemClock": {
+      "default": "2026-12-23T12:10:00+08:00",
+      "displayLabel": "2026-12-23 12:10 (+08:00)",
+      "uiControlId": "#demoClockInput",
+      "resetControlId": "#demoClockReset",
+      "persistedInKey": "portcore.demo.state.v1",
+      "pureFunctionsPreserved": true,
+      "testedBehaviors": [
+        "Defaults to 2026-12-23 12:10 (+08:00)",
+        "Filters future receipts (> demoNow) without rewriting history",
+        "Drives replay, form validation, operation timestamps and deadline evaluation",
+        "Rejects occurredAt later than now (2026-12-25 16:00 and 2026-12-23 12:11)",
+        "Accepts equal-time occurredAt (2026-12-23 12:10 and 2026-12-25 16:00 after clock change)",
+        "Persists across reload and resets to default on 重置演示数据"
+      ]
+    },
+    "humanizerZhCopyCleanup": {
+      "skillRead": "/home/haa/.hermes/profiles/worker/skills/humanizer-zh/SKILL.md",
+      "appliedTo": [
+        "src/app/controller.ts",
+        "src/app/timeline-model.ts",
+        "src/app/App.tsx",
+        "src/app/ExpandedCasePanel.tsx",
+        "src/app/FlowDialog.tsx",
+        "src/app/EvidencePage.tsx",
+        "src/app/RecordsPage.tsx"
+      ]
+    }
+  },
+  "auditRemediationSummary": {
+    "p0Resolved": [
+      "UX-01: Conflict A/B moved to inline vertical timeline fork; duplicate right-column A/B cards removed.",
+      "UX-02: Removed repeated #caseIdentity header block, expanded #meta footer and duplicate container labels.",
+      "UX-03: Removed all decorative colored-dot prefixes across list rows, statuses and permits; replaced with Lucide icons.",
+      "UX-04: Removed English-code verdict pills (#headBadge) and pill clutter.",
+      "UX-05: Replaced triple-dot status row with single decisive verdict + clean non-redundant metadata.",
+      "UX-06: Replaced 2x3 gate boxes with horizontal connected 6-step arrow stepper (#phaseLine)."
+    ],
+    "p1AndP2Resolved": [
+      "UX-07: Trimmed redundant timeline subTags/summaries; neutral milestone markers.",
+      "UX-08/UX-32/UX-35: Replaced 4-layer nested inspector card with flat left-bordered panel and Chinese field labels (data-field attributes for occurredAt/receivedAt).",
+      "UX-09: Structured blocked review reasons as concise bulleted list on timeline.",
+      "UX-10: Replaced authorization cards/pills with Bill x Term matrix table (船期/费用/范围).",
+      "UX-11: Restrained neutral key-value proposal list with collapsible 4/4 permits and H-code-free summary title.",
+      "UX-12: Replaced duplicated execution review boxes with compact horizontal transition trail (阻断 → 允许办理).",
+      "UX-13/UX-14/UX-15/UX-29/UX-31: Unified gold-underline tabs, removed duplicate collapse button, restrained 3-role palette (navy CTA only, gold selection, red/amber only on anomalies).",
+      "UX-17: Seamless unified expanded row+drawer surface with 3px navy left accent bar and sticky right panel on xl+.",
+      "UX-18/UX-19/UX-25: MSC table rhythm + OOCL route connector diagrams + Excel field logic + consistent row status + compact 3-line mobile cards.",
+      "UX-20/UX-21: Evidence delay swimlane (发生 → 接收 arrows), zero-count filters muted, normal 已接收 pill removed.",
+      "UX-22: Merged side-by-side duplicate lists on RecordsPage into one unified chronological ledger with 全部/回执/人工 filter.",
+      "UX-23: In-place RouteForm inside timeline column with decision-tree arrow previews and calm pre-submit guidance.",
+      "UX-24: Auth dialog shows read-only proposal terms, selected bill status and progress preview (0/2 → 1/2).",
+      "UX-26: Hidden native webkit search cancel button + neutral search hit highlighting.",
+      "UX-28: Single-column stack below 1280px (fixes 1024px tablet wrapping).",
+      "UX-33: Clean read-only closure archive summary hiding contradictory blockers in closed state.",
+      "UX-36/UX-37/UX-38/UX-39/UX-40: Single-line collapsible footer, plain Demo label, Badge 14px minimum, hairline mobile timeline, separated planned stop."
+    ]
+  },
+  "commands": [
+    {
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "summary": "tsc --noEmit passed with 0 errors"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "summary": "141/141 tests passed (including new demo clock default/change/future-rejection/equal-time/persistence tests)"
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "summary": "Built dist/Case.html (SHA-256 74efad647021c489bf57c0772347b94a285a47cf19556b2c9a52eb9a6a62fb3a)"
+    },
+    {
+      "command": "python3 test/demo-chain.py --capture-dir design/interaction/r11/remediation-screenshots",
+      "exitCode": 0,
+      "summary": "44/44 checks passed, 14 screenshots captured, zero console/page errors"
+    },
+    {
+      "command": "python3 test/view.py",
+      "exitCode": 0,
+      "summary": "1440 OK, 1024 OK, 390 OK (all visible text >= 14px, zero overflow, zero 港序)"
+    },
+    {
+      "command": "python3 test/browser-flow.py (against local HTTP server serving dist/Case.html)",
+      "exitCode": 0,
+      "summary": "60/60 assertions passed, 27 snapshots, zero page errors"
+    },
+    {
+      "command": "python3 test/flow.py",
+      "exitCode": 0,
+      "summary": "OK 5 pages, 02/03 routes, 31 task references"
+    },
+    {
+      "command": "python3 test/policy.py",
+      "exitCode": 0,
+      "summary": "31 tables, 124 simulated tests OK"
+    }
+  ],
+  "screenshots": [
+    "design/interaction/r11/remediation-screenshots/01-case-records.png",
+    "design/interaction/r11/remediation-screenshots/02-bk2436-expanded.png",
+    "design/interaction/r11/remediation-screenshots/03-conflict-detail.png",
+    "design/interaction/r11/remediation-screenshots/04-manual-decision.png",
+    "design/interaction/r11/remediation-screenshots/05-authorization.png",
+    "design/interaction/r11/remediation-screenshots/06-execution-review.png",
+    "design/interaction/r11/remediation-screenshots/07-receipt-timeline.png",
+    "design/interaction/r11/remediation-screenshots/08-closed-case.png",
+    "design/interaction/r11/remediation-screenshots/09-mobile-expanded.png",
+    "design/interaction/r11/remediation-screenshots/10-dark-mode.png",
+    "design/interaction/r11/remediation-screenshots/11-receipt-error-horizontal.png",
+    "design/interaction/r11/remediation-screenshots/12-tablet-1024.png",
+    "design/interaction/r11/remediation-screenshots/13-evidence-swimlane.png",
+    "design/interaction/r11/remediation-screenshots/14-unified-records.png"
+  ],
+  "knownGaps": [
+    "Audit open question on late receipt count semantics for BK-2436 RC-2436-03 (same-id conflict takes precedence over late label in ctl.note) kept unchanged to preserve domain rules.",
+    "Pure domain flow.ts still records missing-plan blocker in raw flow.blockers on closed stage-05 cases without CONNECT_PLAN; UI hides contradictory blockers in closed state without altering pure kernel semantics.",
+    "Changes are intentionally uncommitted in feat/portcore-oocl-ux pending parent/Devin review."
+  ]
+}

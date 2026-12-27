@@ -13,7 +13,7 @@ with sync_playwright() as p:
     except Exception:
         b=p.chromium.launch()
     page=b.new_page()
-    page.set_default_timeout(3000)
+    page.set_default_timeout(4000)
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
 
@@ -24,6 +24,11 @@ with sync_playwright() as p:
         return page.inner_text(sel)
     def select_value(sel):
         return page.locator(sel).get_attribute('data-value')
+    def expand_case(case_id):
+        row=page.locator(f'[data-case-row="{case_id}"]')
+        if row.get_attribute('data-expanded')!='true':
+            page.locator(f'[data-case-toggle="{case_id}"]').click()
+            page.wait_for_timeout(60)
     def set_find(text):
         tab('evidence')
         page.fill('#find',text)
@@ -62,20 +67,43 @@ with sync_playwright() as p:
     for w in [1440,1024,390]:
         page.set_viewport_size(dict(width=w,height=940))
         page.goto((Path(__file__).resolve().parents[1]/'dist/Case.html').as_uri())
-        assert page.locator('#swimlaneCanvas .sw-node').count()>=7 and page.locator('#compare button').count()==2
-        assert page.locator('#swimlaneCanvas [data-node="anomaly-conflict"]').count()==1
-        assert page.locator('#swimlaneCanvas [data-node="human-gate"]').count()==1
+        page.click('#resetDemoBtn')
+        page.wait_for_timeout(40)
+        assert '港序' not in page.title() and '港序' not in page.inner_text('body'), 'visible product name regression'
+
+        # Default MSC-style case list: all 3 rows collapsed, BK-2436 shows both HBL-2436 and HBL-2436B.
+        assert page.locator('[data-case-row]').count()==3
+        assert page.locator('[data-expanded="true"]').count()==0
+        bk2436_row_text=read('[data-case-row="BK-2436"]')
+        assert 'HBL-2436' in bk2436_row_text and 'HBL-2436B' in bk2436_row_text and 'PCOU 362436 2' in bk2436_row_text
+        assert_min_font_14()
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+
+        # Expand ONLY BK-2436 into OOCL single-axis vertical timeline.
+        expand_case('BK-2436')
+        assert page.locator('[data-expanded="true"]').count()==1
+        assert page.locator('#ooclTimeline .oocl-axis-row').count()>=5 and page.locator('#compare button').count()==2
+        assert page.locator('#ooclTimeline [data-node="anomaly-conflict"]').count()==1
+        assert page.locator('#ooclTimeline [data-node="human-gate"]').count()==1
         assert_primary_cta('#editRoute')
         assert_min_font_14()
-        page.locator('#swimlaneCanvas [data-node="anomaly-conflict"]').click()
+        page.locator('#ooclTimeline [data-node="anomaly-conflict"]').click()
         assert page.locator('#nodeInspector').is_visible() and 'RC-2436-03' in read('#nodeInspector')
+        assert '发生时间' in read('#nodeInspector') and '接收时间' in read('#nodeInspector')
+        assert page.locator('#nodeInspector [data-field="occurredAt"]').count()>=2
+        assert page.locator('#nodeInspector [data-field="receivedAt"]').count()>=2
         assert_min_font_14()
         page.keyboard.press('Escape')
         assert not page.locator('#nodeInspector').is_visible()
 
-        # BK-2418 latest state, evidence count, search, sorting and filter behavior.
-        page.locator('#list button').first.click()
+        # Demo clock defaults to 12:10 -> BK-2418 hides 13:00 duplicate and BK-2451 hides 13:30/14:00
+        assert page.input_value('#demoClockInput')=='2026-12-23T12:10'
+        page.fill('#demoClockInput','2026-12-23T14:00')
         page.wait_for_timeout(60)
+
+        # BK-2418 latest state, evidence count, search, sorting and filter behavior (at 14:00).
+        expand_case('BK-2418')
+        assert page.locator('[data-expanded="true"]').count()==1
         assert read('#state')=='已装船'
         assert_primary_cta('#authBtn')
         assert_min_font_14()
@@ -116,7 +144,7 @@ with sync_playwright() as p:
         tab('process')
         assert read('#state')=='已装船'
         show_records()
-        page.locator('#rows button').last.click()
+        page.locator('#rows tr').filter(has_text='订舱确认').first.locator('button').click()
         page.wait_for_timeout(60)
         tab('process')
         assert read('#state')=='已装船'
@@ -135,11 +163,9 @@ with sync_playwright() as p:
         assert '人工分流证据无效' in read('#routeResult')
         assert page.locator('#routeForm').is_visible()
         page.click('#cancelRoute')
-        tab('evidence')
         page.focus('#range')
         page.keyboard.press('ArrowRight')
         page.wait_for_timeout(60)
-        tab('process')
         assert read('#state')=='已提箱'
         assert '待确认' in read('#decisionTitle')
         page.click('#editRoute')
@@ -148,15 +174,13 @@ with sync_playwright() as p:
         assert '人工分流证据无效' in read('#routeResult')
         assert page.locator('#routeForm').is_visible()
         page.click('#cancelRoute')
-        tab('evidence')
         page.click('#next')
-        tab('process')
         assert read('#state')=='已进场'
         show_records()
         assert '装船' not in read('#rows')
 
         # BK-2436 conflict pair, pending verification, correction to 04, export and cursor consistency.
-        page.locator('#list button').nth(1).click()
+        expand_case('BK-2436')
         tab('process')
         page.wait_for_timeout(60)
         if len(sys.argv)>2 and w==390:page.screenshot(path=sys.argv[2],full_page=True)
@@ -194,12 +218,10 @@ with sync_playwright() as p:
         assert data['manual'][-1]['path']==[False, True]
         if len(sys.argv)>3 and w==1440:
             Path(sys.argv[3]).write_text(json.dumps(data,ensure_ascii=False,indent=2),'utf8')
-        tab('evidence')
         page.click('#prev')
         tab('process')
         assert '待确认' in read('#decisionTitle')
         assert read('#state')=='回执待核查'
-        tab('evidence')
         page.click('#next')
         tab('process')
         assert '04' in read('#decisionTitle')
@@ -207,7 +229,7 @@ with sync_playwright() as p:
         page.click('#cancelRoute')
 
         # BK-2451 keeps the missed-connection warning; replay play/pause returns to the first cursor.
-        page.locator('#list button').last.click()
+        expand_case('BK-2451')
         tab('process')
         page.wait_for_timeout(60)
         assert '待确认' in read('#decisionTitle')

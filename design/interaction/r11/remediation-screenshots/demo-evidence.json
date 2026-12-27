@@ -1,0 +1,502 @@
+{
+  "schema": "portcore.r10.demo-evidence.v1",
+  "simulatedData": true,
+  "disclaimer": "All records, receipts, authorizations and screenshots come from local simulated demo fixtures built into dist/Case.html. No real backend, real carrier credentials, or real AI execution is claimed.",
+  "sourceArtifact": "dist/Case.html",
+  "sourceArtifactSha256": "74efad647021c489bf57c0772347b94a285a47cf19556b2c9a52eb9a6a62fb3a",
+  "checksPassed": 44,
+  "checks": [
+    {
+      "check": "demo label visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "visible product name 港序 removed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "demo clock defaults to 2026-12-23T12:10",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no decorative colored dot prefixes in list rows",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "3 seeded rows rendered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "default state has 0 expanded rows",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Step 1: BK-2436 row shows HBL-2436 & HBL-2436B under same booking/container",
+      "pass": true,
+      "detail": "BK-2436 BK-2436-BKG HBL-2436 / HBL-2436B 厦门 长滩 CNXMN USLGB CORAL SEA 018E PCOU 362436 2 2027-01-19 12/23 12:10同号回执冲突：已装船 vs 仍在堆场 回执待核查 授权 0/2 展开"
+    },
+    {
+      "check": "no horizontal overflow on default list",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "all visible text >= 14px",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "Negative check: READY never auto-executes on load",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Step 2: only BK-2436 expanded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Step 2: OOCL timeline shows conflict node",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Step 2: OOCL timeline shows human gate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Step 2: two conflicting compare cards visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "all visible text >= 14px",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "Step 3: conflict detail shows source, occurred/received times (Chinese labels + data-field), and both verbatim receipts",
+      "pass": true,
+      "detail": "装船与在场回执矛盾 回执 A（船公司 · 装船） “本箱已装上 CORAL SEA 018E。” 编号 RC-2436-03 来源 船公司 发生时间 12/23 11:00 接收时间 12/23 11:00（实时） 回执 B（船公司 · 进场） “本箱仍在堆场，尚未装船。” 编号 RC-2436-03 来源 船公司 发生时间 12/23 11:00 接收时间 12/23 12:00（延迟 60 分钟） 同一箱号收到相反结论，已冻结后续办理，待核实后签认。 在回执原文页核对"
+    },
+    {
+      "check": "Step 4: manual route decision updates decision, stage, and owner",
+      "pass": true,
+      "detail": "04 已进场未装船 | 已确认 · 04 已进场未装船 | 客服 · 核对授权、许可与办理"
+    },
+    {
+      "check": "Step 5: both HBL-2436 and HBL-2436B auth states & seeded reply visible",
+      "pass": true,
+      "detail": "逐票授权 0/2 分提单 船期 费用 范围 状态 HBL-2436 未回复 录入授权 HBL-2436B “HBL-2436B 客户只回复船期可以调整，费用等财务确认” 部分同意（仅 船期） 录入授权"
+    },
+    {
+      "check": "Negative check: unchecked/short auth produces visible feedback",
+      "pass": true,
+      "detail": "请先勾选人工核对声明。"
+    },
+    {
+      "check": "Step 6a: execution review blocks with readable reason before full auth",
+      "pass": true,
+      "detail": "复核阻断：HBL-2436 客户未回复；HBL-2436B 客户授权时间晚于快照时间，未来回复不能授权过去快照"
+    },
+    {
+      "check": "Step 5b: both HBL-2436 and HBL-2436B fully authorized (2/2)",
+      "pass": true,
+      "detail": "逐票授权 2/2 分提单 船期 费用 范围 状态 HBL-2436 “HBL-2436 客户书面确认同意 V1 方案船期、1200 CNY 费用及退关移箱操作范围。” 完整授权 HBL-2436B “HBL-2436B 客户在原船期同意基础上补充财务书面确认，完整授权船期、费用与操作范围。” 完整授权"
+    },
+    {
+      "check": "Step 6b: execution review shows both earlier block and current allow",
+      "pass": true,
+      "detail": "第 1 次 复核阻断 第 2 次 允许办理 下一步：登记实际办理回执（系统不自动执行）。"
+    },
+    {
+      "check": "Negative check: allowed review does not auto-execute receipt",
+      "pass": true,
+      "detail": "候选 待核实 客服确认 04 已进场未装船 客户授权 2/2 执行复核 允许 办理回执 未登记 结案 未结案"
+    },
+    {
+      "check": "Step 7: execution receipt OP-2436-01 visible in vertical timeline and dossier",
+      "pass": true,
+      "detail": "12/23 08:00 提箱 厦门海沧堆场 · 车队 12/23 09:00 进场 厦门海沧港区 · 码头 12/23 11:00 冲突已留档 装船与在场回执矛盾 船公司 · RC-2436-03 支线 A · 装船 11:00 “本箱已装上 CORAL SEA 018E。” 支线 B · 进场 12:00 +60m “本箱仍在堆场，尚未装船。” 12/23 12:05 未装船 核实回复 船公司 船公司明确回复：该箱首程未装船。 12/23 12:10 重箱在场 核实回复 码头 码头明确回复：该"
+    },
+    {
+      "check": "R11 fix: receipt error rejects future occurredAt and renders horizontally on desktop",
+      "pass": true,
+      "detail": "业务发生时间不能晚于当前系统时间（2026-12-23 12:10 (+08:00)） | {'x': 500, 'y': 592, 'width': 466, 'height': 24}"
+    },
+    {
+      "check": "R11 fix: receipt error renders horizontally on 390px mobile without overflow",
+      "pass": true,
+      "detail": "{'x': 68, 'y': 579.5, 'width': 280, 'height': 48}"
+    },
+    {
+      "check": "R11 fix: receipt error renders horizontally on 1024px tablet",
+      "pass": true,
+      "detail": "{'x': 274.265625, 'y': 592, 'width': 501.46875, 'height': 24}"
+    },
+    {
+      "check": "Step 8: stage-advancing LOADED evidence marks manual signoff stale",
+      "pass": true,
+      "detail": "05 已装船及中转 · 签认需重审 | 箱况回执冲突，需人工核实 人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径 接驳计划缺失"
+    },
+    {
+      "check": "Negative check: earlier replay cursor hides future LOADED receipt",
+      "pass": true,
+      "detail": "04 已进场未装船 | 6 / 7"
+    },
+    {
+      "check": "Step 8b: stale manual signoff blocks closure",
+      "pass": true,
+      "detail": "结案阻断：人工确认后收到改变箱况或分流结论的新证据，需重审受影响路径"
+    },
+    {
+      "check": "Step 9: explicit re-confirmation restores manual currency",
+      "pass": true,
+      "detail": "05 已装船及中转"
+    },
+    {
+      "check": "Step 10: case closes into read-only state",
+      "pass": true,
+      "detail": "已结案 | 已结案"
+    },
+    {
+      "check": "Step 11: exported JSON preserves exact real append order of all manual/auth/review/receipt/close actions",
+      "pass": true,
+      "detail": "['manual-route', 'execution-review', 'manual-authorization', 'manual-authorization', 'execution-review', 'execution-receipt', 'manual-close', 'manual-route', 'manual-close']"
+    },
+    {
+      "check": "Negative check: switching to BK-2451 never leaks BK-2436 bills/box/actions",
+      "pass": true,
+      "detail": "逐票授权 0/1 分提单 船期 费用 范围 状态 HBL-2451 未回复 录入授权"
+    },
+    {
+      "check": "Negative check: switching back to BK-2436 preserves closed flow cleanly",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Step 12a: reload restores expanded BK-2436 closed state & receipts",
+      "pass": true,
+      "detail": "已结案 | 11 / 11"
+    },
+    {
+      "check": "Step 12b: reset clears ONLY PortCore key and preserves unrelated localStorage",
+      "pass": true,
+      "detail": "{'portcoreKey': None, 'unrelatedKey': 'stay-intact-42'}"
+    },
+    {
+      "check": "Step 12b: seeded state restored (collapsed list, BK-2436 back to conflict/0 of 2 auth)",
+      "pass": true,
+      "detail": "BK-2436 BK-2436-BKG HBL-2436 / HBL-2436B 厦门 长滩 CNXMN USLGB CORAL SEA 018E PCOU 362436 2 2027-01-19 12/23 12:10同号回执冲突：已装船 vs 仍在堆场 回执待核查 授权 0/2 展开"
+    },
+    {
+      "check": "Mobile 390x844 has zero horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "all visible text >= 14px",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "UX-28: 1024px tablet conflict branches have full readable width without character-by-character wrap",
+      "pass": true,
+      "detail": "[{'w': 337, 'h': 90}, {'w': 337, 'h': 90}]"
+    },
+    {
+      "check": "Dark mode toggles cleanly on html.dark",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "all visible text >= 14px",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "no browser console/page errors",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "01-case-records.png",
+      "scenario": "默认 MSC 风格案件排期列表（模拟数据）",
+      "prerequisites": [
+        "初始加载 dist/Case.html",
+        "未展开任何行"
+      ],
+      "visibleValues": {
+        "demoBadge": "模拟数据 / Demo",
+        "rowCount": 3,
+        "bk2436Row": "BK-2436 BK-2436-BKG HBL-2436 / HBL-2436B 厦门 长滩 CNXMN USLGB CORAL SEA 018E PCOU 362436 2 2027-01-19 12/23 12:10同号回执冲突：已装船 vs 仍在堆场 回执待核查 授权 0/2 展开"
+      },
+      "viewport": "1440x900",
+      "fullPage": false,
+      "sourceArtifact": "dist/Case.html",
+      "sourceArtifactSha256": "74efad647021c489bf57c0772347b94a285a47cf19556b2c9a52eb9a6a62fb3a",
+      "screenshotSha256": "6fcd4adaba62c2ee808ae6fd80b21147baa9135e6ef4a1aaba0a8c3e080b3a4c",
+      "simulatedData": true
+    },
+    {
+      "file": "02-bk2436-expanded.png",
+      "scenario": "BK-2436 原地展开（OOCL 单轴竖向时间轴、同号冲突与人工关口）",
+      "prerequisites": [
+        "点击 BK-2436 案件行"
+      ],
+      "visibleValues": {
+        "expandedRows": 1,
+        "flowState": "待核实",
+        "decisionTitle": "装船记录冲突 · 箱况待确认",
+        "owner": "客服 · 补查箱况",
+        "timelineNodes": 7
+      },
+      "viewport": "1440x900",
+      "fullPage": false,
+      "sourceArtifact": "dist/Case.html",
+      "sourceArtifactSha256": "74efad647021c489bf57c0772347b94a285a47cf19556b2c9a52eb9a6a62fb3a",
+      "screenshotSha256": "ca1ebdf51f5d904ccbaa8588659cc1f517c229078a0f00903824a47a72e9795a",
+      "simulatedData": true
+    },
+    {
+      "file": "03-conflict-detail.png",
+      "scenario": "选中同号冲突异常节点，展开冲突双原文与发生/接收时间差",
+      "prerequisites": [
+        "BK-2436 已展开",
+        "点击时间轴上 RC-2436-03 冲突节点"
+      ],
+      "visibleValues": {
+        "inspector": "装船与在场回执矛盾 回执 A（船公司 · 装船） “本箱已装上 CORAL SEA 018E。” 编号 RC-2436-03 来源 船公司 发生时间 12/23 11:00 接收时间 12/23 11:00（实时） 回执 B（船公司 · 进场） “本箱仍在堆场，尚未装船。” 编号 RC-2436-03 来源 船公司 发生时间 12/23 11:00 接收时间 12/23 12:00（延迟 60 分钟） 同一箱号收到相反结论，已冻结后续办理，待核实后签认。 在回执原文页核对"
+      },
+      "viewport": "1440x900",
+      "fullPage": false,
+      "sourceArtifact": "dist/Case.html",
+      "sourceArtifactSha256": "74efad647021c489bf57c0772347b94a285a47cf19556b2c9a52eb9a6a62fb3a",
+      "screenshotSha256": "daef7fe120aedf56d56c3a880d7042d72604727effb1deb9421a191335898e0c",
+      "simulatedData": true
+    },
+    {
+      "file": "04-manual-decision.png",
+      "scenario": "人工确认 04 分流路径后的状态、责任方与时间轴留痕",
+      "prerequisites": [
+        "核对责任方书面回复后提交 H01=否、H02=是"
+      ],
+      "visibleValues": {
+        "flowState": "04 已进场未装船",
+        "decisionTitle": "已确认 · 04 已进场未装船",
+        "owner": "客服 · 核对授权、许可与办理",
+        "phases": "候选 待核实 客服确认 04 已进场未装船 客户授权 0/2 执行复核 未复核 办理回执 未登记 结案 未结案"
+      },
+      "viewport": "1440x900",
+      "fullPage": false,
+      "sourceArtifact": "dist/Case.html",
+      "sourceArtifactSha256": "74efad647021c489bf57c0772347b94a285a47cf19556b2c9a52eb9a6a62fb3a",
+      "screenshotSha256": "b791a7c6d61e6d24119588a858f36e129992b5f9045d776833b667c1488fe665",
+      "simulatedData": true
+    },
+    {
+      "file": "05-authorization.png",
+      "scenario": "同箱两票（HBL-2436 / HBL-2436B）逐票客户完整授权结果",
+      "prerequisites": [
+        "已确认 04 路径",
+        "分别录入 HBL-2436 与 HBL-2436B 完整授权"
+      ],
+      "visibleValues": {
+        "billAuthPanel": "逐票授权 2/2 分提单 船期 费用 范围 状态 HBL-2436 “HBL-2436 客户书面确认同意 V1 方案船期、1200 CNY 费用及退关移箱操作范围。” 完整授权 HBL-2436B “HBL-2436B 客户在原船期同意基础上补充财务书面确认，完整授权船期、费用与操作范围。” 完整授权",
+        "phases": "候选 待核实 客服确认 04 已进场未装船 客户授权 2/2 执行复核 阻断 办理回执 未登记 结案 未结案"
+      },
+      "viewport": "1440x900",
+      "fullPage": false,
+      "sourceArtifact": "dist/Case.html",
+      "sourceArtifactSha256": "74efad647021c489bf57c0772347b94a285a47cf19556b2c9a52eb9a6a62fb3a",
+      "screenshotSha256": "a1e58ca6a353ec643c01479ea193c1dfc604e2b4b6a12258a021f071108a17d2",
+      "simulatedData": true
+    },
+    {
+      "file": "06-execution-review.png",
+      "scenario": "执行复核结果（先阻断留痕、补齐两票授权后允许办理，且不自动执行）",
+      "prerequisites": [
+        "授权未齐前触发一次阻断复核",
+        "两票授权齐备后再次复核放行"
+      ],
+      "visibleValues": {
+        "executionReviewPanel": "第 1 次 复核阻断 第 2 次 允许办理 下一步：登记实际办理回执（系统不自动执行）。",
+        "nextPrimaryButton": "登记办理回执"
+      },
+      "viewport": "1440x900",
+      "fullPage": false,
+      "sourceArtifact": "dist/Case.html",
+      "sourceArtifactSha256": "74efad647021c489bf57c0772347b94a285a47cf19556b2c9a52eb9a6a62fb3a",
+      "screenshotSha256": "a6d0c46e61d7feaed38bd9037af8b7b4252decab7ce7742a03b726dcd3fb106e",
+      "simulatedData": true
+    },
+    {
+      "file": "07-receipt-timeline.png",
+      "scenario": "实际办理回执 OP-2436-01 写入单轴时间轴与案件记录",
+      "prerequisites": [
+        "执行复核已允许",
+        "人工登记实际办理回执"
+      ],
+      "visibleValues": {
+        "receiptHighlight": "已登记回执 OP-2436-01 报关行与码头返回实际操作号 OP-2436-01，退关移箱办理已按复核范围落盘。",
+        "phases": "候选 待核实 客服确认 04 已进场未装船 客户授权 2/2 执行复核 允许 办理回执 已登记 结案 未结案"
+      },
+      "viewport": "1440x900",
+      "fullPage": false,
+      "sourceArtifact": "dist/Case.html",
+      "sourceArtifactSha256": "74efad647021c489bf57c0772347b94a285a47cf19556b2c9a52eb9a6a62fb3a",
+      "screenshotSha256": "a3c77dbc24f0d63d77594651329c075bd1b7c294bd57c9d85642d1d472443bc3",
+      "simulatedData": true
+    },
+    {
+      "file": "11-receipt-error-horizontal.png",
+      "scenario": "补证弹窗未来时间报错（水平正常换行，不逐字竖排）",
+      "prerequisites": [
+        "系统时间默认 2026-12-23 12:10",
+        "输入 2026-12-25 16:00 提交补证"
+      ],
+      "visibleValues": {
+        "error": "业务发生时间不能晚于当前系统时间（2026-12-23 12:10 (+08:00)）",
+        "box": {
+          "x": 500,
+          "y": 592,
+          "width": 466,
+          "height": 24
+        }
+      },
+      "viewport": "1440x900",
+      "fullPage": false,
+      "sourceArtifact": "dist/Case.html",
+      "sourceArtifactSha256": "74efad647021c489bf57c0772347b94a285a47cf19556b2c9a52eb9a6a62fb3a",
+      "screenshotSha256": "60efc3445054e04f5d68f0d6ec67c5e79c5088090c7b71d1d40d75d439fe511c",
+      "simulatedData": true
+    },
+    {
+      "file": "08-closed-case.png",
+      "scenario": "BK-2436 重审并完成签收结案核对后的已结案只读状态",
+      "prerequisites": [
+        "补传 LOADED/ARRIVED/AVAILABLE/DELIVERED/SIGN 证据",
+        "重审签认",
+        "提交签收结案核对"
+      ],
+      "visibleValues": {
+        "flowState": "已结案",
+        "owner": "已结案",
+        "phases": "候选 待核实 客服确认 05 已装船及中转 客户授权 2/2 执行复核 允许 办理回执 已登记 结案 已结案"
+      },
+      "viewport": "1440x900",
+      "fullPage": false,
+      "sourceArtifact": "dist/Case.html",
+      "sourceArtifactSha256": "74efad647021c489bf57c0772347b94a285a47cf19556b2c9a52eb9a6a62fb3a",
+      "screenshotSha256": "0c91790c021f2bab6fb661962ccf6fcd544e83a7c15daf36e3c0c3a14d38b525",
+      "simulatedData": true
+    },
+    {
+      "file": "09-mobile-expanded.png",
+      "scenario": "390x844 移动端展开 BK-2436 单轴时间轴与详情（无横向溢出）",
+      "prerequisites": [
+        "重置至初始模拟状态",
+        "切换 390x844 视口并展开 BK-2436"
+      ],
+      "visibleValues": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "flowState": "待核实"
+      },
+      "viewport": "390x844",
+      "fullPage": false,
+      "sourceArtifact": "dist/Case.html",
+      "sourceArtifactSha256": "74efad647021c489bf57c0772347b94a285a47cf19556b2c9a52eb9a6a62fb3a",
+      "screenshotSha256": "b02b229b820451913707ae3ef2683134834fb63082d44c1cf2574a5e751a9e17",
+      "simulatedData": true
+    },
+    {
+      "file": "12-tablet-1024.png",
+      "scenario": "1024px 平板展开 BK-2436 单栏布局（无逐字换行）",
+      "prerequisites": [
+        "重置至初始状态",
+        "1024x900 展开 BK-2436"
+      ],
+      "visibleValues": {
+        "branchBoxes": [
+          {
+            "w": 337,
+            "h": 90
+          },
+          {
+            "w": 337,
+            "h": 90
+          }
+        ]
+      },
+      "viewport": "1024x900",
+      "fullPage": false,
+      "sourceArtifact": "dist/Case.html",
+      "sourceArtifactSha256": "74efad647021c489bf57c0772347b94a285a47cf19556b2c9a52eb9a6a62fb3a",
+      "screenshotSha256": "e3d3db0f497bb3f284dbdf9b45576ed50d09cc6715a638fe0c09b6b15a22f267",
+      "simulatedData": true
+    },
+    {
+      "file": "13-evidence-swimlane.png",
+      "scenario": "回执原文页（延迟泳道与冲突对比，无绿胶囊）",
+      "prerequisites": [
+        "BK-2436 展开",
+        "切换到回执原文页签"
+      ],
+      "visibleValues": {
+        "total": "6 条 · 去重后 6 条"
+      },
+      "viewport": "1440x900",
+      "fullPage": false,
+      "sourceArtifact": "dist/Case.html",
+      "sourceArtifactSha256": "74efad647021c489bf57c0772347b94a285a47cf19556b2c9a52eb9a6a62fb3a",
+      "screenshotSha256": "6861c651ba63b9b69cae0d8aeef5f920835d48cd354e7e9d9278c66e4a5d4a1a",
+      "simulatedData": true
+    },
+    {
+      "file": "14-unified-records.png",
+      "scenario": "操作留痕页（合并后的单一操作与回执台账）",
+      "prerequisites": [
+        "BK-2436 展开",
+        "切换到操作留痕页签"
+      ],
+      "visibleValues": {
+        "count": "6 条"
+      },
+      "viewport": "1440x900",
+      "fullPage": false,
+      "sourceArtifact": "dist/Case.html",
+      "sourceArtifactSha256": "74efad647021c489bf57c0772347b94a285a47cf19556b2c9a52eb9a6a62fb3a",
+      "screenshotSha256": "83e5be4ed587f7b2f2ed8fab2206cb84e7acf490509bb5482362995207c3f4f1",
+      "simulatedData": true
+    },
+    {
+      "file": "10-dark-mode.png",
+      "scenario": "暗色模式下的 MSC 案件列表与 BK-2436 展开时间轴",
+      "prerequisites": [
+        "切换至 1440x900 视口",
+        "点击顶部深色主题切换按钮"
+      ],
+      "visibleValues": {
+        "darkClassActive": true,
+        "expandedCase": "BK-2436",
+        "flowState": "待核实"
+      },
+      "viewport": "1440x900",
+      "fullPage": false,
+      "sourceArtifact": "dist/Case.html",
+      "sourceArtifactSha256": "74efad647021c489bf57c0772347b94a285a47cf19556b2c9a52eb9a6a62fb3a",
+      "screenshotSha256": "405d17ad88b672417736e44024228f7d3fe9015a90d67b9b44c131f688838d9e",
+      "simulatedData": true
+    }
+  ]
+}
