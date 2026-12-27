@@ -1,0 +1,64 @@
+# PortCore Shadcn UI 改造与验收证据（UI-SHADCN-20261227）
+
+## 1. 改造目标与设计说明
+围绕用户本轮三项核心诉求完成前端升级与收尾，不改动只读业务内核（`src/events.ts`、`src/confirmation.ts`、`src/core.ts`、`src/flow.ts`、`src/policy.ts` 零行变更）：
+
+1. **真实 Shadcn UI + 离线单文件产物**
+   - 技术栈升级为 **React 19 + TypeScript + Vite 8 + Tailwind CSS v4 + 官方 shadcn/ui（`new-york`）+ Lucide**，保留 `components.json` 与 `src/components/ui/` 生成源码，详见 [COMPONENTS.md](./COMPONENTS.md)。
+   - `build.mjs` 使用 `vite-plugin-singlefile` 将全部 JS、CSS 与 5 份 `@fontsource-variable/geist` woff2 字体内联至单文件 `dist/Case.html`（实测 675.3 KB），无 Basecoat、无 CDN、无外链 script/style，直接 `file://` 打开可用；策略批准版本 `dist/Case-<hash>.html` 与基线字节一致性继续保持。
+2. **信息架构：删小字、成块、三页分流**
+   - 侧栏（240px）收敛为纯「案件列表」与角色底栏，取消原先重复的页内锚点与双份子导航；当前案件通过顶部唯一 Shadcn `Tabs`（「处理 / 证据 / 记录」）切换。
+   - **默认「处理」页**：顶部 4 项指标收敛为一块四格聚合条；主区由「运输进程 + 箱况确认/冲突」与「办理与跟踪」两大完整业务块构成，不再展开回执延迟图、原文卡或回执明细表。
+   - **办理与跟踪块**：顶部直接呈现「下一责任人 + 可继续与阻断（Shadcn `Alert`）+ 单一主操作按钮 + 更多操作（`DropdownMenu`）」，下方为 6 格结构化阶段条（替代多枚零散黄色胶囊）与折叠态「办理依据与规则映射」（保留 `H13–H20` 可访问与可验证，不占默认视觉空间）。
+   - **小字与标签纪律**：经真实 Chromium 遍历全部可见文本节点核验，所有可见文字计算字号均 `>= 12px`（正文 13px，次级信息 12px），无 10–11px 说明文本，移除弹窗可见标题中的 `H16`/`H06` 编号与重复导航。
+   - **移动端（390×844）**：案件条紧凑不换行（`BK-2418` / `BK-2436` / `BK-2451` 单行清晰），首屏 844px 内直接可见案件状态、下一责任人与当前主操作按钮（`#flowRouteBtn` / `#authBtn` / `#reassessBtn`）。
+3. **TypeScript 严格类型边界**
+   - 修正 `src/app/controller.ts` 中 `boxId: v.box ?? undefined` 严格类型错误。
+   - 针对历史内核 `src/core.ts` 与 `src/flow.ts` 在无 `tsconfig` 时期遗留的 26 处 strict TS 标注问题，未修改业务内核代码，而是通过 Node `package.json#imports` + Vite alias + `tsconfig.json#paths` 建立 `#kernel/core` 与 `#kernel/flow` 精确 `.d.ts` 类型边界（`src/types/kernel/core.d.ts`、`src/types/kernel/flow.d.ts`）。`src/events.ts`、`src/confirmation.ts`、`src/policy.ts` 及全部新 UI 代码均在 `strict: true` 下直接通过 `tsc --noEmit`。
+4. **后端目的性与契约核对**
+   - 8 条业务动作的 UI 入口、前置条件、内核调用、状态变化、成功/阻断反馈与对应测试见 [docs/UI-Backend-Map.md](../../../docs/UI-Backend-Map.md)。
+
+---
+
+## 2. 自动化门禁与浏览器验收结果
+
+完整原始执行日志见 [gates.log](./gates.log)，多视口与离线 `file://` 自动审计报告见 [walkthrough-report.json](./walkthrough-report.json)，端到端浏览器状态机报告见 [browser-flow/browser-log.json](./browser-flow/browser-log.json)。
+
+| 检查项 | 命令 | 结果 | 关键数字 / 说明 |
+|---|---|---|---|
+| TypeScript 类型检查 | `npm run typecheck` | PASS (exit 0) | `strict: true` 覆盖全部 UI/控制器与 `events`/`confirmation`/`policy`，通过 `.d.ts` 边界对接 `core`/`flow` |
+| 核心单元测试 | `npm test` | PASS (exit 0) | **136 / 136** 通过（0 失败） |
+| 离线单文件构建 | `npm run build` | PASS (exit 0) | `dist/Case.html`（675.3 KB，5 个内联 woff2，0 外链，0 Basecoat） |
+| 策略包与 A5 注入门禁 | `python3 test/policy.py` | PASS (exit 0) | 31 表、124 模拟测试、非法/残缺 ZIP 拦截、SHA-256 摘要、A5 注入与基线字节一致 |
+| 无 DOM 业务控制器门禁 | `node test/screen.mjs` | PASS (exit 0) | 冲突核实、人工分流 04、历史游标、多案切换与观测记录全绿 |
+| 三视口基础交互门禁 | `python3 test/view.py` | PASS (exit 0) | `file://` 下 1440 / 1024 / 390 全绿，0 pageerror |
+| 本地静态服务 | `node serve.mjs` (4173) | PASS | `GET http://127.0.0.1:4173/` 返回 HTTP 200 |
+| 全流程浏览器状态机 | `python3 test/browser-flow.py` | PASS (exit 0) | **59 assertions / 27 snapshots** 全绿（含 02→05、直进 04、复核阻断、多票授权、办理回执、签认失效重审、失约重评、暂停/恢复、结案阻断与签收结案、JSON 导出、390 移动端） |
+| 多视口首屏与离线走查 | Chromium `file://` walkthrough | PASS (exit 0) | 1440×940、1024×940、390×844 均无横向溢出、无按钮遮挡、无 pageerror、最小计算字号 `>= 12px`、主操作首屏可见 |
+
+---
+
+## 3. 多视口截图索引
+
+- **1440×940 桌面**
+  - 处理页（BK-2436 冲突待核实）：[viewport-1440-process-bk2436.png](./viewport-1440-process-bk2436.png)
+  - 处理页（BK-2418 已装船在途）：[viewport-1440-process-bk2418.png](./viewport-1440-process-bk2418.png)
+  - 处理页（BK-2451 接驳失约需重评）：[viewport-1440-process-bk2451.png](./viewport-1440-process-bk2451.png)
+  - 证据页（同号冲突 RC-2436-03 成对对比）：[viewport-1440-evidence-conflict.png](./viewport-1440-evidence-conflict.png)
+  - 记录页（合并时间线 + 回执明细表）：[viewport-1440-records.png](./viewport-1440-records.png)
+- **1024×940 紧凑桌面**
+  - 处理页（BK-2436）：[viewport-1024-process-bk2436.png](./viewport-1024-process-bk2436.png)
+- **390×844 手机**
+  - 处理页（BK-2436 首屏状态+责任人+主操作）：[viewport-390-process-bk2436.png](./viewport-390-process-bk2436.png)
+  - 处理页（BK-2418 首屏状态+责任人+主操作）：[viewport-390-process-bk2418.png](./viewport-390-process-bk2418.png)
+  - 证据页（成对冲突对比）：[viewport-390-evidence-conflict.png](./viewport-390-evidence-conflict.png)
+  - 记录页：[viewport-390-records.png](./viewport-390-records.png)
+- **端到端流程截图与导出样本**：见 [browser-flow/](./browser-flow/)（含 27 阶段快照与 `export-BK-2436.json`、`export-BK-2436-stale.json`、`export-BK-2418.json`）。
+
+---
+
+## 4. 已知限制与待确认项
+1. **旧 TS 内核未做源码级 strict 改造**：按本轮不可修改业务内核约束，`src/core.ts` 与 `src/flow.ts` 未做源码改动，当前通过 `#kernel/*` 精确 `.d.ts` 类型边界让 `tsc --noEmit` 严格校验 UI 层；若后续阶段允许给内核补充纯类型标注，可将两者直接纳入 `tsconfig.json` `include`。
+2. **单文件体积**：因完整内联 React 19、Radix UI、Lucide 与 5 份 Geist Variable woff2 字体，`dist/Case.html` 约为 675.3 KB（纯离线零外链，加载瞬时完成）。
+3. **测试选择器适配**：`test/view.py`、`test/policy.py`、`test/browser-flow.py` 针对 Radix `Select`、`DropdownMenu` 与「处理 / 证据 / 记录」三页结构调整了元素选择器，业务断言与负向阻断规则未删减、未放宽。
+4. **配套静态页与业务数据范围**：`eval/Review.html`、`rules/PortCore-Tasks.html`、`fixtures/`、`rules/` 保持原样未改；真实模型接入与阶段评审推进仍按 `START.md` 后续阶段执行。

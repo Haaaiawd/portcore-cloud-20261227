@@ -1,56 +1,104 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import sys
+
+def radix_select(page,selector,value):
+    page.click(selector)
+    page.locator('[data-slot="select-item"][data-value="'+value+'"]').first.click()
+    page.wait_for_timeout(30)
+
 with sync_playwright() as p:
     try:
         b=p.chromium.launch(channel="chrome")
     except Exception:
         b=p.chromium.launch()
     page=b.new_page()
+    page.set_default_timeout(3000)
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
+
+    def tab(name):
+        page.click('#tab-'+name)
+        page.wait_for_timeout(40)
+    def read(sel):
+        return page.inner_text(sel)
+    def select_value(sel):
+        return page.locator(sel).get_attribute('data-value')
+    def set_find(text):
+        tab('evidence')
+        page.fill('#find',text)
+    def show_records():
+        tab('records')
+
     for w in [1440,1024,390]:
         page.set_viewport_size(dict(width=w,height=940))
         page.goto((Path(__file__).resolve().parents[1]/'dist/Case.html').as_uri())
-        page.set_default_timeout(2500)
-        read=page.inner_text
         assert page.locator('#legs button').count()==5 and page.locator('#compare button').count()==2
+
+        # BK-2418 latest state, evidence count, search, sorting and filter behavior.
         page.locator('#list button').first.click()
-        assert read('#state')=='已装船' and '5 条' in read('#total')
+        page.wait_for_timeout(60)
+        assert read('#state')=='已装船'
         if len(sys.argv)>1 and w==1440:page.screenshot(path=sys.argv[1],full_page=True)
+        tab('evidence')
+        assert '5 条' in read('#total')
         page.locator('.series').nth(4).click()
         assert '补入历史' in read('#detail')
-        page.fill('#find','RC-2418-04')
+        set_find('RC-2418-04')
+        show_records()
         assert page.locator('#rows tr').count()==2
-        page.fill('#find','没有这条消息')
+        set_find('没有这条消息')
+        show_records()
         assert '没有匹配' in read('#rows')
-        page.fill('#find','')
+        set_find('')
+        show_records()
         page.click('#order')
         assert '发生时间' in read('#order')
         page.click('#order')
         if w>910:
+            tab('evidence')
             page.locator('#filters button').nth(1).click()
+            show_records()
             assert page.locator('#rows tr').count()==1
+            tab('evidence')
             page.locator('#filters button').first.click()
+
+        # Confirm the already-supported 05 route, then verify historical cursor replay.
+        tab('process')
         page.click('#editRoute')
-        assert page.input_value('#check0')=='true'
+        assert select_value('#check0')=='true'
         page.click('#submitRoute')
         assert '05' in read('#decisionTitle')
+        tab('evidence')
         page.click('#prev')
-        assert '补入历史' in read('#detail') and read('#state')=='已装船'
+        assert '补入历史' in read('#detail')
+        tab('process')
+        assert read('#state')=='已装船'
+        show_records()
         page.locator('#rows button').last.click()
-        assert read('#state')=='已装船' and '尚未提箱' in read('#detail')
+        page.wait_for_timeout(60)
+        tab('process')
+        assert read('#state')=='已装船'
+        tab('evidence')
+        assert '尚未提箱' in read('#detail')
         page.focus('#range');page.keyboard.press('Home')
+        page.wait_for_timeout(60)
+        tab('process')
+        assert read('#state')=='待提箱' and '待提箱' in read('#list .active')
+
+        # Incomplete responsibility evidence must not allow a false 02/03/04 manual route.
         page.click('#editRoute')
-        assert [page.input_value('#check'+str(j)) for j in range(3)]==['false']*3
+        assert [select_value('#check'+str(j)) for j in range(3)]==['false']*3
         page.fill('#reason','尝试在缺少责任方核实证据时确认分流。')
         page.click('#submitRoute')
         assert '人工分流证据无效' in read('#routeResult')
         assert page.locator('#routeForm').is_visible()
         page.click('#cancelRoute')
+        tab('evidence')
         page.focus('#range')
-        assert read('#state')=='待提箱' and '待提箱' in read('#list .active')
         page.keyboard.press('ArrowRight')
+        page.wait_for_timeout(60)
+        tab('process')
         assert read('#state')=='已提箱'
         assert '待确认' in read('#decisionTitle')
         page.click('#editRoute')
@@ -59,21 +107,34 @@ with sync_playwright() as p:
         assert '人工分流证据无效' in read('#routeResult')
         assert page.locator('#routeForm').is_visible()
         page.click('#cancelRoute')
+        tab('evidence')
         page.click('#next')
-        assert read('#state')=='已进场' and '装船' not in read('#rows')
+        tab('process')
+        assert read('#state')=='已进场'
+        show_records()
+        assert '装船' not in read('#rows')
+
+        # BK-2436 conflict pair, pending verification, correction to 04, export and cursor consistency.
         page.locator('#list button').nth(1).click()
+        tab('process')
+        page.wait_for_timeout(60)
         if len(sys.argv)>2 and w==390:page.screenshot(path=sys.argv[2],full_page=True)
-        assert read('#state')=='回执待核查' and page.locator('.evidence').count()==1
+        assert read('#state')=='回执待核查'
+        tab('evidence')
+        assert page.locator('.evidence').count()==1
+        show_records()
         page.locator('#rows tr').filter(has_text='RC-2436-03').first.click()
+        page.wait_for_timeout(60)
         assert page.locator('.evidence').count()==2
+        tab('process')
         page.click('#editRoute')
         assert page.is_disabled('#submitRoute')
         page.fill('#reason','请船公司确认首程装船情况')
         page.click('#submitRoute')
         assert '待核实' in read('#decisionTitle')
         page.click('#editRoute')
-        page.select_option('#check0','false')
-        page.select_option('#check1','true')
+        radix_select(page,'#check0','false')
+        radix_select(page,'#check1','true')
         assert page.input_value('#reason')==''
         page.fill('#reason','')
         assert page.is_disabled('#submitRoute')
@@ -82,6 +143,7 @@ with sync_playwright() as p:
         assert page.locator('#compare button').count()==0
         assert '04' in read('#decisionTitle') and '报关行' in read('#action')
         assert read('#state')=='回执待核查'
+        show_records()
         page.click('#history summary')
         with page.expect_download() as download:
             page.click('#history button')
@@ -91,14 +153,22 @@ with sync_playwright() as p:
         assert data['manual'][-1]['path']==[False, True]
         if len(sys.argv)>3 and w==1440:
             Path(sys.argv[3]).write_text(json.dumps(data,ensure_ascii=False,indent=2),'utf8')
+        tab('evidence')
         page.click('#prev')
+        tab('process')
         assert '待确认' in read('#decisionTitle')
         assert read('#state')=='回执待核查'
+        tab('evidence')
         page.click('#next')
+        tab('process')
         assert '04' in read('#decisionTitle')
         page.click('#editRoute')
         page.click('#cancelRoute')
+
+        # BK-2451 keeps the missed-connection warning; replay play/pause returns to the first cursor.
         page.locator('#list button').last.click()
+        tab('process')
+        page.wait_for_timeout(60)
         assert '待确认' in read('#decisionTitle')
         assert read('#state')=='接驳失约' and '替代' in read('#action')
         page.click('#play');page.click('#play')

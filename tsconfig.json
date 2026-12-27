@@ -1,0 +1,51 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "useDefineForClassFields": true,
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "#kernel/core": [
+        "./src/types/kernel/core.d.ts"
+      ],
+      "#kernel/flow": [
+        "./src/types/kernel/flow.d.ts"
+      ]
+    },
+    "types": [
+      "vite/client",
+      "node"
+    ],
+    "allowImportingTsExtensions": true
+  },
+  "include": [
+    "src/app",
+    "src/components",
+    "src/lib",
+    "src/types",
+    "src/events.ts",
+    "src/confirmation.ts",
+    "src/policy.ts",
+    "src/main.tsx",
+    "vite.config.ts"
+  ]
+}

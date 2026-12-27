@@ -1,39 +1,44 @@
 import {readFileSync} from 'node:fs'
-import vm from 'node:vm'
 import assert from 'node:assert/strict'
-class Element{
- constructor(){this.children=[];this.dataset={};this.style={};this.value='';this.textContent=''}
- replaceChildren(...v){this.children=v}
- append(...v){this.children.push(...v)}
- querySelector(k){return get(k)}
- querySelectorAll(){return []}
- focus(){} scrollIntoView(){} add(){} before(){}
-}
-const els=new Map()
-function get(k){if(!els.has(k))els.set(k,new Element());return els.get(k)}
-const html=readFileSync('dist/Case.html','utf8')
-const script=html.split('<script>').at(-1).split('</script>')[0]
-const env=vm.createContext({performance,document:{getElementById:get,querySelector:get,createElement:()=>new Element()},clearInterval,structuredClone,innerWidth:1350,Option:class{}})
-const run=s=>vm.runInContext(s,env)
-run(script)
-run('openCase(1)')
-assert.equal(get('compare').children.length,2)
-assert.equal(get('.confirmCard').dataset.alert,'block')
-assert.equal(get('legs').children.length,5)
-get('compare').children[0].onclick()
-run("answers=[false,true];$('reason').value='码头确认已进场且未装';$('routeForm').onsubmit({preventDefault(){}})")
-assert.match(get('decisionTitle').textContent,/04/)
-assert.equal(get('compare').children.length,0)
-assert.equal(get('.confirmCard').dataset.alert,'done')
-run('seek(2)')
-assert.equal(get('.confirmCard').dataset.alert,'wait')
-run('seek(5)')
-assert.equal(get('.confirmCard').dataset.alert,'done')
-run('openCase(2)')
-assert.match(get('decisionTitle').textContent,/接驳失约/)
-assert.equal(get('.confirmCard').dataset.alert,'block')
-run('openCase(0)')
-assert.equal(get('.confirmCard').dataset.alert,'wait')
-assert.ok(run("observations.some(o=>o.step==='submit'&&o.ref==='04')"))
-assert.ok(run("observations.some(o=>o.step==='open')"))
-console.log('Screen logic OK, simulated DOM')
+import {createCaseController} from '../src/app/controller.ts'
+
+const cases=JSON.parse(readFileSync(new URL('../fixtures/cases.json',import.meta.url),'utf8'))
+const flowSeeds=JSON.parse(readFileSync(new URL('../fixtures/flow-seeds.json',import.meta.url),'utf8'))
+const ctl=createCaseController({cases,flowSeeds})
+
+// BK-2436 starts with a same-number conflict: two paired source texts, five voyage nodes and a blocking triage state.
+assert.equal(ctl.c.id,'BK-2436')
+assert.equal(ctl.decisionView().compare.length,2)
+assert.equal(ctl.decisionView().alert,'block')
+assert.equal(ctl.decisionView().legs.length,5)
+ctl.inspectReceipt(ctl.decisionView().compare[0])
+assert.equal(ctl.activeTab,'evidence')
+assert.equal(ctl.detailView().rows.length,2)
+
+// The same H01/H02 answers and responsibility note produce the 04 manual route through the real flow kernel.
+ctl.openRoute()
+ctl.updateAnswer(0,'false')
+ctl.updateAnswer(1,'true')
+ctl.updateReason('码头确认已进场且未装')
+const submitted=ctl.submitRoute()
+assert.equal(submitted.ok,true)
+assert.match(ctl.decisionView().title,/04/)
+assert.equal(ctl.decisionView().compare.length,0)
+assert.equal(ctl.decisionView().alert,'done')
+assert.equal(ctl.flowNow().stage,'04')
+
+// Historical cursors still change the visible confirmation state rather than merely changing evidence selection.
+ctl.seek(2)
+assert.equal(ctl.decisionView().alert,'wait')
+ctl.seek(5)
+assert.equal(ctl.decisionView().alert,'done')
+
+// BK-2451 keeps the confirmed connection miss as a blocking state; BK-2418 remains unconfirmed until signed off.
+ctl.openCase(2)
+assert.match(ctl.decisionView().title,/接驳失约/)
+assert.equal(ctl.decisionView().alert,'block')
+ctl.openCase(0)
+assert.equal(ctl.decisionView().alert,'wait')
+assert.ok(ctl.observations.some(o=>o.step==='submit'&&o.ref==='04'))
+assert.ok(ctl.observations.some(o=>o.step==='open'))
+console.log('Screen controller OK, DOM-independent business flow')

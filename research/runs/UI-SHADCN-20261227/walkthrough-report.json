@@ -1,0 +1,367 @@
+{
+  "offlineAudit": {
+    "file": "dist/Case.html",
+    "sizeBytes": 691518,
+    "sizeKB": 675.3,
+    "externalScripts": [],
+    "externalStylesheets": [],
+    "cdnUrls": [],
+    "basecoatReferences": [],
+    "inlineWoff2Fonts": 5
+  },
+  "viewports": {
+    "1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 940
+      },
+      "cases": {
+        "BK-2436": {
+          "overflowOk": true,
+          "scrollWidth": 1440,
+          "scrollHeight": 940,
+          "statusBox": {
+            "found": true,
+            "visible": true,
+            "top": 65,
+            "bottom": 87,
+            "right": 567,
+            "unoccluded": true,
+            "hitTag": "SPAN#headBadge"
+          },
+          "stateBox": {
+            "found": true,
+            "visible": true,
+            "top": 209,
+            "bottom": 237,
+            "right": 361,
+            "unoccluded": true,
+            "hitTag": "B#state"
+          },
+          "ownerBox": {
+            "found": true,
+            "visible": true,
+            "top": 364,
+            "bottom": 384,
+            "right": 1391,
+            "unoccluded": true,
+            "hitTag": "P#ownerText"
+          },
+          "voyageBox": {
+            "found": true,
+            "visible": true,
+            "top": 277,
+            "bottom": 420,
+            "right": 845,
+            "unoccluded": true,
+            "hitTag": "B#"
+          },
+          "primaryAction": {
+            "found": true,
+            "visible": true,
+            "top": 445,
+            "bottom": 477,
+            "right": 828,
+            "unoccluded": true,
+            "hitTag": "BUTTON#editRoute"
+          },
+          "fontAudit": {
+            "minFontPx": 12,
+            "below12": []
+          }
+        },
+        "BK-2418": {
+          "overflowOk": true,
+          "ownerBox": {
+            "found": true,
+            "visible": true,
+            "top": 364,
+            "bottom": 384,
+            "right": 1391,
+            "unoccluded": true,
+            "hitTag": "P#ownerText"
+          },
+          "primaryAction": {
+            "found": true,
+            "visible": true,
+            "top": 555,
+            "bottom": 591,
+            "right": 1003,
+            "unoccluded": true,
+            "hitTag": "BUTTON#authBtn"
+          }
+        },
+        "BK-2451": {
+          "overflowOk": true,
+          "ownerBox": {
+            "found": true,
+            "visible": true,
+            "top": 364,
+            "bottom": 384,
+            "right": 1391,
+            "unoccluded": true,
+            "hitTag": "P#ownerText"
+          },
+          "primaryAction": {
+            "found": true,
+            "visible": true,
+            "top": 535,
+            "bottom": 571,
+            "right": 989,
+            "unoccluded": true,
+            "hitTag": "BUTTON#reassessBtn"
+          }
+        }
+      },
+      "tabs": {
+        "evidence": {
+          "overflowOk": true,
+          "pairedConflictCount": 2,
+          "rawDetailsOpenByDefault": false
+        },
+        "records": {
+          "overflowOk": true,
+          "timelineRows": 6,
+          "tableRows": 6
+        }
+      }
+    },
+    "1024": {
+      "viewport": {
+        "width": 1024,
+        "height": 940
+      },
+      "cases": {
+        "BK-2436": {
+          "overflowOk": true,
+          "scrollWidth": 1024,
+          "scrollHeight": 1123,
+          "statusBox": {
+            "found": true,
+            "visible": true,
+            "top": 65,
+            "bottom": 87,
+            "right": 567,
+            "unoccluded": true,
+            "hitTag": "SPAN#headBadge"
+          },
+          "stateBox": {
+            "found": true,
+            "visible": true,
+            "top": 209,
+            "bottom": 237,
+            "right": 361,
+            "unoccluded": true,
+            "hitTag": "B#state"
+          },
+          "ownerBox": {
+            "found": true,
+            "visible": true,
+            "top": 450,
+            "bottom": 470,
+            "right": 616,
+            "unoccluded": true,
+            "hitTag": "P#ownerText"
+          },
+          "voyageBox": {
+            "found": true,
+            "visible": true,
+            "top": 745,
+            "bottom": 888,
+            "right": 1004,
+            "unoccluded": true,
+            "hitTag": "B#"
+          },
+          "primaryAction": {
+            "found": true,
+            "visible": true,
+            "top": 553,
+            "bottom": 589,
+            "right": 394,
+            "unoccluded": true,
+            "hitTag": "BUTTON#flowRouteBtn"
+          },
+          "fontAudit": {
+            "minFontPx": 12,
+            "below12": []
+          }
+        },
+        "BK-2418": {
+          "overflowOk": true,
+          "ownerBox": {
+            "found": true,
+            "visible": true,
+            "top": 450,
+            "bottom": 470,
+            "right": 616,
+            "unoccluded": true,
+            "hitTag": "P#ownerText"
+          },
+          "primaryAction": {
+            "found": true,
+            "visible": true,
+            "top": 553,
+            "bottom": 589,
+            "right": 406,
+            "unoccluded": true,
+            "hitTag": "BUTTON#authBtn"
+          }
+        },
+        "BK-2451": {
+          "overflowOk": true,
+          "ownerBox": {
+            "found": true,
+            "visible": true,
+            "top": 450,
+            "bottom": 470,
+            "right": 616,
+            "unoccluded": true,
+            "hitTag": "P#ownerText"
+          },
+          "primaryAction": {
+            "found": true,
+            "visible": true,
+            "top": 573,
+            "bottom": 609,
+            "right": 392,
+            "unoccluded": true,
+            "hitTag": "BUTTON#reassessBtn"
+          }
+        }
+      },
+      "tabs": {
+        "evidence": {
+          "overflowOk": true,
+          "pairedConflictCount": 2,
+          "rawDetailsOpenByDefault": false
+        },
+        "records": {
+          "overflowOk": true,
+          "timelineRows": 6,
+          "tableRows": 6
+        }
+      }
+    },
+    "390": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "cases": {
+        "BK-2436": {
+          "overflowOk": true,
+          "scrollWidth": 390,
+          "scrollHeight": 1471,
+          "statusBox": {
+            "found": true,
+            "visible": true,
+            "top": 126,
+            "bottom": 148,
+            "right": 258,
+            "unoccluded": true,
+            "hitTag": "SPAN#headBadge"
+          },
+          "stateBox": {
+            "found": true,
+            "visible": true,
+            "top": 300,
+            "bottom": 324,
+            "right": 101,
+            "unoccluded": true,
+            "hitTag": "B#state"
+          },
+          "ownerBox": {
+            "found": true,
+            "visible": true,
+            "top": 527,
+            "bottom": 547,
+            "right": 349,
+            "unoccluded": true,
+            "hitTag": "P#ownerText"
+          },
+          "voyageBox": {
+            "found": true,
+            "visible": true,
+            "top": 966,
+            "bottom": 1109,
+            "right": 378,
+            "unoccluded": false,
+            "hitTag": null
+          },
+          "primaryAction": {
+            "found": true,
+            "visible": true,
+            "top": 718,
+            "bottom": 754,
+            "right": 146,
+            "unoccluded": true,
+            "hitTag": "BUTTON#flowRouteBtn"
+          },
+          "fontAudit": {
+            "minFontPx": 12,
+            "below12": []
+          }
+        },
+        "BK-2418": {
+          "overflowOk": true,
+          "ownerBox": {
+            "found": true,
+            "visible": true,
+            "top": 527,
+            "bottom": 547,
+            "right": 349,
+            "unoccluded": true,
+            "hitTag": "P#ownerText"
+          },
+          "primaryAction": {
+            "found": true,
+            "visible": true,
+            "top": 738,
+            "bottom": 774,
+            "right": 158,
+            "unoccluded": true,
+            "hitTag": "BUTTON#authBtn"
+          }
+        },
+        "BK-2451": {
+          "overflowOk": true,
+          "ownerBox": {
+            "found": true,
+            "visible": true,
+            "top": 527,
+            "bottom": 547,
+            "right": 349,
+            "unoccluded": true,
+            "hitTag": "P#ownerText"
+          },
+          "primaryAction": {
+            "found": true,
+            "visible": true,
+            "top": 738,
+            "bottom": 774,
+            "right": 144,
+            "unoccluded": true,
+            "hitTag": "BUTTON#reassessBtn"
+          }
+        }
+      },
+      "tabs": {
+        "evidence": {
+          "overflowOk": true,
+          "pairedConflictCount": 2,
+          "rawDetailsOpenByDefault": false
+        },
+        "records": {
+          "overflowOk": true,
+          "timelineRows": 6,
+          "tableRows": 6
+        }
+      }
+    }
+  },
+  "interactions": {
+    "routeFormOpensOnFileUri": true,
+    "dropdownToDialogOpensOnFileUri": true
+  },
+  "errors": []
+}
