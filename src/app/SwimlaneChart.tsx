@@ -178,13 +178,13 @@ export function SwimlaneChart({
   const isMobile = viewport.width <= 900
   const isCompactDesktop = !isMobile && (viewport.height <= 800 || viewport.width <= 1100)
 
-  const labelW = isMobile ? 96 : 148
-  const topM = isMobile ? 42 : 44
+  const labelW = isMobile ? 88 : isCompactDesktop ? 132 : 152
+  const topM = isMobile ? 44 : 46
   const laneHeights = isMobile
-    ? [78, 78, 72, 76]
+    ? [84, 88, 78, 84]
     : isCompactDesktop
-      ? [84, 84, 76, 80]
-      : [96, 94, 86, 90]
+      ? [88, 90, 80, 86]
+      : [98, 98, 88, 94]
   const laneTops = [topM]
   for (let i = 1; i < 4; i++) laneTops.push(laneTops[i - 1] + laneHeights[i - 1])
   const totalH = laneTops[3] + laneHeights[3]
@@ -193,10 +193,14 @@ export function SwimlaneChart({
 
   const colCount = Math.max(model.columns.length, 2)
   const availW = Math.max(shellWidth - labelW - 2, 0)
-  const minSvgW = isMobile ? Math.max(colCount * 102, 640) : Math.max(colCount * 124, 880)
+  const minSvgW = isMobile
+    ? Math.max(colCount * 126, 760)
+    : isCompactDesktop
+      ? Math.max(colCount * 120, 840)
+      : Math.max(colCount * 134, 940)
   const svgW = isMobile ? minSvgW : Math.max(availW, minSvgW)
-  const padL = isMobile ? 28 : 36
-  const padR = isMobile ? 34 : 44
+  const padL = isMobile ? 28 : isCompactDesktop ? 24 : 36
+  const padR = isMobile ? 36 : isCompactDesktop ? 28 : 44
   const colStep = (svgW - padL - padR) / colCount
   const colX = (i: number) => padL + (i + 0.5) * colStep
 
@@ -276,9 +280,9 @@ export function SwimlaneChart({
   const xGate = colX(model.gateColIdx)
   const yGate = laneY(3)
   const gateNode = model.humanGateNode
-  const gateW = isMobile ? 100 : 114
-  const gateH = 42
-  const gateCx = Math.min(Math.max(xGate, gateW / 2 + 10), svgW - gateW / 2 - 10)
+  const gateW = isMobile ? 118 : isCompactDesktop ? 114 : 128
+  const gateH = 46
+  const gateCx = Math.min(Math.max(xGate, gateW / 2 + 8), svgW - gateW / 2 - 8)
 
   // Compute selected tether X coordinate
   let selectedTetherX: number | null = null
@@ -304,7 +308,7 @@ export function SwimlaneChart({
   const conflictPair = model.conflictNodes
   const freezeGateLineX =
     model.hasConflictFreeze && model.gateColIdx > 0
-      ? (colX(model.gateColIdx - 1) + xGate) / 2 - 4
+      ? Math.min((colX(model.gateColIdx - 1) + xGate) / 2 - 4, gateCx - gateW / 2 - 8)
       : null
 
   return (
@@ -318,7 +322,7 @@ export function SwimlaneChart({
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-muted-foreground">
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
               <circle cx="7" cy="7" r="6" fill={PALETTE.okBg}/>
@@ -401,8 +405,8 @@ export function SwimlaneChart({
             <line x1={0} y1={topM} x2={labelW} y2={topM} stroke={PALETTE.line} strokeWidth={1}/>
             <text
               x={isMobile ? 10 : 18}
-              y={27}
-              fontSize={13}
+              y={28}
+              fontSize={14}
               fontWeight={600}
               fill={PALETTE.muted}
             >
@@ -424,11 +428,11 @@ export function SwimlaneChart({
                   ) : (
                     <line x1={0} y1={y0} x2={labelW} y2={y0} stroke={PALETTE.line} strokeWidth={1}/>
                   )}
-                  {!isMobile && <LaneIcon kind={ln.icon} x={16} y={cy - 7}/>}
+                  {!isMobile && <LaneIcon kind={ln.icon} x={isCompactDesktop ? 12 : 16} y={cy - 7}/>}
                   <text
-                    x={isMobile ? 10 : 38}
+                    x={isMobile ? 10 : isCompactDesktop ? 32 : 38}
                     y={cy + 5}
-                    fontSize={isMobile ? 13 : 14}
+                    fontSize={14}
                     fontWeight={idx === 0 ? 700 : 600}
                     fill={idx === 0 ? PALETTE.ink : PALETTE.muted}
                   >
@@ -521,8 +525,8 @@ export function SwimlaneChart({
                     <rect x={x - 8} y={topM} width={16} height={totalH - topM} fill={PALETTE.white}/>
                     <path d={zig(-3.2)} fill="none" stroke={PALETTE.lineStrong} strokeWidth={1.4}/>
                     <path d={zig(3.2)} fill="none" stroke={PALETTE.lineStrong} strokeWidth={1.4}/>
-                    <rect x={x - 32} y={10} width={64} height={22} rx={4} fill={PALETTE.white} stroke={PALETTE.line}/>
-                    <text x={x} y={25.5} textAnchor="middle" fontFamily="monospace" fontSize={13} fontWeight={600} fill={PALETTE.muted}>
+                    <rect x={x - 38} y={10} width={76} height={24} rx={4} fill={PALETTE.white} stroke={PALETTE.line}/>
+                    <text x={x} y={26.5} textAnchor="middle" fontFamily="monospace" fontSize={14} fontWeight={600} fill={PALETTE.muted}>
                       {col.label}
                     </text>
                   </g>
@@ -560,10 +564,10 @@ export function SwimlaneChart({
                   <line x1={x} y1={topM} x2={x} y2={totalH} stroke={PALETTE.lineSoft} strokeWidth={1}/>
                   <text
                     x={x}
-                    y={26}
+                    y={27}
                     textAnchor="middle"
                     fontFamily={col.kind === 'gate' ? undefined : 'monospace'}
-                    fontSize={13}
+                    fontSize={14}
                     fontWeight={col.tone ? 700 : 500}
                     fill={hdrColor}
                   >
@@ -655,9 +659,9 @@ export function SwimlaneChart({
                   )}
                   <text
                     x={cx}
-                    y={yPhys - 16}
+                    y={yPhys - 17}
                     textAnchor="middle"
-                    fontSize={13}
+                    fontSize={14}
                     fontWeight={pm.isHead ? 700 : 600}
                     fill={pm.isHead ? PALETTE.ok : PALETTE.ink}
                   >
@@ -679,7 +683,7 @@ export function SwimlaneChart({
                   strokeWidth={1.8}
                   strokeDasharray="2.5 1.5"
                 />
-                <text x={gateCx} y={yPhys - 15} textAnchor="middle" fontSize={13} fill={PALETTE.muted}>
+                <text x={gateCx} y={yPhys - 16} textAnchor="middle" fontSize={14} fill={PALETTE.muted}>
                   {ctl.flowView().proposal?.deliveryDate
                     ? `${ctl.flowView().proposal.deliveryDate!.slice(5).replace('-', '/')} ${ctl.c.port}`
                     : ctl.c.port}
@@ -718,8 +722,8 @@ export function SwimlaneChart({
                     strokeWidth={1.9}
                     strokeDasharray="4 2"
                   />
-                  <rect x={xMid - 50} y={yCar - 42} width={100} height={22} rx={4} fill={PALETTE.white} stroke={PALETTE.bad} strokeWidth={1.2}/>
-                  <text x={xMid} y={yCar - 26.5} textAnchor="middle" fontSize={13} fontWeight={700} fill={PALETTE.bad}>
+                  <rect x={xMid - 55} y={yCar - 44} width={110} height={24} rx={4} fill={PALETTE.white} stroke={PALETTE.bad} strokeWidth={1.2}/>
+                  <text x={xMid} y={yCar - 27} textAnchor="middle" fontSize={14} fontWeight={700} fill={PALETTE.bad}>
                     ✕ 同号对撞
                   </text>
 
@@ -749,22 +753,22 @@ export function SwimlaneChart({
                         <circle cx={xMid} cy={yPhys} r={17} fill="none" stroke={PALETTE.bad} strokeWidth={1.5} strokeDasharray="3 2"/>
                       )}
                       <polygon
-                        points={`${xMid},${yPhys - 11} ${xMid + 11},${yPhys} ${xMid},${yPhys + 11} ${xMid - 11},${yPhys}`}
+                        points={`${xMid},${yPhys - 12} ${xMid + 12},${yPhys} ${xMid},${yPhys + 12} ${xMid - 12},${yPhys}`}
                         fill={PALETTE.bad}
                         filter="url(#r6SoftLift)"
                       />
-                      <text x={xMid} y={yPhys + 4.5} textAnchor="middle" fontFamily="monospace" fontSize={13} fontWeight={800} fill={PALETTE.white}>
+                      <text x={xMid} y={yPhys + 5} textAnchor="middle" fontFamily="monospace" fontSize={14} fontWeight={800} fill={PALETTE.white}>
                         ✕
                       </text>
                       {anSel ? (
                         <>
-                          <rect x={xMid - 42} y={yPhys - 35} width={84} height={21} rx={4} fill={PALETTE.primary}/>
-                          <text x={xMid} y={yPhys - 20} textAnchor="middle" fontSize={13} fontWeight={700} fill={PALETTE.white}>
+                          <rect x={xMid - 46} y={yPhys - 37} width={92} height={23} rx={4} fill={PALETTE.primary}/>
+                          <text x={xMid} y={yPhys - 21} textAnchor="middle" fontSize={14} fontWeight={700} fill={PALETTE.white}>
                             箱况冲突
                           </text>
                         </>
                       ) : (
-                        <text x={xMid} y={yPhys - 17} textAnchor="middle" fontSize={13} fontWeight={700} fill={PALETTE.bad}>
+                        <text x={xMid} y={yPhys - 18} textAnchor="middle" fontSize={14} fontWeight={700} fill={PALETTE.bad}>
                           箱况冲突
                         </text>
                       )}
@@ -791,8 +795,8 @@ export function SwimlaneChart({
                         const rxMid = (colX(model.replyNodes[0].colIdx) + colX(model.replyNodes[1].colIdx)) / 2
                         return (
                           <>
-                            <rect x={rxMid - 54} y={yPhys - 12} width={108} height={24} rx={4} fill={PALETTE.okBg} stroke={PALETTE.okBd}/>
-                            <text x={rxMid} y={yPhys + 4.5} textAnchor="middle" fontSize={13} fontWeight={600} fill={PALETTE.ok}>
+                            <rect x={rxMid - 64} y={yPhys - 13} width={128} height={26} rx={4} fill={PALETTE.okBg} stroke={PALETTE.okBd}/>
+                            <text x={rxMid} y={yPhys + 5} textAnchor="middle" fontSize={14} fontWeight={600} fill={PALETTE.ok}>
                               {model.replyNodes.length} 条核实已到 →
                             </text>
                           </>
@@ -813,8 +817,8 @@ export function SwimlaneChart({
                     strokeDasharray="4 3"
                   />
                   <line x1={freezeGateLineX} y1={topM} x2={freezeGateLineX} y2={totalH} stroke={PALETTE.bad} strokeWidth={2.6}/>
-                  <rect x={gateCx - 46} y={yPhys - 13} width={92} height={26} rx={4} fill={PALETTE.bad}/>
-                  <text x={gateCx} y={yPhys + 4.5} textAnchor="middle" fontSize={13} fontWeight={700} fill={PALETTE.white}>
+                  <rect x={gateCx - 52} y={yPhys - 14} width={104} height={28} rx={4} fill={PALETTE.bad}/>
+                  <text x={gateCx} y={yPhys + 5} textAnchor="middle" fontSize={14} fontWeight={700} fill={PALETTE.white}>
                     ■ 执行冻结
                   </text>
                 </g>
@@ -837,7 +841,7 @@ export function SwimlaneChart({
                     strokeWidth={1.4}
                     strokeDasharray="3 2"
                   />
-                  <text x={xMid} y={yCar - 27} textAnchor="middle" fontSize={13} fill={PALETTE.muted}>
+                  <text x={xMid} y={yCar - 27} textAnchor="middle" fontSize={14} fill={PALETTE.muted}>
                     冲突已留档
                   </text>
                   {lastPhysX !== null && (
@@ -846,11 +850,11 @@ export function SwimlaneChart({
                       <line x1={lastPhysX} y1={yPhys} x2={gateCx} y2={yPhys} stroke={PALETTE.ok} strokeWidth={3.2} strokeLinecap="round"/>
                     </>
                   )}
-                  <circle cx={gateCx} cy={yPhys} r={8} fill={PALETTE.ok}/>
-                  <text x={gateCx} y={yPhys + 4.5} textAnchor="middle" fontFamily="monospace" fontSize={13} fontWeight={700} fill={PALETTE.white}>
+                  <circle cx={gateCx} cy={yPhys} r={9} fill={PALETTE.ok}/>
+                  <text x={gateCx} y={yPhys + 5} textAnchor="middle" fontFamily="monospace" fontSize={14} fontWeight={700} fill={PALETTE.white}>
                     ✓
                   </text>
-                  <text x={gateCx} y={yPhys - 16} textAnchor="middle" fontSize={13} fontWeight={700} fill={PALETTE.ok}>
+                  <text x={gateCx} y={yPhys - 17} textAnchor="middle" fontSize={14} fontWeight={700} fill={PALETTE.ok}>
                     {ctl.flowView().p.closed ? '已结案' : `已签认 ${ctl.flowView().p.stage}`}
                   </text>
                 </g>
@@ -878,8 +882,8 @@ export function SwimlaneChart({
                       strokeDasharray="4 3"
                       markerEnd="url(#r6ArrowLeft)"
                     />
-                    <rect x={lblX - 78} y={lblY - 12} width={156} height={22} rx={4} fill={PALETTE.aiBg} stroke={PALETTE.aiBd}/>
-                    <text x={lblX} y={lblY + 3.5} textAnchor="middle" fontFamily="monospace" fontSize={13} fontWeight={600} fill={PALETTE.ai}>
+                    <rect x={lblX - 88} y={lblY - 13} width={176} height={24} rx={4} fill={PALETTE.aiBg} stroke={PALETTE.aiBd}/>
+                    <text x={lblX} y={lblY + 4} textAnchor="middle" fontFamily="monospace" fontSize={14} fontWeight={600} fill={PALETTE.ai}>
                       ◄ 按发生时 {n.backfillTime} 归位
                     </text>
                   </g>
@@ -902,8 +906,8 @@ export function SwimlaneChart({
                       strokeWidth={1.4}
                       strokeDasharray="3 2"
                     />
-                    <rect x={midX - 60} y={yLane - 39} width={120} height={21} rx={4} fill={PALETTE.aiBg} stroke={PALETTE.aiBd}/>
-                    <text x={midX} y={yLane - 24} textAnchor="middle" fontSize={13} fontWeight={600} fill={PALETTE.ai}>
+                    <rect x={midX - 66} y={yLane - 41} width={132} height={23} rx={4} fill={PALETTE.aiBg} stroke={PALETTE.aiBd}/>
+                    <text x={midX} y={yLane - 25} textAnchor="middle" fontSize={14} fontWeight={600} fill={PALETTE.ai}>
                       ◎ 同内容去重
                     </text>
                   </g>
@@ -916,10 +920,10 @@ export function SwimlaneChart({
               const xStart = colX(pn.colIdx)
               const xEnd = colX(pn.winEndColIdx!)
               const yLane = laneY(pn.lane)
-              const wL = xStart - 20
-              const wR = xEnd + 20
-              const wW = Math.max(wR - wL, 96)
-              const wH = 42
+              const wL = xStart - 26
+              const wR = xEnd + 26
+              const wW = Math.max(wR - wL, 148)
+              const wH = 44
               const wY = yLane - wH / 2
               const pSel = selectedNodeId === pn.nodeId
               const pSpot = spotlightSet.has(pn.nodeId)
@@ -958,22 +962,22 @@ export function SwimlaneChart({
                     strokeWidth={1.6}
                     strokeDasharray="5 3"
                   />
-                  <circle cx={xStart} cy={yLane} r={4.5} fill={PALETTE.white} stroke={PALETTE.warn} strokeWidth={1.8}/>
-                  <line x1={xEnd} y1={wY + 6} x2={xEnd} y2={wY + wH - 6} stroke={PALETTE.warn} strokeWidth={2}/>
+                  <circle cx={wL + 10} cy={yLane} r={4.5} fill={PALETTE.white} stroke={PALETTE.warn} strokeWidth={1.8}/>
+                  <line x1={wR - 10} y1={wY + 6} x2={wR - 10} y2={wY + wH - 6} stroke={PALETTE.warn} strokeWidth={2}/>
                   <rect
-                    x={(wL + wR) / 2 - 58}
-                    y={yLane - 11}
-                    width={116}
-                    height={22}
+                    x={(wL + wR) / 2 - 59}
+                    y={yLane - 12}
+                    width={118}
+                    height={24}
                     rx={4}
                     fill={pSel ? PALETTE.primary : PALETTE.warnBg}
                     stroke={pSel ? PALETTE.primary : PALETTE.warnBd}
                   />
                   <text
                     x={(wL + wR) / 2}
-                    y={yLane + 4.5}
+                    y={yLane + 5}
                     textAnchor="middle"
-                    fontSize={13}
+                    fontSize={14}
                     fontWeight={700}
                     fill={pSel ? PALETTE.white : PALETTE.warn}
                   >
@@ -981,10 +985,10 @@ export function SwimlaneChart({
                   </text>
                   <text
                     x={(wL + wR) / 2}
-                    y={wY - 6}
+                    y={wY - 7}
                     textAnchor="middle"
                     fontFamily="monospace"
-                    fontSize={13}
+                    fontSize={14}
                     fontWeight={600}
                     fill={PALETTE.warn}
                   >
@@ -1002,9 +1006,9 @@ export function SwimlaneChart({
               const yCar = laneY(1)
               const anSel = selectedNodeId === 'anomaly-missed'
               const anSpot = spotlightSet.has('anomaly-missed')
-              const bW = Math.min(Math.max(colStep * 0.92, 92), 112)
-              const bH = 28
-              const bX = Math.min(wallX + 7, svgW - bW - 8)
+              const bW = Math.min(Math.max(colStep * 0.9, 102), 120)
+              const bH = 30
+              const bX = Math.min(wallX + 6, svgW - bW - 6)
               const bCx = bX + bW / 2
 
               return (
@@ -1044,9 +1048,9 @@ export function SwimlaneChart({
                     />
                     <text
                       x={bCx}
-                      y={yPhys + 4.5}
+                      y={yPhys + 5}
                       textAnchor="middle"
-                      fontSize={13}
+                      fontSize={14}
                       fontWeight={700}
                       fill={anSel ? PALETTE.white : PALETTE.warn}
                     >
@@ -1062,11 +1066,11 @@ export function SwimlaneChart({
                 {lastPhysX !== null && (
                   <line x1={lastPhysX + 8} y1={yPhys} x2={colX(model.missedColIdx)} y2={yPhys} stroke={PALETTE.ok} strokeWidth={2.4} strokeDasharray="6 3"/>
                 )}
-                <circle cx={colX(model.missedColIdx)} cy={yPhys} r={7.5} fill={PALETTE.ok}/>
-                <text x={colX(model.missedColIdx)} y={yPhys + 4.5} textAnchor="middle" fontFamily="monospace" fontSize={13} fontWeight={700} fill={PALETTE.white}>
+                <circle cx={colX(model.missedColIdx)} cy={yPhys} r={9} fill={PALETTE.ok}/>
+                <text x={colX(model.missedColIdx)} y={yPhys + 5} textAnchor="middle" fontFamily="monospace" fontSize={14} fontWeight={700} fill={PALETTE.white}>
                   ✓
                 </text>
-                <text x={colX(model.missedColIdx) - 10} y={yPhys - 16} textAnchor="end" fontSize={13} fontWeight={700} fill={PALETTE.ok}>
+                <text x={colX(model.missedColIdx) - 12} y={yPhys - 17} textAnchor="end" fontSize={14} fontWeight={700} fill={PALETTE.ok}>
                   已登记失约重评
                 </text>
               </g>
@@ -1091,7 +1095,7 @@ export function SwimlaneChart({
                         : PALETTE.ok
 
                 const above = n.eventType === 'late'
-                const lblY = above ? (isSel ? cy - 23 : cy - 17) : isSel ? cy + 33 : cy + 28
+                const lblY = above ? (isSel ? cy - 24 : cy - 18) : isSel ? cy + 34 : cy + 29
                 const lblFill =
                   n.eventType === 'conflictA' || n.eventType === 'conflictB'
                     ? PALETTE.bad
@@ -1100,7 +1104,7 @@ export function SwimlaneChart({
                       : n.eventType === 'late' || n.eventType === 'dup'
                         ? PALETTE.ai
                         : PALETTE.ink
-                const pillW = Math.max(n.shortLabel.length * 13 + 18, 68)
+                const pillW = Math.max(n.shortLabel.length * 14 + 22, 74)
 
                 return (
                   <g
@@ -1127,7 +1131,7 @@ export function SwimlaneChart({
                     {n.eventType === 'conflictA' || n.eventType === 'conflictB' ? (
                       <>
                         <polygon
-                          points={`${cx},${cy - 12} ${cx + 12},${cy} ${cx},${cy + 12} ${cx - 12},${cy}`}
+                          points={`${cx},${cy - 13} ${cx + 13},${cy} ${cx},${cy + 13} ${cx - 13},${cy}`}
                           fill={n.eventType === 'conflictA' ? PALETTE.bad : PALETTE.white}
                           stroke={PALETTE.bad}
                           strokeWidth={2}
@@ -1135,10 +1139,10 @@ export function SwimlaneChart({
                         />
                         <text
                           x={cx}
-                          y={cy + 4.5}
+                          y={cy + 5}
                           textAnchor="middle"
                           fontFamily="monospace"
-                          fontSize={13}
+                          fontSize={14}
                           fontWeight={800}
                           fill={n.eventType === 'conflictA' ? PALETTE.white : PALETTE.bad}
                         >
@@ -1155,17 +1159,17 @@ export function SwimlaneChart({
                     ) : n.eventType === 'pending' ? (
                       <>
                         <rect
-                          x={cx - 9.5}
-                          y={cy - 9.5}
-                          width={19}
-                          height={19}
+                          x={cx - 10.5}
+                          y={cy - 10.5}
+                          width={21}
+                          height={21}
                           rx={3.5}
                           fill={PALETTE.warnBg}
                           stroke={PALETTE.warn}
                           strokeWidth={1.8}
                           strokeDasharray="3 1.5"
                         />
-                        <text x={cx} y={cy + 4} textAnchor="middle" fontFamily="monospace" fontSize={13} fontWeight={800} fill={PALETTE.warn}>
+                        <text x={cx} y={cy + 4.5} textAnchor="middle" fontFamily="monospace" fontSize={14} fontWeight={800} fill={PALETTE.warn}>
                           …
                         </text>
                       </>
@@ -1188,8 +1192,8 @@ export function SwimlaneChart({
                       </>
                     ) : n.eventType === 'reply' ? (
                       <>
-                        <rect x={cx - 10} y={cy - 10} width={20} height={20} rx={4} fill={PALETTE.okBg} stroke={PALETTE.ok} strokeWidth={1.8} filter="url(#r6SoftLift)"/>
-                        <text x={cx} y={cy + 4.5} textAnchor="middle" fontFamily="monospace" fontSize={13} fontWeight={800} fill={PALETTE.ok}>
+                        <rect x={cx - 11} y={cy - 11} width={22} height={22} rx={4} fill={PALETTE.okBg} stroke={PALETTE.ok} strokeWidth={1.8} filter="url(#r6SoftLift)"/>
+                        <text x={cx} y={cy + 5} textAnchor="middle" fontFamily="monospace" fontSize={14} fontWeight={800} fill={PALETTE.ok}>
                           ✓
                         </text>
                       </>
@@ -1201,16 +1205,16 @@ export function SwimlaneChart({
                       </>
                     )}
 
-                    {/* Node Label (Tier 2/3 readable 13px, never 10-12px) */}
+                    {/* Node Label (Minimum 14px readable business text) */}
                     {isSel ? (
                       <>
-                        <rect x={cx - pillW / 2} y={lblY - 15} width={pillW} height={21} rx={4} fill={PALETTE.primary}/>
-                        <text x={cx} y={lblY} textAnchor="middle" fontSize={13} fontWeight={700} fill={PALETTE.white}>
+                        <rect x={cx - pillW / 2} y={lblY - 16} width={pillW} height={23} rx={4} fill={PALETTE.primary}/>
+                        <text x={cx} y={lblY} textAnchor="middle" fontSize={14} fontWeight={700} fill={PALETTE.white}>
                           {n.shortLabel}
                         </text>
                       </>
                     ) : (
-                      <text x={cx} y={lblY} textAnchor="middle" fontSize={13} fontWeight={isSpot ? 700 : 500} fill={lblFill}>
+                      <text x={cx} y={lblY} textAnchor="middle" fontSize={14} fontWeight={isSpot ? 700 : 500} fill={lblFill}>
                         {n.shortLabel}
                       </text>
                     )}
@@ -1280,10 +1284,10 @@ export function SwimlaneChart({
                       strokeDasharray={isCalmDashed ? '4 2.5' : undefined}
                       filter="url(#r6SoftLift)"
                     />
-                    <text x={gateCx} y={yGate - 2} textAnchor="middle" fontSize={13} fontWeight={700} fill={gAccent}>
+                    <text x={gateCx} y={yGate - 4} textAnchor="middle" fontSize={14} fontWeight={700} fill={gAccent}>
                       {gateNode.shortLabel}
                     </text>
-                    <text x={gateCx} y={yGate + 14} textAnchor="middle" fontFamily="monospace" fontSize={13} fill={PALETTE.muted}>
+                    <text x={gateCx} y={yGate + 15} textAnchor="middle" fontFamily="monospace" fontSize={14} fill={PALETTE.muted}>
                       {gateNode.subLabel ?? ''}
                     </text>
                   </g>
@@ -1347,7 +1351,7 @@ export function SwimlaneChart({
           <div className="ni-grid">
             {/* Col 1: Fact & Verbatim Quote */}
             <div className="ni-cell">
-              <div className="text-[13px] font-semibold text-muted-foreground mb-1.5">事实与回执原文</div>
+              <div className="text-[14px] font-semibold text-muted-foreground mb-1.5">事实与回执原文</div>
               <p className="text-[14px] leading-6 text-foreground">{selectedNode.fact}</p>
 
               {selectedNode.evidenceMode === 'conflictPair' && model.conflictReceipts.length >= 2 ? (
@@ -1390,7 +1394,7 @@ export function SwimlaneChart({
 
             {/* Col 2: Linked Rules (Bidirectional Spotlight) */}
             <div className="ni-cell">
-              <div className="text-[13px] font-semibold text-muted-foreground mb-1.5">关联规则</div>
+              <div className="text-[14px] font-semibold text-muted-foreground mb-1.5">关联规则</div>
               {(() => {
                 const linkedRules = model.rules.filter(
                   (r) => selectedNode.rules.includes(r.id) || r.nodes.includes(selectedNode.nodeId)
@@ -1434,7 +1438,7 @@ export function SwimlaneChart({
 
             {/* Col 3: Next-Step Impact & Quick Action */}
             <div className="ni-cell">
-              <div className="text-[13px] font-semibold text-muted-foreground mb-1.5">下一步影响</div>
+              <div className="text-[14px] font-semibold text-muted-foreground mb-1.5">下一步影响</div>
               <p className="text-[14px] leading-6 text-foreground">{selectedNode.impact}</p>
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 {selectedNode.actionTrigger && selectedNode.actionLabel && (
@@ -1516,7 +1520,7 @@ export function SwimlaneChart({
           </span>
         </div>
 
-        <div className="flex items-center gap-3 text-[13px] text-muted-foreground">
+        <div className="flex items-center gap-3 text-[14px] text-muted-foreground">
           {selectedNode ? (
             <span className="font-medium text-foreground truncate max-w-[260px]">已选：{selectedNode.title}</span>
           ) : (

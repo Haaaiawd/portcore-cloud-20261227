@@ -83,7 +83,7 @@ export function App({controller: ctl}: {controller: CaseController}) {
                       )}
                     >
                       <span className={cn('case-glyph', tone)} aria-hidden="true"/>
-                      <span className="type-mono font-semibold text-[13px] md:text-[14px]">{item.id}</span>
+                      <span className="type-mono font-semibold text-[14px]">{item.id}</span>
                       <span className="hidden xl:inline text-[14px] text-muted-foreground">{item.port}</span>
                       <span className="sr-only">{ctl.status(projection)}</span>
                     </button>
@@ -106,7 +106,7 @@ export function App({controller: ctl}: {controller: CaseController}) {
                         key={value}
                         id={'tab-' + value}
                         value={value}
-                        className="flex-none rounded-none px-1.5 pb-1.5 pt-1 text-[13px] md:px-2 lg:px-2.5 md:pb-2 md:pt-1.5 md:text-[14px] focus-visible:border-transparent focus-visible:ring-0 focus-visible:outline-none data-[state=active]:font-semibold data-[state=active]:text-primary"
+                        className="flex-none rounded-none px-1.5 pb-1.5 pt-1 text-[14px] md:px-2 lg:px-2.5 md:pb-2 md:pt-1.5 focus-visible:border-transparent focus-visible:ring-0 focus-visible:outline-none data-[state=active]:font-semibold data-[state=active]:text-primary"
                       >
                         <span>{label}</span>
                         {count !== null && (
@@ -126,11 +126,11 @@ export function App({controller: ctl}: {controller: CaseController}) {
                   size="sm"
                   data-historic={historic ? 'true' : 'false'}
                   title="回到最后一条回执"
-                  className="bg-card h-8 px-1.5 text-[13px] md:px-2.5"
+                  className="bg-card h-8 px-1.5 text-[14px] md:px-2.5"
                   onClick={() => ctl.seekAndStop(c.events.length - 1)}
                 >
                   <CalendarDays className="hidden size-3.5 lg:inline"/>
-                  <span id="clock" className="type-mono text-[13px]">
+                  <span id="clock" className="type-mono text-[14px]">
                     {cursorReceipt ? `${day(cursorReceipt.receivedAt)} ${time(cursorReceipt.receivedAt)}` : ''}
                   </span>
                 </Button>
@@ -141,7 +141,7 @@ export function App({controller: ctl}: {controller: CaseController}) {
                   variant="outline"
                   size="sm"
                   data-playing={ctl.playing ? 'true' : 'false'}
-                  className="bg-card h-8 px-1.5 text-[13px] md:px-2.5"
+                  className="bg-card h-8 px-1.5 text-[14px] md:px-2.5"
                   onClick={() => ctl.togglePlay()}
                 >
                   {ctl.playing ? <Pause className="size-3.5"/> : <Play className="size-3.5"/>}
@@ -153,7 +153,7 @@ export function App({controller: ctl}: {controller: CaseController}) {
                   id="export"
                   variant="outline"
                   size="sm"
-                  className="hidden md:inline-flex bg-card h-8 px-2.5 text-[13px]"
+                  className="hidden md:inline-flex bg-card h-8 px-2.5 text-[14px]"
                   onClick={downloadExport}
                 >
                   <Download className="size-3.5"/>
@@ -165,7 +165,7 @@ export function App({controller: ctl}: {controller: CaseController}) {
                   variant="outline"
                   size="sm"
                   aria-label="导出记录"
-                  className="md:hidden bg-card h-8 px-1.5 text-[13px]"
+                  className="md:hidden bg-card h-8 px-1.5 text-[14px]"
                   onClick={downloadExport}
                 >
                   <Download className="size-3.5"/>

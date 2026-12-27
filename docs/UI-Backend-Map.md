@@ -4,7 +4,7 @@
 
 > **内核不变性核查结论**：本轮泳道图核心工作台迁移（R6）未改动 `src/events.ts`、`src/confirmation.ts`、`src/core.ts`、`src/flow.ts`、`src/policy.ts` 任何一行代码；UI 通过 `src/app/controller.ts`、`src/app/swimlane-model.ts` 纯投影函数与 `src/types/kernel/{core,flow}.d.ts` 类型边界调用既有内核。核对过程中未发现需要绕过或修改内核逻辑的阻塞缺陷；既有边界约束（例如时间游标、多票授权一致、签认失效重审、确认失约重评、结案前置条件）均在 UI 端真实暴露且未隐藏阻断。
 >
-> **R6 界面结构升级**：以多方时序泳道图（`#swimlane` / `#swimlaneCanvas` + 就地详情条 `#nodeInspector` + 集成游标 `#prev/#range/#next/#count`）取代 R5 的左侧边栏、4 格 KPI 指标条与 5 步垂直列表；案件目的地、状态、下一责任人与唯一主操作统一置于泳道图上方裁决带；`05` 阶段在途与交付节点（`#miles`）紧接泳道图底部延续展示；办理关口条（`#phaseLine`）、规则依据与原文（`#causalDock`）及费用/授权依据（`#execDetails`）统一收敛于图下方并默认折叠详情。所有业务入口 ID、表单字段与导出结构保持完全兼容。
+> **R6 / R7 界面结构与视觉规范**：以多方时序泳道图（`#swimlane` / `#swimlaneCanvas` + 就地详情条 `#nodeInspector` + 集成游标 `#prev/#range/#next/#count`）取代 R5 的左侧边栏、4 格 KPI 指标条与 5 步垂直列表；案件目的地、状态、下一责任人与唯一主操作统一置于泳道图上方裁决带；`05` 阶段在途与交付节点（`#miles`）紧接泳道图底部延续展示；办理关口条（`#phaseLine`）、规则依据与原文（`#causalDock`）及费用/授权依据（`#execDetails`）统一收敛于图下方并默认折叠详情。R7 进一步将全部 `READY`/`STOP`/`CHECK` 状态下的唯一主操作按钮（含唯一主操作态 `#editRoute`）统一为深港蓝实底 `#183652`（暗色模式 `#6AA2CE` + `#0E1318`），次级「核对箱况」保留轮廓样式，并将处理/证据/记录三页可见业务文字统一下限为 `14px`。所有业务入口 ID、表单字段与导出结构保持完全兼容。
 
 ---
 
@@ -83,7 +83,7 @@
   - 保留同游标真实追加顺序（`actionOrder`）。
 - **成功可见结果**
   - `decision.allowed === true` 时弹窗关闭；
-  - `#phaseLine`「执行复核」变为绿色「允许」，主按钮自动切换为绿色 `#receiptBtn`（「登记办理回执」）；
+  - `#phaseLine`「执行复核」变为绿色「允许」，主按钮自动切换为深港蓝实底 `#receiptBtn`（「登记办理回执」）；
   - `#execDetails` 展开可见 `复核：允许办理`；「记录」页时间线新增「执行复核」记录。
 - **阻断可见结果**
   - `decision.allowed === false` 时弹窗保持打开，`#flowError` 展示 `复核阻断：...`（列出内核返回的 `reasons` 与 `missingEvidence`）；
@@ -97,7 +97,7 @@
 ## 4. 实际办理回执（`recordExecutionReceipt`）
 
 - **UI 入口**
-  - 处理页「办理与跟踪」卡片：当 `04` 阶段已有 `allowed === true` 的实施复核且尚未登记办理回执时，为主按钮 `#receiptBtn`（「登记办理回执」，绿色强调）；
+  - 处理页「办理与跟踪」卡片：当 `04` 阶段已有 `allowed === true` 的实施复核且尚未登记办理回执时，为主按钮 `#receiptBtn`（「登记办理回执」，深港蓝实底）；
   - 打开 `#flowForm` 弹窗录入核对依据与声明后提交。
 - **前置条件**
   - 案件未结案；存在已通过的 `execution-review` 且未登记过 `execution-receipt`；
@@ -173,7 +173,7 @@
 ## 7. 失约后重评（`reassessFlow`）
 
 - **UI 入口**
-  - 处理页「办理与跟踪」卡片：当 `p.tracking.reassessmentRequired === true`（存在确认失约 `MISSED` 且之后尚无 `reassess` 记录）且未暂停/未结案时，提升为红色危险主按钮 `#reassessBtn`（「失约后重评」）；
+  - 处理页「办理与跟踪」卡片：当 `p.tracking.reassessmentRequired === true`（存在确认失约 `MISSED` 且之后尚无 `reassess` 记录）且未暂停/未结案时，提升为深港蓝实底唯一主按钮 `#reassessBtn`（「失约后重评」），同时通过旁侧 `CHECK` 徽章与阻断条表达待重评语义；
   - 点击打开 `#flowForm` 弹窗录入重评结论与核对声明。
 - **前置条件**
   - 存在已确认接驳失约（`tracking.exception != null`）且此后尚未完成重评；
@@ -198,7 +198,7 @@
 ## 8. 签收结案（`closeCase`）
 
 - **UI 入口**
-  - 处理页「办理与跟踪」卡片：在 `05` 阶段且签收凭证、全票完整费用授权、签认有效、无未完成失约重评全部齐备时，提升为绿色主按钮 `#closeBtn`（「签收结案核对」）；前提未齐时收纳在 `#moreActions` 中，仍允许触发以验证阻断明细；
+  - 处理页「办理与跟踪」卡片：在 `05` 阶段且签收凭证、全票完整费用授权、签认有效、无未完成失约重评全部齐备时，提升为深港蓝实底唯一主按钮 `#closeBtn`（「签收结案核对」）；前提未齐时收纳在 `#moreActions` 中，仍允许触发以验证阻断明细；
   - 点击打开 `#flowForm` 弹窗，勾选签收与费用授权核对声明并填写结案说明后提交。
 - **前置条件**
   - 内核 `closeCase()` 严格校验全部五项硬门槛：

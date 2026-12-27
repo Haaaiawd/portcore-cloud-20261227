@@ -98,7 +98,7 @@ export function EvidencePage({controller: ctl}: {controller: CaseController}) {
             </span>
           </div>
           <div className="graph px-4 pb-3 pt-3.5">
-            <div className="mb-2.5 flex items-center gap-4 text-[13px] text-muted-foreground">
+            <div className="mb-2.5 flex items-center gap-4 text-[14px] text-muted-foreground">
               <span className="flex items-center gap-1.5"><i className="legend-block"/>非重复</span>
               <span className="flex items-center gap-1.5"><i className="legend-block ghost"/>重复</span>
               <b id="unit" className="type-mono ml-auto font-normal">每行 {ceiling / 12} 分钟</b>
@@ -172,7 +172,7 @@ export function EvidencePage({controller: ctl}: {controller: CaseController}) {
               <div className="my-2.5 grid gap-2.5 sm:grid-cols-2">
                 {detail.rows.map((receipt: any) => (
                   <div key={receipt.eventId + receipt.receivedAt + receipt.kind} className="rounded-md border border-[var(--bad-bd)] bg-[var(--bad-bg)] p-3">
-                    <div className="flex items-center justify-between gap-2 text-[13px] text-[var(--bad)] font-semibold">
+                    <div className="flex items-center justify-between gap-2 text-[14px] text-[var(--bad)] font-semibold">
                       <span>{receipt.source} · {names[receipt.kind] ?? receipt.kind}</span>
                       <span className="type-mono">{time(receipt.receivedAt)}</span>
                     </div>

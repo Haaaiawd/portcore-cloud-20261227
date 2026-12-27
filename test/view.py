@@ -29,6 +29,35 @@ with sync_playwright() as p:
         page.fill('#find',text)
     def show_records():
         tab('records')
+    def assert_min_font_14():
+        bad=page.evaluate("""() => {
+            const out=[];
+            const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+            const seen=new Set();
+            while(w.nextNode()){
+                const n=w.currentNode;
+                if(!n.nodeValue||!n.nodeValue.trim())continue;
+                const el=n.parentElement;
+                if(!el||seen.has(el)||el.closest('.sr-only'))continue;
+                seen.add(el);
+                const cs=getComputedStyle(el);
+                if(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity)===0)continue;
+                const r=el.getBoundingClientRect();
+                if(r.width===0||r.height===0)continue;
+                const fs=parseFloat(cs.fontSize);
+                if(fs<13.99)out.push(el.tagName+':'+fs+':'+n.nodeValue.trim().slice(0,20));
+            }
+            return out;
+        }""")
+        assert not bad,f'Visible text < 14px: {bad[:5]}'
+    def assert_primary_cta(sel):
+        style=page.evaluate("""(s) => {
+            const el=document.querySelector(s);
+            if(!el)return null;
+            const cs=getComputedStyle(el);
+            return {bg:cs.backgroundColor,color:cs.color};
+        }""",sel)
+        assert style=={'bg':'rgb(24, 54, 82)','color':'rgb(255, 255, 255)'},f'Primary CTA {sel} style mismatch: {style}'
 
     for w in [1440,1024,390]:
         page.set_viewport_size(dict(width=w,height=940))
@@ -36,8 +65,11 @@ with sync_playwright() as p:
         assert page.locator('#swimlaneCanvas .sw-node').count()>=7 and page.locator('#compare button').count()==2
         assert page.locator('#swimlaneCanvas [data-node="anomaly-conflict"]').count()==1
         assert page.locator('#swimlaneCanvas [data-node="human-gate"]').count()==1
+        assert_primary_cta('#editRoute')
+        assert_min_font_14()
         page.locator('#swimlaneCanvas [data-node="anomaly-conflict"]').click()
         assert page.locator('#nodeInspector').is_visible() and 'RC-2436-03' in read('#nodeInspector')
+        assert_min_font_14()
         page.keyboard.press('Escape')
         assert not page.locator('#nodeInspector').is_visible()
 
@@ -45,9 +77,12 @@ with sync_playwright() as p:
         page.locator('#list button').first.click()
         page.wait_for_timeout(60)
         assert read('#state')=='已装船'
+        assert_primary_cta('#authBtn')
+        assert_min_font_14()
         if len(sys.argv)>1 and w==1440:page.screenshot(path=sys.argv[1],full_page=True)
         tab('evidence')
         assert '5 条' in read('#total')
+        assert_min_font_14()
         page.locator('.series').nth(4).click()
         assert '补入历史' in read('#detail')
         set_find('RC-2418-04')
@@ -177,6 +212,8 @@ with sync_playwright() as p:
         page.wait_for_timeout(60)
         assert '待确认' in read('#decisionTitle')
         assert read('#state')=='接驳失约' and '替代' in read('#action')
+        assert_primary_cta('#reassessBtn')
+        assert_min_font_14()
         page.click('#play');page.click('#play')
         assert read('#state')=='已进场'
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

@@ -1,6 +1,6 @@
-# PortCore R6 泳道图正式迁移实施说明
+# PortCore R6 / R7 泳道图正式迁移与视觉修复实施说明
 
-基线提交：`6e5554e0a9514d1fa2d55b595064e71ea4f72f06`（分支 `feat/portcore-swimlane`）
+基线提交：`951a676011c1f71c3fe978f3e31bf1c26000574b`（R6 泳道图迁移基线，分支 `feat/portcore-swimlane`；前序 R5 基线 `6e5554e0a9514d1fa2d55b595064e71ea4f72f06`）
 产出截图：`bk2418-desktop.png`、`bk2418-mobile.png`、`bk2436-desktop.png`、`bk2436-mobile.png`、`bk2451-desktop.png`、`bk2451-mobile.png`
 
 ---
@@ -24,8 +24,8 @@
 
 3. **统一工作台壳层 `src/app/App.tsx`、`src/app/ProcessPage.tsx`、`src/index.css`**：
    - 取消 R5 左侧宽边栏、4 格 KPI 指标条与 5 步垂直列表，改为顶部统一命令与切案栏 + 全宽裁决主操作带 + 泳道核心主舞台 + 默认收敛的规则/关口/费用抽屉 + 低权重元数据页脚。
-   - **视觉系统**：完整落实日间盐雾白 `#F7F6F2`、船舱白 `#FFFFFF`、暖砂灰 `#EFECE6`、缆绳灰 `#E2DFD7`、深渊墨 `#141A21`、港口灰 `#545E69`、深港蓝 `#183652`、声呐青 `#266D7A`/`#E9F3F5` 及 5 组状态色与深色模式 token；严格遵循 70/20/8/2 比例，零紫粉渐变。
-   - **三档字体**：大标题/关键目的地（19–22px）、常规业务正文（14–15px）、必要等宽数据（13–14px），浏览器实测可见元素 `<13px` 数量为 **0**。
+   - **视觉系统与统一主操作（R7 修复）**：完整落实日间盐雾白 `#F7F6F2`、船舱白 `#FFFFFF`、暖砂灰 `#EFECE6`、缆绳灰 `#E2DFD7`、深渊墨 `#141A21`、港口灰 `#545E69`、深港蓝 `#183652`、声呐青 `#266D7A`/`#E9F3F5` 及 5 组状态色与深色模式 token；严格遵循 70/20/8/2 比例，零紫粉渐变。无论 `READY`、`STOP` 或 `CHECK`，当前办理区唯一主按钮（`#authBtn` / `#executeBtn` / `#receiptBtn` / `#evidenceBtn` / `#closeBtn` / `#reassessBtn` / `#resumeBtn` 以及唯一主操作态的 `#editRoute`）一律统一为深港蓝实底 `#183652` + 白字 `#FFFFFF`（暗色模式 `#6AA2CE` + `#0E1318`），不再用状态色铺满整颗主按钮；次级「核对箱况」按钮保留白底轮廓样式；异常与待办继续通过按钮旁的 `STOP`/`CHECK` 状态徽章、几何形状与布局边框明确传达。
+   - **三档字体与最小 14px 约束（R7 修复）**：取消全部 `text-[13px]`、`fontSize={13}` 及 13px 徽章/芯片/刻度/明细样式；统一为大标题与关键目的地（19–22px）、常规业务正文与操作（14–16px）、必要等宽数据（14px）。同步微调泳道图 1024px 紧凑桌面列宽与计划窗边距（无撞线、无裁切、1024px 7 列完整可见）。真实 Chromium 在 1440×900、1024×768、390×844 下遍查处理/证据/记录三页及展开抽屉与弹窗，可见业务文字 `<14px` 数量为 **0**。
    - **业务写入零旁路**：箱况签认仍经 `#routeForm` → `reviewRoute` / `decide(A5)` / `confirmRoute`；授权、复核、回执、补证、暂停/恢复、失约重评、结案仍经 `FlowDialog` → `controller.submitFlow()` → 只读内核。
 
 ---
@@ -39,31 +39,34 @@
    - `#authBtn`、`#executeBtn`、`#receiptBtn`、`#evidenceBtn`、`#pauseBtn`、`#resumeBtn`、`#reassessBtn`、`#closeBtn`、`#moreActions`、`#flowForm` 全字段；
    - `#range`、`#prev`、`#next`、`#count`（在主泳道页与证据页均按同一 `controller.pos` 可用，且 Radix Tabs 卸载非活动面板无重复 ID）、`#play`、`#date`、`#clock`、`#replayPill`、`#backLatest`、`#export`、`#mobileExport`；
    - 证据页与记录页全部原有 ID 与交互，以及 `S01-R04` / `T005-R01` JSON 导出结构。
-3. **测试更新**：仅更新 `test/view.py` 1 处（原 `#legs button` 计数 5 的断言替换为等价更强的泳道交互断言：校验 `#swimlaneCanvas .sw-node` ≥ 7、`anomaly-conflict` 与 `human-gate` 节点存在、点击异常节点展开 `#nodeInspector` 且含 `RC-2436-03`、`Esc` 正确收起，同时保留 `#compare button == 2` 及全部原有业务断言）。`test/browser-flow.py`、`test/policy.py`、`test/screen.mjs` 及全部 136 个单元测试均未改动直接通过。
+3. **测试更新**：
+   - R6：将 `test/view.py` 原 `#legs button` 计数 5 断言替换为等价更强的泳道交互断言（校验 `#swimlaneCanvas .sw-node` ≥ 7、`anomaly-conflict` 与 `human-gate` 节点存在、点击异常节点展开 `#nodeInspector` 且含 `RC-2436-03`、`Esc` 正确收起，同时保留 `#compare button == 2` 及全部原有业务断言）。
+   - R7：在 `test/view.py` 中补充三案唯一主操作统一深港蓝实底（`rgb(24, 54, 82)` / `rgb(255, 255, 255)`）与三视口可见业务文字 `>= 14px` 回归断言；`test/browser-flow.py`、`test/policy.py`、`test/screen.mjs` 及全部 136 个单元测试均未改动直接通过。
 
 ---
 
-## 三、自动化验证与三态构建结果
+## 三、自动化验证与三态构建结果（R7 实测）
 
-- `npm ci --ignore-scripts`：通过（479 packages）
 - `npm run typecheck`：通过（0 errors）
 - `npm test`：**136 / 136** 通过
+- `npm run build`：通过（输出 `dist/Case.html`）
 - `node test/screen.mjs`：通过（DOM-independent controller 全流程）
-- `python3 test/policy.py`：通过（31 tables、124 simulated tests、A5 注入与基线一致）
-- `python3 test/view.py`：通过（1440 / 1024 / 390 三视口全流程与泳道节点断言）
+- `python3 test/policy.py`：通过（31 tables、124 simulated tests、incomplete / invalid ZIP / digest / A5 与基线一致）
+- `python3 test/view.py`：通过（1440 / 1024 / 390 三视口全流程、泳道节点、深港蓝主 CTA 与 `>=14px` 断言）
 - `python3 test/browser-flow.py`：通过（**59 assertions / 27 snapshots**，0 pageerror / 0 console error）
 - **三态确定性构建 SHA-256 一致性**（`@import "tailwindcss" source(".");` 严格限定扫描 `src/`，不含 `dist/` 与 `design/`）：
-  - clean-first：`b1613f2f36a0997a74c94a960da3638bdea4a70fbca9507ac07ced6b0b90e9e2`
-  - retained rebuild：`b1613f2f36a0997a74c94a960da3638bdea4a70fbca9507ac07ced6b0b90e9e2`
-  - clean-copy / git-archive rebuild：`b1613f2f36a0997a74c94a960da3638bdea4a70fbca9507ac07ced6b0b90e9e2`
+  - clean-first：`d915d099b39843e87320525277c1a222bdd14c2d9f9df5ff32e0d545440018ad`
+  - retained rebuild：`d915d099b39843e87320525277c1a222bdd14c2d9f9df5ff32e0d545440018ad`
+  - clean-copy / git-archive rebuild：`d915d099b39843e87320525277c1a222bdd14c2d9f9df5ff32e0d545440018ad`
 - **真实 Chromium 三视口实测（1440×900、1024×768、390×844）**：
-  - 0 pageerror、0 console error、0 横向溢出（所有案例与交互展开态 `scrollWidth === innerWidth`）；
-  - 1440×900 / 1024×768 / 390×844 首屏同时可见目的地、状态、泳道主图、下一责任人与唯一主操作；
-  - 已验证事件点 / 异常点 / 计划窗 / 人工关口点击与移动端触控、键盘 `ArrowRight`/`Escape`、三案切换复位、游标回退隐藏未来冲突与失约。
+  - 0 pageerror、0 console error、0 横向溢出（所有案例、三页及交互展开态 `scrollWidth <= innerWidth`）、0 处 SVG 文字重叠或裁切；
+  - 全部处理/证据/记录三页及展开面板/表单中可见业务文字 `<14px` 数量为 **0**；
+  - 三案唯一主操作在日间模式均为 `rgb(24, 54, 82)` (`#183652`) + `rgb(255, 255, 255)`，切至 `.dark` 暗色模式均为 `rgb(106, 162, 206)` (`#6AA2CE`) + `rgb(14, 19, 24)` (`#0E1318`)；次级 `#editRoute` 保持白底轮廓样式；
+  - 1440×900 / 1024×768 / 390×844 首屏同时可见目的地、状态、泳道主图、下一责任人与唯一主操作（1024×768 三案泳道 7 列完整入框无右缘裁切）。
 
 ---
 
 ## 四、未验项说明
 
-- **深色模式视觉走查**：已按用户给定 token（`#0E1318` / `#161D24` / `#25303B` / `#E8ECF0` / `#6AA2CE`）写入 `src/index.css` 的 `.dark` 变量，但本轮验收重点为日间模式，页面未额外增加深色切换按钮，也未单独抓取深色模式截图。
+- **深色模式整页视觉走查**：已按用户给定 token（`#0E1318` / `#161D24` / `#25303B` / `#E8ECF0` / `#6AA2CE`）写入 `src/index.css` 的 `.dark` 变量，并在 Chromium 中验证 `.dark` 下三案唯一主按钮渲染为 `#6AA2CE` + `#0E1318`；页面未额外增加深色切换按钮，也未单独抓取整页深色模式截图。
 - **真实外部模型与线上服务**：按本单范围要求未接入真实模型 API、未访问真实账号或生产服务、未合并 `main` 或执行部署。

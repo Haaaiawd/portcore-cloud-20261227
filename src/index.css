@@ -278,8 +278,11 @@
 }
 
 /* ── Semantic Status Pills & Badges ────────────────────────────────────── */
+[data-slot="badge"] {
+  font-size: 14px;
+}
 .status-badge {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   padding: 3px 10px;
   border-radius: 4px;
@@ -315,7 +318,7 @@
   border: 1px solid var(--ai-bd);
   color: var(--ai);
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   padding: 2px 9px;
   border-radius: 4px;
@@ -330,7 +333,7 @@
   background: var(--warn-bg);
   border: 1px solid var(--warn-bd);
   color: var(--warn);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -339,7 +342,7 @@
   border: 1px solid var(--warn-bd);
   border-radius: 999px;
   padding: 1px 9px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--warn);
   font-weight: 600;
 }
@@ -361,23 +364,7 @@
   border-left-color: var(--ok);
 }
 
-/* Primary CTA semantic variants */
-.cta-stop {
-  background: var(--bad);
-  color: #FFFFFF;
-  border: 1px solid var(--bad);
-}
-.cta-stop:hover:not(:disabled) {
-  filter: brightness(0.92);
-}
-.cta-check {
-  background: var(--warn);
-  color: #FFFFFF;
-  border: 1px solid var(--warn);
-}
-.cta-check:hover:not(:disabled) {
-  filter: brightness(0.92);
-}
+/* Unified sole primary CTA (Deep Harbor Blue #183652 light / #6AA2CE dark) */
 .cta-primary {
   background: var(--primary);
   color: var(--primary-foreground);
@@ -386,21 +373,8 @@
 .cta-primary:hover:not(:disabled) {
   filter: brightness(1.08);
 }
-.cta-ready {
-  background: var(--card);
-  color: var(--ok);
-  border: 1.5px solid var(--ok);
-}
-.cta-ready:hover:not(:disabled) {
-  background: var(--ok-bg);
-}
-.cta-ok-solid {
-  background: var(--ok);
-  color: #FFFFFF;
-  border: 1px solid var(--ok);
-}
-.cta-ok-solid:hover:not(:disabled) {
-  filter: brightness(0.93);
+.dark .cta-primary:hover:not(:disabled) {
+  filter: brightness(0.94);
 }
 
 /* ── Inline Route Sign-off Drawer ──────────────────────────────────────── */
@@ -641,7 +615,7 @@
 .mile b span {
   border-radius: 4px;
   padding: 1px 8px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   background: var(--draft-bg);
   color: var(--draft);
@@ -663,7 +637,7 @@
   color: var(--bad);
 }
 .mile small {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted-foreground);
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
@@ -694,7 +668,7 @@
   border-right: none;
 }
 .phase-cell span {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted-foreground);
   white-space: nowrap;
   overflow: hidden;
@@ -746,13 +720,13 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: 14px;
   padding: 3px 10px;
   border-radius: 4px;
   border: 1px solid var(--border);
   background: var(--background);
   color: var(--foreground);
-  max-width: 340px;
+  max-width: 380px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -891,7 +865,7 @@
   margin-top: 8px;
 }
 .chip {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 .bill-list {
@@ -909,26 +883,26 @@
 }
 .bill-id {
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* ── Evidence Page Plot & Inspector ────────────────────────────────────── */
 .plot {
   position: relative;
   display: grid;
-  grid-template-columns: 34px repeat(auto-fit, minmax(44px, 1fr));
+  grid-template-columns: 42px repeat(auto-fit, minmax(52px, 1fr));
   align-items: end;
-  min-height: 164px;
+  min-height: 168px;
   border-bottom: 1px solid var(--border);
 }
 .axis {
   position: relative;
   display: flex;
-  height: 132px;
+  height: 136px;
   align-items: stretch;
   border-right: 1px solid var(--border);
   color: var(--muted-foreground);
-  font-size: 13px;
+  font-size: 14px;
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 .axis div {
@@ -943,7 +917,7 @@
   position: absolute;
   bottom: 0;
   left: 0;
-  font-size: 13px;
+  font-size: 14px;
 }
 .series {
   position: relative;
@@ -994,7 +968,7 @@
   position: absolute;
   bottom: 26px;
   color: var(--muted-foreground);
-  font-size: 13px;
+  font-size: 14px;
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 .series > span:last-child {
@@ -1002,7 +976,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   color: var(--muted-foreground);
-  font-size: 13px;
+  font-size: 14px;
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   white-space: nowrap;
 }
@@ -1057,7 +1031,7 @@
   overflow: auto;
   border-top: 1px solid var(--border);
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
   white-space: pre-wrap;
   word-break: break-word;
@@ -1066,7 +1040,7 @@
 /* ── Records Ledger & Timeline ─────────────────────────────────────────── */
 .timeline-row {
   display: grid;
-  grid-template-columns: 98px 84px minmax(0, 1fr) auto;
+  grid-template-columns: 112px 92px minmax(0, 1fr) auto;
   gap: 10px;
   align-items: center;
   width: 100%;
@@ -1083,7 +1057,7 @@
 .timeline-row .tt {
   color: var(--muted-foreground);
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  font-size: 13px;
+  font-size: 14px;
 }
 .timeline-row .tk {
   font-weight: 600;
@@ -1097,7 +1071,7 @@
 }
 .timeline-row .ta {
   color: var(--muted-foreground);
-  font-size: 13px;
+  font-size: 14px;
 }
 .timeline-row.execution-review .tk,
 .timeline-row.execution-receipt .tk {
@@ -1134,7 +1108,7 @@
   color: var(--muted-foreground);
 }
 .filter-tag {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted-foreground);
 }
 .empty-row {
@@ -1196,8 +1170,11 @@
   #export {
     display: none;
   }
+  .cs-pill {
+    max-width: 100%;
+  }
   .timeline-row {
-    grid-template-columns: 84px minmax(0, 1fr) auto;
+    grid-template-columns: 98px minmax(0, 1fr) auto;
   }
   .timeline-row .tk {
     display: none;
@@ -1211,6 +1188,6 @@
     display: none;
   }
   .plot {
-    grid-template-columns: 30px repeat(auto-fit, minmax(38px, 1fr));
+    grid-template-columns: 38px repeat(auto-fit, minmax(46px, 1fr));
   }
 }

@@ -135,13 +135,8 @@ export function ProcessPage({controller: ctl}: {controller: CaseController}) {
   const secondaryFlowDefs = visibleActions.filter(([id]) => id !== flow.primaryAction)
   const routeIsSolePrimary = !primaryFlowDef && !p.closed
 
-  // Determine calm vs emphatic CTA styling (READY stays calm; CHECK missed uses amber; STOP conflict uses crimson)
+  // Unified sole primary CTA styling across READY / STOP / CHECK (Deep Harbor Blue #183652 / dark #6AA2CE)
   function primaryCtaClass(): string {
-    if (flow.primaryAction === 'reassessBtn') return 'cta-check'
-    if (flow.primaryTone === 'danger') return 'cta-stop'
-    if (flow.primaryTone === 'ok') return 'cta-ok-solid'
-    if (model.verdictCode === 'READY') return 'cta-ready'
-    if (model.verdictCode === 'CHECK') return 'cta-check'
     return 'cta-primary'
   }
 
@@ -265,14 +260,7 @@ export function ProcessPage({controller: ctl}: {controller: CaseController}) {
                     className={cn(
                       'h-9 text-[14px]',
                       routeIsSolePrimary
-                        ? cn(
-                            'px-4 font-semibold',
-                            decision.alert === 'block' || p.manualStatus?.reviewRequired
-                              ? 'cta-stop'
-                              : model.verdictCode === 'CHECK'
-                                ? 'cta-check'
-                                : 'cta-primary'
-                          )
+                        ? 'px-4 font-semibold cta-primary'
                         : 'bg-card font-medium'
                     )}
                     onClick={openRouteDrawer}
@@ -359,7 +347,7 @@ export function ProcessPage({controller: ctl}: {controller: CaseController}) {
                 onClick={() => ctl.inspectReceipt(ev)}
                 className="conflict-card"
               >
-                <div className="flex items-center justify-between gap-2 text-[13px] text-[var(--bad)] font-semibold">
+                <div className="flex items-center justify-between gap-2 text-[14px] text-[var(--bad)] font-semibold">
                   <span className="type-mono">
                     {idx === 0 ? '◆ 冲突回执 A' : '◇ 冲突回执 B'} · {ev.source} · {time(ev.receivedAt)} 收到
                   </span>
