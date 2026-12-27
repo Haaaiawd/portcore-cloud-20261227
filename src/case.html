@@ -2,156 +2,624 @@
 <style>/*BASE*/</style>
 <style>
 @font-face{font-family:Geist;src:url(data:font/woff2;base64,/*FONT*/) format('woff2');font-weight:100 900}
-:root{--ink:#1e1e1c;--pale:#f6f5f3;--line:#e6e5e2;--dim:#71716d;--warn:#985c0f;--ok:#16745a;--radius:8px;--font-sans:Geist,'Microsoft Yahei',sans-serif}
-body{font:13px/1.5 var(--font-sans);color:var(--ink);font-variant-numeric:tabular-nums;background:white}
-[hidden]{display:none!important}button,summary,input[type=range],tbody tr{cursor:pointer}button:disabled{cursor:default}button:hover,tr:hover{background:#f6f5f3}button:focus-visible,summary:focus-visible{outline:2px solid #444}
-svg{width:16px;height:16px;flex-shrink:0;stroke-width:1.65}
-.flex,.between,.top,.brand,.foot,.nav,.bar,.title,.tools,.fields,.point,.statname,.statval,.brand b,.search,.legend{display:flex;align-items:center;gap:9px}
+:root{
+  --ink:#181816;
+  --ink-2:#383834;
+  --dim:#595853;
+  --canvas:#f6f5f2;
+  --sidebar:#efeeea;
+  --surface:#ffffff;
+  --pale:#f4f3ef;
+  --hover:#ecebe6;
+  --line:#e2e1dc;
+  --line-strong:#cfcec8;
+  --ok:#146c54;
+  --ok-bg:#edf7f3;
+  --ok-bd:#b8ddd0;
+  --warn:#94560a;
+  --warn-bg:#fdf8ee;
+  --warn-bd:#e6ca93;
+  --bad:#a83224;
+  --bad-bg:#fdf4f2;
+  --bad-bd:#e9bcb4;
+  --bad-solid:#b43829;
+  --radius:8px;
+  --shadow-xs:0 1px 2px rgba(20,20,18,.04);
+  --shadow-sm:0 1px 3px rgba(20,20,18,.06),0 1px 1px rgba(20,20,18,.03);
+  --font-sans:Geist,'PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --font-mono:Geist,ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font:13px/1.55 var(--font-sans);color:var(--ink);font-variant-numeric:tabular-nums;background:var(--canvas);margin:0;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button,summary,input[type=range],tbody tr{cursor:pointer}
+button{font:inherit;color:inherit}
+button:disabled{cursor:not-allowed}
+:is(button,summary,input,select,textarea,a,[tabindex]):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+svg{width:15px;height:15px;flex-shrink:0;stroke-width:1.75}
+
+/* Shared layout helpers */
+.flex,.between,.top,.brand,.foot,.nav,.bar,.title,.tools,.fields,.point,.statname,.statval,.brand b,.search,.legend{display:flex;align-items:center;gap:8px}
 .between,.top,.bar,.title,.fields,.point,.statname{justify-content:space-between}
-aside{background:var(--pale);position:fixed;inset:0 auto 0 0;width:clamp(195px,17vw,248px);padding:14px;display:flex;flex-direction:column;border-right:1px solid var(--line);overflow:auto}
-main{margin-left:clamp(195px,17vw,248px)}
-.brand,.foot{border:1px solid #dfdedb;border-radius:8px;padding:9px;background:#eeedea;box-shadow:0 1px 2px #1111;font-weight:550}
-.brand b,.avatar{height:32px;width:32px;border:1px solid #dededb;background:white;justify-content:center;border-radius:7px;display:grid;place-items:center}
-.brand b svg{width:21px;height:21px;stroke-width:2.1}
+
+/* Sidebar */
+aside{background:var(--sidebar);position:fixed;inset:0 auto 0 0;width:clamp(208px,17.2vw,248px);padding:14px 12px;display:flex;flex-direction:column;border-right:1px solid var(--line);overflow:auto;z-index:30}
+main{margin-left:clamp(208px,17.2vw,248px);min-height:100vh}
+.brand,.foot{border:1px solid var(--line);border-radius:var(--radius);padding:9px 10px;background:var(--surface);box-shadow:var(--shadow-xs);font-weight:600}
+.brand{gap:10px}
+.brand b,.avatar{height:32px;width:32px;border:1px solid var(--line);background:var(--pale);justify-content:center;border-radius:7px;display:grid;place-items:center;flex-shrink:0}
+.brand b{background:var(--ink);color:white;border-color:var(--ink)}
+.brand b svg{width:18px;height:18px;stroke-width:2}
+.brand-sub{font-size:11px;color:var(--dim);font-weight:450;letter-spacing:.02em;display:block;line-height:1.2}
+.brand-name{font-size:13.5px;color:var(--ink);line-height:1.25}
 small,.dim,.fields span:first-child,.legend,.statname,.group,.bar span,.top{font-size:12px;color:var(--dim);font-weight:400}
-small{display:block;font-size:11.5px}
-.group{margin:21px 8px 7px;font-weight:550;color:#444440}
-.nav{color:#62625f;text-align:left;width:100%;padding:8px 10px;min-height:36px;border-radius:6px;border:1px solid transparent;line-height:1.5}
-.nav:hover{background:#eeedea}.active,.nav[aria-pressed=true]{background:white;color:#121210;box-shadow:0 1px 3px #0000000a;border-color:#e4e3df;font-weight:550}
-.nav em{font-size:12px;margin-left:auto;font-style:normal;color:var(--dim)}
-.rule{border-top:1px solid #e1e0de;margin-top:18px}
-#list .nav{margin-bottom:3px;padding-block:9px}
-.dot{width:6px;height:6px;background:var(--ok);border-radius:50%;margin-left:auto}
-.warn{color:var(--warn)}.dot.warn{background:#c08026}
-.foot{margin-top:auto;background:white}.avatar{background:#e8e7e4;font-size:12px}
-.top{height:52px;padding:0 21px;border-bottom:1px solid var(--line)}
-.top b{color:#272724;font-weight:500}.top .flex>svg{width:13px;color:#aaa}.search{position:relative;width:min(26vw,310px)}
-.search .input{padding-left:32px;background:var(--pale);border:0;height:30px;font-size:12px;width:100%}.search svg{position:absolute;left:9px}
-.body{padding:18px 20px;max-width:1520px;margin:auto}
-h1{font-size:23px;font-weight:600;letter-spacing:-.7px}h2{font-size:14px;font-weight:550}
-.title{margin-bottom:15px}.title .dim{margin-top:3px}.tools{gap:6px}
-.btn{font-size:12px;height:32px;gap:6px;border-radius:6px}.btn[data-variant=outline]{border-color:#dfdedb;background:white}
-.btn:hover{filter:brightness(.93)}.btn:not([data-variant]){background:#292927;color:white}
-.stats,.middle{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
-.card{padding:0;gap:0;min-width:0;box-shadow:0 1px 3px #1717140b;border:1px solid #e1e0dd;border-radius:9px;overflow:hidden}
-.statname{padding:11px 14px 0}.statname svg{color:#93938d}
-.statval{font-size:21px;font-weight:600;padding:5px 14px 10px;letter-spacing:-.4px;line-height:1.4}.statval small{align-self:end;margin-bottom:3px;letter-spacing:0}
-.statfoot{background:var(--pale);padding:6px 14px;font-size:12px;color:#62625f;min-height:30px}
-.middle{grid-template-columns:minmax(0,2fr) minmax(292px,1fr);margin:13px 0}
-.bar{padding:0 14px;background:var(--pale);height:40px;flex:none}
-.bar h2{color:#51514e;font-size:13px}.bar .btn{height:26px}
-.graph{padding:13px 16px 10px;display:flex;flex-direction:column;flex:1}
-.legend{gap:14px}.legend i{width:8px;height:8px;background:#262624;display:inline-block;margin-right:5px;border-radius:1px}
-.legend span+span i{background:#d5d4d0}.legend b{font-weight:500;color:#2d2d2a;margin-left:auto}
-#plot{display:flex;gap:8px;margin:16px 0 9px;flex:1;align-items:stretch}
-.series,.axis{display:flex;flex-direction:column;align-items:stretch;gap:7px;font-size:11px;color:#757570}
-.series{flex:1;padding:0 3px 4px;min-width:0;text-align:center;border-radius:4px}
-.series[aria-pressed=true]{color:black;font-weight:600;background:#f3f2ef}
-.series .blocks{display:grid;grid-template-rows:repeat(12,1fr);gap:2px;flex:1;min-height:138px}
-.blocks i{background:repeating-linear-gradient(90deg,#f3f3f1 0 7px,white 7px 9px);border-radius:1px}
-.blocks .on{background:repeating-linear-gradient(90deg,#252523 0 7px,white 7px 9px)}
-.blocks .ghost{background:repeating-linear-gradient(90deg,#d5d4d0 0 7px,white 7px 9px)}
-.axis div{display:flex;flex-direction:column;justify-content:space-between;flex:1}
-.axis{padding-bottom:4px}.series span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.controls{padding:10px 15px;display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);font-size:12px}
-.controls input{min-width:30px;flex:1;accent-color:#323230;height:12px}
-.controls .btn{width:26px;height:26px;padding:0}
-.detail,.task{padding:13px 16px}.task{border-top:1px solid var(--line);margin-top:auto}
-.detail p,.task p{margin:7px 0;line-height:1.7}.task p{margin-bottom:0}.fields{margin-top:6px;font-size:12px}
-details{margin-top:9px}summary{font-size:12px;color:#64645f}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;max-height:180px;overflow:auto}
-.table{font-size:13px;text-align:left}.table :is(td,th){padding:9px 15px;height:42px;border-color:#eeedea}.table th{font-weight:450;color:var(--dim);height:34px;font-size:12px;padding-block:6px}
-.table td:first-child button{display:flex;gap:9px;align-items:center;font-weight:500;width:100%}
-.table td:first-child svg{color:#797974}
-.table tr.sel{background:#f7f7f5;box-shadow:inset 2px 0 #333}
-.table td:last-child{width:40px}.table td:last-child svg{width:14px;color:#90908b}
-.ok{color:var(--ok)}.flag{font-size:12px;display:flex;align-items:center;gap:6px}.flag:before{content:'';height:6px;width:6px;background:currentColor;border-radius:50%}
-@media(max-width:1100px){.body{padding:15px 12px}.stats,.middle{gap:9px}.statfoot{padding:6px 9px}.statname,.statval{padding-inline:10px}.statval{font-size:18px}.middle{grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr)}.table :is(td,th){padding-inline:10px}.graph{padding-inline:10px}#plot{gap:3px}.series{font-size:10px}.title{flex-wrap:wrap}}
-@media(max-width:910px){aside{width:100%;position:static;padding:8px 12px;display:block}.brand,.foot,.group,.rule,#filters,.extra{display:none}main{margin:0}#list{display:flex;gap:4px}#list .nav{flex:1;font-size:12px;padding:6px;gap:3px}#list .nav svg,.dot{display:none}.top{padding:0 12px}.search{width:44vw}.table{min-width:650px}}
-@media(max-width:680px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.middle{grid-template-columns:minmax(0,1fr)}.tools{width:100%;justify-content:space-between}.legend{gap:6px;font-size:11px}.controls{gap:6px;padding:8px}.series{padding-inline:1px}.stats .card{min-height:90px}h1{font-size:21px}.bar{padding:0 10px}.statfoot{font-size:11px}.table{min-width:0}.table :is(td,th):nth-child(2),.table :is(td,th):nth-child(5),.table :is(td,th):last-child:not(:only-child){display:none}.table :is(td,th){padding-inline:6px;font-size:12px}.table td:first-child svg{display:none}.table td:first-child button{gap:0}.flag{font-size:11px}.top .flex>span{display:none}}
-#plot{gap:0}.series{padding-inline:0;position:relative}
-.series .blocks{background:repeating-linear-gradient(90deg,transparent 0 7px,#fff 7px 9px),repeating-linear-gradient(0deg,#f5f4f2 0 calc(8.33333% - 2px),#fff calc(8.33333% - 2px) 8.33333%);margin-top:5px}
-.axis{min-width:28px;text-align:left}.axis div{line-height:1}.blocks i{background:none;max-width:34px;width:62%;margin:auto;height:100%}
-.blocks .on,.blocks .ghost{margin-block:0}.series[aria-pressed=true]{background:none}.series[aria-pressed=true] span{background:#eeedea;border-radius:4px}
-.series:hover{background:#fafafa}.series .zero{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);border-bottom:2px solid #474745;min-width:15px;line-height:20px;font-weight:450;color:#545451;font-size:11px}
-.series:hover .blocks{filter:brightness(.97)}.detail .fields{border-top:1px solid var(--line);margin-top:13px;padding-top:10px}
-@media(max-width:680px){.series .blocks{min-height:110px}.series .zero{bottom:29px}}
-.confirmCard{margin:0 0 12px;padding:12px 15px;display:block}
-.confirmCard [hidden]{display:none!important}.confirmCard p{color:#62625f;font-size:13px;margin:4px 0;overflow-wrap:anywhere;white-space:pre-wrap}
-#routeForm{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-#choices{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap}
-#choices label{display:flex;justify-content:space-between;align-items:center;gap:6px;flex:1;min-width:215px}
-#choices select{font:inherit;border:1px solid #d6d5d3;border-radius:6px;background:white;padding:6px 10px}
-#reason{display:block;width:100%;height:auto;margin:6px 0 12px;padding:9px;font:inherit;resize:vertical}
-#routeResult{font-weight:500}#history p{padding:9px 0;border-top:1px solid var(--line)}
-@media(max-width:680px){#routeForm .between{align-items:flex-start;flex-direction:column}.confirmCard{padding:12px}.confirmCard .btn{flex-shrink:0}}
+small{display:block;font-size:11.5px;line-height:1.35}
+.group{margin:16px 8px 6px;font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.04em;text-transform:uppercase}
+.nav{color:var(--ink-2);text-align:left;width:100%;padding:7px 9px;min-height:34px;border-radius:7px;border:1px solid transparent;line-height:1.4;background:transparent;transition:background .12s ease,border-color .12s ease,color .12s ease;text-decoration:none}
+.nav:hover{background:#e6e5e0;color:var(--ink)}
+.nav svg{color:var(--dim)}
+.nav.active,.nav[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-xs);border-color:var(--line);font-weight:600}
+.nav.active svg,.nav[aria-pressed=true] svg{color:var(--ink)}
+.nav em{font-size:11.5px;margin-left:auto;font-style:normal;color:var(--dim);background:rgba(24,24,22,.05);padding:1px 6px;border-radius:999px;min-width:22px;text-align:center}
+.nav[aria-pressed=true] em{background:var(--pale);color:var(--ink)}
+.rule{border-top:1px solid var(--line);margin:12px 4px 0}
+#list{display:flex;flex-direction:column;gap:4px}
+#list .nav{padding:8px 9px;align-items:flex-start}
+#list .nav>svg{margin-top:2px}
+#list .case-meta{min-width:0;flex:1}
+#list .case-id{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.25}
+#list .case-port{font-size:11px;color:var(--dim);font-weight:400}
+#list .nav small{margin-top:2px;font-size:11.5px;color:var(--dim)}
+#list .nav.active small{color:var(--ink-2)}
+.dot{width:7px;height:7px;background:var(--ok);border-radius:50%;margin-left:auto;margin-top:5px;flex-shrink:0}
+.dot.warn{background:var(--bad-solid);box-shadow:0 0 0 3px var(--bad-bg)}
+.dot.wait{background:#c5841d}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc .nav{min-height:30px;padding:5px 9px;font-size:12px;color:var(--dim)}
+.toc .nav:hover{color:var(--ink)}
+.extra{display:flex;flex-direction:column;gap:3px}
+.foot{margin-top:auto;padding-top:9px;background:var(--surface);font-weight:500;gap:9px}
+.foot-wrap{margin-top:auto;padding-top:12px}
+.avatar{background:var(--pale);font-size:11.5px;font-weight:650;color:var(--ink-2)}
 
-#voyage{display:flex;padding:15px 20px 17px;margin-bottom:12px;gap:12px}
-#voyage .between{flex-wrap:wrap}#voyage small{font-size:12px}
-#legs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:5px}
-#legs button{position:relative;display:grid;justify-items:center;gap:5px;color:#727570;min-width:0;background:none}
-#legs button:disabled{opacity:1}#legs button:not(:last-child):before{position:absolute;background:#e6e7e4;content:'';height:2px;top:13px;width:100%;left:50%}
-#legs button.linked:before{background:#408775}
-#legs b{display:grid;place-items:center;z-index:1;position:relative;border-radius:50%;width:28px;height:28px;border:1px solid #d5d7d4;background:white;font-size:15px;box-shadow:0 0 0 4px white}
-#legs .past b{background:#24735f;color:white;border-color:#24735f}
-#legs .past,#legs .here{color:#222}#legs .here b{background:#242824;color:white;border-color:#242824}
-#legs .danger b{background:#af392c;border-color:#af392c;color:white;border-radius:7px;transform:rotate(45deg)}
-#legs .danger b i{transform:rotate(-45deg);font-style:normal}
-#legs .danger,#legs .danger small{color:#a73527;font-weight:600}
-#legs button:not(:disabled):hover span{text-decoration:underline}
-#legs span{font-weight:550;margin-top:3px}#legs small{font-size:11.5px}
-#legs button:disabled b{color:#92948e}
-.confirmCard{padding:16px 19px}.confirmCard[data-alert=block]{background:#fffbf9;border-color:#e7c9bd;border-left:4px solid #b43e2d}
-.confirmCard[data-alert=block] h2{color:#9e3325}
-.confirmCard[data-alert=wait]{border-left:4px solid #b58134}
-.confirmCard[data-alert=done]{border-left:4px solid #347a67}
-#decisionTitle{font-size:16px}#compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#compare button{background:white;border:1px solid #e8dcd5;border-radius:7px;padding:10px 14px;text-align:left;line-height:1.6;margin:11px 0 0}
-#compare button:hover{border-color:#b08a77}#compare b{display:block;font-weight:550;font-size:14px}
-#nextWork{display:flex;align-items:baseline;gap:12px;margin:9px 0 0}#nextWork strong{white-space:nowrap;font-weight:600}
-#nextWork p{margin:0;color:#333}
-#stats{gap:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
-#stats .card{border:none;box-shadow:none;background:none;border-right:1px solid var(--line);border-radius:0}
-#stats .card:last-child{border:0}#stats .statval{font-size:17px;padding-bottom:4px}#stats .statfoot{background:none;padding-top:0}
-#stats .statname{padding-top:2px}.graph .series .blocks{min-height:110px}
-.middle{margin:12px 0}.detail{overflow-wrap:anywhere}
+/* Top Header */
+.top{height:50px;padding:0 22px;border-bottom:1px solid var(--line);background:var(--surface)}
+.top-left{display:flex;align-items:center;gap:8px;min-width:0}
+.top b{color:var(--ink);font-weight:600}
+.top .top-left>svg{width:13px;height:13px;color:#999890}
+.replay-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn);font-size:11.5px;font-weight:550;white-space:nowrap}
+.replay-pill button{background:white;border:1px solid var(--warn-bd);border-radius:999px;padding:1px 7px;font-size:11px;color:var(--warn);font-weight:600}
+.replay-pill button:hover{background:#f9edd7}
+.search{position:relative;width:min(28vw,320px)}
+.search .input{padding:0 28px 0 31px;background:var(--pale);border:1px solid var(--line);border-radius:7px;height:32px;font-size:12.5px;width:100%;color:var(--ink);transition:border-color .12s ease,background .12s ease}
+.search .input::placeholder{color:var(--dim)}
+.search .input:focus{background:white;border-color:var(--ink-2)}
+.search>svg{position:absolute;left:9px;color:var(--dim);pointer-events:none}
+.search-clear{position:absolute;right:5px;width:22px;height:22px;border:0;background:transparent;border-radius:4px;display:grid;place-items:center;color:var(--dim);font-size:14px;line-height:1}
+.search-clear:hover{background:var(--hover);color:var(--ink)}
+
+/* Body & Page Title */
+.body{padding:16px 22px 28px;max-width:1460px;margin:auto}
+.mobile-tools{display:none}
+h1{font-size:21px;font-weight:650;letter-spacing:-.025em;margin:0;line-height:1.25}
+h2{font-size:13.5px;font-weight:600;margin:0;letter-spacing:-.01em}
+.title{margin-bottom:12px;gap:12px;align-items:flex-end}
+.title-main{min-width:0}
+.title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.title .dim{margin-top:3px;font-size:12.5px}
+.head-badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink-2)}
+.head-badge[data-tone=ok]{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok)}
+.head-badge[data-tone=warn]{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn)}
+.head-badge[data-tone=bad]{background:var(--bad-bg);border-color:var(--bad-bd);color:var(--bad)}
+.tools{gap:7px;flex-shrink:0}
+
+/* Buttons */
+.btn{font-size:12px;height:32px;padding:0 11px;gap:6px;border-radius:7px;font-weight:550;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;transition:background .12s ease,border-color .12s ease,color .12s ease,box-shadow .12s ease;white-space:nowrap}
+.btn[data-variant=outline]{border-color:var(--line-strong);background:var(--surface);color:var(--ink);box-shadow:var(--shadow-xs)}
+.btn[data-variant=outline]:hover:not(:disabled){background:var(--pale);border-color:#b8b7b0}
+.btn:not([data-variant]){background:var(--ink);color:white;border-color:var(--ink);box-shadow:var(--shadow-xs)}
+.btn:not([data-variant]):hover:not(:disabled){background:#2e2e2a}
+.btn[data-tone=danger]{background:var(--bad-solid);color:white;border-color:var(--bad-solid)}
+.btn[data-tone=danger]:hover:not(:disabled){background:#962d20}
+.btn[data-tone=ok]{background:var(--ok);color:white;border-color:var(--ok)}
+.btn[data-tone=ok]:hover:not(:disabled){background:#105844}
+.btn[data-playing=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.btn[data-historic=true]{border-color:var(--warn-bd);background:var(--warn-bg);color:var(--warn)}
+.btn:disabled{opacity:.44;filter:grayscale(.25);box-shadow:none}
+
+/* Cards */
+.card{padding:0;gap:0;min-width:0;background:var(--surface);box-shadow:var(--shadow-sm);border:1px solid var(--line);border-radius:10px;overflow:hidden;scroll-margin-top:14px}
+.middle{scroll-margin-top:14px}
+.bar{padding:0 15px;background:var(--pale);min-height:40px;border-bottom:1px solid var(--line);flex:none}
+.bar h2{color:var(--ink);font-size:13px;display:flex;align-items:center;gap:7px}
+.bar h2 svg{color:var(--dim);width:14px;height:14px}
+.bar .btn{height:27px;padding:0 9px;font-size:11.5px}
+
+/* Compact Top Telemetry Strip (#stats) */
+#stats{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 12px}
+#stats .card{padding:10px 13px;display:flex;flex-direction:column;gap:3px;border-radius:9px;box-shadow:var(--shadow-xs)}
+#stats .statname{padding:0;font-size:11.5px;color:var(--dim);font-weight:500}
+#stats .statname svg{color:#86857e;width:14px;height:14px}
+#stats .statval{padding:1px 0 0;font-size:18px;font-weight:650;letter-spacing:-.02em;line-height:1.25;gap:4px}
+#stats .statval small{font-size:11.5px;font-weight:450;color:var(--dim);align-self:baseline}
+#stats .statfoot{background:none;padding:0;min-height:0;font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stats .card[data-tone=bad]{border-color:var(--bad-bd);background:linear-gradient(180deg,var(--bad-bg),#ffffff 65%)}
+#stats .card[data-tone=bad] #state{color:var(--bad)}
+#stats .card[data-tone=warn]{border-color:var(--warn-bd);background:linear-gradient(180deg,var(--warn-bg),#ffffff 65%)}
+#stats .card[data-tone=warn] #state{color:var(--warn)}
+#stats .card[data-tone=ok] #state{color:var(--ok)}
+
+/* Voyage Stepper (#voyage) */
+#voyage{display:flex;flex-direction:column;padding:13px 16px 14px;margin-bottom:12px;gap:10px}
+#voyage .between{flex-wrap:wrap;gap:6px}
+#voyageBox{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-2);background:var(--pale);border:1px solid var(--line);padding:2px 8px;border-radius:6px}
+#legs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:2px}
+#legs button{position:relative;display:grid;justify-items:center;gap:4px;color:var(--dim);min-width:0;background:none;border:0;padding:4px 2px;border-radius:8px;transition:background .12s ease}
+#legs button:not(:disabled):hover{background:var(--pale)}
+#legs button:disabled{opacity:1;cursor:default}
+#legs button:not(:last-child):before{position:absolute;background:var(--line);content:'';height:2px;top:17px;width:100%;left:50%}
+#legs button.linked:before{background:#3a8973}
+#legs b{display:grid;place-items:center;z-index:1;position:relative;border-radius:50%;width:26px;height:26px;border:1.5px solid #cfcec8;background:white;font-size:12.5px;box-shadow:0 0 0 4px white;transition:transform .12s ease}
+#legs .past b{background:var(--ok);color:white;border-color:var(--ok)}
+#legs .past,#legs .here{color:var(--ink)}
+#legs .here b{background:var(--ink);color:white;border-color:var(--ink)}
+#legs .danger b{background:var(--bad-solid);border-color:var(--bad-solid);color:white;border-radius:6px;transform:rotate(45deg)}
+#legs .danger b i{transform:rotate(-45deg);font-style:normal;font-weight:700}
+#legs .danger,#legs .danger small{color:var(--bad);font-weight:600}
+#legs button:not(:disabled):hover span{text-decoration:underline;text-underline-offset:3px}
+#legs span{font-weight:600;font-size:12.5px;margin-top:2px}
+#legs small{font-size:11px;color:var(--dim)}
+#legs button:disabled b{color:#9a9992}
+
+/* Confirm & Triage Card (.confirmCard) */
+.confirmCard{margin:0 0 12px;padding:15px 17px;display:block;border-left:4px solid var(--line-strong)}
+.confirmCard[data-alert=block]{background:var(--bad-bg);border-color:var(--bad-bd);border-left-color:var(--bad-solid)}
+.confirmCard[data-alert=block] #decisionTitle{color:var(--bad)}
+.confirmCard[data-alert=wait]{background:var(--warn-bg);border-color:var(--warn-bd);border-left-color:#c6861e}
+.confirmCard[data-alert=wait] #decisionTitle{color:#7c4706}
+.confirmCard[data-alert=done]{background:var(--surface);border-color:var(--ok-bd);border-left-color:var(--ok)}
+.confirmCard[data-alert=done] #decisionTitle{color:var(--ok)}
+.confirmCard p{color:var(--ink-2);font-size:12.5px;margin:3px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
+#decisionTitle{font-size:15px;font-weight:650;line-height:1.35}
 #decisionHint:empty{display:none}
-@media(max-width:680px){#voyage,.confirmCard{padding:12px}#legs span{font-size:12px}#legs small{font-size:10px}#legs{margin-inline:-8px}#compare{grid-template-columns:1fr;gap:0}#stats{grid-template-columns:1fr 1fr;row-gap:8px}#stats .card:nth-child(2){border:0}.confirmCard>.between{align-items:flex-start;flex-wrap:wrap}#editRoute{flex-shrink:0}#nextWork{gap:7px}#voyage .between{gap:3px}#compare button{padding:7px 10px}}
+#compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#compare:empty{display:none}
+#compare button{background:white;border:1px solid var(--bad-bd);border-radius:8px;padding:10px 13px;text-align:left;line-height:1.5;margin:11px 0 0;box-shadow:var(--shadow-xs);transition:border-color .12s ease,box-shadow .12s ease}
+#compare button:hover{border-color:var(--bad-solid);box-shadow:0 2px 6px rgba(168,50,36,.1);background:#fffefe}
+#compare .cmp-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+#compare small{color:var(--bad);font-weight:550;font-size:11.5px}
+#compare .cmp-cta{font-size:11px;color:var(--dim);font-weight:500}
+#compare b{display:block;font-weight:600;font-size:13.5px;color:var(--ink)}
+#nextWork{display:flex;align-items:baseline;gap:9px;margin:10px 0 0;padding:8px 11px;background:rgba(255,255,255,.78);border:1px solid rgba(24,24,22,.08);border-radius:7px}
+#nextWork strong{white-space:nowrap;font-weight:650;font-size:11.5px;color:var(--ink);background:var(--pale);border:1px solid var(--line);padding:1px 7px;border-radius:5px}
+#nextWork p{margin:0;color:var(--ink);font-size:12.5px;line-height:1.5}
 
-.flowCard{margin:0 0 12px}.flowBody{padding:13px 16px;display:grid;gap:12px}.phaseLine{display:flex;gap:6px;flex-wrap:wrap}.phase{border:1px solid #dddcd9;border-radius:999px;padding:3px 9px;font-size:12px;background:#fafafa;color:#62625f}.phase b{font-weight:600;color:#242422}.phase.ok{border-color:#bfd8d0;color:#24735f;background:#f7fbfa}.phase.wait{border-color:#e5c993;color:#87570e;background:#fffaf2}.phase.bad{border-color:#e4b7ae;color:#9e3325;background:#fff8f6}.ownerLine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ownerLine>div{border:1px solid #e5e4e1;border-radius:7px;padding:9px 11px;background:#fbfbfa}.ownerLine strong{display:block;font-size:12px;color:#66655f;font-weight:550;margin-bottom:3px}.ownerLine p{margin:0;overflow-wrap:anywhere}.miles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.mile{border:1px solid #e5e4e1;border-radius:7px;padding:9px;min-width:0;background:white}.mile b{display:flex;justify-content:space-between;font-size:13px}.mile small{display:block;margin-top:4px}.mile.actual{border-color:#bcd6cd}.mile.overdue-unverified,.mile.missed{border-color:#e5bd88;background:#fffaf2}.mile.missed{border-color:#e4b7ae;background:#fff8f6}.execGrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px}.execGrid section{border:1px solid #e5e4e1;border-radius:7px;padding:9px 11px}.execGrid h3{font-size:12px;color:#66655f;margin:0 0 6px}.execGrid p{margin:4px 0;font-size:12px}.flowActions{display:flex;gap:7px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}.flowActions .btn{height:29px}#flowForm{border:1px solid #dfdedb;border-radius:8px;background:#fbfbfa;padding:11px;display:grid;gap:8px}#flowForm[hidden]{display:none!important}#flowForm h3{font-size:14px;margin:0}#flowForm label{font-size:12px;color:#55544f}#flowNote{width:100%;min-height:54px;resize:vertical;padding:8px;font:inherit}#flowKind,#flowBill{max-width:100%;font:inherit;border:1px solid #d6d5d3;border-radius:6px;background:white;padding:6px 9px}#flowError{color:#9e3325;font-size:12px;min-height:18px}.flowTimeline{display:grid;gap:4px;max-height:250px;overflow:auto;border-top:1px solid var(--line);padding-top:8px}.flowTimeline button{display:grid;grid-template-columns:92px minmax(82px,.8fr) minmax(0,1.7fr) auto;align-items:center;gap:8px;text-align:left;border:1px solid transparent;border-radius:6px;padding:6px 8px;background:white;font-size:12px;min-width:0}.flowTimeline button:hover{background:#f6f5f3;border-color:#e5e4e1}.flowTimeline .tt{color:#716f6a;font-variant-numeric:tabular-nums}.flowTimeline .tk{font-weight:600;color:#33322f}.flowTimeline .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#5d5c57}.flowTimeline .ta{color:#77766f;font-size:11px}.flowTimeline button.manual-route,.flowTimeline button.manual-authorization,.flowTimeline button.manual-close{background:#f8fbfa}.flowTimeline button.execution-review,.flowTimeline button.execution-receipt{background:#f8f7f3}@media(max-width:900px){.ownerLine,.execGrid{grid-template-columns:1fr}.miles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.flowBody{padding:11px}.miles{grid-template-columns:1fr 1fr;gap:6px}.mile{padding:7px}.flowActions{display:grid;grid-template-columns:1fr 1fr}.flowActions .btn{width:100%;justify-content:center}.flowTimeline{max-height:210px}.flowTimeline button{grid-template-columns:74px minmax(64px,.7fr) minmax(0,1.2fr);gap:5px;padding:6px 4px}.flowTimeline .ta{display:none}.ownerLine{gap:6px}.ownerLine>div{padding:8px}}
+/* Route Form (#routeForm) */
+#routeForm{margin-top:12px;padding:13px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+#choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:12px}
+#choices label{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--pale);font-size:12.5px;font-weight:550;color:var(--ink)}
+#choices select{font:inherit;font-size:12.5px;border:1px solid var(--line-strong);border-radius:6px;background:white;padding:5px 9px;color:var(--ink);min-width:86px}
+.route-field-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.route-field-head label{font-size:12.5px;font-weight:600;color:var(--ink)}
+#reason{display:block;width:100%;height:auto;margin:4px 0 10px;padding:8px 10px;font:inherit;font-size:12.5px;resize:vertical;border:1px solid var(--line-strong);border-radius:7px;background:white;color:var(--ink)}
+#reason:focus{border-color:var(--ink)}
+/* Policy A5 injected panel styling */
+#routeForm>div:not(#choices):not(.between):not(.route-field-head){margin:0 0 10px;padding:9px 11px;border:1px solid var(--warn-bd);border-radius:7px;background:var(--warn-bg)}
+#routeForm>div:not(#choices):not(.between):not(.route-field-head) strong{display:block;font-size:12px;color:var(--warn);margin-bottom:4px}
+#routeForm>div:not(#choices):not(.between):not(.route-field-head) select{font:inherit;border:1px solid var(--line-strong);border-radius:6px;background:white;padding:4px 8px}
+#routeResult{font-weight:600;font-size:12.5px;padding:4px 9px;border-radius:6px;background:var(--pale);color:var(--ink-2)}
+#routeResult[data-tone=bad]{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad-bd)}
+#routeResult[data-tone=warn]{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-bd)}
+#routeResult[data-tone=ok]{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-bd)}
+#history{margin-top:11px;padding-top:10px;border-top:1px solid rgba(24,24,22,.1)}
+#history summary{font-size:12.5px;font-weight:600;color:var(--ink-2);list-style:none;display:inline-flex;align-items:center;gap:6px}
+#history summary::-webkit-details-marker{display:none}
+#history summary:before{content:'▸';font-size:11px;color:var(--dim);transition:transform .12s ease}
+#history[open] summary:before{transform:rotate(90deg)}
+#history>button{margin:8px 0 6px}
+#notes p{padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:white;margin:6px 0 0;font-size:12px;color:var(--ink-2)}
+
+/* Flow & Tracking Card (#flowCard) */
+.flowCard{margin:0 0 12px}
+.flow-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line-strong);background:white;color:var(--ink)}
+.flow-badge[data-tone=ok]{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok)}
+.flow-badge[data-tone=warn]{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn)}
+.flow-badge[data-tone=bad]{background:var(--bad-bg);border-color:var(--bad-bd);color:var(--bad)}
+.flowBody{padding:14px 16px;display:grid;gap:12px}
+
+/* Phase Gates */
+.phaseLine{display:flex;gap:6px;flex-wrap:wrap}
+.phase{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:11.5px;background:var(--pale);color:var(--dim);line-height:1.45}
+.phase:before{content:'';display:inline-block;vertical-align:1px;margin-right:5px;width:6px;height:6px;border-radius:50%;background:#9a9992}
+.phase b{font-weight:650;color:var(--ink)}
+.phase.ok{border-color:var(--ok-bd);color:var(--ok);background:var(--ok-bg)}
+.phase.ok:before{background:var(--ok)}
+.phase.ok b{color:var(--ok)}
+.phase.wait{border-color:var(--warn-bd);color:var(--warn);background:var(--warn-bg)}
+.phase.wait:before{background:#c5841d}
+.phase.wait b{color:#784405}
+.phase.bad{border-color:var(--bad-bd);color:var(--bad);background:var(--bad-bg)}
+.phase.bad:before{background:var(--bad-solid)}
+.phase.bad b{color:var(--bad)}
+
+/* Owner & Blocker Focus Strip */
+.ownerLine{display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,1.65fr);gap:10px}
+.ownerBox,.blockerBox{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--pale)}
+.ownerBox strong,.blockerBox strong{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--dim);font-weight:600;margin-bottom:4px}
+.ownerBox p{margin:0;font-size:14px;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+.ownerBox[data-tone=ok]{background:var(--ok-bg);border-color:var(--ok-bd)}
+.ownerBox[data-tone=ok] p{color:var(--ok)}
+.ownerBox[data-tone=bad]{background:var(--bad-bg);border-color:var(--bad-bd)}
+.ownerBox[data-tone=bad] p{color:var(--bad)}
+.blockerBox p{margin:0;font-size:12.5px;line-height:1.55;color:var(--ink-2);overflow-wrap:anywhere}
+.blockerBox[data-blocked=true]{background:var(--bad-bg);border-color:var(--bad-bd);border-left:3px solid var(--bad-solid)}
+.blockerBox[data-blocked=false]{background:var(--ok-bg);border-color:var(--ok-bd);border-left:3px solid var(--ok)}
+.blk-alert{color:var(--bad);font-weight:600}
+
+/* Milestones (#miles) */
+.miles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mile{border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-width:0;background:white;display:flex;flex-direction:column;gap:4px}
+.mile b{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;font-weight:650;color:var(--ink)}
+.mile b span{font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--pale);color:var(--dim);border:1px solid var(--line)}
+.mile small{display:block;font-size:11.5px;color:var(--dim);line-height:1.45}
+.mile.actual,.mile.on-time{border-color:var(--ok-bd);background:#fbfefd}
+.mile.actual b span,.mile.on-time b span{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok)}
+.mile.overdue-unverified,.mile.late,.mile.planned{border-color:var(--warn-bd);background:var(--warn-bg)}
+.mile.overdue-unverified b span,.mile.late b span,.mile.planned b span{background:white;border-color:var(--warn-bd);color:var(--warn)}
+.mile.missed,.mile.missing-plan{border-color:var(--bad-bd);background:var(--bad-bg)}
+.mile.missed b span,.mile.missing-plan b span{background:white;border-color:var(--bad-bd);color:var(--bad)}
+
+/* Operational Readiness Grid (#execGrid) */
+.execGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.execGrid section{border:1px solid var(--line);border-radius:8px;padding:11px 13px;background:white;display:flex;flex-direction:column;gap:7px}
+.execGrid h3{font-size:12px;font-weight:650;color:var(--ink-2);margin:0;padding-bottom:6px;border-bottom:1px solid var(--pale)}
+.execGrid p{margin:0;font-size:12px;line-height:1.55;color:var(--ink-2)}
+.kv-chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:var(--pale);color:var(--ink-2)}
+.chip.ok{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok)}
+.chip.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn)}
+.chip.bad{background:var(--bad-bg);border-color:var(--bad-bd);color:var(--bad)}
+.exec-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink-2)}
+.exec-row strong{font-weight:600;color:var(--ink)}
+.bill-list{display:grid;gap:5px}
+.bill-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--pale);font-size:12px}
+.bill-id{font-family:var(--font-mono);font-weight:600;color:var(--ink)}
+
+/* Flow Actions & Contextual Guidance */
+.flowActionsWrap{border-top:1px solid var(--line);padding-top:11px;display:grid;gap:8px}
+.flowActionHint{font-size:12px;color:var(--dim);display:flex;align-items:center;gap:6px}
+.flowActionHint strong{color:var(--ink);font-weight:600}
+.flowActions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.flowActions .btn{height:31px}
+
+/* Flow Form (#flowForm) */
+#flowForm{border:1px solid var(--line-strong);border-radius:9px;background:var(--pale);padding:13px 14px;display:grid;gap:10px}
+#flowForm[hidden]{display:none!important}
+.flow-form-head{display:grid;gap:3px}
+#flowForm h3{font-size:14px;font-weight:650;margin:0;color:var(--ink)}
+#flowFormDesc{font-size:12px;color:var(--dim);margin:0;line-height:1.5}
+.flow-fields-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+#flowForm label{font-size:12px;font-weight:550;color:var(--ink-2);display:grid;gap:4px}
+#flowForm label.check-row{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:white;font-weight:500;color:var(--ink);cursor:pointer}
+#flowForm label.check-row input{margin-top:2px;accent-color:var(--ink)}
+#flowNote{width:100%;min-height:62px;resize:vertical;padding:8px 10px;font:inherit;font-size:12.5px;border:1px solid var(--line-strong);border-radius:7px;background:white;color:var(--ink)}
+#flowKind,#flowBill,#flowOccur{max-width:100%;width:100%;font:inherit;font-size:12.5px;border:1px solid var(--line-strong);border-radius:6px;background:white;padding:6px 9px;color:var(--ink);height:34px}
+#flowError{color:var(--bad);font-size:12px;font-weight:550;padding:6px 10px;border-radius:6px;background:var(--bad-bg);border:1px solid var(--bad-bd)}
+#flowError:empty{display:none}
+
+/* Flow Timeline (#flowTimeline) */
+.timeline-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 10px;flex-wrap:wrap;margin-bottom:6px}
+.timeline-head h2{font-size:12.5px;color:var(--ink-2)}
+.flowTimeline{display:grid;gap:4px;max-height:240px;overflow:auto;border-top:1px solid var(--line);padding-top:8px}
+.flowTimeline button{display:grid;grid-template-columns:96px minmax(88px,.78fr) minmax(0,1.8fr) auto;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:7px;padding:7px 9px;background:white;font-size:12px;min-width:0;transition:background .12s ease,border-color .12s ease}
+.flowTimeline button:hover{background:var(--pale);border-color:var(--line-strong)}
+.flowTimeline .tt{color:var(--dim);font-family:var(--font-mono);font-size:11.5px}
+.flowTimeline .tk{font-weight:600;color:var(--ink)}
+.flowTimeline .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2)}
+.flowTimeline .ta{color:var(--dim);font-size:11px;background:var(--pale);padding:1px 6px;border-radius:4px}
+.flowTimeline button.manual-route,.flowTimeline button.manual-authorization,.flowTimeline button.manual-close{background:#f7fbf9;border-left-color:var(--ok)}
+.flowTimeline button.execution-review,.flowTimeline button.execution-receipt{background:#faf9f4;border-left-color:#8d7344}
+.flowTimeline button.manual-control{background:var(--warn-bg);border-left-color:#c6861e}
+
+/* Middle Split: Delay Dot Matrix & Receipt Evidence */
+.middle{display:grid;gap:12px;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);margin:12px 0}
+.graph{padding:13px 16px 10px;display:flex;flex-direction:column;flex:1}
+.legend{gap:14px;font-size:11.5px}
+.legend i{width:8px;height:8px;background:var(--ink);display:inline-block;margin-right:5px;border-radius:2px}
+.legend span+span i{background:#c9c8c2}
+.legend b{font-weight:550;color:var(--ink-2);margin-left:auto}
+#plot{display:flex;gap:0;margin:14px 0 8px;flex:1;align-items:stretch}
+.series,.axis{display:flex;flex-direction:column;align-items:stretch;gap:6px;font-size:11px;color:var(--dim)}
+.axis{min-width:30px;text-align:left;padding-bottom:4px}
+.axis div{display:flex;flex-direction:column;justify-content:space-between;flex:1;line-height:1}
+.series{flex:1;padding:0 0 4px;min-width:0;text-align:center;border-radius:6px;position:relative;border:0;background:transparent}
+.series:hover{background:var(--pale)}
+.series .blocks{display:grid;grid-template-rows:repeat(12,1fr);gap:2px;flex:1;min-height:112px;margin-top:4px;background:repeating-linear-gradient(90deg,transparent 0 7px,#fff 7px 9px),repeating-linear-gradient(0deg,#f1f0ec 0 calc(8.33333% - 2px),#fff calc(8.33333% - 2px) 8.33333%)}
+.blocks i{background:none;max-width:34px;width:62%;margin:auto;height:100%;border-radius:1px}
+.blocks .on{background:repeating-linear-gradient(90deg,#1f1f1d 0 7px,white 7px 9px);margin-block:0}
+.blocks .ghost{background:repeating-linear-gradient(90deg,#c5c4be 0 7px,white 7px 9px);margin-block:0}
+.series span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 4px;border-radius:4px;font-family:var(--font-mono);font-size:10.5px}
+.series[aria-pressed=true] span{background:var(--ink);color:white;font-weight:600}
+.series .zero{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);border-bottom:2px solid #595853;min-width:15px;line-height:18px;font-weight:500;color:var(--ink-2);font-size:10.5px}
+.controls{padding:10px 15px;display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);background:var(--pale);font-size:12px}
+.controls input{min-width:30px;flex:1;accent-color:var(--ink);height:14px}
+.controls .btn{width:28px;height:28px;padding:0}
+#count{font-family:var(--font-mono);font-size:12px;color:var(--ink-2);font-weight:550;min-width:38px;text-align:center}
+
+/* Receipt Evidence Panel (#detail) */
+#ref{font-family:var(--font-mono);font-size:11.5px;background:white;border:1px solid var(--line);padding:2px 8px;border-radius:6px;color:var(--ink-2)}
+.detail{padding:14px 16px;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:9px;flex:1}
+.detail-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.detail h2{font-size:14.5px;font-weight:650;color:var(--ink)}
+.detail-tag{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--pale);color:var(--ink-2)}
+.detail-tag.ok{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok)}
+.detail-tag.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn)}
+.detail-tag.bad{background:var(--bad-bg);border-color:var(--bad-bd);color:var(--bad)}
+.detail p.evidence{margin:0;padding:10px 12px;background:var(--pale);border-left:3px solid var(--ink-2);border-radius:0 7px 7px 0;font-size:13px;line-height:1.65;color:var(--ink)}
+.detail p.warn{margin:0;padding:8px 10px;background:var(--warn-bg);border:1px solid var(--warn-bd);border-radius:7px;font-size:12px;color:var(--warn);font-weight:550}
+.detail .fields{border-top:1px solid var(--line);margin-top:auto;padding-top:10px;font-size:12px;color:var(--ink-2);font-family:var(--font-mono)}
+.detail .fields span:first-child{font-family:var(--font-sans)}
+.detail details{margin-top:2px;border:1px solid var(--line);border-radius:7px;background:var(--pale);padding:7px 10px}
+.detail summary{font-size:12px;font-weight:550;color:var(--ink-2);list-style:none;display:flex;align-items:center;gap:6px}
+.detail summary::-webkit-details-marker{display:none}
+.detail summary:before{content:'▸';font-size:11px;color:var(--dim)}
+.detail details[open] summary:before{content:'▾'}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--font-mono);font-size:11px;max-height:180px;overflow:auto;margin:8px 0 0;padding:8px;background:white;border:1px solid var(--line);border-radius:6px;color:var(--ink-2)}
+
+/* Receipt Table (#rows) */
+.table-container{overflow-x:auto}
+.table{width:100%;border-collapse:collapse;font-size:12.5px;text-align:left}
+.table :is(td,th){padding:9px 14px;border-bottom:1px solid var(--line)}
+.table th{font-weight:600;color:var(--dim);height:36px;font-size:11.5px;background:#faf9f7;white-space:nowrap}
+.table tbody tr{transition:background .1s ease}
+.table tbody tr:hover{background:var(--pale)}
+.table tbody tr:last-child td{border-bottom:0}
+.table td:first-child button{display:flex;gap:8px;align-items:center;font-weight:600;width:100%;background:none;border:0;padding:0;text-align:left;color:var(--ink)}
+.table td:first-child svg{color:var(--dim)}
+.table td:nth-child(2),.table td:nth-child(3),.table td:nth-child(4){font-family:var(--font-mono);font-size:12px}
+.table tr.sel{background:#f2f1ec;box-shadow:inset 3px 0 var(--ink)}
+.table td:last-child{width:34px;text-align:right}
+.table td:last-child svg{width:14px;color:#8a8982}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.flag{font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;background:var(--pale)}
+.flag:before{content:'';height:6px;width:6px;background:currentColor;border-radius:50%}
+.flag.ok{background:var(--ok-bg);color:var(--ok)}
+.flag.warn{background:var(--warn-bg);color:var(--warn)}
+.flag.bad{background:var(--bad-bg);color:var(--bad)}
+.flag.dim{background:var(--pale);color:var(--dim)}
+.empty-row{text-align:center;padding:22px 14px!important;color:var(--dim)}
+.empty-row button{margin-left:8px;padding:4px 10px;border:1px solid var(--line-strong);border-radius:6px;background:white;font-size:12px;font-weight:550;color:var(--ink)}
+.empty-row button:hover{background:var(--pale)}
+.table-bar-right{display:flex;align-items:center;gap:8px}
+.filter-tag{font-size:11.5px;color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-bd);padding:2px 8px;border-radius:999px;font-weight:550}
+
+/* Responsive: 1024px Tablet / Compact Desktop */
+@media(max-width:1120px){
+  .body{padding:14px 14px 24px}
+  .middle{grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr)}
+  #stats{gap:8px}
+  #stats .statval{font-size:16.5px}
+  .table :is(td,th){padding:8px 10px}
+  .title{flex-wrap:wrap;align-items:flex-start}
+  .ownerLine{grid-template-columns:minmax(180px,.8fr) minmax(0,1.4fr)}
+}
+
+/* Responsive: <=910px Collapsible Top Sidebar */
+@media(max-width:910px){
+  aside{width:100%;position:static;padding:8px 12px;display:block;border-right:0;border-bottom:1px solid var(--line)}
+  .brand,.foot-wrap,.group,.rule,#filters,.extra,.toc{display:none}
+  main{margin:0}
+  #list{flex-direction:row;gap:6px}
+  #list .nav{flex:1;font-size:12px;padding:7px 8px;gap:5px;align-items:center}
+  #list .nav>svg,#list .case-port{display:none}
+  #list .dot{margin-top:0}
+  .top{padding:0 12px}
+  .search{width:min(46vw,240px)}
+  .mobile-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+  .mobile-tools .btn{height:28px;font-size:11.5px;padding:0 9px}
+  .ownerLine,.execGrid{grid-template-columns:1fr}
+  .miles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Responsive: <=680px Mobile 390px */
+@media(max-width:680px){
+  .top{height:46px;padding:0 10px;gap:6px}
+  .top .top-left>.crumb-root,.top .top-left>svg{display:none}
+  .replay-pill{font-size:11px;padding:2px 6px;gap:4px}
+  .replay-pill>span{display:none}
+  .search{width:auto;flex:1;min-width:110px;max-width:205px}
+  .body{padding:12px 10px 22px}
+  h1{font-size:18.5px}
+  .title{margin-bottom:10px;gap:8px}
+  .tools{width:100%;justify-content:space-between}
+  .tools .btn{flex:1}
+  #stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}
+  #stats .card{padding:8px 10px}
+  #stats .statval{font-size:15.5px}
+  #voyage,.confirmCard{padding:11px 12px}
+  #legs{margin-inline:-4px}
+  #legs span{font-size:11px}
+  #legs small{font-size:10px}
+  #compare{grid-template-columns:1fr;gap:8px}
+  #compare button{margin-top:8px;padding:9px 10px}
+  .confirmCard>.between{align-items:flex-start;flex-wrap:wrap;gap:8px}
+  #editRoute{flex-shrink:0}
+  #nextWork{flex-direction:column;gap:4px;padding:8px 10px}
+  #routeForm{padding:10px}
+  #routeForm .between{align-items:stretch;flex-direction:column;gap:8px}
+  #routeForm .between .flex{justify-content:flex-end}
+  .flowBody{padding:11px}
+  .miles{grid-template-columns:1fr 1fr;gap:6px}
+  .mile{padding:8px}
+  .flowActions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .flowActions .btn{width:100%;padding:0 6px;font-size:11.5px}
+  .flowTimeline{max-height:210px}
+  .flowTimeline button{grid-template-columns:76px minmax(64px,.75fr) minmax(0,1.25fr);gap:5px;padding:6px 6px}
+  .flowTimeline .ta{display:none}
+  .middle{grid-template-columns:minmax(0,1fr);gap:10px}
+  .graph{padding:11px 10px 8px}
+  .series .blocks{min-height:102px}
+  .series .zero{bottom:27px}
+  .controls{gap:6px;padding:8px 10px}
+  .bar{padding:0 11px}
+  .table :is(td,th):nth-child(2),.table :is(td,th):nth-child(5),.table :is(td,th):last-child:not(:only-child){display:none}
+  .table :is(td,th){padding:8px 6px;font-size:12px}
+  .table td:first-child svg{display:none}
+  .table td:first-child button{gap:0}
+  .flag{font-size:11px;padding:1px 6px}
+}
 </style>
-<aside><div class="brand"><b>@Layers3</b><div><small>PortCore</small>港序海运</div></div>
-<div class="group">回执筛选</div><div id="filters"></div><div class="rule"></div><div class="group">案件列表</div><div id="list"></div>
-<div class="rule"></div><div class="group">回执</div><div class="extra"><button class="nav" id="sort">@ArrowDownUp 按发生时间排序</button><button class="nav" id="export">@Download 导出当前记录</button></div>
-<div class="foot"><div class="avatar">PC</div><div>海运客服<small>模拟工作区</small></div></div></aside>
-<main><div class="top"><div class="flex"><span>海运工作台</span>@ChevronRight <b>案件详情</b></div><label class="search">@Search<input class="input" type="search" id="find" placeholder="查找当前回执…" aria-label="查找当前回执"></label></div>
-<div class="body"><div class="title"><div><h1 id="heading"></h1><div class="dim" id="meta"></div></div><div class="tools"><button id="date" class="btn" data-variant="outline" title="回到最后一条回执">@CalendarDays <span id="clock"></span></button><button class="btn" id="play">@Play <span>从头回放</span></button></div></div>
-<section class="card" id="voyage"><div class="between"><h2>运输进程</h2><small id="voyageBox"></small></div><div id="legs"></div></section>
-<section class="card confirmCard">
-<div class="between"><div><h2 id="decisionTitle">箱况确认</h2><p id="decisionHint"></p></div><button class="btn" id="editRoute">@ClipboardCheck 核对箱况</button></div>
-<div id="compare"></div><div id="nextWork"><strong>下一步</strong><p id="action"></p></div>
-<form id="routeForm" hidden>
-<div id="choices"></div>
-<label for="reason">人工补充</label><small>仅本次演示保留，刷新前请导出。</small>
-<textarea class="input" rows="2" maxlength="400" id="reason" placeholder="例如：船公司更正为未装船，码头确认重箱已进场。"></textarea>
-<div class="between"><strong id="routeResult" aria-live="polite"></strong><div class="flex"><button type="button" class="btn" data-variant="outline" id="cancelRoute">取消</button><button type="submit" class="btn" id="submitRoute">确认分流</button></div></div>
-</form>
-<details id="history" hidden><summary>人工处理记录</summary><button type="button" class="btn" data-variant="outline" onclick="$('export').click()">导出本案记录</button><div id="notes"></div></details>
-</section>
-<section class="card flowCard" id="flowCard"><div class="bar"><h2 id="flowTitle">办理与跟踪</h2><span id="flowState">—</span></div><div class="flowBody">
-<div class="phaseLine" id="phaseLine"></div>
-<div class="ownerLine"><div><strong>下一责任人</strong><p id="ownerText">—</p></div><div><strong>可继续与阻断</strong><p id="blockerText">—</p></div></div>
-<div class="miles" id="miles"></div>
-<div class="execGrid" id="execGrid"></div>
-<div class="flowActions"><button type="button" class="btn" data-variant="outline" id="authBtn">录入客户授权</button><button type="button" class="btn" data-variant="outline" id="executeBtn">复核办理条件</button><button type="button" class="btn" data-variant="outline" id="receiptBtn">登记办理回执</button><button type="button" class="btn" data-variant="outline" id="evidenceBtn">补证 / 登记回执</button><button type="button" class="btn" data-variant="outline" id="pauseBtn">暂停</button><button type="button" class="btn" data-variant="outline" id="resumeBtn">恢复</button><button type="button" class="btn" data-variant="outline" id="reassessBtn">失约后重评</button><button type="button" class="btn" id="closeBtn">签收结案核对</button></div>
-<form id="flowForm" hidden><h3 id="flowFormTitle"></h3><label id="kindRow">回执类型 <select id="flowKind"></select></label><label id="occurRow">业务发生 / 计划截止时间 <input class="input" type="datetime-local" id="flowOccur"></label><label id="billRow">分提单 <select id="flowBill"></select></label><label>人工处理说明<textarea class="input" id="flowNote" maxlength="500" placeholder="写明核对对象、原文依据和仍缺事项。"></textarea></label><label class="flex"><input type="checkbox" id="flowCheck"> <span id="flowCheckText">我已核对本案证据，这不是自动确认。</span></label><div class="between"><span id="flowError" aria-live="polite"></span><span class="flex"><button type="button" class="btn" data-variant="outline" id="flowCancel">取消</button><button type="submit" class="btn" id="flowSubmit">提交</button></span></div></form>
-<div><h2>案件处理时间线</h2><div class="flowTimeline" id="flowTimeline"></div></div>
-</div></section>
+<aside aria-label="案件与筛选导航">
+  <div class="brand"><b>@Layers3</b><div><span class="brand-sub">PortCore</span><span class="brand-name">港序海运</span></div></div>
+  <div class="group">案件列表</div><div id="list"></div>
+  <div class="rule"></div>
+  <div class="group">工作台分区</div>
+  <nav class="toc" aria-label="页内跳转">
+    <a class="nav" href="#voyage">@Ship 运输与箱况</a>
+    <a class="nav" href="#flowCard">@ClipboardCheck 办理与跟踪</a>
+    <a class="nav" href="#evidenceArea">@Eye 回执与原文</a>
+    <a class="nav" href="#ledgerArea">@List 回执明细表</a>
+  </nav>
+  <div class="rule"></div>
+  <div class="group">回执筛选</div><div id="filters"></div>
+  <div class="rule"></div>
+  <div class="group">回执工具</div>
+  <div class="extra">
+    <button type="button" class="nav" id="sort">@ArrowDownUp <span>按发生时间排序</span></button>
+    <button type="button" class="nav" id="export">@Download 导出当前记录</button>
+  </div>
+  <div class="foot-wrap"><div class="foot"><div class="avatar">PC</div><div>海运客服<small>本地模拟工作区</small></div></div></div>
+</aside>
+<main>
+  <header class="top">
+    <div class="top-left">
+      <span class="crumb-root">海运工作台</span>@ChevronRight <b>案件详情</b>
+      <span id="replayPill" class="replay-pill" hidden><span>历史回放态</span><button type="button" id="backLatest">回到最新</button></span>
+    </div>
+    <label class="search">@Search<input class="input" type="search" id="find" placeholder="查找编号、来源、原文…" aria-label="查找当前回执"><button type="button" class="search-clear" id="clearFind" aria-label="清空搜索" hidden>×</button></label>
+  </header>
+  <div class="body">
+    <div class="title">
+      <div class="title-main">
+        <div class="title-row"><h1 id="heading"></h1><span class="head-badge" id="headBadge">—</span></div>
+        <div class="dim" id="meta"></div>
+      </div>
+      <div class="tools">
+        <button type="button" id="date" class="btn" data-variant="outline" title="回到最后一条回执">@CalendarDays <span id="clock"></span></button>
+        <button type="button" class="btn" data-variant="outline" id="play">@Play <span>从头回放</span></button>
+      </div>
+    </div>
+    <div class="mobile-tools" aria-label="快捷操作">
+      <div class="flex"><a class="btn" data-variant="outline" href="#flowCard">办理跟踪</a><a class="btn" data-variant="outline" href="#evidenceArea">回执原文</a></div>
+      <button type="button" class="btn" data-variant="outline" id="mobileExport">@Download 导出记录</button>
+    </div>
 
-<div class="middle"><section class="card"><div class="bar"><h2>回执延迟</h2><span id="total"></span></div>
-<div class="graph"><div class="legend"><span><i></i>非重复</span><span><i></i>重复</span><b id="unit"></b></div><div id="plot"></div></div>
-<div class="controls"><button id="prev" class="btn" data-variant="outline" aria-label="上一条">@ChevronLeft</button><span>接收时间</span><input type="range" min="0" aria-label="接收时间" id="range"><span id="count"></span><button id="next" class="btn" data-variant="outline" aria-label="下一条">@ChevronRight</button></div></section>
-<section class="card"><div class="bar"><h2>回执原文</h2><span id="ref"></span></div><div class="detail" id="detail"></div></section></div>
-<section class="card"><div class="bar"><h2>案件时间线</h2><button class="btn" data-variant="outline" id="order">@ArrowDownUp <span>接收时间</span></button></div><div class="table-container"><table class="table"><thead><tr><th>业务事件</th><th>回执编号</th><th>发生</th><th>接收</th><th>来源</th><th>记录状态</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></section><div class="stats" id="stats"></div></div></main>
+    <div class="stats" id="stats" aria-label="案件关键指标"></div>
+
+    <section class="card" id="voyage">
+      <div class="between"><h2>运输进程</h2><small id="voyageBox"></small></div>
+      <div id="legs"></div>
+    </section>
+
+    <section class="card confirmCard">
+      <div class="between">
+        <div><h2 id="decisionTitle">箱况确认</h2><p id="decisionHint"></p></div>
+        <button type="button" class="btn" id="editRoute">@ClipboardCheck 核对箱况</button>
+      </div>
+      <div id="compare"></div>
+      <div id="nextWork"><strong>下一步</strong><p id="action"></p></div>
+      <form id="routeForm" hidden>
+        <div id="choices"></div>
+        <div class="route-field-head"><label for="reason">人工补充与核实依据</label><small>仅保存在本次页面内，刷新或关闭前请导出。</small></div>
+        <textarea class="input" rows="2" maxlength="400" id="reason" placeholder="例如：船公司更正为未装船，码头确认重箱已进场。"></textarea>
+        <div class="between">
+          <strong id="routeResult" aria-live="polite"></strong>
+          <div class="flex"><button type="button" class="btn" data-variant="outline" id="cancelRoute">取消</button><button type="submit" class="btn" id="submitRoute">确认分流</button></div>
+        </div>
+      </form>
+      <details id="history" hidden><summary>人工处理记录</summary><button type="button" class="btn" data-variant="outline" onclick="$('export').click()">导出本案记录</button><div id="notes"></div></details>
+    </section>
+
+    <section class="card flowCard" id="flowCard">
+      <div class="bar"><h2 id="flowTitle">@ShieldCheck 办理与跟踪</h2><span id="flowState" class="flow-badge">—</span></div>
+      <div class="flowBody">
+        <div class="phaseLine" id="phaseLine"></div>
+        <div class="ownerLine">
+          <div class="ownerBox" id="ownerBox"><strong>@UserCheck 下一责任人</strong><p id="ownerText">—</p></div>
+          <div class="blockerBox" id="blockerBox"><strong>@AlertTriangle 可继续与阻断</strong><p id="blockerText">—</p></div>
+        </div>
+        <div class="miles" id="miles"></div>
+        <div class="execGrid" id="execGrid"></div>
+        <div class="flowActionsWrap">
+          <div class="flowActionHint" id="flowActionHint"></div>
+          <div class="flowActions">
+            <button type="button" class="btn" data-variant="outline" id="authBtn">录入客户授权</button>
+            <button type="button" class="btn" data-variant="outline" id="executeBtn">复核办理条件</button>
+            <button type="button" class="btn" data-variant="outline" id="receiptBtn">登记办理回执</button>
+            <button type="button" class="btn" data-variant="outline" id="evidenceBtn">补证 / 登记回执</button>
+            <button type="button" class="btn" data-variant="outline" id="pauseBtn">暂停</button>
+            <button type="button" class="btn" data-variant="outline" id="resumeBtn">恢复</button>
+            <button type="button" class="btn" data-variant="outline" id="reassessBtn">失约后重评</button>
+            <button type="button" class="btn" id="closeBtn">签收结案核对</button>
+          </div>
+        </div>
+        <form id="flowForm" hidden>
+          <div class="flow-form-head"><h3 id="flowFormTitle"></h3><p id="flowFormDesc"></p></div>
+          <div class="flow-fields-grid">
+            <label id="kindRow">回执类型 <select id="flowKind"></select></label>
+            <label id="occurRow">业务发生 / 计划截止时间 <input class="input" type="datetime-local" id="flowOccur"></label>
+            <label id="billRow">分提单 <select id="flowBill"></select></label>
+          </div>
+          <label>人工处理说明<textarea class="input" id="flowNote" maxlength="500" placeholder="写明核对对象、原文依据和仍缺事项（至少 6 字）。"></textarea></label>
+          <label class="check-row"><input type="checkbox" id="flowCheck"> <span id="flowCheckText">我已核对本案证据，这不是自动确认。</span></label>
+          <div class="between">
+            <span id="flowError" aria-live="polite"></span>
+            <span class="flex"><button type="button" class="btn" data-variant="outline" id="flowCancel">取消</button><button type="submit" class="btn" id="flowSubmit">提交</button></span>
+          </div>
+        </form>
+        <div>
+          <div class="timeline-head"><h2>案件处理时间线（回执与人工操作合并）</h2><small id="flowTimelineCount"></small></div>
+          <div class="flowTimeline" id="flowTimeline"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="middle" id="evidenceArea">
+      <section class="card">
+        <div class="bar"><h2>@Clock3 回执延迟</h2><span id="total"></span></div>
+        <div class="graph"><div class="legend"><span><i></i>非重复</span><span><i></i>重复</span><b id="unit"></b></div><div id="plot"></div></div>
+        <div class="controls">
+          <button type="button" id="prev" class="btn" data-variant="outline" aria-label="上一条">@ChevronLeft</button>
+          <span>接收游标</span>
+          <input type="range" min="0" aria-label="接收时间" id="range">
+          <span id="count"></span>
+          <button type="button" id="next" class="btn" data-variant="outline" aria-label="下一条">@ChevronRight</button>
+        </div>
+      </section>
+      <section class="card">
+        <div class="bar"><h2>@FileText 回执原文</h2><span id="ref"></span></div>
+        <div class="detail" id="detail"></div>
+      </section>
+    </div>
+
+    <section class="card" id="ledgerArea">
+      <div class="bar">
+        <h2>@List 案件时间线（回执明细）</h2>
+        <div class="table-bar-right">
+          <span class="filter-tag" id="activeFilter" hidden></span>
+          <button type="button" class="btn" data-variant="outline" id="order">@ArrowDownUp <span>接收时间</span></button>
+        </div>
+      </div>
+      <div class="table-container">
+        <table class="table">
+          <thead><tr><th>业务事件</th><th>回执编号</th><th>发生</th><th>接收</th><th>来源</th><th>记录状态</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
 <script>
 /*EVENTS*/
 const cases=/*CASES*/
@@ -167,7 +635,7 @@ const project=(v,i)=>replay(v.events,v.events[i].receivedAt,{caseId:v.id,boxId:v
 const status=v=>v.stage==='VERIFY'?labels.VERIFY:v.incidents.length?'接驳失约':labels[v.stage]
 const note=r=>x.conflicts.includes(r)?'同号冲突':!x.records.includes(r)?'重复回执':delay(r)>0?'迟到回执':'已接收'
 const rows=()=>c.events.slice(0,pos+1)
-function stop(){clearInterval(timer);timer=null;$('play').querySelector('span').textContent='从头回放'}
+function stop(){clearInterval(timer);timer=null;$('play').querySelector('span').textContent='从头回放';$('play').dataset.playing='false'}
 const journal=[]
 const observations=[]
 let visit=0,openedAt=0
@@ -176,6 +644,7 @@ function logStep(step,ref=''){
 }
 const routeLabels={'02':'02 未提空箱','03':'03 已提箱未进场','04':'04 已进场未装船','05':'05 已装船及中转',VERIFY:'待核实'}
 const questions=['首程已装船？','已还重箱进场？','已提空箱？']
+const stepCodes=['H01','H02','H03']
 const words=v=>v===true?'是':v===false?'否':'待核实'
 const recordKey=()=>JSON.stringify([c.id,c.box,x.stage,x.records])
 const visibleNotes=()=>journal.filter(v=>v.caseId===c.id&&v.asOf<=c.events[pos].receivedAt).sort((a,b)=>a.asOf.localeCompare(b.asOf))
@@ -239,20 +708,38 @@ function inspectFlowItem(id){
   if(index>=0&&index<=pos){mode=0;$('find').value='';choose(index);$('detail').scrollIntoView({block:'center'})}
   return
  }
+ const typeTitle={'manual-route':'客服箱况确认','manual-authorization':'客户授权录入','execution-review':'办理条件复核','execution-receipt':'实际办理回执','manual-control':'人工处理','manual-close':'签收结案核对'}[row.type]??row.type
  $('ref').textContent=row.id
- $('detail').innerHTML='<div class="between"><h2>'+safe({'manual-route':'客服箱况确认','manual-authorization':'客户授权录入','execution-review':'办理条件复核','execution-receipt':'实际办理回执','manual-control':'人工处理','manual-close':'签收结案核对'}[row.type]??row.type)+'</h2><span class="dim">'+safe(row.at.slice(11,16))+'</span></div><p class="evidence">'+safe(inspectionText(row))+'</p><div class="fields"><span>处理时间</span>'+safe(row.at)+'</div>'
+ $('detail').innerHTML='<div class="detail-head"><h2>'+safe(typeTitle)+'</h2><span class="detail-tag '+(row.allowed===false?'bad':'ok')+'">'+(row.allowed===false?'阻断留痕':'人工记录')+' · '+safe(row.at.slice(11,16))+'</span></div><p class="evidence">'+safe(inspectionText(row))+'</p><div class="fields"><span>处理时间</span>'+safe(row.at)+'</div>'
  $('detail').scrollIntoView({block:'center'})
 }
 const permitNames={declaration:'申报',inspection:'查验',release:'放行',yard:'场站许可'}
+const spaceNames={confirmed:'已确认',waitlist:'候补',pending:'待核实',unknown:'待定',expired:'已过期'}
+const agreedNames={schedule:'船期',cost:'费用',scope:'范围'}
+const authStatusNames={full:'完整授权',partial:'部分同意',refused:'拒绝',ambiguous:'含糊',pending:'未回复',expired:'过期'}
+function setBtnStyle(id,variant,tone=''){
+ const el=$(id)
+ if(!el)return
+ if(variant)el.dataset.variant=variant
+ else delete el.dataset.variant
+ if(tone)el.dataset.tone=tone
+ else delete el.dataset.tone
+}
 function renderFlow(){
  const p=flowNow(),seed=flowFor(),proposal=seed.proposal
  const latestReview=latestFlowAction('execution-review'),receiptAction=latestFlowAction('execution-receipt')
- const fullBills=p.bills.filter(b=>b.affected&&b.authorization?.status==='full').length,affected=p.bills.filter(b=>b.affected).length
+ const affectedBills=p.bills.filter(b=>b.affected)
+ const fullBills=affectedBills.filter(b=>b.authorization?.status==='full').length,affected=affectedBills.length
  const manualState=p.manualStatus?.state
  const manualText=p.manual?(routeLabels[p.manual.result]??p.manual.result)+(p.manual.reviewRequired?' · 需重审':p.manual.current?'':manualState==='pending'?' · 待核实':' · 无效'):'未确认'
  const manualPhase=!p.manual?'wait':p.manual.current?'ok':manualState==='pending'?'wait':'bad'
  const closeText=p.closed?'已结案':'未结案'
- $('flowState').textContent=(p.stage==='CLOSED'?'已结案':(routeLabels[p.stage]??p.stage))+(p.paused?' · 已暂停':'')+(p.manualStatus?.reviewRequired?' · 签认需重审':'')
+ const flowStateText=(p.stage==='CLOSED'?'已结案':(routeLabels[p.stage]??p.stage))+(p.paused?' · 已暂停':'')+(p.manualStatus?.reviewRequired?' · 签认需重审':'')
+ $('flowState').textContent=flowStateText
+ const flowTone=p.closed?'ok':(p.manualStatus?.reviewRequired||p.tracking.reassessmentRequired||p.stage==='VERIFY')?'bad':p.paused?'warn':'ok'
+ $('flowState').dataset.tone=flowTone
+ $('headBadge').textContent=flowStateText
+ $('headBadge').dataset.tone=flowTone
  const phase=(name,value,cls)=>'<span class="phase '+cls+'">'+name+' <b>'+safe(value)+'</b></span>'
  $('phaseLine').innerHTML=[
   phase('候选',routeLabels[x.stage]??x.stage,x.stage==='VERIFY'?'wait':''),
@@ -263,29 +750,61 @@ function renderFlow(){
   phase('结案',closeText,p.closed?'ok':'wait')
  ].join('')
  $('ownerText').textContent=p.nextOwner
+ $('ownerBox').dataset.tone=p.closed?'ok':(p.manualStatus?.reviewRequired||p.tracking.reassessmentRequired)?'bad':''
  const reviewIndex=latestReview?p.actions.indexOf(latestReview):-1
  const authAfterReview=reviewIndex>=0&&p.actions.some((a,i)=>i>reviewIndex&&a.type==='manual-authorization')
  const reviewMissing=latestReview&&!latestReview.decision.allowed&&!authAfterReview?[...latestReview.decision.reasons,...latestReview.decision.missingEvidence]:[]
  const blocks=[...p.blockers,...reviewMissing].filter((v,i,a)=>a.indexOf(v)===i)
  const can=p.closed?'已结案，仅可回放历史。':p.stage==='04'?'可继续询价、补证和客户沟通；共同移箱或正式办理须通过授权、许可、报价、舱位复核。':p.stage==='05'?'可继续跟踪、补证和暂停/恢复；签收结案须同时具备签收凭证与费用授权核对。':'可先补查箱况和询价，不能把候选当成事实。'
- $('blockerText').textContent=can+(blocks.length?' 阻断：'+blocks.slice(0,3).join('；'):' 当前无新增阻断。')
+ $('blockerText').innerHTML=safe(can)+(blocks.length?' <span class="blk-alert">阻断：'+safe(blocks.slice(0,3).join('；'))+'</span>':' 当前无新增阻断。')
+ $('blockerBox').dataset.blocked=blocks.length?'true':'false'
  $('miles').style.display=p.stage==='05'||p.closed?'grid':'none'
  const stateText={actual:'有凭证',pending:'待跟踪',planned:'计划中','overdue-unverified':'到期无回执','on-time':'按时接驳','late':'晚接驳','missed':'确认失约','missing-plan':'缺计划'}
  $('miles').innerHTML=p.tracking.milestones.map(m=>'<div class="mile '+safe(m.state)+'"><b>'+safe(m.label)+'<span>'+safe(stateText[m.state]??m.state)+'</span></b><small>计划 '+(m.plannedAt?day(m.plannedAt)+' '+time(m.plannedAt):'—')+' · 实际 '+(m.actualAt?day(m.actualAt)+' '+time(m.actualAt):'—')+'</small><small>责任：'+safe(m.owner)+'</small></div>').join('')
- const permits=Object.entries(proposal.permits).map(([k,v])=>permitNames[k]+'：'+(v.state==='verified'?'已核实':v.state==='failed'?'未通过':'待核实')).join('；')
- const bills=p.bills.filter(b=>b.affected).map(b=>{
+ const permitChips=Object.entries(proposal.permits).map(([k,v])=>{
+  const cls=v.state==='verified'?'ok':v.state==='failed'?'bad':'warn'
+  const txt=v.state==='verified'?'已核实':v.state==='failed'?'未通过':'待核实'
+  return '<span class="chip '+cls+'">'+permitNames[k]+'：'+txt+'</span>'
+ }).join('')
+ const billRows=affectedBills.map(b=>{
   const a=b.authorization
-  return b.billId+'：'+(a?({full:'完整授权',partial:'部分同意',refused:'拒绝',ambiguous:'含糊',pending:'未回复',expired:'过期'})[a.status]??a.status:'未回复')+(a?.status==='partial'?'（仅 '+(a.agreed||[]).join('/')+'）':'')
- }).join('；')
+  const st=a?(authStatusNames[a.status]??a.status):'未回复'
+  const cls=a?.status==='full'?'ok':(a?.status==='refused'||a?.status==='expired')?'bad':'warn'
+  const extra=a?.status==='partial'?'（仅 '+(a.agreed||[]).map(k=>agreedNames[k]??k).join('/')+'）':''
+  return '<div class="bill-row"><span class="bill-id">'+safe(b.billId)+'</span><span class="chip '+cls+'">'+safe(st+extra)+'</span></div>'
+ }).join('')
  const reviewText=latestReview?(latestReview.decision.allowed?'允许办理':'阻断：'+latestReview.decision.reasons.slice(0,2).join('；')):'尚未复核'
+ const reviewCls=latestReview?(latestReview.decision.allowed?'ok':'bad'):'warn'
  const inFive=p.stage==='05'||p.closed
  if(inFive){
-  const conn=p.tracking.connection,connText=(stateText[conn.state]??conn.state)+'：计划 '+(conn.plannedAt?day(conn.plannedAt)+' '+time(conn.plannedAt):'—')+' / 实际 '+(conn.actualAt?day(conn.actualAt)+' '+time(conn.actualAt):'—')
-  const eta=['到港 '+(p.tracking.milestones[1].actualAt?day(p.tracking.milestones[1].actualAt)+' '+time(p.tracking.milestones[1].actualAt):'无凭证'),'送达 '+(p.tracking.milestones[3].actualAt?day(p.tracking.milestones[3].actualAt)+' '+time(p.tracking.milestones[3].actualAt):'无凭证')].join('；')
-  const exception=p.tracking.exception?'确认失约已留档'+(p.tracking.reassessmentRequired?'，重评未完成':'，重评已登记'):'未确认失约'
-  $('execGrid').innerHTML='<section><h3>H17–H18 转运、ETA 与客户核对</h3><p>'+safe(connText)+'</p><p>'+safe(eta)+'；未收到改运或增费授权时只继续跟踪，不替客户承诺。</p></section><section><h3>H19–H20 接驳复核、单证与办理</h3><p>'+safe(exception)+'；授权：'+safe(bills)+'</p><p>复核：'+safe(reviewText)+'；回执：'+(receiptAction?safe(receiptAction.event.operationId):'未登记')+'；缺件或变更先暂停相关操作。</p></section>'
+  const conn=p.tracking.connection,connState=stateText[conn.state]??conn.state
+  const connCls=(conn.state==='on-time')?'ok':(conn.state==='missed'||conn.state==='missing-plan')?'bad':'warn'
+  const arrAt=p.tracking.milestones[1].actualAt?day(p.tracking.milestones[1].actualAt)+' '+time(p.tracking.milestones[1].actualAt):'无凭证'
+  const delAt=p.tracking.milestones[3].actualAt?day(p.tracking.milestones[3].actualAt)+' '+time(p.tracking.milestones[3].actualAt):'无凭证'
+  const excText=p.tracking.exception?'确认失约已留档'+(p.tracking.reassessmentRequired?'，重评未完成':'，重评已登记'):'未确认失约'
+  const excCls=p.tracking.reassessmentRequired?'bad':p.tracking.exception?'warn':'ok'
+  $('execGrid').innerHTML=
+   '<section><h3>H17–H18 转运、ETA 与客户核对</h3>'+
+   '<div class="exec-row"><span>接驳状态</span><span class="chip '+connCls+'">'+safe(connState)+'</span></div>'+
+   '<p>计划 '+(conn.plannedAt?day(conn.plannedAt)+' '+time(conn.plannedAt):'—')+' / 实际 '+(conn.actualAt?day(conn.actualAt)+' '+time(conn.actualAt):'—')+'</p>'+
+   '<div class="kv-chips"><span class="chip '+(p.tracking.milestones[1].actualAt?'ok':'warn')+'">到港：'+safe(arrAt)+'</span><span class="chip '+(p.tracking.milestones[3].actualAt?'ok':'warn')+'">送达：'+safe(delAt)+'</span></div>'+
+   '<p>未收到改运或增费授权时只继续跟踪，不替客户承诺。</p></section>'+
+   '<section><h3>H19–H20 接驳复核、单证与办理</h3>'+
+   '<div class="kv-chips"><span class="chip '+excCls+'">'+safe(excText)+'</span><span class="chip '+reviewCls+'">复核：'+safe(reviewText)+'</span><span class="chip '+(receiptAction?'ok':'warn')+'">回执：'+(receiptAction?safe(receiptAction.event.operationId):'未登记')+'</span></div>'+
+   '<div class="bill-list">'+billRows+'</div>'+
+   '<p>缺件或变更先暂停相关操作。</p></section>'
  }else{
-  $('execGrid').innerHTML='<section><h3>H13–H14 手续、许可、报价与舱位</h3><p>'+safe(permits)+'</p><p>报价 '+(proposal.amount??'待定')+' '+safe(proposal.currency)+' / 预算 '+(proposal.budget??'待定')+'；舱位 '+safe(proposal.space.state)+'</p></section><section><h3>H15–H16 授权与办理</h3><p>'+safe(bills)+'</p><p>复核：'+safe(reviewText)+'；回执：'+(receiptAction?safe(receiptAction.event.operationId):'未登记')+'</p></section>'
+  const spaceLabel=spaceNames[proposal.space.state]??proposal.space.state
+  const spaceCls=proposal.space.state==='confirmed'?'ok':proposal.space.state==='expired'?'bad':'warn'
+  const budgetOk=proposal.amount!=null&&proposal.budget!=null&&proposal.amount<=proposal.budget
+  $('execGrid').innerHTML=
+   '<section><h3>H13–H14 手续、许可、报价与舱位</h3>'+
+   '<div class="kv-chips">'+permitChips+'</div>'+
+   '<div class="exec-row"><span>报价 / 预算</span><strong>'+(proposal.amount??'待定')+' '+safe(proposal.currency)+' / '+(proposal.budget??'待定')+'</strong><span class="chip '+(budgetOk?'ok':'warn')+'">'+(budgetOk?'预算内':'待核预算')+'</span></div>'+
+   '<div class="exec-row"><span>舱位状态</span><span class="chip '+spaceCls+'">'+safe(spaceLabel)+'</span></div></section>'+
+   '<section><h3>H15–H16 授权与办理</h3>'+
+   '<div class="bill-list">'+billRows+'</div>'+
+   '<div class="kv-chips"><span class="chip '+reviewCls+'">复核：'+safe(reviewText)+'</span><span class="chip '+(receiptAction?'ok':'warn')+'">回执：'+(receiptAction?safe(receiptAction.event.operationId):'未登记')+'</span></div></section>'
  }
  $('authBtn').hidden=p.closed||!['04','05'].includes(p.stage)
  $('executeBtn').hidden=p.closed||p.stage!=='04'
@@ -295,7 +814,35 @@ function renderFlow(){
  $('resumeBtn').hidden=p.closed||!p.paused
  $('reassessBtn').hidden=p.closed||!p.tracking.reassessmentRequired
  $('closeBtn').hidden=p.closed||!inFive
+
+ // Contextual primary/secondary button hierarchy
+ for(const id of ['authBtn','executeBtn','receiptBtn','evidenceBtn','pauseBtn','resumeBtn','reassessBtn','closeBtn'])setBtnStyle(id,'outline')
+ const canCloseReady=inFive&&!p.closed&&!!p.tracking.signEvidenceId&&fullBills===affected&&affected>0&&!p.manualStatus?.reviewRequired&&!p.tracking.reassessmentRequired
+ let hint=''
+ if(p.closed){
+  hint='<strong>案件已结案</strong>：当前处于只读留痕状态，可通过下方时间线或游标回放全部历史。'
+ }else if(p.paused){
+  setBtnStyle('resumeBtn','', '');hint='<strong>当前已暂停</strong>：异议或变更确认后，点击「恢复」继续跟踪。'
+ }else if(p.tracking.reassessmentRequired){
+  setBtnStyle('reassessBtn','','danger');hint='<strong>优先处置</strong>：已确认接驳失约，须先完成「失约后重评」再推进后续或结案。'
+ }else if(p.manualStatus?.reviewRequired){
+  hint='<strong>优先处置</strong>：收到改变箱况的新证据，请先在上方「核对箱况」重新签认。'
+ }else if(p.stage==='04'){
+  if(fullBills<affected){setBtnStyle('authBtn','');hint='<strong>下一步建议</strong>：先逐票「录入客户授权」（当前 '+fullBills+'/'+affected+'），再执行办理条件复核。'}
+  else if(!latestReview?.decision.allowed){setBtnStyle('executeBtn','');hint='<strong>下一步建议</strong>：授权与许可已备齐，点击「复核办理条件」校验正式办理门槛。'}
+  else if(!receiptAction){setBtnStyle('receiptBtn','','ok');hint='<strong>下一步建议</strong>：复核已放行，点击「登记办理回执」记录实际操作号。'}
+  else{hint='办理回执已登记；收到实际装船凭证后可通过「补证 / 登记回执」推进至 05 在途跟踪。'}
+ }else if(inFive){
+  if(canCloseReady){setBtnStyle('closeBtn','','ok');hint='<strong>结案前提齐备</strong>：签收凭证与全票费用授权已就绪，可执行「签收结案核对」。'}
+  else if(fullBills<affected){setBtnStyle('authBtn','');hint='<strong>在途跟进</strong>：可继续「补证 / 登记回执」或「录入客户授权」；结案须齐备签收凭证与全票费用授权。'}
+  else{setBtnStyle('evidenceBtn','');hint='<strong>在途跟进</strong>：收到到港、可提货、送达或签收凭证后点击「补证 / 登记回执」留痕。'}
+ }else{
+  hint='当前处于分流前核查阶段：先在上方「核对箱况」确认路径，或通过「补证 / 登记回执」补充外部凭证。'
+ }
+ $('flowActionHint').innerHTML=hint
+
  const typeName={receipt:'回执','manual-route':'客服确认','manual-authorization':'客户授权','execution-review':'执行复核','execution-receipt':'办理回执','manual-control':'人工处理','manual-close':'结案核对'}
+ $('flowTimelineCount').textContent='共 '+p.timeline.length+' 条记录 · 点击任意行查看详情'
  $('flowTimeline').innerHTML=p.timeline.map(row=>{
   const kind=row.type==='receipt'?(names[row.kind]??row.kind):typeName[row.type]??row.type
   return '<button type="button" class="'+safe(row.type)+'" data-id="'+safe(row.id)+'"><span class="tt">'+day(row.at)+' '+time(row.at)+'</span><span class="tk">'+safe(kind)+'</span><span class="tx">'+safe(inspectionText(row))+'</span><span class="ta">'+safe(row.actor??row.source??'')+'</span></button>'
@@ -303,6 +850,16 @@ function renderFlow(){
  for(const b of $('flowTimeline').querySelectorAll('button'))b.onclick=()=>inspectFlowItem(b.dataset.id)
 }
 let flowMode=''
+const flowDescs={
+ auth:'按当前方案版本为所选分提单登记完整客户授权（船期、费用、操作范围），提交后写入案件时间线。',
+ execute:'将逐票校验人工签认、授权版本、报价预算、舱位与四项许可；任一缺口都会被明确阻断并留痕。',
+ receipt:'基于已通过的实施复核登记实际操作回执号，用于幂等追踪与后续交接。',
+ evidence:'向当前游标后追加一条脱敏业务回执；接驳计划仅标记计划截止时间，不视作实际接驳。',
+ pause:'暂停当前在途跟踪并记录原因，不会删除或覆盖既有回执，随时可恢复。',
+ resume:'解除暂停状态并记录客户或现场的书面恢复依据。',
+ reassess:'针对已证实的接驳失约记录后续方案重评结论；重评完成后才允许继续结案核对。',
+ close:'核验签收凭证、全部受影响提单费用授权及签认时效；通过后案件转为已结案只读态。'
+}
 function openFlow(mode){
  flowMode=mode
  const p=flowNow()
@@ -315,6 +872,7 @@ function openFlow(mode){
  $('billRow').hidden=mode!=='auth'
  const titles={auth:'录入客户授权（人工核实原话）',execute:'复核办理条件（H16）',receipt:'登记实际办理回执',evidence:'补证 / 登记业务回执',pause:'暂停案件跟踪',resume:'恢复案件跟踪',reassess:'确认失约后的重评',close:'签收结案核对（H06）'}
  $('flowFormTitle').textContent=titles[mode]
+ $('flowFormDesc').textContent=flowDescs[mode]??''
  $('flowCheckText').textContent=mode==='execute'?'我已逐票核对授权、报价、舱位和许可。':mode==='close'?'我已核对签收凭证和全部受影响票费用授权。':'我已核对本案证据，此提交是人工处理记录。'
  $('flowSubmit').textContent={auth:'保存授权',execute:'提交复核',receipt:'保存回执',evidence:'保存补证',pause:'确认暂停',resume:'确认恢复',reassess:'保存重评',close:'提交结案核对'}[mode]
  if(mode==='evidence'){
@@ -328,7 +886,7 @@ function openFlow(mode){
  $('flowNote').focus()
 }
 for(const [id,mode] of [['authBtn','auth'],['executeBtn','execute'],['receiptBtn','receipt'],['evidenceBtn','evidence'],['pauseBtn','pause'],['resumeBtn','resume'],['reassessBtn','reassess'],['closeBtn','close']])$(id).onclick=()=>{stop();openFlow(mode)}
-$('flowCancel').onclick=()=>{$('flowForm').hidden=true}
+$('flowCancel').onclick=()=>{$('flowForm').hidden=true;$('flowError').textContent=''}
 $('flowForm').onsubmit=e=>{
  e.preventDefault()
  const note=$('flowNote').value.trim()
@@ -384,6 +942,10 @@ function drawWork(current){
  const missed=x.incidents.some(r=>r.kind==='MISSED')
  const card=document.querySelector('.confirmCard')
  card.dataset.alert=conflict&&!verified||missed?'block':verified?'done':'wait'
+ // Primary button emphasis on editRoute when triage is needed, outline when already confirmed
+ if(card.dataset.alert==='done')setBtnStyle('editRoute','outline')
+ else if(card.dataset.alert==='block')setBtnStyle('editRoute','','danger')
+ else setBtnStyle('editRoute','')
  const lastStep=['02','03','04','05','01'].indexOf(verified?current:x.stage)
  const stops=['BOOKED','PICKED','GATED','LOADED','DELIVERED']
  const phases=['订舱','提空箱','重箱进场','首程装船','交付']
@@ -395,22 +957,24 @@ function drawWork(current){
  $('legs').replaceChildren()
  phases.forEach((name,j)=>{
   const b=document.createElement('button'),kind=state[j],ev=kind==='danger'?focus:kind?events[j]:null
+  b.type='button'
   b.className=kind+(kind==='past'&&['past','here'].includes(state[j+1])?' linked':'')
   const text=kind==='danger'?(conflict?'有冲突':'已失约'):kind==='here'&&verified?'人工确认':ev?time(ev.occurredAt):kind==='here'?'当前':'—'
   b.innerHTML='<b><i style="font-style:normal">'+(kind==='danger'?'!':kind==='past'?'✓':kind==='here'?'●':'')+'</i></b><span>'+name+'</span><small>'+text+'</small>'
   b.disabled=!ev
-  if(ev)b.onclick=()=>inspectReceipt(ev)
+  if(ev){b.title='点击查看对应回执原文';b.onclick=()=>inspectReceipt(ev)}
   $('legs').append(b)
  })
- $('voyageBox').textContent=c.id+'　'+(x.records.some(r=>r.boxId)?c.box:'待分配箱号')
+ $('voyageBox').textContent=c.id+' · '+(x.records.some(r=>r.boxId)?c.box:'待分配箱号')
  $('compare').replaceChildren()
  if(conflict&&!verified){
   $('decisionTitle').textContent=current?'装船记录冲突 · 待核实':'装船记录冲突 · 箱况待确认'
-  if(!current)$('decisionHint').textContent='同一箱号收到两种结果'
+  if(!current)$('decisionHint').textContent='同一箱号收到两种相反结论，须先核实原文再人工分流'
   $('action').textContent='向船公司核实装船清单，向场站核对在场记录。'
   for(const ev of x.conflicts){
    const b=document.createElement('button')
-   b.innerHTML='<small>'+safe(ev.source)+'　'+time(ev.receivedAt)+' 收到</small><b>'+safe(ev.payload.text)+'</b>'
+   b.type='button'
+   b.innerHTML='<div class="cmp-head"><small>'+safe(ev.source)+' · '+time(ev.receivedAt)+' 收到</small><span class="cmp-cta">查看原文 →</span></div><b>'+safe(ev.payload.text)+'</b>'
    b.onclick=()=>inspectReceipt(ev);$('compare').append(b)
   }
  }else if(missed){
@@ -421,7 +985,7 @@ function drawWork(current){
  if(verified&&conflict)$('decisionHint').textContent+=' · 原始冲突已留档'
  const line=document.querySelector('#list .active')
  line.querySelector('small').textContent=verified&&!missed?'已确认 · '+labels[current]:status(x)
- line.querySelector('i').className='dot '+(card.dataset.alert==='block'?'warn':'')
+ line.querySelector('i').className='dot '+(card.dataset.alert==='block'?'warn':card.dataset.alert==='wait'?'wait':'')
 }
 function inspectReceipt(ev){
  const index=rows().indexOf(ev)
@@ -454,7 +1018,7 @@ function drawAnswers(){
  $('choices').textContent=''
  for(let i=0;i<3;i++){
   const label=document.createElement('label')
-  label.textContent=questions[i]
+  label.textContent=stepCodes[i]+' '+questions[i]
   const select=document.createElement('select')
   select.id='check'+i
   for(const v of [null,true,false])select.add(new Option(words(v),String(v)))
@@ -475,6 +1039,7 @@ function drawAnswers(){
 function previewRoute(){
  const v=applyPolicy(reviewRoute(x.stage,answers,$('reason').value))
  $('routeResult').textContent=[v.error||routeLabels[v.result],v.hint].filter(Boolean).join(' · ')
+ $('routeResult').dataset.tone=v.error?'bad':v.result==='VERIFY'?'warn':'ok'
  $('submitRoute').disabled=!!v.error
  $('submitRoute').textContent=v.result==='VERIFY'?'保存待核实':'确认分流'
  return v
@@ -500,7 +1065,7 @@ $('routeForm').onsubmit=e=>{
  const prev=visibleNotes().at(-1)
  if(prev?.key===recordKey()&&prev.result===v.result&&prev.reason===v.reason&&JSON.stringify(prev.policy)===JSON.stringify(v.policy)){showDecision();return}
  const savedRoute=saveRouteToFlow(v)
- if(savedRoute.error){$('routeResult').textContent=savedRoute.error;return}
+ if(savedRoute.error){$('routeResult').textContent=savedRoute.error;$('routeResult').dataset.tone='bad';return}
  logStep('submit',v.result);journal.push({...v,key:recordKey(),actor:'业务员',caseId:c.id,boxId:x.records.find(r=>r.boxId)?.boxId??null,billId:c.events[pos].billId,
   asOf:c.events[pos].receivedAt,sourceIds:x.records.map(r=>[r.source,r.eventId,r.receivedAt]),savedAt:new Date().toISOString(),candidate:x.stage})
  renderFlow()
@@ -509,40 +1074,56 @@ $('routeForm').onsubmit=e=>{
 
 function openCase(i){
  stop();visit++;openedAt=performance.now();c=cases[i];mode=0;$('find').value='';$('range').max=c.events.length-1
- $('list').innerHTML=cases.map((v,j)=>{let a=project(v,v.events.length-1);return '<button class="nav '+(j===i?'active':'')+'" onclick="openCase('+j+')" aria-pressed="'+(j===i)+'">@Folder<div>'+safe(v.id)+'<small>'+status(a)+'</small></div><i class="dot '+(a.pending.length?'warn':'')+'"></i></button>'}).join('')
+ $('flowForm').hidden=true;$('flowError').textContent=''
+ $('list').innerHTML=cases.map((v,j)=>{let a=project(v,v.events.length-1);return '<button type="button" class="nav '+(j===i?'active':'')+'" onclick="openCase('+j+')" aria-pressed="'+(j===i)+'">@Folder<div class="case-meta"><div class="case-id"><span>'+safe(v.id)+'</span><span class="case-port">'+safe(v.port)+'</span></div><small>'+status(a)+'</small></div><i class="dot '+(a.pending.length?'warn':'')+'"></i></button>'}).join('')
  $('heading').textContent='厦门 → '+c.port+'　'+c.id
- $('meta').textContent=c.ship+'　 /　'+c.events[0].billId
+ $('meta').textContent=c.ship+'　/　'+c.events[0].billId+(c.transfer?'　/　经 '+c.transfer+' 中转':'')
  seek(c.events.length-1);logStep('open')
 }
 function seek(i){
  pos=selected=i;x=project(c,i);let r=c.events[i]
  $('range').value=i;$('prev').disabled=!i;$('next').disabled=i===c.events.length-1
+ const historic=i<c.events.length-1
+ $('replayPill').hidden=!historic
+ $('date').dataset.historic=historic?'true':'false'
  document.querySelector('#list .active small').textContent=status(x)
  document.querySelector('#list .active i').className='dot '+(x.pending.length?'warn':'')
  $('action').textContent=x.stage==='VERIFY'?actions.VERIFY:x.incidents.length?'核对首程装船后，查询替代接驳班次。':'请先核对箱况，确认对应处理路径。'
- $('clock').textContent=day(r.receivedAt)+'　'+time(r.receivedAt)
+ $('clock').textContent=day(r.receivedAt)+' '+time(r.receivedAt)
  $('count').textContent=(i+1)+' / '+c.events.length
  $('total').textContent='收到 '+(i+1)+' 条 · 去重后 '+x.revision+' 条'
  const late=x.records.filter(a=>note(a)==='迟到回执'),max=Math.max(0,...late.map(delay))
- const data=[['回执状态','@Ship',status(x),'',x.current?(x.current.boxId||'待分配箱号'):'等待船公司核实'],['去重后记录','@Files',x.revision,'条','合并重复 '+(i+1-x.revision)+' 条'],['最长补传延迟','@Clock3',max,'分钟','迟到 '+late.length+' 条'],['来源','@Building2',new Set(x.records.map(a=>a.source)).size,'处','最近收到 · '+r.source]]
- $('stats').innerHTML=data.map(([n,ico,v,u,f],j)=>'<article class="card"><div class="statname">'+n+ico+'</div><div class="statval"><b '+(j?'':'id="state" aria-live="polite"')+'>'+safe(v)+'</b><small>'+u+'</small></div><div class="statfoot">'+safe(f)+'</div></article>').join('')
+ const stateTone=x.stage==='VERIFY'||x.incidents.length?'bad':'ok'
+ const data=[
+  ['回执状态','@Ship',status(x),'',x.current?(x.current.boxId||'待分配箱号'):'等待船公司核实',stateTone],
+  ['去重后记录','@Files',x.revision,'条','合并重复 '+(i+1-x.revision)+' 条',''],
+  ['最长补传延迟','@Clock3',max,'分钟','迟到 '+late.length+' 条',late.length?'warn':''],
+  ['信息来源','@Building2',new Set(x.records.map(a=>a.source)).size,'处','最近收到 · '+r.source,'']
+ ]
+ $('stats').innerHTML=data.map(([n,ico,v,u,f,tone],j)=>'<article class="card"'+(tone?' data-tone="'+tone+'"':'')+'><div class="statname">'+n+ico+'</div><div class="statval"><b '+(j?'':'id="state" aria-live="polite"')+'>'+safe(v)+'</b><small>'+u+'</small></div><div class="statfoot">'+safe(f)+'</div></article>').join('')
  showDecision()
  render()
 }
 function render(){
  const a=c.events[selected],e=x.conflicts.includes(a)?x.conflicts:[a],q=$('find').value.trim().toLowerCase()
+ $('clearFind').hidden=!q
  const fmt=s=>(day(s)===day(c.events[pos].receivedAt)?'':day(s)+' ')+time(s)
  const groups=[['@List','全部记录',()=>true],['@History','迟到回执',r=>note(r)==='迟到回执'],['@Copy','重复回执',r=>note(r)==='重复回执'],['@CircleAlert','同号冲突',r=>note(r)==='同号冲突']]
- $('filters').innerHTML=groups.map(([icon,t,f],i)=>'<button class="nav" aria-pressed="'+(mode===i)+'" onclick="filterRows('+i+')">'+icon+t+'<em>'+rows().filter(f).length+'</em></button>').join('')
+ $('filters').innerHTML=groups.map(([icon,t,f],i)=>'<button type="button" class="nav" aria-pressed="'+(mode===i)+'" onclick="filterRows('+i+')">'+icon+t+'<em>'+rows().filter(f).length+'</em></button>').join('')
  const result=rows().map((r,i)=>({r,i})).filter(({r})=>groups[mode][2](r)&&[r.eventId,names[r.kind],r.source,r.payload.text,note(r),time(r.occurredAt),time(r.receivedAt)].join(' ').toLowerCase().includes(q))
+ const activeTag=mode>0?groups[mode][1]:q?'搜索「'+q+'」':''
+ $('activeFilter').hidden=!activeTag
+ $('activeFilter').textContent=activeTag?activeTag+' · '+result.length+' 条':''
  const field=byActual?'occurredAt':'receivedAt'
  result.sort((l,b)=>stamp(b.r[field])-stamp(l.r[field])||b.i-l.i)
- $('rows').innerHTML=result.map(({r,i})=>'<tr class="'+(i===selected?'sel':'')+'" onclick="choose('+i+')"><td><button aria-pressed="'+(selected===i)+'">'+icons[r.kind]+names[r.kind]+'</button></td><td>'+safe(r.eventId)+'</td><td>'+fmt(r.occurredAt)+'</td><td>'+fmt(r.receivedAt)+'</td><td>'+safe(r.source)+'</td><td><span class="flag '+(note(r)==='已接收'?'ok':note(r)==='重复回执'?'dim':'warn')+'">'+note(r)+'</span></td><td>@ChevronRight</td></tr>').join('')||'<tr><td colspan="7">没有匹配的回执　<button onclick="filterRows(0)">查看全部</button></td></tr>'
+ const flagCls=r=>note(r)==='已接收'?'ok':note(r)==='重复回执'?'dim':note(r)==='同号冲突'?'bad':'warn'
+ $('rows').innerHTML=result.map(({r,i})=>'<tr class="'+(i===selected?'sel':'')+'" onclick="choose('+i+')"><td><button type="button" aria-pressed="'+(selected===i)+'">'+icons[r.kind]+names[r.kind]+'</button></td><td>'+safe(r.eventId)+'</td><td>'+fmt(r.occurredAt)+'</td><td>'+fmt(r.receivedAt)+'</td><td>'+safe(r.source)+'</td><td><span class="flag '+flagCls(r)+'">'+note(r)+'</span></td><td>@ChevronRight</td></tr>').join('')||'<tr><td colspan="7" class="empty-row">没有匹配的回执 <button type="button" onclick="filterRows(0)">查看全部</button></td></tr>'
  let ceiling=Math.max(60,Math.ceil(Math.max(...rows().map(delay))/60)*60)
  $('unit').textContent='每行 '+ceiling/12+' 分钟'
- $('plot').innerHTML='<div class="axis"><div>'+[1,.75,.5,.25,0].map(n=>'<span>'+n*ceiling+'</span>').join('')+'</div><span>接收</span></div>'+rows().map((r,i)=>'<button class="series" aria-pressed="'+(selected===i)+'" onclick="choose('+i+',true)" aria-label="'+fmt(r.receivedAt)+' 延迟 '+delay(r)+' 分钟" title="'+fmt(r.receivedAt)+' '+names[r.kind]+' · '+delay(r)+' 分钟"><div class="blocks">'+Array.from({length:12},(_,k)=>'<i class="'+(12-k<=Math.round(delay(r)*12/ceiling)?x.records.includes(r)?'on':'ghost':'')+'"></i>').join('')+'</div>'+(delay(r)?'':'<b class="zero">0</b>')+'<span>'+fmt(r.receivedAt)+'</span></button>').join('')
+ $('plot').innerHTML='<div class="axis"><div>'+[1,.75,.5,.25,0].map(n=>'<span>'+n*ceiling+'</span>').join('')+'</div><span>接收</span></div>'+rows().map((r,i)=>'<button type="button" class="series" aria-pressed="'+(selected===i)+'" onclick="choose('+i+',true)" aria-label="'+fmt(r.receivedAt)+' 延迟 '+delay(r)+' 分钟" title="'+fmt(r.receivedAt)+' '+names[r.kind]+' · '+delay(r)+' 分钟"><div class="blocks">'+Array.from({length:12},(_,k)=>'<i class="'+(12-k<=Math.round(delay(r)*12/ceiling)?x.records.includes(r)?'on':'ghost':'')+'"></i>').join('')+'</div>'+(delay(r)?'':'<b class="zero">0</b>')+'<span>'+fmt(r.receivedAt)+'</span></button>').join('')
  $('ref').textContent=a.eventId
- $('detail').innerHTML='<div class="between"><h2>'+safe(a.source)+' · '+(e.length>1?'箱况核查':names[a.kind])+'</h2><span class="dim">'+note(a)+'</span></div>'+e.map(r=>'<p class="evidence">'+(e.length>1?time(r.receivedAt)+' '+names[r.kind]+'　':'')+safe(r.payload.text)+'</p>').join('')+
+ const tagCls=note(a)==='已接收'?'ok':note(a)==='同号冲突'?'bad':note(a)==='迟到回执'?'warn':''
+ $('detail').innerHTML='<div class="detail-head"><h2>'+safe(a.source)+' · '+(e.length>1?'箱况核查':names[a.kind])+'</h2><span class="detail-tag '+tagCls+'">'+note(a)+'</span></div>'+e.map(r=>'<p class="evidence">'+(e.length>1?time(r.receivedAt)+' '+names[r.kind]+'　':'')+safe(r.payload.text)+'</p>').join('')+
  (note(a)==='已接收'?'':'<p class="warn">'+({'同号冲突':'两份内容矛盾，等待核实。','重复回执':'已合并到首次回执。','迟到回执':x.current&&stamp(a.occurredAt)<stamp(x.current.occurredAt)?'补入历史，当前箱况仍为'+labels[x.stage]+'。':'已补入历史。'})[note(a)]+'</p>')+
  '<div class="fields"><span>发生 → 接收</span>'+fmt(a.occurredAt)+' → '+fmt(a.receivedAt)+'</div><details><summary>原始数据</summary><pre>'+safe(JSON.stringify(e,null,2))+'</pre></details>'
  renderFlow()
@@ -552,14 +1133,17 @@ function choose(i,plot=false){
  document.querySelector(plot?'.series[aria-pressed=true]':'#rows .sel button')?.focus({preventScroll:true})
  if(innerWidth<=680)$('detail').scrollIntoView({block:'center'})
 }
-function filterRows(i){stop();mode=i;$('find').value='';render();const k=rows().findLastIndex(r=>note(r)===['','迟到回执','重复回执','同号冲突'][i]);if(k>=0){selected=k;render()};$('filters').children[i].focus()}
-$('order').onclick=$('sort').onclick=()=>{byActual=!byActual;$('sort').lastChild.textContent=byActual?'按接收时间排序':'按发生时间排序';$('order').querySelector('span').textContent=byActual?'发生时间':'接收时间';render()}
+function filterRows(i){stop();mode=i;$('find').value='';render();const k=rows().findLastIndex(r=>note(r)===['','迟到回执','重复回执','同号冲突'][i]);if(k>=0){selected=k;render()};$('filters').children[i]?.focus()}
+$('order').onclick=$('sort').onclick=()=>{byActual=!byActual;$('sort').querySelector('span').textContent=byActual?'按接收时间排序':'按发生时间排序';$('order').querySelector('span').textContent=byActual?'发生时间':'接收时间';render()}
 $('export').onclick=()=>{const fp=flowNow(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:'S01-R04',flowVersion:'T005-R01',visit,observations:observations.filter(o=>o.caseId===c.id&&o.receiptCount<=pos+1),receipts:rows(),manual:visibleNotes().map(({key,...v})=>v),flow:{stage:fp.stage,closed:fp.closed,paused:fp.paused,nextOwner:fp.nextOwner,blockers:fp.blockers,tracking:fp.tracking,bills:fp.bills,executions:fp.executions,manual:fp.manual,manualStatus:fp.manualStatus,timeline:fp.timeline}},null,2)],{type:'application/json'}));a.download=c.id+'-receipts.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('mobileExport').onclick=()=>$('export').click()
+$('backLatest').onclick=()=>$('date').click()
+$('clearFind').onclick=()=>{stop();$('find').value='';mode=0;render();$('find').focus()}
 $('find').oninput=()=>{stop();mode=0;render()}
 $('prev').onclick=()=>{stop();seek(pos-1)}
 $('next').onclick=()=>{stop();seek(pos+1)}
 $('date').onclick=()=>{stop();seek(c.events.length-1)}
 $('range').oninput=e=>{stop();seek(+e.target.value)}
-$('play').onclick=()=>{if(timer)return stop();mode=0;$('find').value='';seek(0);$('play').querySelector('span').textContent='暂停回放';timer=setInterval(()=>{seek(pos+1);if(pos===c.events.length-1)stop()},1700)}
+$('play').onclick=()=>{if(timer)return stop();mode=0;$('find').value='';seek(0);$('play').querySelector('span').textContent='暂停回放';$('play').dataset.playing='true';timer=setInterval(()=>{seek(pos+1);if(pos===c.events.length-1)stop()},1700)}
 openCase(1)
 </script></html>
